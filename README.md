@@ -2,7 +2,104 @@
 
 从空场景生成一份可编辑的校园模型。源码按 **23 个区域** 组织，随仓库提供构建所需的网格、字形、纹理和环境资源。纯模型基准为 **15,860 个对象**，其中有 15,685 个网格对象。模型不需要相机或演示时间轴。
 
-[按地点找代码](areas/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
+[快速构建](#在-windows-上构建) · [按地点找代码](areas/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
+
+## 校园渲染
+
+[![若水路梧桐树下望向若水广场](docs/renders/ruoshui-road.jpg)](docs/renders/ruoshui-road.jpg)
+
+从[若水路](areas/avenues/)望向若水广场。这里收录了最终版 Blender 漫游的 36 个场景。点击图片查看大图，点击地名进入对应的建模目录。
+
+[校门与林荫道](#校门与林荫道) · [广场与教学区](#广场与教学区) · [文体与活动区](#文体与活动区) · [生活区](#生活区) · [园林与水岸](#园林与水岸) · [全校俯瞰](#全校俯瞰)
+
+### 校门与林荫道
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/east-gate.jpg"><img src="docs/renders/east-gate.jpg" alt="东门的 Blender 渲染图"></a><br><a href="areas/east_gate/">东门</a></td>
+    <td align="center" width="33%"><a href="docs/renders/west-gate.jpg"><img src="docs/renders/west-gate.jpg" alt="西门的 Blender 渲染图"></a><br><a href="areas/west_gate/">西门</a></td>
+    <td align="center" width="33%"><a href="docs/renders/north-gate.jpg"><img src="docs/renders/north-gate.jpg" alt="北门的 Blender 渲染图"></a><br><a href="areas/north_gate/">北门</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/west-inscription.jpg"><img src="docs/renders/west-inscription.jpg" alt="西门校名石的 Blender 渲染图"></a><br><a href="areas/west_gate/">西门校名石</a></td>
+    <td align="center" width="33%"><a href="docs/renders/west-avenue.jpg"><img src="docs/renders/west-avenue.jpg" alt="西门林荫道的 Blender 渲染图"></a><br><a href="areas/avenues/">西门林荫道</a></td>
+    <td align="center" width="33%"><a href="docs/renders/zhizheng.jpg"><img src="docs/renders/zhizheng.jpg" alt="北门内的至正楼的 Blender 渲染图"></a><br><a href="areas/north_gate/">北门内的至正楼</a></td>
+  </tr>
+</table>
+
+### 广场与教学区
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/ruoshui-square.jpg"><img src="docs/renders/ruoshui-square.jpg" alt="图书馆与若水广场的 Blender 渲染图"></a><br><a href="areas/ruoshui/">图书馆与若水广场</a></td>
+    <td align="center" width="33%"><a href="docs/renders/ruoshui-plaza.jpg"><img src="docs/renders/ruoshui-plaza.jpg" alt="若水广场的 Blender 渲染图"></a><br><a href="areas/ruoshui/">若水广场</a></td>
+    <td align="center" width="33%"><a href="docs/renders/ruoshui-stone.jpg"><img src="docs/renders/ruoshui-stone.jpg" alt="若水广场题名石的 Blender 渲染图"></a><br><a href="areas/ruoshui/">若水广场题名石</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/library.jpg"><img src="docs/renders/library.jpg" alt="图书馆的 Blender 渲染图"></a><br><a href="areas/library/">图书馆</a></td>
+    <td align="center" width="33%"><a href="docs/renders/houde.jpg"><img src="docs/renders/houde.jpg" alt="厚德楼的 Blender 渲染图"></a><br><a href="areas/houde/">厚德楼</a></td>
+    <td align="center" width="33%"><a href="docs/renders/zhuoyue.jpg"><img src="docs/renders/zhuoyue.jpg" alt="卓越楼的 Blender 渲染图"></a><br><a href="areas/zhuoyue/">卓越楼</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/yingcai.jpg"><img src="docs/renders/yingcai.jpg" alt="英才楼与实验楼的 Blender 渲染图"></a><br><a href="areas/yingcai/">英才楼与实验楼</a></td>
+    <td align="center" width="33%"><a href="docs/renders/weixue.jpg"><img src="docs/renders/weixue.jpg" alt="为学楼全景的 Blender 渲染图"></a><br><a href="areas/weixue/">为学楼全景</a></td>
+    <td align="center" width="33%"><a href="docs/renders/weixue-entrance.jpg"><img src="docs/renders/weixue-entrance.jpg" alt="为学楼正门的 Blender 渲染图"></a><br><a href="areas/weixue/">为学楼正门</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/weixue-south.jpg"><img src="docs/renders/weixue-south.jpg" alt="为学楼南侧与连廊的 Blender 渲染图"></a><br><a href="areas/annex/">为学楼南侧与连廊</a></td>
+    <td align="center" width="33%"><a href="docs/renders/engineering.jpg"><img src="docs/renders/engineering.jpg" alt="工程训练中心与实训场的 Blender 渲染图"></a><br><a href="areas/engineering/">工程训练中心与实训场</a></td>
+    <td align="center" width="33%"><a href="docs/renders/sakura.jpg"><img src="docs/renders/sakura.jpg" alt="醉花樱的 Blender 渲染图"></a><br><a href="areas/sakura/">醉花樱</a></td>
+  </tr>
+</table>
+
+### 文体与活动区
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/gym.jpg"><img src="docs/renders/gym.jpg" alt="文体馆的 Blender 渲染图"></a><br><a href="areas/gym/">文体馆</a></td>
+    <td align="center" width="33%"><a href="docs/renders/gym-south.jpg"><img src="docs/renders/gym-south.jpg" alt="文体馆与南侧附楼的 Blender 渲染图"></a><br><a href="areas/gym/">文体馆与南侧附楼</a></td>
+    <td align="center" width="33%"><a href="docs/renders/track.jpg"><img src="docs/renders/track.jpg" alt="田径场与球场的 Blender 渲染图"></a><br><a href="areas/sports/">田径场与球场</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/student-center.jpg"><img src="docs/renders/student-center.jpg" alt="大学生活动中心的 Blender 渲染图"></a><br><a href="areas/student_center/">大学生活动中心</a></td>
+    <td align="center" width="33%"><a href="docs/renders/student-entrance.jpg"><img src="docs/renders/student-entrance.jpg" alt="学生活动中心东门的 Blender 渲染图"></a><br><a href="areas/student_center/">学生活动中心东门</a></td>
+    <td align="center" width="33%"><a href="docs/renders/water-gallery.jpg"><img src="docs/renders/water-gallery.jpg" alt="水文化长廊的 Blender 渲染图"></a><br><a href="areas/water_gallery/">水文化长廊</a></td>
+  </tr>
+</table>
+
+### 生活区
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/heyuan.jpg"><img src="docs/renders/heyuan.jpg" alt="河苑餐厅的 Blender 渲染图"></a><br><a href="areas/canteens/">河苑餐厅</a></td>
+    <td align="center" width="33%"><a href="docs/renders/haiyuan.jpg"><img src="docs/renders/haiyuan.jpg" alt="海苑餐厅与西侧高楼的 Blender 渲染图"></a><br><a href="areas/canteens/">海苑餐厅与西侧高楼</a></td>
+    <td align="center" width="33%"><a href="docs/renders/housing.jpg"><img src="docs/renders/housing.jpg" alt="宿舍区全景的 Blender 渲染图"></a><br><a href="areas/housing/">宿舍区全景</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/renders/dorm-three.jpg"><img src="docs/renders/dorm-three.jpg" alt="宿舍三号楼的 Blender 渲染图"></a><br><a href="areas/housing/">宿舍三号楼</a></td>
+    <td align="center" width="33%"><a href="docs/renders/pool.jpg"><img src="docs/renders/pool.jpg" alt="露天泳池与北排长楼的 Blender 渲染图"></a><br><a href="areas/sports/">露天泳池与北排长楼</a></td>
+    <td align="center" width="33%"><a href="docs/renders/water-tower.jpg"><img src="docs/renders/water-tower.jpg" alt="水塔的 Blender 渲染图"></a><br><a href="areas/water_tower/">水塔</a></td>
+  </tr>
+</table>
+
+### 园林与水岸
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/renders/shize-pavilion.jpg"><img src="docs/renders/shize-pavilion.jpg" alt="西园与师泽亭的 Blender 渲染图"></a><br><a href="areas/west_garden/">西园与师泽亭</a></td>
+    <td align="center" width="50%"><a href="docs/renders/leshui.jpg"><img src="docs/renders/leshui.jpg" alt="乐水园的 Blender 渲染图"></a><br><a href="areas/leshui/">乐水园</a></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/renders/leshui-gallery.jpg"><img src="docs/renders/leshui-gallery.jpg" alt="乐水园长廊的 Blender 渲染图"></a><br><a href="areas/leshui/">乐水园长廊</a></td>
+    <td align="center" width="50%"><a href="docs/renders/haiyuan-flowers.jpg"><img src="docs/renders/haiyuan-flowers.jpg" alt="海苑花田的 Blender 渲染图"></a><br><a href="areas/leshui/">海苑花田</a></td>
+  </tr>
+</table>
+
+### 全校俯瞰
+
+[![河海大学常州校区新北校址全景](docs/renders/campus.jpg)](docs/renders/campus.jpg)
+
+[校园边界与周边道路](areas/boundary/) · [全部区域索引](areas/README.md)
 
 ## 在 Windows 上构建
 
