@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.json -text whitespace=cr-at-eol
+*.svg -text -diff
+*.blend binary
+*.npz binary
+*.npy binary
+*.exr binary
+*.hdr binary
+*.jpg binary
+*.png binary

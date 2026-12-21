@@ -1,0 +1,128 @@
+{
+  "assembly/academic": [
+    "run"
+  ],
+  "assembly/amenities": [
+    "run"
+  ],
+  "assembly/avenues": [
+    "run"
+  ],
+  "assembly/engineering": [
+    "finish12",
+    "run"
+  ],
+  "assembly/facilities": [
+    "run"
+  ],
+  "assembly/foundation": [
+    "finish",
+    "run"
+  ],
+  "assembly/gardens": [
+    "finish14",
+    "run"
+  ],
+  "assembly/gate_details": [
+    "run"
+  ],
+  "assembly/gates": [
+    "run"
+  ],
+  "assembly/housing": [
+    "run"
+  ],
+  "assembly/library": [
+    "run"
+  ],
+  "assembly/monuments": [
+    "run",
+    "verify"
+  ],
+  "assembly/renwen": [
+    "finish8",
+    "run"
+  ],
+  "assembly/sakura": [
+    "run"
+  ],
+  "assembly/weixue": [
+    "display",
+    "run"
+  ],
+  "assembly/west_garden": [
+    "run"
+  ],
+  "assembly/yingcai": [
+    "run"
+  ],
+  "assembly/yingcai_details": [
+    "run"
+  ],
+  "shared/academic": [
+    "common",
+    "sky"
+  ],
+  "shared/amenities": [
+    "kit"
+  ],
+  "shared/core": [
+    "academic_grid",
+    "academic_palette",
+    "area_lights",
+    "bicycle",
+    "botany",
+    "building_parts",
+    "campus_walk_east",
+    "campus_walk_south",
+    "east_palette",
+    "engineering_palette",
+    "facade",
+    "facade_tools",
+    "garden_materials",
+    "garden_mesh",
+    "garden_paths",
+    "gate_context",
+    "gate_pads",
+    "gate_prism",
+    "geometry",
+    "glazing",
+    "ground_litter",
+    "landscape_blob",
+    "landscape_tools",
+    "lettering",
+    "linework",
+    "materials",
+    "official_letters",
+    "open_site",
+    "palm",
+    "path_samples",
+    "pebbles",
+    "photo_material",
+    "plant_catalog",
+    "plant_instances",
+    "plant_math",
+    "plant_mesh",
+    "sculpture_mesh",
+    "site_furniture",
+    "site_palette",
+    "site_tools",
+    "slabs",
+    "south_fence",
+    "sprig",
+    "street_parts",
+    "survey",
+    "verify_neighbors",
+    "walkways"
+  ],
+  "shared/facilities": [
+    "common17"
+  ],
+  "shared/gardens": [
+    "kit14"
+  ],
+  "shared/gates": [
+    "common16",
+    "type16"
+  ]
+}

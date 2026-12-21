@@ -1,0 +1,16 @@
+{
+  "title": "学生活动中心",
+  "parts": {
+    "amenities": {
+      "folder": ".",
+      "modules": [
+        "center",
+        "hall"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/refs/door.jpg": "8590a96dd9121dd4b7752dc2920163cd1d68968088905f3da294f8690e080ef1",
+    "inputs/refs/plaque.jpg": "8608202a187772fbf0da2db340d9afa8bfc7c91971c5d66bca51d072fdb34383"
+  }
+}

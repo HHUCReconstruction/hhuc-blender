@@ -1,0 +1,16 @@
+{
+  "title": "北门",
+  "parts": {
+    "gates": {
+      "folder": ".",
+      "modules": [
+        "north"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/refs/adN.jpg": "7bb366ee88811d229b5b15b33c1e5ce1e392e4d2d52b58825099b284f2f2bb75",
+    "inputs/refs/redN.jpg": "70c155c2c1dde2af174a867bc74772e91ae33f25f42f0fefc29bdeb49633c0be",
+    "inputs/refs/westN.jpg": "fc58f75aa7bb96d251359bbe4c4eca405cb69587ce62e2df054cec52a965f9a1"
+  }
+}

@@ -1,0 +1,222 @@
+import bpy, sys, json, hashlib, os
+from pathlib import Path
+from mathutils import Matrix, Vector
+from math import *
+import numpy as np
+
+D = Path(__file__).resolve().parent
+proof = D / "proof"
+bpy.context.preferences.filepaths.temporary_directory = str(D / "temp")
+bpy.context.preferences.filepaths.save_version = 0
+mode = sys.argv[sys.argv.index("--") + 1]
+orig = previous_blend
+dest = D / "HHUC.blend"
+bpy.ops.wm.open_mainfile(filepath=str(orig if mode == "make" else dest), load_ui=True)
+s = bpy.context.scene
+
+
+def put(name, info):
+    (proof / (name + ".json")).write_text(json.dumps(info, ensure_ascii=False, indent=2), "utf8")
+
+
+def group(ob):
+    return ob.users_collection[0].name.split(" |")[0] if ob.users_collection else ""
+
+
+def pose(x, y, z=0, a=0):
+    return Matrix.Translation((x, y, z)) @ Matrix.Rotation(a, 4, "Z")
+
+
+G = pose(0, 13.78, 0, -0.123)
+P = G.inverted() @ pose(89.5, -71.3, 0, atan2(0.844, 0.536))
+W = P @ pose(-63, 159, 0, -pi / 2)
+inv = W.inverted()
+
+
+def finger(exclude=()):
+    rows = []
+    for o in s.objects:
+        if o.name in exclude:
+            continue
+        rows.append(
+            (
+                o.name,
+                o.type,
+                o.data.name if o.data else "",
+                len(o.data.vertices) if o.type == "MESH" else -1,
+                tuple(round(float(v), 4) for row in o.matrix_basis for v in row),
+                o.parent.name if o.parent else "",
+                o.hide_render,
+                o.hide_viewport,
+                group(o),
+            )
+        )
+    return hashlib.sha256(json.dumps(sorted(rows), ensure_ascii=False).encode()).hexdigest()
+
+
+def targets():
+    return [
+        o
+        for o in s.objects
+        if o.name.startswith(
+            (
+                "远景体量 · ",
+                "南界外 · 住宅远景轮廓",
+                "南界外 · 训练坡道后方住宅参照",
+                "南界外 · 街区远景轮廓",
+            )
+        )
+    ]
+
+
+def packed():
+    return dict(
+        images=sum(i.source == "FILE" for i in bpy.data.images),
+        external_images=[i.name for i in bpy.data.images if i.source == "FILE" and not i.packed_file],
+        external_fonts=[
+            f.name
+            for f in bpy.data.fonts
+            if f.filepath and f.filepath != "<builtin>" and not f.packed_file
+        ],
+        libraries=[l.name for l in bpy.data.libraries],
+    )
+
+
+def geometry(o):
+    xf = inv @ o.matrix_world
+    me = o.data
+    arr = np.empty((len(me.vertices), 3), np.float32)
+    me.vertices.foreach_get("co", arr.ravel())
+    return arr @ np.asarray(xf)[:3, :3].T + np.asarray(xf)[:3, 3]
+
+
+def expected_size(changes):
+    return changes["original_count"] - len(changes["removed"]) + len(changes["roads"])
+
+
+if mode == "make":
+    old = targets()
+    assert len(old) == 27 and all(
+        o.type == "MESH" and len(o.users_collection) == 1 and not o.children for o in old
+    )
+    assert [sum(group(o) == g for o in old) for g in ["90", "102", "148"]] == [2, 21, 4]
+    extents = json.loads((D / "bounds.json").read_text("utf8"))
+    manifest = dict(
+        source=orig.name,
+        original_count=len(s.objects),
+        untouched=finger({o.name for o in old}),
+        images=packed(),
+        removed=[],
+        roads=[],
+    )
+    for o in old:
+        n = o.name
+        g = group(o)
+        me = o.data
+        v = geometry(o)
+        limits = np.r_[v.min(0), v.max(0)]
+        assert np.max(np.abs(limits - np.asarray(extents[n]))) < 0.025, (n, limits, extents[n])
+        xmin, ymin, zmin, xmax, ymax, zmax = limits
+        assert (g == "102" and (xmax < -259 or ymin > 295)) or (g in ["90", "148"] and ymax < -70), n
+        cnt = 7 if g == "90" else 4 if n == "南界外 · 街区远景轮廓" else 1
+        manifest["removed"].append(dict(name=n, group=g, bounds=extents[n], building_count=cnt))
+        if g == "90":
+            # V9 far9() emitted one asphalt box immediately before each seven-building row.
+            faces = [p for p in me.polygons if me.materials[p.material_index].name == "路面 | 沥青"]
+            ids = sorted(set(i for p in faces for i in p.vertices))
+            print("Southern road:", n, len(faces), len(ids), v[ids].min(0), v[ids].max(0), flush=True)
+            assert (
+                len(ids) == 8
+                and len(faces) == 6
+                and np.allclose(np.ptp(v[ids], axis=0), [243, 10, 0.081], atol=0.003)
+            )
+            title = "南界 · " + ("卓越楼" if xmin > 0 else "文体馆") + "外侧沥青路面"
+            road = bpy.data.meshes.new(title)
+            road.from_pydata(
+                [me.vertices[i].co.copy() for i in ids],
+                [],
+                [[ids.index(j) for j in p.vertices] for p in faces],
+            )
+            road.materials.append(me.materials[faces[0].material_index])
+            road.update()
+            new = bpy.data.objects.new(title, road)
+            o.users_collection[0].objects.link(new)
+            new.matrix_world = o.matrix_world.copy()
+            assert np.allclose(geometry(new), v[ids], atol=0.0001)
+            manifest["roads"].append(dict(name=title, positions=v[ids].round(4).tolist()))
+        bpy.data.objects.remove(o, do_unlink=True)
+        if me.users == 0:
+            bpy.data.meshes.remove(me)
+    for num, txt in [
+        ("90", "南侧校界 · 沥青路面与林带"),
+        ("102", "北侧与西侧 · 道路、球场与行道树"),
+        ("148", "工训场地外 · 南侧林带与照明"),
+    ]:
+        co = next(c for c in bpy.data.collections if c.name.startswith(num + " | "))
+        co.name = num + " | " + txt
+    assert not targets() and len(s.objects) == expected_size(manifest) and len(manifest["roads"]) == 2
+    assert manifest["untouched"] == finger({r["name"] for r in manifest["roads"]})
+    manifest["buildings"] = sum(r["building_count"] for r in manifest["removed"])
+    put("changes", manifest)
+    s.name = "河海大学常州校区（新北）"
+    for block in list(bpy.data.texts):
+        bpy.data.texts.remove(block)
+    note = bpy.data.texts.new("00 阅读 | 校园模型")
+    note.write("""河海大学常州校区（新北）
+移除北门对街两排住宅、西看台外住宅、文体馆与卓越楼南侧住宅、工程训练中心以南的住宅。南侧两段原本与楼群合并的沥青路面已拆分保留。
+""")
+    note.cursor_set(0, character=0)
+    # Open directly on the campus in an editable, free 3D view.
+    from mathutils import Euler
+
+    for screen in bpy.data.screens:
+        for panel in screen.areas:
+            if panel.type == "VIEW_3D":
+                sp = panel.spaces.active
+                sp.clip_start, sp.clip_end = 0.08, 3500
+                sp.shading.type = "SOLID"
+                sp.shading.color_type = "MATERIAL"
+                sp.overlay.show_extras = False
+                sp.overlay.show_floor = False
+                view = sp.region_3d
+                view.view_perspective = "ORTHO"
+                view.view_location = W @ Vector((92, 112, 4))
+                view.view_rotation = (
+                    W.to_quaternion() @ Euler((radians(33), 0, radians(-16))).to_quaternion()
+                )
+                view.view_distance = 735
+    s.view_settings.look = "AgX - Base Contrast"
+    s.cycles.samples = 48
+    s.cycles.diffuse_bounces = 4
+    s.cycles.max_bounces = 7
+    s.cycles.transparent_max_bounces = 16
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
+    print("Saved", dest, dest.stat().st_size, len(s.objects), manifest["buildings"], flush=True)
+if mode == "check":
+    m = json.loads((proof / "changes.json").read_text("utf8"))
+    roads = {r["name"] for r in m["roads"]}
+    report = dict(
+        file=dest.name,
+        bytes=dest.stat().st_size,
+        objects=len(s.objects),
+        untouched=finger(roads),
+        removed_remaining=[o.name for o in targets()],
+        **packed(),
+    )
+    put("verified", report)
+    print(report, flush=True)
+    assert (
+        len(s.objects) == expected_size(m)
+        and not targets()
+        and not any(o["name"] in bpy.data.objects for o in m["removed"])
+    )
+    assert report["untouched"] == m["untouched"], (m["untouched"], report["untouched"])
+    assert not any(report[k] for k in ["external_fonts", "external_images", "libraries"])
+    for rd in m["roads"]:
+        obj = s.objects[rd["name"]]
+        assert (
+            np.allclose(geometry(obj), np.array(rd["positions"]), atol=0.0002)
+            and len(obj.data.polygons) == 6
+            and obj.data.materials[0].name == "路面 | 沥青"
+        )
+    print("CAMPUS VERIFIED", flush=True)

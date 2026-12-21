@@ -1,0 +1,35 @@
+{
+  "title": "西园、师泽亭与师生与飞鸟",
+  "parts": {
+    "gardens": {
+      "folder": "site",
+      "modules": [
+        "figures",
+        "pavilions"
+      ]
+    },
+    "west_garden": {
+      "folder": "pavilion_and_sculpture",
+      "modules": [
+        "bronze",
+        "core",
+        "maple",
+        "meadow",
+        "pav",
+        "plinth",
+        "pond",
+        "portrait",
+        "woody"
+      ]
+    }
+  },
+  "components": [
+    "pavilion_brackets",
+    "pavilion_finial",
+    "pavilion_frame"
+  ],
+  "inputs": {
+    "pavilion_and_sculpture/inputs/refs/gift.jpg": "6e665fab5cf2329d0413a3b0dec0f7a17df116ffc411e8d3322465070fe313ac",
+    "pavilion_and_sculpture/inputs/refs/marble.jpg": "9676592e1c42468d3ce8856746e9a0ee5c1bf5a5524f8b1a475ec0443de2ed75"
+  }
+}

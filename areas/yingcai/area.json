@@ -1,0 +1,52 @@
+{
+  "title": "英才楼与实验楼",
+  "parts": {
+    "yingcai": {
+      "folder": "structure",
+      "modules": [
+        "craft",
+        "detail",
+        "foliage",
+        "grounds",
+        "metal",
+        "spire",
+        "west",
+        "wings"
+      ]
+    },
+    "yingcai_details": {
+      "folder": "facades",
+      "modules": [
+        "craft",
+        "detail",
+        "finishes",
+        "north",
+        "south",
+        "spire",
+        "surfaces",
+        "west",
+        "wings"
+      ]
+    },
+    "monuments": {
+      "folder": "monuments",
+      "modules": [
+        "garden",
+        "head",
+        "plant",
+        "rock",
+        "silver",
+        "tree"
+      ]
+    }
+  },
+  "inputs": {
+    "facades/inputs/refs/poses.json": "4cba04dcc36c7600b7cec73fe95fa0db042141a5acd396eef510924ee2735b87",
+    "monuments/inputs/proof/fit.json": "cffbaabb1df62920bd2de1e8b580e40825a376f6e8a5a33c80a989e8b8f12bff",
+    "monuments/inputs/proof/relief.npz": "360f974db0bd4499526c066a64181f3d052aabf8fc9304df410a8ef8b7554354",
+    "structure/inputs/refs/brass0.npz": "a68c34f80d2302e0e5dd56db288572faef44e1082548119a0b2d4880bbefe9d2",
+    "structure/inputs/refs/brass1.npz": "2329f7944ea07378184d23667511b7ce6c15b186cc611094c7a7c016f6d9f94a",
+    "structure/inputs/refs/brass2.npz": "34ac472598c0d7223b6b92128823bcc3068172ac31514693835e89e432d7d919",
+    "structure/inputs/refs/glyph.json": "c189fbe3827838536330157f39c76bf76088022b823bd804b2d45528889ea372"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "西门",
+  "parts": {
+    "gates": {
+      "folder": "entrance",
+      "modules": [
+        "west"
+      ]
+    },
+    "gate_details": {
+      "folder": "inscribed_stone",
+      "modules": [
+        "west"
+      ]
+    }
+  },
+  "inputs": {
+    "inscribed_stone/inputs/refs/wstreet.jpg": "cf69e4865a2e3b62f3f89ade52b02a5d60f844c128b0f0bcf142f4775cfbe057"
+  }
+}

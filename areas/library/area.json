@@ -1,0 +1,58 @@
+{
+  "title": "图书馆",
+  "parts": {
+    "library": {
+      "folder": "building",
+      "modules": [
+        "adjacent",
+        "forecourt",
+        "garden",
+        "library",
+        "rear",
+        "relief",
+        "roofwork",
+        "survey",
+        "walls"
+      ]
+    },
+    "foundation": {
+      "folder": "entrance",
+      "modules": [
+        "characters",
+        "detail",
+        "enddetail",
+        "garden",
+        "planting",
+        "roof",
+        "study",
+        "surface"
+      ]
+    }
+  },
+  "inputs": {
+    "building/inputs/proof/relief.json": "68bd588af55542a9c8677923e0a90031a88c276c60fbc349f435c2eeb0469326",
+    "building/inputs/refs/cast00.npz": "776a0a90a047b168993f318b58cd54dd084556c3d84c23f09171bae0ed6773e5",
+    "building/inputs/refs/cast01.npz": "e9ffbc3e15c85116a2eb7786bcb8c4343285dc9854cb65f6f353ddec3dc75a77",
+    "building/inputs/refs/cast02.npz": "15042b4fab635e466d05d9f446012ef8364d86432133822029a7ebdd95e19c4d",
+    "building/inputs/refs/cast03.npz": "b168232f43d99dc299ceefb03c241384c01c37b5222e7ec9c55ec7ede0e72f41",
+    "building/inputs/refs/cast04.npz": "17ce7ab57ecb2b22258c5f405e1b33e9ce14c79f95e5b8a410d20323b4f3a46c",
+    "building/inputs/refs/cast05.npz": "f164acce4ad2ea69d97342041817bb9c81cb75c6431cf532db3b687bdca168ad",
+    "building/inputs/refs/cast06.npz": "1721b2632ae2f6d059e2a66efabf6a14cf57aae7a51f2b7a42c3bd6deac11733",
+    "building/inputs/refs/cast07.npz": "fe1148354eaec2b48567488fd59841500006ac8ba5c61c49ec467bd2d229df83",
+    "building/inputs/refs/cast08.npz": "a076ade65ca71ba0be2bb52e1d59a50e798d113093d3ac407e630a807bc83d64",
+    "building/inputs/refs/cast09.npz": "fe32552387f909b218831c1ab7316c2dcc67a8227f32f079ad9f44c86d6407fa",
+    "building/inputs/refs/cast10.npz": "147faf8b5131ae8140304dfea4890cf754ea6e51d65a63bb8f160f0aece15bce",
+    "building/inputs/refs/cast11.npz": "be041c1dabb5ac54de141edd7d6eee431f7a09c682b23751471d47d063882a61",
+    "building/inputs/refs/cast12.npz": "a65d7f775c8356c07132a5a7507be14f011f8aa684db69090934dac9c1ac142e",
+    "building/inputs/refs/cast13.npz": "9266984766eff45194df14a5d3ae8cbce10a3d5672093d6e92ead48fa2d43de1",
+    "building/inputs/refs/cast14.npz": "d1c919de512de8315da3854f9eb8425ec32147600f9db729ea8967ae69a49710",
+    "building/inputs/refs/cast15.npz": "613f43d62f019d3f13e5416b0bb7b9ceb34b1c279acffa3832cbbb9c4413558e",
+    "building/inputs/refs/cast16.npz": "7ed417146ce3f3709dbb78be84f347acfd45088315d7e7a86d8c4e167ad266df",
+    "building/inputs/refs/cast17.npz": "0e401d6e343aa5b6c32963f4ff68d958c8e2c143c50a4c778c12951a66c3f46f",
+    "building/inputs/refs/cast18.npz": "07849a10299d2054d3ccb7c209d1e2f4aa84f21e00d4a847ad4d6f4ec8a8ca84",
+    "building/inputs/refs/cast19.npz": "ecaa8e05c5990b7d37f791f0b6458fbaf9d7eee19bdf6e96ed0e513b0a211332",
+    "building/inputs/refs/cast20.npz": "555ebfa8b46c4a2ddbb09b01ecf0f4a26db3002c3bcf455f9cadf0e565547b64",
+    "entrance/inputs/refs/inscribed.json": "65e650c893c0e9a67dbc15e732edc47496757344f046bfa2588ba4cc8366e315",
+    "entrance/inputs/refs/title.json": "c7d80297c8cfa4a126337852b469ddbd9f7ab8997b26bee44990d63ac2b9dc28"
+  }
+}

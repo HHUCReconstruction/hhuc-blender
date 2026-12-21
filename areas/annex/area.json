@@ -1,0 +1,14 @@
+{
+  "title": "附房与综合设施",
+  "parts": {
+    "facilities": {
+      "folder": ".",
+      "modules": [
+        "land",
+        "service",
+        "south"
+      ]
+    }
+  },
+  "inputs": {}
+}

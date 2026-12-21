@@ -1,0 +1,216 @@
+{
+  "before": {
+    "馆名 01 · 图": {
+      "gap_mm": 14.393,
+      "projection_mm": 60.139,
+      "wall_variation_mm": 0.0
+    },
+    "馆名 02 · 书": {
+      "gap_mm": 14.392,
+      "projection_mm": 60.138,
+      "wall_variation_mm": 0.0
+    },
+    "馆名 03 · 馆": {
+      "gap_mm": 14.393,
+      "projection_mm": 60.139,
+      "wall_variation_mm": 0.0
+    },
+    "校训 01 · 艰": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.001
+    },
+    "校训 02 · 苦": {
+      "gap_mm": 8.981,
+      "projection_mm": 35.676,
+      "wall_variation_mm": 0.001
+    },
+    "校训 03 · 朴": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.676,
+      "wall_variation_mm": 0.001
+    },
+    "校训 04 · 素": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.001
+    },
+    "校训 05 · 实": {
+      "gap_mm": 8.981,
+      "projection_mm": 35.676,
+      "wall_variation_mm": 0.001
+    },
+    "校训 06 · 事": {
+      "gap_mm": 8.981,
+      "projection_mm": 35.676,
+      "wall_variation_mm": 0.001
+    },
+    "校训 07 · 求": {
+      "gap_mm": 8.983,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.001
+    },
+    "校训 08 · 是": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.676,
+      "wall_variation_mm": 0.001
+    },
+    "校训 09 · 严": {
+      "gap_mm": 8.983,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.001
+    },
+    "校训 10 · 格": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.0
+    },
+    "校训 11 · 要": {
+      "gap_mm": 8.983,
+      "projection_mm": 35.678,
+      "wall_variation_mm": 0.001
+    },
+    "校训 12 · 求": {
+      "gap_mm": 8.983,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.0
+    },
+    "校训 13 · 勇": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.0
+    },
+    "校训 14 · 于": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.001
+    },
+    "校训 15 · 探": {
+      "gap_mm": 8.982,
+      "projection_mm": 35.677,
+      "wall_variation_mm": 0.0
+    },
+    "校训 16 · 索": {
+      "gap_mm": 8.981,
+      "projection_mm": 35.676,
+      "wall_variation_mm": 0.001
+    },
+    "落款 01 · 严": {
+      "gap_mm": 9.846,
+      "projection_mm": 34.815,
+      "wall_variation_mm": 0.0
+    },
+    "落款 02 · 恺": {
+      "gap_mm": 9.843,
+      "projection_mm": 34.812,
+      "wall_variation_mm": 0.001
+    }
+  },
+  "after": {
+    "馆名 01 · 图": {
+      "gap_mm": -0.75,
+      "projection_mm": 52.759,
+      "wall_variation_mm": 0.001
+    },
+    "馆名 02 · 书": {
+      "gap_mm": -0.75,
+      "projection_mm": 51.539,
+      "wall_variation_mm": 0.0
+    },
+    "馆名 03 · 馆": {
+      "gap_mm": -0.75,
+      "projection_mm": 51.525,
+      "wall_variation_mm": 0.0
+    },
+    "校训 01 · 艰": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.948,
+      "wall_variation_mm": 0.001
+    },
+    "校训 02 · 苦": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.895,
+      "wall_variation_mm": 0.001
+    },
+    "校训 03 · 朴": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.627,
+      "wall_variation_mm": 0.001
+    },
+    "校训 04 · 素": {
+      "gap_mm": -0.75,
+      "projection_mm": 28.336,
+      "wall_variation_mm": 0.001
+    },
+    "校训 05 · 实": {
+      "gap_mm": -0.75,
+      "projection_mm": 28.156,
+      "wall_variation_mm": 0.001
+    },
+    "校训 06 · 事": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.357,
+      "wall_variation_mm": 0.001
+    },
+    "校训 07 · 求": {
+      "gap_mm": -0.75,
+      "projection_mm": 28.099,
+      "wall_variation_mm": 0.001
+    },
+    "校训 08 · 是": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.037,
+      "wall_variation_mm": 0.001
+    },
+    "校训 09 · 严": {
+      "gap_mm": -0.749,
+      "projection_mm": 27.814,
+      "wall_variation_mm": 0.001
+    },
+    "校训 10 · 格": {
+      "gap_mm": -0.749,
+      "projection_mm": 27.984,
+      "wall_variation_mm": 0.001
+    },
+    "校训 11 · 要": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.804,
+      "wall_variation_mm": 0.001
+    },
+    "校训 12 · 求": {
+      "gap_mm": -0.749,
+      "projection_mm": 27.77,
+      "wall_variation_mm": 0.0
+    },
+    "校训 13 · 勇": {
+      "gap_mm": -0.749,
+      "projection_mm": 27.782,
+      "wall_variation_mm": 0.001
+    },
+    "校训 14 · 于": {
+      "gap_mm": -0.75,
+      "projection_mm": 26.883,
+      "wall_variation_mm": 0.001
+    },
+    "校训 15 · 探": {
+      "gap_mm": -0.75,
+      "projection_mm": 26.659,
+      "wall_variation_mm": 0.0
+    },
+    "校训 16 · 索": {
+      "gap_mm": -0.75,
+      "projection_mm": 27.28,
+      "wall_variation_mm": 0.0
+    },
+    "落款 01 · 严": {
+      "gap_mm": -0.75,
+      "projection_mm": 19.866,
+      "wall_variation_mm": 0.001
+    },
+    "落款 02 · 恺": {
+      "gap_mm": -0.75,
+      "projection_mm": 18.719,
+      "wall_variation_mm": 0.0
+    }
+  }
+}

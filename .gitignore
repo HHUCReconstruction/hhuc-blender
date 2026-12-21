@@ -1,0 +1,26 @@
+# Local output, background process logs and interrupted runs
+/build/
+**/.hhuc-*/
+.progress.json
+*.log
+*.blend
+!assets/vegetation/*.blend
+*.blend[0-9]*
+*.blend@
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.tmp
+*.ttf
+*.otf
+*.ttc
+*.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

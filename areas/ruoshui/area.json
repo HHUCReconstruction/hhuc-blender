@@ -1,0 +1,50 @@
+{
+  "title": "若水广场与人文河海",
+  "parts": {
+    "renwen": {
+      "folder": "renwen",
+      "modules": [
+        "bank",
+        "bed",
+        "fir8",
+        "fixture",
+        "island",
+        "junction",
+        "land",
+        "leaves",
+        "scans",
+        "stones8"
+      ]
+    },
+    "academic": {
+      "folder": "rocks",
+      "modules": [
+        "stones"
+      ]
+    },
+    "foundation": {
+      "folder": "square",
+      "modules": [
+        "finalland",
+        "landscape",
+        "plantcourt"
+      ]
+    }
+  },
+  "inputs": {
+    "renwen/inputs/proof/distance0.npy": "1b541eb87abd929d76c702bf8890c2b8a12aa6d90cb6d78721df529b11a83791",
+    "renwen/inputs/proof/distance1.npy": "aee258f11717d8c819bdb76faa08246f708ee2eeca7a66414157f52bb031f914",
+    "renwen/inputs/proof/distance2.npy": "7ff959eb8e3686922880cd12e8d1f76e0d40c8b37ce07b6570fe5490231593da",
+    "renwen/inputs/proof/distance3.npy": "a7a04a4e9dcea8736fa45825902850ac3d2721a9dec5f0dbad31f27061edc5d5",
+    "renwen/inputs/proof/fit.json": "e7e11e7c485cf447b4eb2fee5684cfa6de76c9d671c875ab99f33886ecb92f72",
+    "renwen/inputs/proof/leaf0.npy": "91d384a9fac773ebaa1e38d66afff9d18a99da3ac7f440576c892c37cb899b00",
+    "renwen/inputs/proof/leaf1.npy": "723c7dd82a2e329c58e413833ac8ea5a6a2ff3175a983f1897316fe0682a8590",
+    "renwen/inputs/proof/leaf2.npy": "f9c242c99466d66dad23e8b9715f209c11e4acca134d221b4de7c038ef4a3446",
+    "renwen/inputs/proof/leaf3.npy": "49d1c9d39aced16c9be01084874b844d8579605cb95195cdd58b79d6c927014f",
+    "renwen/inputs/proof/plan.json": "90e8a23481975637b60a41abd2c2c257c4b822ce14b49c606b6e92e12992bd68",
+    "renwen/inputs/refs/front.jpg": "bb04b03d95d5a7319de04612a61b67accad3e618accefa9fa3d20469443349b2",
+    "rocks/inputs/proof/ruoshui.npz": "c51c809d0a8bc2c9576107a43c013c439815e082d7ea8074272185b9bd2e30cf",
+    "square/inputs/refs/plan.json": "4d0a658579cf08026a0fd1ba43f81674305e5ca1bdcf6f21a161b758b9bcc7c9",
+    "square/inputs/refs/rock.json": "457bc248eb5fc82edfdec3caec7499c8fbe27500ba282a289a0e7058eb3124cb"
+  }
+}

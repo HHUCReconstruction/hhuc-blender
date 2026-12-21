@@ -1,0 +1,22 @@
+{
+  "title": "若水路与西门林荫",
+  "parts": {
+    "avenues": {
+      "folder": ".",
+      "modules": [
+        "architecture",
+        "crowns",
+        "data19",
+        "land",
+        "street",
+        "verge",
+        "wood"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/proof/survey.json": "adfa14bced0f33de7ebe2ce379192e5eb43a9a680e0bb3944c106302732181cb",
+    "inputs/refs/p170.jpg": "f1277df117d00e686571560d0d29714634802dcd81ad8e4ef964b064b0385937",
+    "inputs/refs/p213.jpg": "a6ebdb6228a1367f9bd581cad409ea3a82a454a8d20862b6984df5b9bee287c7"
+  }
+}

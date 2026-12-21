@@ -1,0 +1,14 @@
+{
+  "title": "体育馆（文体馆）",
+  "parts": {
+    "academic": {
+      "folder": ".",
+      "modules": [
+        "gym"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/refs/relief.jpg": "4ade2e8be54bbc6aaa84263543c9835c0bdf5fc5ce04c285e6946bfcd59aa6c3"
+  }
+}

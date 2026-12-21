@@ -1,0 +1,16 @@
+{
+  "title": "乐水园与海苑花田",
+  "parts": {
+    "gardens": {
+      "folder": ".",
+      "modules": [
+        "fields",
+        "macro14",
+        "paths",
+        "plants",
+        "pond"
+      ]
+    }
+  },
+  "inputs": {}
+}

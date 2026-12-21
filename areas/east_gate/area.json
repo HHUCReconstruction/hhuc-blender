@@ -1,0 +1,36 @@
+{
+  "title": "东门",
+  "parts": {
+    "gates": {
+      "folder": "entrance",
+      "modules": [
+        "east",
+        "edge16",
+        "planting",
+        "site16"
+      ]
+    },
+    "gate_details": {
+      "folder": "wall_and_booth",
+      "modules": [
+        "booth",
+        "east",
+        "finish"
+      ]
+    }
+  },
+  "components": [
+    "gate_drainage",
+    "gate_guardrail"
+  ],
+  "inputs": {
+    "entrance/inputs/refs/badge.jpg": "6b988b1a72834f95fab87b7f54ed9785d8216c50419c30f9c548d54362da19f0",
+    "entrance/inputs/refs/booth.jpg": "3a352d7b8dd7e0680093e77b0f57bbe90aa6ecf81fe1e7532a9509f005b765ec",
+    "entrance/inputs/refs/police.jpg": "9e2bcd158d0870265bdb0a5983d955719fe00435b0ad991f625702a13a05b7ea",
+    "entrance/inputs/refs/street.jpg": "8fbe91a870423b924c23702ec564b33f369c11a657b44c98346d08e4a08b79da",
+    "wall_and_booth/inputs/refs/notice18.jpg": "91087e2fc71d1c94527bc961231e3f92faae0d0bbb1dfd70eb44e43645edbb74",
+    "wall_and_booth/inputs/refs/police18.jpg": "6d5580110c87259605f8762cea667a6d53e113fea5b3425d046cf067b401b221",
+    "wall_and_booth/inputs/refs/street18.jpg": "6f6513453a523cbb0bf6084395fcc29462aa8cb320d9cf4a51af42b86cddb303",
+    "wall_and_booth/inputs/refs/trace18.jpg": "3c2e115ff41f71ebea307de13261c0053f1524e657513d4958cb62d3c90c5e4c"
+  }
+}

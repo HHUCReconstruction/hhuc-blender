@@ -1,0 +1,12 @@
+{
+  "title": "卓越楼",
+  "parts": {
+    "academic": {
+      "folder": ".",
+      "modules": [
+        "tower"
+      ]
+    }
+  },
+  "inputs": {}
+}

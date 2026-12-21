@@ -1,0 +1,33 @@
+{
+  "title": "宿舍楼与生活区",
+  "parts": {
+    "housing": {
+      "folder": ".",
+      "modules": [
+        "common",
+        "gates",
+        "interior",
+        "landscape",
+        "north",
+        "residence",
+        "roof"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/proof/glyphs.json": "24baba6d58787e3ce4a987e2435aef14c491abcffb9a500cc4467fb03de96aef",
+    "inputs/refs/blueplate.jpg": "184e8aa4b67b7d8bbc35614ab1ad274bf37b4a561d16dc03e3e22079b419b1e1",
+    "inputs/refs/d672_6.jpg": "4d56f553e4c4771c5e84d9fa1355e63664f82a382653fba7e466cb3ff327009d",
+    "inputs/refs/fire.jpg": "cdef87c62f761b6a771d434ca24b73893d0acec1ed3550f74fd58091abf299d7",
+    "inputs/refs/info2.jpg": "4e2a06b7c0f352e06ced355b33a4f9d3bd0326485a448aa25c095221855f82ce",
+    "inputs/refs/info3.jpg": "d9b5a434540331115a1829c8ae720abecc6bd66f927b6122544b839b3b4ee695",
+    "inputs/refs/info4.jpg": "f39221f3e32c5fd466a9947aae97b4afb8497d35cfc0c7d8d4d63abeb460d33c",
+    "inputs/refs/metalplate.jpg": "970654211683a46aecacf0a64b71fb977cc73f183258346a6e04c632e07786d8",
+    "inputs/refs/notice11.jpg": "080cc07719ca923d8c4f5ddf9a45cf9b9aad0237d420a835418219f1f0d06d9d",
+    "inputs/refs/plan.jpg": "eae32a623031490da1276a3dd4ee9e1137623c47a6e26e3165c8f5e146947722",
+    "inputs/refs/sign11.jpg": "aa5f0e0625e483578224ea4a2c7097aa8ae1ab0230316364e00f7252bcf1353c",
+    "inputs/refs/westplate.jpg": "52dc33f65e62f59e3f21fa1aa18b881a983fa6c98180220723c6ddb823273586",
+    "inputs/refs/word.jpg": "399ac68b94867c3f00407fe3b11c369f9fc397088d78b035ea238fe73f18018d",
+    "inputs/refs/yard.jpg": "55c79956256f45f3728f5d9bf30927d89e5be60da2fef1c1d7cfcf9b33e412ce"
+  }
+}

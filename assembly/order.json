@@ -1,0 +1,168 @@
+[
+  {
+    "name": "foundation",
+    "title": "图书馆与若水广场基底",
+    "areas": [
+      "library",
+      "ruoshui"
+    ],
+    "object_delta": 2307
+  },
+  {
+    "name": "weixue",
+    "title": "为学楼与商学院",
+    "areas": [
+      "weixue"
+    ],
+    "object_delta": 2683
+  },
+  {
+    "name": "yingcai",
+    "title": "英才楼主体",
+    "areas": [
+      "yingcai"
+    ],
+    "object_delta": 1103
+  },
+  {
+    "name": "library",
+    "title": "图书馆立面、后翼与屋顶",
+    "areas": [
+      "library"
+    ],
+    "object_delta": 308
+  },
+  {
+    "name": "yingcai_details",
+    "title": "英才楼校正与细部",
+    "areas": [
+      "yingcai"
+    ],
+    "object_delta": 6
+  },
+  {
+    "name": "monuments",
+    "title": "英才楼雕塑与碑刻",
+    "areas": [
+      "yingcai"
+    ],
+    "object_delta": 446
+  },
+  {
+    "name": "renwen",
+    "title": "人文河海与环岛",
+    "areas": [
+      "ruoshui"
+    ],
+    "object_delta": 972
+  },
+  {
+    "name": "academic",
+    "title": "厚德楼、文体馆与卓越楼",
+    "areas": [
+      "gym",
+      "houde",
+      "ruoshui",
+      "zhuoyue"
+    ],
+    "object_delta": 2367
+  },
+  {
+    "name": "amenities",
+    "title": "生活服务与文体场地",
+    "areas": [
+      "canteens",
+      "sports",
+      "student_center",
+      "water_gallery"
+    ],
+    "object_delta": 990
+  },
+  {
+    "name": "housing",
+    "title": "宿舍区与附房",
+    "areas": [
+      "housing"
+    ],
+    "object_delta": 1405
+  },
+  {
+    "name": "engineering",
+    "title": "工程训练中心及南场地",
+    "areas": [
+      "engineering"
+    ],
+    "object_delta": 916
+  },
+  {
+    "name": "sakura",
+    "title": "醉花樱与题名石",
+    "areas": [
+      "sakura"
+    ],
+    "object_delta": 621
+  },
+  {
+    "name": "gardens",
+    "title": "乐水园、西园与海苑水岸",
+    "areas": [
+      "leshui",
+      "west_garden"
+    ],
+    "object_delta": 1287
+  },
+  {
+    "name": "west_garden",
+    "title": "师生与飞鸟、师泽亭和西园",
+    "areas": [
+      "west_garden"
+    ],
+    "object_delta": -388
+  },
+  {
+    "name": "gates",
+    "title": "东、西、北门与校名",
+    "areas": [
+      "east_gate",
+      "north_gate",
+      "west_gate"
+    ],
+    "object_delta": 285
+  },
+  {
+    "name": "facilities",
+    "title": "水塔、泳池、长廊与附房",
+    "areas": [
+      "annex",
+      "sports",
+      "water_gallery",
+      "water_tower"
+    ],
+    "object_delta": 168
+  },
+  {
+    "name": "gate_details",
+    "title": "东门叠水墙与西门石牌",
+    "areas": [
+      "east_gate",
+      "west_gate"
+    ],
+    "object_delta": 37
+  },
+  {
+    "name": "avenues",
+    "title": "若水路、西门林荫与沿街立面",
+    "areas": [
+      "avenues"
+    ],
+    "object_delta": 372
+  },
+  {
+    "name": "boundary",
+    "title": "校园边界与全校核验",
+    "areas": [
+      "boundary"
+    ],
+    "object_delta": -25
+  }
+]

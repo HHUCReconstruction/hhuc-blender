@@ -1,0 +1,23 @@
+{
+  "title": "操场与泳池",
+  "parts": {
+    "amenities": {
+      "folder": "track",
+      "modules": [
+        "field",
+        "stand"
+      ]
+    },
+    "facilities": {
+      "folder": "pool",
+      "modules": [
+        "nets",
+        "pool"
+      ]
+    }
+  },
+  "inputs": {
+    "track/inputs/refs/red.jpg": "75fc4741ff533801c479b3b42677a72afd55625f77922546dd37dc177e05ad11",
+    "track/inputs/refs/red2.jpg": "46b73a688c498e913c5376e7c62f40901695c37a85f429df1505b376e759e7d0"
+  }
+}

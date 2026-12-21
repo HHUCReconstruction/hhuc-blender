@@ -1,0 +1,33 @@
+{
+  "title": "水文化长廊",
+  "parts": {
+    "amenities": {
+      "folder": "walkway",
+      "modules": [
+        "water"
+      ]
+    },
+    "facilities": {
+      "folder": "canopy",
+      "modules": [
+        "canopy"
+      ]
+    }
+  },
+  "components": [
+    "gallery_ribs",
+    "gallery_span"
+  ],
+  "inputs": {
+    "walkway/inputs/refs/ink0.jpg": "26261fef193aa746e61073f1e1a3d66c54f310461b924a8126db3f7a728c469c",
+    "walkway/inputs/refs/ink1.jpg": "d34c73abacd546ed6d85eae6295ffd2af458fb2f55b5d066911746cab08e9065",
+    "walkway/inputs/refs/ink2.jpg": "90a851e3dbb7019e1ceb020fe267ca5e6976be33cef358e7c219246e064ba152",
+    "walkway/inputs/refs/ink3.jpg": "6994afd896d76e289dc43fdb36bb835c671218a007e65ed093042b11edb5ed4d",
+    "walkway/inputs/refs/painting0.jpg": "ee9123f7c72cfc8200a03507bbae1fb97ab35d16ea40582f4d7f7700ac90ce72",
+    "walkway/inputs/refs/painting1.jpg": "325a96846bf4e1f6f753c925efbc36013372d730ad2befa6ce7b189a2cf4f9af",
+    "walkway/inputs/refs/painting2.jpg": "59ac7f6eafa29c7d36fbada8c31bc4f1597966195e44ffcbaf5b792717e8ce1e",
+    "walkway/inputs/refs/work0.jpg": "0cafa297c140647511481b035e5a01d2263f40c96906c335461b384c9eb35ece",
+    "walkway/inputs/refs/work1.jpg": "542f035b03c1342954c40917a13813d9e726ae1e3f249815eee5548ff7851577",
+    "walkway/inputs/refs/work2.jpg": "baa320d0122a3bd7a9005b436547ecbf983e5c1717d098dceba2221b3dbb0b03"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": "校界、校内道路及周边地面",
+  "parts": {
+    "boundary": {
+      "folder": ".",
+      "modules": [
+        "campus20"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/bounds.json": "b48ab972ed6c786ddf9a4a05467f8c4ccd2bd57ff4b9cfd3afbd7cea3d202ae2"
+  }
+}

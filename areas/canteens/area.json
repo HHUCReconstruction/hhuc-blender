@@ -1,0 +1,27 @@
+{
+  "title": "河苑和海苑食堂",
+  "parts": {
+    "amenities": {
+      "folder": ".",
+      "modules": [
+        "canteen",
+        "context",
+        "finishes",
+        "river",
+        "sea",
+        "site"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/refs/board.jpg": "d295b33309d48a0c59938cee10ea539fe392f3e8a9abee8f821965bc131d41b8",
+    "inputs/refs/entryband.jpg": "8b5fa9c15665130a75f8aab06b2d89ea0de05e92c8cab0943264d7ef6cba5f92",
+    "inputs/refs/exit.jpg": "16f8259314334356bbbf0c02f8addeac98a1debddbc5328773c6d5bb96b609e1",
+    "inputs/refs/menu0.jpg": "09d2a55f0a1cffdd821166602238ae1a01fa63d544fa68ca1a71884d8046ec1c",
+    "inputs/refs/menu1.jpg": "0999dd552ac7af046c08181fe6260d5630012f7fc54dc163385c180784d300d6",
+    "inputs/refs/menu2.jpg": "1ef6dd0dd528a78dc8a6b2594823583d120fe4d09928e1bcb53ecd31d8e7a464",
+    "inputs/refs/menu3.jpg": "cd963b31fdabd39aea9fe34e40372fd1c948596001e8cca690751d325a728acd",
+    "inputs/refs/menu4.jpg": "a0f2ff81156d2317fe9c43225de5d1f3dc41643dce708cc56a3ea395e32de0a5",
+    "inputs/refs/menu5.jpg": "e29f0641583af66682349c6718d974d7b72a12cc5d63b29a297a249f34426023"
+  }
+}

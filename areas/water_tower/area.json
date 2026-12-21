@@ -1,0 +1,12 @@
+{
+  "title": "水塔",
+  "parts": {
+    "facilities": {
+      "folder": ".",
+      "modules": [
+        "tower"
+      ]
+    }
+  },
+  "inputs": {}
+}

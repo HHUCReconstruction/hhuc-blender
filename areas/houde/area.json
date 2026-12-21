@@ -1,0 +1,21 @@
+{
+  "title": "厚德楼",
+  "parts": {
+    "academic": {
+      "folder": ".",
+      "modules": [
+        "details9",
+        "flora",
+        "garden",
+        "houde",
+        "lobby"
+      ]
+    }
+  },
+  "inputs": {
+    "inputs/refs/art.jpg": "64e0bc4524f97d83d9dbc3aac608158e4a9b7a42364b5690266dac9be89fae54",
+    "inputs/refs/clockpanel.jpg": "6a7c815ce87f8aee981f3f49741ac958e017115b4174a89209bafb908654aaae",
+    "inputs/refs/poster.jpg": "59de26cb4dbc87618a5d381b32814772a1aa54796d15a0932f333490808ddf5c",
+    "inputs/refs/stones.jpg": "e11165c4033d7d0259b99c6d9a107a1984e67a6abe9249b182a1b95d1a840ed0"
+  }
+}
