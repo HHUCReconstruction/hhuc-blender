@@ -2,7 +2,7 @@
 
 从空场景生成一份可编辑的校园模型。源码按 **23 个区域** 组织，随仓库提供构建所需的网格、字形、纹理和环境资源。纯模型基准为 **15,860 个对象**，其中有 15,685 个网格对象。模型不需要相机或演示时间轴。
 
-[按地点找代码](areas/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
+[按地点找代码](areas/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
 
 ## 在 Windows 上构建
 
