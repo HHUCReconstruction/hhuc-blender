@@ -19,7 +19,25 @@
     "photo_review": {
       "folder": "photo",
       "modules": [
-        "clerestory"
+        "clerestory",
+        "rear_hall",
+        "clear_courts",
+        "court_rocks",
+        "court_path",
+        "court_garden",
+        "facade_wear",
+        "north_windows",
+        "inside_shell",
+        "landing",
+        "inside_rooms",
+        "inside_plan",
+        "inside_links",
+        "west_gallery",
+        "classroom_detail",
+        "rear_glass",
+        "wayfinding",
+        "entry_beds",
+        "evening"
       ]
     }
   },
@@ -27,6 +45,7 @@
     "inputs/proof/mural.jpg": "ee770f734eb55c6c5b973d7eca24375be06deaa8f68330c8e5b64229511387d7",
     "inputs/refs/layout.json": "bbd9c7b67a7c71752dd08f7a516c10f6b81f210c0787112115a79db8f92fcada",
     "inputs/refs/manual.json": "a222b0cfdb120ef42dfc39f08c9faa8c6dbbb52d04d01fd7826af8c21514fc0d",
-    "inputs/refs/registered.json": "a21e03d45d96097b40f2ff587da608489c59704e03ec0c9d81e6733783f39c36"
+    "inputs/refs/registered.json": "a21e03d45d96097b40f2ff587da608489c59704e03ec0c9d81e6733783f39c36",
+    "photo/inputs/cloud.json": "280e8401b2ccbf440e9662587590fb56b37472496d3cd7f1a10b96eb11aa8441"
   }
 }

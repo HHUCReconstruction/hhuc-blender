@@ -6,6 +6,7 @@ import editor_assets as src
 import daylight
 from editor_materials import EXPOSED
 from editor_instances import local
+from blossom_lod import sprig_species, slot_key
 
 V=u.Vector
 AXES=[V(0,0,0),V(100,0,0),V(0,100,0),V(0,0,100)]
@@ -32,13 +33,22 @@ def check_materials(c,key,night):
             break
     else:
         raise ValueError(key+' material layout')
+    species=sprig_species(src.DATA['meshes'][key])
     for i,name in enumerate(slots):
         spec=src.DATA['materials'][name]
         e=spec.get('emission')
         variant=spec['name'] in EXPOSED or (e and abs(e['day']-e['night'])>.0001 and max(e['rgb'])>0)
-        want='MI_'+name[2:]+('_Evening' if night and variant else '')
+        if src.DATA['meshes'][key]['instances'][0]['name']=='为学正门 · 四级折角台阶' and spec['name']=='广场西路 · 补面沥青':
+            variant=False
+        want='MI_'+slot_key(species,name,spec)[2:]+('_Evening' if night and variant else '')
         m=c.get_material(i)
         assert m and m.get_name()==want,(key,i,m,want)
+        if spec.get('pane'):
+            parent=m.get_editor_property('parent')
+            assert parent.get_editor_property('blend_mode')==u.BlendMode.BLEND_TRANSLUCENT,(key,i)
+            assert parent.get_editor_property('two_sided'),(key,i)
+            actual=u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(m,'BodyOpacity')
+            assert abs(actual-spec['opacity'])<.0001,(key,i,actual,spec['opacity'])
     return len(slots)
 
 

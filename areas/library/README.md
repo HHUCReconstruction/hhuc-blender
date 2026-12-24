@@ -1,6 +1,6 @@
 # 图书馆与东侧展廊
 
-[返回校园](../../README.md) · [本地图集](../../docs/library.html) · [查看建模文件](rooms/) · [渲染这些视角](../../demo/README.md)
+[返回校园](../../README.md#分区效果图) · [图书馆完整图集](../../docs/library.md) · [本地 HTML 图集](../../docs/library.html) · [建模文件](rooms/) · [重新渲染](../../demo/README.md#单独查看图书馆)
 
 [![二层回廊望向中庭、采光顶和弧形楼梯](../../docs/renders/library-atrium.jpg)](../../docs/renders/library-atrium.jpg)
 
@@ -36,6 +36,8 @@
 搬迁前的西侧夜景、航拍和球场方向照片里都能看到基站塔。按窗排间距和露出高度估算，塔尖距塔楼屋面约 17.8 m。塔位、天线数量、抱箍和拉索做法仍属推定。在大纲视图搜索「基站塔」可分别选取五组构件。
 
 ## 从广场到馆内
+
+[校史陈列馆](../../docs/library.md#校史陈列馆)位于馆内楼梯旁，入口外沿东墙布置的是[沿街展廊](../../docs/library.md#东侧展廊)。两处展板均使用重新排版的校园照片。
 
 | 正门、校训与入口竹丛 | 门厅与闸机 |
 | --- | --- |
@@ -141,6 +143,7 @@
 | [圆端窄窗](rooms/corner_windows.py) · [信箱](rooms/mailbox.py) | 圆墙开洞、窗框和玻璃、信箱与单柱支座 |
 | [嵌入式井盖](../../shared/core/access_covers.py) | 在道路标高确定后分割面层，按局部坡度铺设井框、检修盖和防滑肋 |
 | [东侧路口](rooms/approach.py) · [展陈](rooms/exhibition.py) · [展板](rooms/inputs/prints/) | 前场道路、弧形路缘、步道、排水口、东侧橱窗、室内展架和二层展墙 |
+| [校史陈列馆](photo/history.py) | 中庭楼梯旁的蓝色波纹题墙、校徽、立体字与展板 |
 | [环境](../../shared/core/environment.py) · [光照](rooms/lighting.py) · [表面](rooms/surfaces.py) | 环境参数、灯组、玻璃和材质 |
 | [花台与盆栽](rooms/planters.py) · [绿带与树干刷白](rooms/verges.py) · [树冠间距](rooms/clearance.py) · [表面相交](rooms/contacts.py) | 校正种植位置，并检查树木、竹丛、灌木和展柜前的花盆 |
 | [装配](../../assembly/library_rooms/run.py) · [区域核验](rooms/audit.py) | 按顺序装配，检查通行开口、灯组、展板和植被 |

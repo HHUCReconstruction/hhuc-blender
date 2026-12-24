@@ -54,6 +54,12 @@
         "study",
         "surface"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "history"
+      ]
     }
   },
   "inputs": {

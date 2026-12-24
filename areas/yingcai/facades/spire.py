@@ -41,33 +41,8 @@ for k in [-1, 1]:
     curtain(4.188)
     box(0, 0.045, 25.374, 4.28, 0.204, zt - 25.374, wt)
 T = U
-font = bpy.data.fonts.load(os.environ["HHUC_FONT_ZH"])
-for i, h in enumerate("英才楼"):
-    cu = bpy.data.curves.new(h, "FONT")
-    cu.body = h
-    cu.font = font
-    cu.size = 2.076
-    cu.align_x = "CENTER"
-    cu.align_y = "CENTER"
-    cu.extrude = 0.064
-    cu.bevel_depth = 0.006
-    cu.materials.append(M[bc])
-    o = bpy.data.objects.new(h, cu)
-    collection.objects.link(o)
-    bpy.context.view_layer.update()
-    dg = bpy.context.evaluated_depsgraph_get()
-    me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
-    ob = bpy.data.objects.new("英才楼黑体 · " + h, me)
-    collection.objects.link(ob)
-    bb = np.array([v.co for v in me.vertices])
-    ctr = (bb.min(0) + bb.max(0)) * 0.5
-    ob.matrix_world = (
-        T @ pose(-ctr[0], -0.159, 24.179 - i * 2.817 - ctr[1]) @ Matrix.Rotation(pi / 2, 4, "X")
-    )
-    ob["字形"] = "黑体 SimHei"
-    bpy.data.objects.remove(o, do_unlink=True)
-    bpy.data.curves.remove(cu)
-bpy.data.fonts.remove(font)
+component("yingcai/tower_sign")
+yingcai_sign(T, M[bc])
 box(0, 5.23, zt - 0.15, 10.452, 10.46, 0.151, bm)
 rim(rect(-5.215, 5.215, 0.078, 10.45), zt, 0.235, 0.153, wt)
 # Recessed landing behind the tower, with full side returns and splayed parapets.

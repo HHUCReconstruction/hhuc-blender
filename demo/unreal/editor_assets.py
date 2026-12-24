@@ -53,7 +53,8 @@ def load_or_import(file, folder, cls, options=None, flags=""):
         ch=name.rsplit('_',1)[1]
         compression={'N':u.TextureCompressionSettings.TC_NORMALMAP,
                      'R':u.TextureCompressionSettings.TC_MASKS,
-                     'A':u.TextureCompressionSettings.TC_MASKS}.get(ch,u.TextureCompressionSettings.TC_DEFAULT)
+                     'A':u.TextureCompressionSettings.TC_MASKS,
+                     'W':u.TextureCompressionSettings.TC_MASKS}.get(ch,u.TextureCompressionSettings.TC_DEFAULT)
         obj.set_editor_properties(dict(compression_settings=compression,srgb=ch=='D'))
     save(obj)
     RECEIPT[package]=fingerprint

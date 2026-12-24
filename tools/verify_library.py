@@ -53,8 +53,13 @@ def verify():
     owners = [o.data for o in scene.objects if o.type == "LIGHT"] + [sun, scene.world.node_tree]
     owners.extend(m.node_tree for m in bpy.data.materials if m.node_tree and m.users)
     curves = [fc for o in owners if o.animation_data for fc in o.animation_data.drivers]
-    lamps = [o for o in scene.objects if o.type == "LIGHT" and "灯组" in o]
-    assert len(curves) > 130 and len(lamps) > 100
+    # Only the library circuits share the following per-group on/off test.
+    # Teaching rooms can be unoccupied at night, independently of this panel.
+    fixture_group = scene.objects["二楼 · 轨道射灯"].users_collection[0]
+    lamps = [o for o in fixture_group.objects if o.type == "LIGHT"]
+    assert len(curves) > 130 and len(lamps) == 135
+    assert all("灯组" in lamp for lamp in lamps)
+    assert sum(lamp.name.startswith("校史陈列馆 · 展墙洗光") for lamp in lamps) == 4
     report["drivers"], report["lamps"] = len(curves), len(lamps)
 
     def update():

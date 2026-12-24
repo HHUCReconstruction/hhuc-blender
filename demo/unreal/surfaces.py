@@ -37,8 +37,9 @@ def encode_color(a):
     return np.where(a<.0031308,12.92*a,1.055*np.maximum(0,a)**(1/2.4)-.055)
 
 
-MINERAL={'若水路 · 风化混凝土','西园 · 润湿的桥侧石','西园 · 花岗岩桥柱','水园 · 斧凿灰麻',
-         '西园 · 踏步磨边','厚德东梯 · 水磨石','工训 · 水磨石','走道 · 水磨石','校门 · 紫红花岗岩','礼堂 · 吸音板',
+WEIXUE_TIMBER={'为学 · 浅榉木桌椅','为学 · 曲木椅背','为学 · 榉木压边'}
+MINERAL={'商院米白花岗岩','商院浅灰花岗岩','若水路 · 风化混凝土','西园 · 润湿的桥侧石','西园 · 花岗岩桥柱','水园 · 斧凿灰麻',
+         '西园 · 踏步磨边','厚德东梯 · 水磨石','工训 · 水磨石','走道 · 水磨石','后厅 · 旧红水磨石','后厅 · 绿灰水磨石','校门 · 紫红花岗岩','礼堂 · 吸音板',
          '校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮'}
 
 
@@ -68,11 +69,58 @@ def generated(spec,out):
         edge=np.array(c)*.78+tile_rgb*.22
         color=edge+(tile_rgb-edge)*fac[:,:,None]
         weather=.92+.12*broad+.06*fine+.026*grit
-        if '面砖' in spec['name'] or '瓷砖' in spec['name']:
+        if 'runoff' in spec or spec['name']=='为学 | 浅米护墙砖':
+            # The local facade shader already resolves deposits below a sill.
+            # Do not bake a second, unrelated set of streaks into the glaze.
+            weather=.985+.034*broad+.028*fine+.014*grit
+        elif '面砖' in spec['name'] or '瓷砖' in spec['name']:
             weather-=np.maximum(noise(rng,n,65,3)-.07,0)*.30
         color*=weather[:,:,None]
         relief=.00132*fac+.000075*fine+.000035*grit
         rough+=.19*(1-fac)
+    elif spec['name'].startswith('为学景石 · '):
+        sx,sy=1.36,1.85
+        veins=noise(rng,n,54,5)+.41*noise(rng,n,157,13)+.19*noise(rng,n,266,27)
+        fissure=np.clip((-veins-.215)*4.1,0,1)
+        shade=np.clip(.77+.46*broad+.52*veins+.27*fine+.053*grit-.38*fissure,.17,1.46)
+        color=tint*shade[:,:,None]
+        relief=.0061*veins-.0018*fissure+.0012*fine+.00017*grit
+    elif spec['name']=='为学中庭 · 嵌卵石':
+        # A staggered bed of smooth river pebbles with recessed mortar.
+        sx=sy=1.42
+        nx,ny=46,68
+        u,v=x*nx,y*ny
+        ix,iy=u.astype(int),v.astype(int)
+        offsets=rng.uniform(-.21,.21,(ny,nx,2))
+        colors=rng.choice([.35,.52,.69,1.,1.27,1.55,1.86],(ny,nx))
+        dist=np.full_like(u,4.)
+        value=np.zeros_like(u)
+        for j in (-1,0,1):
+            for i in (-1,0,1):
+                gx,gy=(ix+i)%nx,(iy+j)%ny
+                delta=offsets[gy,gx]
+                r=(u-ix-i-.5-delta[:,:,0]-.38*(gy%2))**2+(v-iy-j-.5-delta[:,:,1])**2
+                value=np.where(r<dist,colors[gy,gx],value)
+                dist=np.minimum(dist,r)
+        stone=np.clip((.29-dist)*13,0,1)
+        color=np.array([.186,.166,.148])*(.56+(value-.56)*stone)[:,:,None]
+        color*=np.clip(.92+.24*broad+.19*fine+.064*grit,.44,1.38)[:,:,None]
+        relief=.0051*np.sqrt(np.clip(1-dist*3.84,0,1))+.00016*grit
+        rough+=.16*(1-stone)
+    elif spec.get('finish',{}).get('kind')=='walkway':
+        # 76–78. Worn resin with exposed mineral flecks, in diffuse space.
+        sx=sy=4.78
+        field=noise(rng,n,14,14)+.54*noise(rng,n,29,29)+.33*noise(rng,n,52,52)+.21*fine+.068*grit
+        wear=spec['finish']['variation']/.265
+        color=tint*np.clip(1.-wear*(.31-.67*field-.094*grit),.20,1.08)[:,:,None]
+        chips=wear*np.clip((field-.435)*2.4,0,.51)[:,:,None]
+        color=color*(1-chips)+np.array([.318,.275,.222])*chips
+        rough+=wear*np.clip(.16*field,-.12,.15)
+        relief=.00013*grit+.00024*fine-.00032*chips[:,:,0]
+    elif spec.get('finish',{}).get('kind')=='bitumen':
+        sx=sy=2.62
+        color=tint*np.clip(.41+.28*broad+.12*grit,.1,.84)[:,:,None]
+        relief=.00017*grit+.00018*fine
     elif spec['kind']=='bark':
         sx=sy=1.78
         west='纵裂' in spec['name']
@@ -88,7 +136,7 @@ def generated(spec,out):
     elif spec['name'] in MINERAL:
         # Match aggregate without baking a second tile grid across road joints.
         road='风化混凝土' in spec['name']
-        terrazzo='水磨石' in spec['name']
+        terrazzo='水磨石' in spec['name'] or spec['name'].startswith('商院')
         sx=sy=3.6 if road else .85 if terrazzo else 1.32
         chips=noise(rng,n,251,251)
         mottling=.26*broad+.19*fine+.15*grit+.46*chips
@@ -96,6 +144,12 @@ def generated(spec,out):
             mottling+=np.where(chips<-.22,-.28,np.where(chips>.21,.31,0))
         color=tint*(np.clip(1+mottling,.22,1.91)[:,:,None])*(.72 if road else .89)
         relief=(.00006 if terrazzo else .00035 if road else .00016)*(.67*grit+chips+.9*fine)
+    elif spec['name'] in WEIXUE_TIMBER:
+        sx,sy=2.21,.81
+        streak=noise(rng,n,7,81)+.42*noise(rng,n,21,294)
+        color=tint[None,None,:]*(.96+.34*streak+.095*broad+.022*grit)[:,:,None]
+        rough+=.056*streak
+        relief=.000083*streak+.000009*grit
     else:
         sx,sy=2.4,1.2
         streak=noise(rng,n,5,143)+.38*noise(rng,n,11,401)
@@ -139,10 +193,25 @@ def campus_detail(out,spec,m,p):
         a=np.empty(w*h*4,'f')
         image.pixels.foreach_get(a)
         relief(out,spec,a.reshape(h,w,4)[:,:,0]*.0028,.316)
+    if 'HHUC_finish' in m:
+        spec['finish']=dict(kind=m['HHUC_finish'],variation=m['HHUC_variation'],
+                            scatter=m['HHUC_scatter'],specular=p.inputs['Specular IOR Level'].default_value)
+    if 'HHUC_runoff' in m:
+        # The driven value includes the independent Weixue age control.
+        layer=nodes['为学外墙风化']
+        spec['runoff']=float(layer.inputs['岁月痕迹'].default_value)
+    if 'HHUC_leaf' in m:
+        spec['kind']='foliage'
+        spec['leaf']=dict(weight=m['HHUC_leaf'],back=list(m.get('HHUC_back',())))
     if spec['kind']=='solid' and any(n.type=='BSDF_TRANSLUCENT' for n in nodes):
         spec['kind']='foliage'
     if p and p.inputs['Base Color'].is_linked and not spec['textures'] and not spec.get('tile'):
         root=p.inputs['Base Color'].links[0].from_node
+        if spec.get('finish',{}).get('kind') in ('walkway','bitumen'):
+            # The export writes its own pigment wear into the diffuse map.
+            root=next(n for n in nodes if n.label=='日晒与局部积灰')
+        if root.label=='日晒与局部积灰' and root.inputs[1].is_linked:
+            root=root.inputs[1].links[0].from_node
         if root.type=='MIX_RGB' and root.blend_type=='MULTIPLY' and root.inputs[1].is_linked:
             root=root.inputs[1].links[0].from_node
         if root.type=='VALTORGB':
@@ -193,6 +262,13 @@ class SurfaceLibrary:
                   textures={},kind='solid',emission=self.glow.get(name))
         self.specs[key]=spec
         if not m:
+            return key
+        if m.get('HHUC_window'):
+            # Thin facade sheets are authored separately from the two-sided
+            # solid doors. Never import their old viewport colours as paint.
+            spec.update(kind='glass',pane=m['HHUC_window'],metal=0,emission=None,
+                        base=list(m['HHUC_tint']),opacity=float(m['HHUC_opacity']),
+                        roughness=float(m['HHUC_roughness']))
             return key
         if name in ('馆内 | 清玻','馆内 | 烟灰窗玻璃','馆内 | 蓝灰夹胶采光玻璃','馆外 | 橱窗浮法玻璃'):
             spec.update(kind='glass',metal=0,base=list(m.diffuse_color)[:3],
@@ -273,7 +349,23 @@ class SurfaceLibrary:
         return name
 
     def write(self):
+        if self.campus:
+            # One linear RGB mask shared by all architecture. Project in world
+            # metres, so variation continues across mesh and tile boundaries.
+            rng=np.random.default_rng(13777)
+            n=1024
+            field=noise(rng,n,9,9)+.46*noise(rng,n,25,25)+.19*noise(rng,n,66,66)
+            runoff=noise(rng,n,137,12)+.5*noise(rng,n,51,4)
+            fine=noise(rng,n,317,317)+.35*rng.normal(0,.45,(n,n))
+            mask='T_Campus_Weather_W.png'
+            png(self.out/mask,np.stack((.5+field*.85,.5+runoff*.73,.5+fine*.78),axis=-1))
+            for item in self.specs.values():
+                if item.get('finish') or item.get('leaf'):
+                    item['textures']['W']=mask
         for item in self.specs.values():
-            if (self.campus and item['name'] in MINERAL) or item.get('tile') or '蜂蜜色木皮' in item['name'] or '实木封板' in item['name']:
+            if (item.get('finish',{}).get('kind') in ('walkway','bitumen') or
+                    (self.campus and (item['name'] in MINERAL or item['name'].startswith('为学景石 · ')
+                                      or item['name']=='为学中庭 · 嵌卵石')) or item.get('tile')
+                    or item['name'] in WEIXUE_TIMBER or '蜂蜜色木皮' in item['name'] or '实木封板' in item['name']):
                 generated(item,self.out)
         assert len({s['textures']['D'] for s in self.specs.values() if '校园影像' in s['name']})==24

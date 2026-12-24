@@ -1,5 +1,6 @@
 """Validate source placements and FBX coordinates independently of Unreal."""
 import json
+import re
 from math import cos, sin, tau
 from mathutils.bvhtree import BVHTree
 import os
@@ -16,14 +17,88 @@ assert campus == (os.getenv('HHUC_CAMPUS')=='1')
 lights = [l for l in data['lights'] if l.get('library', True)]
 if campus:
     assert all(min(l['watts'].values())>=0 for l in data['lights'])
+    facade=re.compile(r'(窗玻璃 \| \d+|公寓窗影\d+|外窗\d+|英才 \| 玻璃\d+(?: · V6)?|^玻璃\d+|'
+                      r'阅览窗\d+|北排楼 · 绿玻璃|北门 · 翠色反射玻璃|为学 · 窗下磨砂玻璃)$')
+    panes=[m for m in materials.values() if facade.search(m['name']) or m.get('pane')]
+    assert len(panes)>=73 and {m.get('pane') for m in panes}=={'clear','bronze','etched','green'}
+    for m in panes:
+        assert m['kind']=='glass' and m['metal']==0 and 0<m['opacity']<.60, m['name']
+        assert m['roughness']<(.4 if m['pane']=='etched' else .11),m['name']
+    for landmark in ('东翼 · 四层教室与半圆玻璃楼梯间',
+                     '塔楼 · 方形主楼、山墙、退台窗组与侧面检修梯','3 号楼 · 楼体、山墙、楼梯窗及屋顶'):
+        spec,=[item for item in records.values() if any(o['name']==landmark for o in item['instances'])]
+        assert any(materials[k].get('pane') for k in spec['slots']),landmark
+        assert any(materials[k]['name']=='窗内 · 顶棚' for k in spec['slots']),landmark
+    actual={o['name']:item for item in records.values() for o in item['instances']}
+    north=actual['西北外廊 · 北立面']
+    assert any(materials[k].get('pane') for k in north['slots'])
+    assert not any(materials[k]['name']=='窗内 · 顶棚' for k in north['slots'])
+    for prefix,threshold in [('为学围护 · ',20),('为学楼板 · ',20),('为学楼梯 · ',21),
+                             ('为学室内 · ',145),('为学衔接 · ',3),('为学通廊 · ',26),('为学窗墙 · ',3),('为学转角 · ',21)]:
+        assert sum(name.startswith(prefix) for name in actual)>=threshold,prefix
+    for title in ('北院分缝与双管','折桥东侧五开间','西直廊南端高窗'):
+        slots=[materials[k] for k in actual['为学窗墙 · '+title]['slots']]
+        assert any(m.get('pane') for m in slots),title
+        assert any('铝框' in m['name'] for m in slots),title
+    assert '为学西天井 · 首层水磨石与二层蓝色外廊' in actual
+    for prefix in ('为学导视 · 物联网工程学院双语院名','为学导视 · BC交叉口团委','为学导视 · 团委文化墙','为学样间 · '):
+        assert sum(name.startswith(prefix) for name in actual)==1,prefix
+    # Review WX-02. Check the actual slots and image maps, not only the
+    # existence of a room mesh with the expected name.
+    fixture=actual['为学样间 · 吊顶灯排、窗帘盒和后墙设备']
+    fixture_mats={materials[k]['name']:materials[k] for k in fixture['slots']}
+    assert fixture_mats['为学 · 乳白荧光灯管']['emission']['day']>0
+    assert fixture_mats['为学 · 格栅反光铝']['metal']>.65
+    assert not fixture_mats['为学 · 哑光灯盘']['emission']
+    # Painted backs must stay dark. Test the three real lamps separately
+    # from the shared face, entrance diffusers and roof profiles.
+    def wx_evening_check():
+        projectors=[e for e in data['lights'] if e['name'].startswith('为学正门 · 楼名投光 ')]
+        assert {e['name'][-1] for e in projectors}==set('为学楼') and len(projectors)==3
+        for e in projectors:
+            assert e['watts']['night']>e['watts']['day']==0
+            assert e['forward'][2]>.88
+            letter=actual['为学楼原字 · '+e['name'][-1]]
+            slots={materials[n]['name']:materials[n]['emission'] for n in letter['slots']}
+            face=slots['为学正门 · 楼名字面受光']
+            assert face['night']>face['day']==0 and slots['蓝色烤漆楼名'] is None
+        for front in ('正厅 · 落地玻璃与不锈钢拉手','为学衔接 · 正厅两侧柱廊与门扇'):
+            assert any(materials[k]['name']=='为学正门 · 无框白玻' and materials[k].get('pane')=='clear'
+                       for k in actual[front]['slots'])
+        strips=actual['为学正门 · 雨篷及两翼灯线']
+        illuminated={materials[n]['name'] for n in strips['slots'] if materials[n]['emission']}
+        assert illuminated=={'为学正门 · 蓝白线灯','为学正门 · 西侧暖光槽','为学正门 · 投光灯透镜'}
+        assert any(materials[n]['name']=='广场西路 · 补面沥青' for n in actual['为学正门 · 四级折角台阶']['slots'])
+        rooms=[e for e in data['lights'] if e['name'].startswith('为学室内 · 格栅灯')]
+        tubes=[materials[k] for v in records.values() for k in v['slots']
+               if materials[k]['name'].startswith('为学 · 乳白荧光灯管')]
+        assert len(tubes)==len(rooms)>=145
+        for hour in ('day','night'):
+            assert sum(t['emission'] is not None and t['emission'][hour]>0 for t in tubes)==sum(e['watts'][hour]>0 for e in rooms)
+        print('VERIFIED Weixue facade lights and',len(rooms),'room circuits')
+    wx_evening_check()
+    desks=actual['为学室内 · 西南阶梯 1F-01 · 阶梯教室']
+    byname={materials[k]['name']:materials[k] for k in desks['slots']}
+    for title in ('浅榉木桌椅','曲木椅背','榉木压边'):
+        assert set('DNR')<=byname['为学 · '+title]['textures'].keys()
+    assert sum(k.startswith('为学消防 · ') for k in actual)==2
+    assert '为学后厅 · 墙面校徽和楼层牌' in actual
+    panel = actual['为学后厅 · 磨砂玻璃与透明校徽校名']
+    film = {materials[k]['pane']: materials[k] for k in panel['slots']}
+    assert set(film) == {'clear', 'etched'} and len(panel['slots']) == 2
+    assert film['clear']['opacity'] < .1 < film['etched']['opacity']
+    assert film['clear']['roughness'] < film['etched']['roughness']
+    print('VERIFIED',len(panes),'transmissive window materials, recessed facades and Weixue interiors')
     assert len({l['name'] for l in data['lights']})==len(data['lights'])>250
     assert any(l['name'].startswith('海苑餐区') for l in data['lights'])
 assert data['units']=='m' and data['fbx_units']=='cm' and data['axes']=='RH_Z_UP'
-assert len({l['name'] for l in lights})==len(lights)==131
+assert len({l['name'] for l in lights})==len(lights)==135
 assert sum(l['name'].startswith('窗内 · 格栅灯组') for l in lights)==18
 assert not any(m['name'].startswith('阅览 · 远窗微光') for m in materials.values())
 assert all(0<=l["watts"]["day"]<=l["watts"]["night"] for l in lights)
 assert len(set(l['circuit'] for l in lights))==6
+assert sum(l['name'].startswith('校史陈列馆 · 展墙洗光') for l in lights)==4
+assert sum(o['name'].startswith('校史陈列馆 · ') for spec in records.values() for o in spec['instances'])==3
 profiles=np.asarray(data['profiles'])
 assert profiles.ndim==3 and profiles.shape[1:]==(3,3) and len(profiles)>20
 lengths=profiles[:,1]-profiles[:,0]
@@ -33,7 +108,7 @@ assert np.max(np.abs(np.sum(lengths*profiles[:,2],axis=1)))<.0001
 assert any(s['name']=='馆外 | 檐口蓝白灯带' and s['emission']['night']>s['emission']['day']==0
            for s in materials.values())
 facades=[s for s in materials.values() if s['name'].startswith('图书馆 · 瓷砖')]
-assert len(facades)>=3 and all(set(s['textures'])=={'D','N','R'} for s in facades)
+assert len(facades)>=3 and all(set(s['textures'])-{'W'}=={'D','N','R'} for s in facades)
 assert len({s['textures']['D'] for s in materials.values() if '校园影像' in s['name']})==24
 assert len([s for s in materials.values() if s['kind']=='glass'])>=4
 assert all((root/'Textures'/f).stat().st_size>1024 for s in materials.values() for f in s['textures'].values())
@@ -92,6 +167,8 @@ def check_inlets(name, vertices, geometry, transform):
     return len(covers)
 
 
+verified_cutouts=0
+verified_drips=0
 verified_covers=0
 names=set()
 triangles=0
@@ -114,6 +191,20 @@ for key,spec in records.items():
                 assert np.allclose(p.props[-3:],[1,1,1]),(key,p.props)
     slots={el.props[1].split(b'\0')[0].decode() for el in children if el.id==b'Material'}
     assert slots==set(spec['slots']) and slots<=materials.keys(),key
+    if any('runoff' in materials[slot] for slot in slots):
+        layers=[el for el in geo.elems if el.id==b'LayerElementUV']
+        assert len(layers)>=2, (key,'Missing facade data on UV1')
+        layer=next(el for el in layers if el.props[0]==1)
+        assert next(el for el in layer.elems if el.id==b'Name').props[0]==b'HHUC_Drips',key
+        uv=np.asarray(next(el for el in layer.elems if el.id==b'UV').props[0]).reshape(-1,2)
+        assert np.isfinite(uv).all() and uv[:,0].min()>-.01 and uv[:,0].max()>.03,key
+        verified_drips+=1
+    if any('A' in materials[slot]['textures'] for slot in slots):
+        layers=[el for el in geo.elems if el.id==b'LayerElementUV']
+        assert layers, (key,'Missing UVs on a masked material')
+        uv=np.asarray(next(el for el in layers[0].elems if el.id==b'UV').props[0]).reshape(-1,2)
+        assert np.isfinite(uv).all() and np.ptp(uv,axis=0).min()>.001, key
+        verified_cutouts+=1
     for ob in spec['instances']:
         if ob['group']=='prototype':
             continue
@@ -155,8 +246,35 @@ if campus:
                   '礼堂 · 观众席','样板 · 玻璃阳台门','水塔','厚德','卓越','西园','文体馆','师生','跑道'):
         assert any(label in n for n in names),label
     assert len(names)>16000 and count>190000
+    assert '校园 · 低空薄霭' not in names
+    assert verified_drips>=65 and len([m for m in materials.values() if 'runoff' in m])==6
+    assert all('英才楼黑体 · '+c in names for c in '英才楼')
+    print('VERIFIED',verified_drips,'Weixue weathered meshes with separate drip UVs')
+    for feature in ('为学后厅 · 台阶','为学后厅 · I ♥ HHU','南院 · 有盖单层','南院西厅','西南阶梯教室'):
+        assert any(n.startswith(feature) for n in names),feature
+    for feature in ('花池竖峰与配石','草地峰石与路边双石','卵石路口五瓣拼花','林缘红枫掌状叶',
+                    '花池地被与峰脚小叶','常绿树冠外层细枝','常绿树下缘与石隙植丛','卵石路两侧草丛'):
+        assert '为学中庭 · '+feature in names,feature
+    court_maps=[m for m in materials.values() if m['name'].startswith('为学景石 · ')
+                or m['name']=='为学中庭 · 嵌卵石']
+    assert len(court_maps)==5 and all(set(m['textures'])==set('DNR') for m in court_maps)
+    leaves=[m for m in materials.values() if m.get('leaf')]
+    finishes=[m for m in materials.values() if m.get('finish')]
+    assert len(leaves)>45 and len(finishes)>65
+    decks=[m for m in finishes if m['finish']['kind']=='walkway']
+    assert all(0<=m['runoff']<=.21 for m in materials.values() if 'runoff' in m)
+    assert max(m['finish']['variation'] for m in decks)<.075
+    assert len(decks)==4 and all(set(m['textures'])==set('DNRW') for m in decks)
+    assert any(m['finish']['kind']=='bitumen' and 'N' in m['textures'] for m in finishes)
+    assert len([l for l in data['lights'] if l['name'].startswith('为学后厅 · 格栅灯盘')])==2
+    assert len({m['leaf']['weight'] for m in leaves})>=3
+    assert all('W' in m['textures'] for m in leaves+finishes)
+    assert all(m['kind']=='foliage' for m in leaves)
+    assert all(m['finish']['specular']<.4 for m in finishes)
+    print('VERIFIED',len(leaves),'leaf materials',len(finishes),'architectural finishes')
     print('VERIFIED',len(scatter),'point sets',count,'render instances')
 assert verified_covers==(14 if campus else 10)
+print('VERIFIED',verified_cutouts,'UV sets on masked meshes')
 print('VERIFIED',verified_covers,'inset covers')
 print('VERIFIED',len(records),'FBX',len(names),'instances',triangles,'source triangles',
       len(materials),'materials',len(data['lights']),'lights',len(profiles),'trim segments')

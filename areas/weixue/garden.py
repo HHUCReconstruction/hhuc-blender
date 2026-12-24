@@ -6,11 +6,22 @@ bridge((-22.51, -17.03), (-22.51, 9.5), False, False)
 bridge((22, -12.13), (22, 3.875), False, True)
 bridge((23.715, 5.59), (25.735, 5.59), False, False, True)
 bridge((27.45, 7.305), (27.45, 15.13), True, False)
-bridge((-7.74, -34.63), (-7.74, -20.72), False, False)
+# A narrow grey roof links the southern classrooms. It has no upper blue walkway.
+box(-7.74, -27.645, .024, 2.99, 13.91, .237, rd)
+box(-7.74, -27.645, 3.66, 3.08, 13.91, .261, pl)
+box(-7.74, -27.645, 3.921, 2.86, 13.91, .055, "为学 · 屋面沥青收口")
+for sign in (-1,1):
+    box(-7.74+sign*1.477, -27.645, 3.88, .154, 13.91, .32, iv)
+    for y in (-33.98, -29.71, -25.44, -21.32):
+        box(-7.74+sign*1.308, y, .26, .304, .321, 3.4, "步廊 | 灰蓝立柱")
+for y in (-31.85, -27.58, -23.38):
+    cyl(-7.74,y,3.61,.144,.05,fr)
+    cyl(-7.74,y,3.599,.12,.012,"灯罩")
+flush("南院 · 有盖单层联络廊")
 # The turn in the east bridge has open junctions. Continuous corner plates and outer parapets.
 for x, y in [(22, 5.59), (27.45, 5.59)]:
     box(x, y, 3.663, 3.43, 3.43, 0.369, pl)
-    box(x, y, 4.032, 3.43, 3.43, 0.055, "灰蓝隔板")
+    box(x, y, 4.032, 3.43, 3.43, 0.053, "为学 · 连廊蓝色防滑层")
     box(x, y, 0.016, 3.67, 3.67, 0.226, rd)
 for a, b in [
     ((20.32, 3.875), (20.32, 7.32)),
@@ -18,7 +29,11 @@ for a, b in [
     ((25.735, 3.90), (29.14, 3.9)),
     ((29.14, 3.89), (29.14, 7.305)),
 ]:
-    line(a, b, 0.18, 3.754, 1.239, iv)
+    line(a,b,.18,3.754,1.009,iv)
+    line(a,b,.214,5.057,.145,"步廊 | 窄条陶砖")
+    for k in range(17):
+        f=(k+.5)/17
+        box(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,4.763,.032,.032,.294,fr)
 flush("转角 · 扩宽平台", 0.008)
 # Tiled gallery steps end above the lawn. Extend the masonry under the lower nosing.
 for a, b in [

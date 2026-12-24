@@ -2,6 +2,7 @@
 import json
 import unreal as u
 import editor_assets as src
+from blossom_lod import sprig_species, slot_key
 
 SUB=u.get_engine_subsystem(u.SubobjectDataSubsystem)
 
@@ -56,7 +57,8 @@ def plants(mesh_bank,palette):
     for key,spec in data.items():
         for proto,rows in spec['chunks'].items():
             mesh,slots=mesh_bank[proto]
-            overrides=[palette[n] for n in slots]
+            species=sprig_species(src.DATA['meshes'][proto])
+            overrides=[palette[slot_key(species,n,src.DATA['materials'][n])] for n in slots]
             transforms=[local(row) for row in rows]
             for i,item in enumerate(spec['instances']):
                 pos,rot,scale=transform(item['matrix'])

@@ -1,0 +1,87 @@
+"""Screen-space filtering of narrow, solid modelled markings.
+
+The original line and its supporting surface use the same area integral when
+the strip is smaller than a pixel. Geometry, close views and shadows stay intact.
+All dimensions below are in campus centimetres, with Blender's north-positive Y.
+"""
+
+PAIRS = {
+    'serviceRoof': ('南附楼 · 屋面方砖', '北区 · 炭灰压顶'),
+    'trackLanes': ('操场 · 赭红胶粒', '球场 · 白色划线'),
+}
+FAMILIES = {name: kind for kind, names in PAIRS.items() for name in names}
+
+# Same three regions as the Blender wall group. SitePos is in UE centimetres.
+# UV0 remains available for the real tile sizes and their relief.
+WEIXUE_WALL = """
+float wide = smoothstep(.28,.79,FieldRGB.r);
+float run = smoothstep(.52,.83,FieldRGB.g);
+float thin = smoothstep(.37,.76,FieldRGB.b);
+float reach = .16 + .61 * wide;
+float edge = 1.0 - smoothstep(.025,reach,max(0.0,DripUV.x));
+float base = 1.0 - smoothstep(7.,117.,SitePos.z);
+float3 dust = float3(.035,.037,.040) * (.5 + wide) + .014 * thin;
+float3 drip = float3(.365,.380,.395) * edge * (.14 + .73 * run + .29 * wide);
+float3 splash = float3(.43,.425,.46) * base * (.24 + .76 * wide);
+return Pigment * clamp(1.0 - WearAmount * (dust + drip + splash), .35, 1.0);
+"""
+
+# Blender grain() scales in cycles per metre. Retain the original two ramps
+# and their different noise scales on the tower, including its darker ribs.
+TOWER = {
+    '水塔 · 风化细砂水泥': ('968570', 'bcad98', 1.58),
+    '水塔 · 雨痕与分仓板缝': ('61594f', '988975', 4.43),
+}
+
+
+def linear(hex_rgb):
+    return [((int(hex_rgb[i:i+2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (0, 2, 4)]
+
+
+COMMON = """
+float3 p = P * float3(1, -1, 1);
+float2 slope = Ray.xy / max(abs(Ray.z), .04);
+float2 footprint = max(Pixel * sqrt(1 + slope * slope), .01);
+"""
+
+# areas/annex/service.py north17(), shared/facilities/common17.py top17().
+# Limit the filter to the two roof decks. Parapets and window trim also use
+# the dark joint material, but their colours must be left alone.
+ROOF = """
+float2 origin = p.x < -8000 ? float2(-13361.4,23476) : float2(-4975.3,23988.6);
+float2 size = p.x < -8000 ? float2(4463.7,1297.1) : float2(4099.2,1007.1);
+float2 q = p.xy - origin;
+if (abs(p.z - 1034.2) > 2.5 || any(q < 8) || any(q > size - 8)) return Original;
+float2 stepXY = float2(310,311.1);
+float2 width = float2(4,4.4);
+float2 nearest = clamp(round(q/stepXY), 1, floor((size - 30)/stepXY)) * stepXY;
+float2 d = abs(q - nearest);
+float2 extent = min(footprint, stepXY);
+float2 weight = saturate((min(d + .5*extent, .5*width)
+                        - max(d - .5*extent, -.5*width)) / extent);
+float blend = smoothstep(.72, 1.8, max(footprint.x/width.x, footprint.y/width.y));
+float coverage = 1 - (1-weight.x)*(1-weight.y);
+return lerp(Original, lerp(Ground, Stripe, coverage), blend);
+"""
+
+# areas/sports/track/field.py oval(), rad and lane. Straight extensions past
+# the bends remain separately visible. Do not project onto the football pitch.
+TRACK = """
+float2 q = p.xy - float2(-18612,16572);
+float2 radial = float2(q.x, max(abs(q.y)-4047,0));
+float r = length(radial);
+if (p.z < 7 || p.z > 14 || r < 3197 || r > 4230) return Original;
+float d = r - 3223.4;
+float lane = clamp(round(d/121.9),0,8);
+float dist = abs(d - lane*121.9);
+float width = clamp(length(footprint * radial / r), .1, 121.9);
+float coverage = saturate((min(dist + .5*width, 3.45) - max(dist - .5*width, -3.45)) / width);
+if (abs(q.y) > 4047 && q.y < 4602 && q.y > -4946) {
+    float straight = abs(q.x)-3223.4;
+    float dx = abs(straight - clamp(round(straight/121.9),0,8)*121.9);
+    float fw = min(footprint.x,121.9);
+    coverage = max(coverage, saturate((min(dx+.5*fw,3.4)-max(dx-.5*fw,-3.4))/fw));
+}
+return lerp(Original, lerp(Ground, Stripe, coverage), smoothstep(5,13,width));
+"""
+CODE = {'serviceRoof': COMMON + ROOF, 'trackLanes': COMMON + TRACK}

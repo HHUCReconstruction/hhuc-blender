@@ -197,6 +197,11 @@ for r in [13.65, 14.24]:
 for x in [-6, 0, 6]:
     area("门厅 · 柔光", (x, 3.2, 4.205), 155, 3.8)
 area("陶板画 · 洗墙", (0, 5.63, 4.106), 96, 4.9, (1, 0.94, 0.9), (0, 6.82, 2.46))
+# 72: dark recessed slots behind the white returns, narrow inner light diffusers.
+for x in [-6.8,-4.4,-2.1,0,2.1,4.4,6.8]:
+    line((x*1.13,.79),(x*.76,5.54),.228,4.386,.024,"内檐阴影")
+    line((x*1.13,.91),(x*.76,5.42),.067,4.379,.008,"灯罩")
+box(2.16,-.817,.651,4.52,1.51,.015,"为学 · 防尘垫")
 flush("大厅 · 弧形吊顶、放射灯槽与筒灯", 0.005)
 # Entry urns with moulded flared bowls and picket borders
 group("24 | 为学楼 · 门前花钵与灌木")

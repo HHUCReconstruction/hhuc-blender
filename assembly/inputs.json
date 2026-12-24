@@ -97,6 +97,7 @@
   "shared/academic/inputs/proof/glyphs.json": "8dcfac5b1dafce76d02d21ac4940d580abba4e29dc23cbfe6c23712575c1bf2a",
   "shared/amenities/inputs/proof/glyphs.json": "24baba6d58787e3ce4a987e2435aef14c491abcffb9a500cc4467fb03de96aef",
   "shared/amenities/inputs/refs/notice.jpg": "cfd7f637b3c807881ea5fde6ffe904bf9cd77bc32ab2d28b996b2fe99d5a7fb8",
+  "shared/gates/inputs/official/crest.json": "d1534427137d6f37e0464c759732aa0256304962c79a1bfc42e2dddc3f696852",
   "shared/gates/inputs/official/hhu.svg": "2f68a99aa0d7be9686fd645047b0d413c1519daef76ba724c7c39df319cd95e9",
   "shared/gates/inputs/official/paths.json": "4d97d895d1ebc6a4b18d54ec2d26b7dbfceed13b5a610a72d3e29edbf007851a"
 }

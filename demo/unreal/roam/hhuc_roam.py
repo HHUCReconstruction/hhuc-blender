@@ -175,7 +175,7 @@ class Tour:
             row.add_child_to_horizontal_box(cell).set_padding(u.Margin(2,2,2,2))
         menu = self.panel(table)
         menu.set_visibility(u.SlateVisibility.COLLAPSED)
-        self.attach(menu,862,389,100)
+        self.attach(menu,862,20+41*((len(self.shortcuts)+5)//6),100)
         return menu
 
     def toggle_places(self):

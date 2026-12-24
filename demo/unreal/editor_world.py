@@ -88,13 +88,13 @@ def refresh_daylight():
 
 def environment(night,deep=False):
     atm=spawn(u.SkyAtmosphere,"大气散射","环境").get_component_by_class(u.SkyAtmosphereComponent)
-    sky_color=(.066,.236,.27) if night else (1.86,1.86,1.86)
+    sky_color=(.066,.236,.27) if night else (1.57,1.61,1.66)
     if deep:
         sky_color=(.013,.041,.054)
     if src.CAMPUS and night and not deep:
         sky_color=(.135,.292,.315)
     atm.set_editor_property('sky_luminance_factor',u.LinearColor(*sky_color,1))
-    atm.set_editor_property('mie_scattering_scale',.0033 if night else .0075)
+    atm.set_editor_property('mie_scattering_scale',.0033 if night else .0058)
     if not night:
         spawn(u.VolumetricCloud,"高层云","环境")
     # Below the horizon after sunset. Let the atmosphere attenuate the sun
@@ -104,17 +104,17 @@ def environment(night,deep=False):
     sun=light.get_component_by_class(u.DirectionalLightComponent)
     sun.set_mobility(u.ComponentMobility.MOVABLE)
     sun.set_editor_property('atmosphere_sun_light',True)
-    sun.set_editor_property('light_source_angle',.75 if night else 1.82)
+    sun.set_editor_property('light_source_angle',.75 if night else .925)
     if not night:
         from editor_materials import skylight_transmission
         sun.set_light_function_material(skylight_transmission(light.get_actor_forward_vector()))
-    sun.set_light_color(u.LinearColor(1,1,1,1) if night else u.LinearColor(.93,.966,1,1))
-    sun.set_intensity(36000 if night else 76000)
+    sun.set_light_color(u.LinearColor(1,1,1,1) if night else u.LinearColor(1.,.976,.937,1))
+    sun.set_intensity(36000 if night else 72800)
     sky=spawn(u.SkyLight,"天空漫射","环境",V(0,0,6600)).get_component_by_class(u.SkyLightComponent)
     sky.set_mobility(u.ComponentMobility.MOVABLE)
     sky.set_real_time_capture(True)
     # Preserve the cool ambient fill when fading the visible sky to night.
-    sky.set_intensity(8.7 if deep else (2.1 if src.CAMPUS else 1.28) if night else 1.18)
+    sky.set_intensity(8.7 if deep else (2.1 if src.CAMPUS else 1.28) if night else 1.045)
     if deep:
         sky.set_light_color(u.LinearColor(.75,1,1,1))
     fog=spawn(u.ExponentialHeightFog,"远景空气透视","环境",V(0,0,-60))
@@ -157,6 +157,37 @@ def lamps(time):
             comp.set_light_color(u.LinearColor(*entry['color'],1))
             efficacy=16 if proxy else 56
             radius=min(3400,max(460,100*max(w,h)+75*sqrt(watts)))
+            if label.startswith('为学正门 · '):
+                # Local throws only. The letter lights are 32 cm in front
+                # of the paint. Keep their spill off adjacent roof faces.
+                if '楼名投光' in label:
+                    radius,efficacy=351,30
+                elif '高窗暖光' in label:
+                    radius,efficacy=306,31
+                elif '转角窗内' in label:
+                    radius,efficacy=321,41
+                elif '前场反射' in label:
+                    radius,efficacy=1620,32
+                elif '立面反射' in label:
+                    radius,efficacy=1810,36
+                elif '东侧反射' in label:
+                    radius,efficacy=1510,37
+                elif '树下反射' in label or '花池反射' in label:
+                    radius,efficacy=1170,36
+                elif '陶板画暖光' in label:
+                    radius,efficacy=510,19
+                else:
+                    radius,efficacy=699,46
+                if '反射' in label:
+                    comp.set_editor_property('specular_scale',0.)
+            if label.startswith('门厅 · 柔光') and time=='night':
+                efficacy=23
+            if label.startswith('为学室内 · '):
+                # One area source approximates a bank of ceiling fixtures.
+                # Its reach follows the floor footprint, not the combined
+                # wattage. Otherwise it casts shadows across several wings.
+                radius=min(radius, (min(870,465+48*max(w,h)) if '格栅灯' in label
+                                    else 535 if '走廊灯' in label else 465))
             if label.startswith(('礼堂 · 台口顶光','报告厅 · 暖光')):
                 # The rear tier is 4 m above the floor and the proscenium
                 # is 8-11 m from the stage bars. Avoid cutting the beam short.
@@ -165,8 +196,9 @@ def lamps(time):
             comp.set_intensity(watts*efficacy)
             comp.set_attenuation_radius(radius)
             comp.set_cast_shadows(watts>2)
-            comp.set_max_draw_distance(12000)
-            comp.set_max_distance_fade_range(2400)
+            local=label.startswith('为学室内 · ')
+            comp.set_max_draw_distance(6200 if local else 12000)
+            comp.set_max_distance_fade_range(1350 if local else 2400)
             continue
         efficacy=next((k for token,k in [('字背',4.1),('门廊',22),('射灯',15),
                       ('橱窗',18),('檐下',22),('路灯',42)] if token in label),62)
@@ -294,7 +326,7 @@ def entrance_bounce():
         raise RuntimeError('Entrance strip missing')
 
 
-def level(name,time,mesh_bank,palette):
+def level(name,time,mesh_bank,palette,dry):
     package=src.BASE+'/Maps/'+name
     if src.LIB.does_asset_exist(package):
         world=UTIL.load_map(package)
@@ -322,7 +354,11 @@ def level(name,time,mesh_bank,palette):
         items=src.DATA['meshes'][key]['instances']
         if items[0]['group']=='prototype':
             continue
-        overrides=[palette[n] for n in slots]
+        # The photographed entrance forecourt was dry at 20:53. Keep the
+        # campus wet preset available for the rest of the survey.
+        forecourt=items[0]['name']=='为学正门 · 四级折角台阶'
+        overrides=[dry[n] if forecourt and src.DATA['materials'][n]['name']=='广场西路 · 补面沥青'
+                   else palette[n] for n in slots]
         if src.CAMPUS and len(items)>=4:
             from editor_instances import linked
             linked(key,items,mesh,overrides)
@@ -365,4 +401,4 @@ def build_maps(mesh_bank,variants):
     levels=([('Campus','day'),('CampusEvening','night'),('CampusNight','night')] if src.CAMPUS
             else [('Library','day'),('Evening','night'),('Night','night')])
     for name,time in levels:
-        level(name,time,mesh_bank,variants[time])
+        level(name,time,mesh_bank,variants[time],variants['day'])

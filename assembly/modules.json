@@ -132,6 +132,11 @@
     "type16"
   ],
   "assembly/photo_review": [
+    "air",
+    "finishes",
+    "window_optics",
+    "window_bays",
+    "windows",
     "run"
   ]
 }

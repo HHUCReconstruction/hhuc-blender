@@ -149,12 +149,15 @@ def facade(L, n, ac=False, large=False, spans=(), gates=(), ends=False):
     T = T0
 
 
-def walkway(L, n, gates=()):
+def walkway(L, n, gates=(), *, north_link=False):
     # Recessed classroom wall, stair landing, utility conduits and a two-layer tiled balustrade
     count = max(1, round(L / 3.97))
     bay = L / count
-    box(L / 2, 2.187, 0.041, L, 0.224, n * FH + 0.616, pl)
-    box(L / 2, 2.046, 0.383, L, 0.07, 1.048, ye)
+    # Terminate inside the concrete roof, below insulation and tar seams.
+    box(L / 2, 2.187, 0.041, L, 0.224, n * FH + 0.411, pl)
+    # The skirting repeats on the open upper floors (78), not just at grade.
+    for k in range(n):
+        box(L / 2, 2.046, BASE + k * FH, L, .07, 1.038, ye)
     for j in range(3):
         box(L / 2, 1.057 - j * 0.13, 0.049 + (0.113 * j), L, 2.98 - 0.35 * j, 0.122, rd)
     for k in range(n):
@@ -162,13 +165,25 @@ def walkway(L, n, gates=()):
         box(L / 2, 1.083, z + FH - 0.252, L, 2.273, 0.252, pl)
         box(L / 2, -0.061, z + FH - 0.282, L, 0.169, 0.28, iv)
         if k + 1 < n:
-            opening = k == 0 and abs(L - 39.53) < 0.05
+            opening = k == 0 and north_link
             run = L - 3.103 if opening else L
-            box(run / 2, -0.079, z + FH - 0.042, run, 0.184, 0.879, iv)
-            box(run / 2, -0.084, z + FH + 0.807, run, 0.202, 0.064, gr)
-            box(run / 2, -0.068, z + FH + 0.986, run, 0.205, 0.104, iv)
-            for j in range(1, round(run / 0.715)):
-                box(j * run / round(run / 0.715), -0.064, z + FH + 0.854, 0.035, 0.046, 0.156, dark)
+            landing = z + FH
+            box(run / 2, -.079, landing-.04, run, .184, .866, iv)
+            box(run / 2, -.079, landing+.826, run, .20, .041, sc)
+            box(run / 2, -.079, landing+.996, run, .216, .102, ye)
+            m = round(run/.60)
+            for j in range(m+1):
+                box(.055 + j*(run-.11)/m, -.072, landing+.867, .033, .043, .129, dark)
+            # 78 shows the marked green strip on the third floor only.
+            if k == 1 and n == 5:
+                box(L/2, 1.017, landing, L-.208, 1.982, .013, "为学 · 外廊绿色防滑层")
+                for j in range(int((L-.5)/1.72)):
+                    box(.91+j*1.72, 1.07, landing+.013, 1.13, .069, .003, "为学 · 隔离虚线")
+        # Continuous steel raceway with return lips and hangers, visible from the court.
+        box(L/2, 1.842, z+2.971, L-.22, .255, .129, "为学 · 旧线槽")
+        for j in range(1, 2*count):
+            box(j*bay/2, 1.839, z+2.94, .035, .292, .033, dark)
+            box(j*bay/2, 1.725, z+3.095, .022, .022, .302, dark)
         for ww in [1.781, 1.931]:
             rod((0, ww, z + 3.056), (L, ww, z + 3.056), 0.046, dark, 8)
         for j in range(count):
@@ -192,7 +207,17 @@ def walkway(L, n, gates=()):
             box(xx, 1.865, z + 1.884, 0.181, 0.023, 0.069, fr)
             box(xx - 0.345, 1.858, z + 0.928, 0.048, 0.045, 0.214, "老铜")
             box(xx - 0.284, 1.817, z + 1.051, 0.155, 0.065, 0.029, steel)
-            sash(xw, 2.032, z + 1.04, 1.17, 1.758, k == 0 and j % 3 == 0)
+            box(xx, 1.953, z+2.405, .388, .083, .138, sc)
+            box(xx, 1.905, z+2.417, .362, .018, .112, "为学 · 通道门牌")
+            box(xx, 1.889, z+2.456, .201, .014, .026, "白漆")
+            sash(xw, 2.032, z + 1.04, 1.17, 1.758, k == 0)
+            box(xw, 1.936, z+1.085, 1.074, .029, .453, "为学 · 窗下磨砂玻璃")
+            box(xw, 1.911, z+1.534, 1.13, .048, .043, fr)
+            if j % 5 == 1:
+                xx0 = c + .072
+                box(xx0, 1.858, z+.012, .47, .302, .586, "为学 · 消防箱漆面")
+                box(xx0, 1.703, z+.144, .377, .021, .342, "窗玻璃 | 3")
+                box(xx0, 1.686, z+.521, .189, .015, .021, "白漆")
             if j % 5 == 0:
                 box(xx + 0.64, 1.853, z + 1.423, 0.174, 0.041, 0.105, sc)
     for x in [0.103, L - 0.103]:
@@ -202,6 +227,7 @@ def walkway(L, n, gates=()):
 def block(label, x0, x1, y0, y1, n, walk=None, ac=(), large=False, ends=(), gates={}, blind=()):
     global T
     T = W
+    parts = []
     L = x1 - x0
     dy = y1 - y0
     high = BASE + FH * n
@@ -222,8 +248,8 @@ def block(label, x0, x1, y0, y1, n, walk=None, ac=(), large=False, ends=(), gate
         ]
         poly(cut, 0.024, 4.584, iv)
         box((c + d) / 2, (a + b) / 2, 4.608, d - c - 0.015, b - a - 0.015, high - 4.608, iv)
-    elif not walk and gates and ("S" in gates or "N" in gates):
-        south = "S" in gates
+    elif gates and (("S" in gates and walk != "S") or ("N" in gates and walk != "N")):
+        south = "S" in gates and walk != "S"
         xx = x0 + gates["S"][0] if south else x1 - gates["N"][0]
         for begin, end in [(c, xx - 1.52), (xx + 1.52, d)]:
             box((begin + end) / 2, (a + b) / 2, 0.024, end - begin, b - a - 0.017, high - 0.024, iv)
@@ -242,10 +268,15 @@ def block(label, x0, x1, y0, y1, n, walk=None, ac=(), large=False, ends=(), gate
         box((c + d) / 2, (a + b) / 2, 0.024, d - c - 0.015, b - a - 0.015, high - 0.024, iv)
     box((x0 + x1) / 2, (y0 + y1) / 2, high, L + 0.164, dy + 0.16, 0.144, "暖灰石檐")
     box((x0 + x1) / 2, (y0 + y1) / 2, high + 0.144, L - 0.142, dy - 0.138, 0.043, "屋面 | 灰色隔热板")
+    # Tar joints and perimeter upstands read as deep dark bands on both oblique passes.
+    roof = "为学 · 屋面沥青收口"
+    for sign in (-1,1):
+        box((x0+x1)/2,(y0+y1)/2+sign*(dy/2-.205),high+.187,L-.28,.179,.027,roof)
+        box((x0+x1)/2+sign*(L/2-.205),(y0+y1)/2,high+.187,.179,dy-.61,.027,roof)
     for j in range(1, round(L / 3.75)):
-        box(x0 + L * j / round(L / 3.75), (y0 + y1) / 2, high + 0.187, 0.145, dy - 0.235, 0.016, "缝隙")
+        box(x0 + L * j / round(L / 3.75), (y0 + y1) / 2, high + 0.187, 0.195, dy - 0.235, 0.016, roof)
     for j in range(1, round(dy / 3.35)):
-        box((x0 + x1) / 2, y0 + dy * j / round(dy / 3.35), high + 0.187, L - 0.23, 0.127, 0.014, "缝隙")
+        box((x0 + x1) / 2, y0 + dy * j / round(dy / 3.35), high + 0.187, L - 0.23, 0.18, 0.014, roof)
     for key, x, y, ang, length in [
         ("S", x0, y0, 0, L),
         ("N", x1, y1, pi, L),
@@ -270,24 +301,45 @@ def block(label, x0, x1, y0, y1, n, walk=None, ac=(), large=False, ends=(), gate
             box(length - 1.84, 1.081, high - 0.154, 3.68, 2.274, 0.154, pl)
             sash(length - 1.84, 0, 5.151, 2.18, 1.646)
         elif key == walk:
-            walkway(length, n, gates.get(key, []))
+            walkway(length, n, gates.get(key, []), north_link=label=="西北外廊")
         elif key in ("S", "N") and L >= dy or key in ("E", "W") and dy > L or key in ends:
             facade(length, n, key in ac, large, gates=gates.get(key, []), ends=key in ends)
         elif key not in ends:
             for j in range(1, n):
                 box(length / 2, -0.015, BASE + j * FH - 0.08, length, 0.044, 0.161, bl)
-        flush(label + " · " + {"N": "北立面", "E": "东立面", "W": "西立面", "S": "南立面"}[key])
-    flush(label + " · 屋面")
+        parts.append(flush(label + " · " + {"N": "北立面", "E": "东立面", "W": "西立面", "S": "南立面"}[key]))
+    parts.append(flush(label + " · 屋面"))
+    # Fit the roof planes, keeping bridge entries and the landing at 4.032 m.
+    # In the registered GS section, the five-storey roofs rise ~0.25 of their length.
+    if label in ROOFS:
+        top = ROOFS[label]
+        level = BASE + FH
+        for ob in filter(None, parts):
+            me = ob.data
+            co = np.empty((len(me.vertices),3), dtype=np.float32)
+            me.vertices.foreach_get("co",co.ravel())
+            z = co[:,2] + ob.location.z
+            co[:,2] += np.clip((z-level)/(high-level),0,1) * (top-high)
+            me.vertices.foreach_set("co",co.ravel())
+            me.update()
+            ob["屋面结构标高估计 m"] = top
     T = W
 
 
+ROOFS = {
+    "西北外廊": 17.18, "北楼教室": 17.31, "南楼教室": 17.14, "东南教室": 17.26,
+    "西南教室": 7.22, "西南阶梯教室": 8.47,
+    "南院西楼": 7.34, "南院西厅": 8.43, "南院主楼": 8.75, "南院东厅": 8.43, "南院东楼": 7.31,
+    "东侧报告厅": 8.62, "北侧教学楼": 8.64,
+}
 block("西北外廊", -60.6, -21.07, 9.43, 17.57, 5, "S", ("N",), gates={"S": [38.1]}, blind=("E",))
 block("北楼教室", -21.07, 7.9, 9.43, 17.57, 5, ac=("S", "N"), ends=("E",), blind=("W",))
 block("东北阶梯教室", 7.91, 29.99, 15.11, 22.88, 2, large=True, gates={"S": [19.6]})
 block("东侧报告厅", 30, 51.09, 15.11, 26.04, 2, large=True, blind=("N", "E", "W"))
 block("东天井敞廊", 51.09, 57.65, -12.16, 26.05, 2, "W", gates={"W": [3.14]}, blind=("N", "S"))
 block("西天井敞廊", -60.62, -53.91, -25.52, 9.425, 2, "E", gates={"E": [12.68]}, blind=("N", "S"))
-block("西南教室", -53.905, -10.78, -25.44, -17.03, 3, ac=("S",), gates={"N": [11.73]}, blind=("W",))
+block("西南阶梯教室", -53.905, -32.7, -28.05, -17.03, 2, large=True, blind=("W","E"))
+block("西南教室", -32.7, -10.78, -25.44, -17.03, 2, ac=("S",), gates={"N": [11.73]}, blind=("W","E"))
 block(
     "南楼教室",
     -10.78,
@@ -296,7 +348,7 @@ block(
     -12.13,
     5,
     ac=("S", "N"),
-    gates={"N": [6.91]},
+    walk="S", gates={"N": [6.81], "S": [3.04, 32.78]},
     ends=("W",),
     blind=("E",),
 )
@@ -306,17 +358,12 @@ block("北侧教学楼", -2.94, 33.84, 31.79, 42.75, 2, ac=("N",), blind=("W", "
 block("北横廊", -27.41, -21.65, 17.6, 32.064, 2, "E", blind=("N", "S"))
 block("南横廊", 19.04, 24.97, -35.27, -20.7, 2, "W", blind=("N", "S"))
 block("西横廊", -61.68, -55.22, -43.4, -25.526, 2, "E", blind=("N", "S"))
-block("南院西楼", -61.68, -43.51, -45.04, -36.33, 3, ac=("S",), ends=("W",), blind=("E",))
-block("南院主楼", -43.51, 0.4, -47.11, -34.6, 4, ac=("S", "N"), blind=("W",))
-block("南院东楼", 0.41, 22.85, -42.43, -35.29, 3, ac=("S",), ends=("E",), blind=("W",))
+block("南院西楼", -61.68, -43.51, -45.04, -36.33, 2, ac=("S",), ends=("W",), blind=("E",))
+block("南院西厅", -43.51, -29.28, -47.11, -35.75, 2, large=True, blind=("W","E"))
+block("南院主楼", -29.28, -10.38, -47.11, -34.6, 2, large=True, blind=("W","E"))
+block("南院东厅", -10.38, .4, -46.42, -34.6, 2, large=True, blind=("W","E"))
+block("南院东楼", .4, 22.85, -42.43, -35.29, 2, ac=("S",), ends=("E",), blind=("W",))
 T = W
-for x, y, ww, dd in []:
-    z = BASE + FH * 5 + 0.187
-    box(x, y, z, ww, dd, 1.966, iv)
-    box(x, y, z + 1.966, ww + 0.239, dd + 0.237, 0.143, sc)
-    for j in [-1, 1]:
-        box(x, y + j * dd / 2, z + 0.976, ww * 0.57, 0.079, 0.52, "窗玻璃 | 2")
-flush("屋面 · 楼梯间与采光口")
 # The two side returns follow the adjacent blocks, leaving the central lobby open.
 T = F
 group("27 | 为学楼 · 门厅侧廊")
