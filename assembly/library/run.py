@@ -97,6 +97,6 @@ for ob in list(s.objects):
             drop.append(ob)
 bpy.data.batch_remove(ids=drop)
 print("Previous volumes and vegetation cleared", len(drop), "front elements retained", moved, flush=True)
-for n in ["walls", "roofwork", "library", "rear", "garden", "forecourt", "adjacent", "relief"]:
+for n in ["walls", "roofwork", "library", "mast", "rear", "garden", "forecourt", "adjacent", "relief"]:
     T = W
     run_part(n)

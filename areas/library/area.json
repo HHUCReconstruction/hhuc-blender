@@ -1,6 +1,32 @@
 {
   "title": "图书馆",
   "parts": {
+    "library_rooms": {
+      "folder": "rooms",
+      "modules": [
+        "surfaces",
+        "atrium",
+        "stairwell",
+        "skylight",
+        "furniture",
+        "reading",
+        "approach",
+        "exhibition",
+        "mailbox",
+        "planters",
+        "verges",
+        "clearance",
+        "lighting",
+        "returns",
+        "north_loggia",
+        "window_rooms",
+        "corner_windows",
+        "wear",
+        "alignment",
+        "contacts",
+        "audit"
+      ]
+    },
     "library": {
       "folder": "building",
       "modules": [
@@ -8,6 +34,7 @@
         "forecourt",
         "garden",
         "library",
+        "mast",
         "rear",
         "relief",
         "roofwork",
@@ -53,6 +80,30 @@
     "building/inputs/refs/cast19.npz": "ecaa8e05c5990b7d37f791f0b6458fbaf9d7eee19bdf6e96ed0e513b0a211332",
     "building/inputs/refs/cast20.npz": "555ebfa8b46c4a2ddbb09b01ecf0f4a26db3002c3bcf455f9cadf0e565547b64",
     "entrance/inputs/refs/inscribed.json": "65e650c893c0e9a67dbc15e732edc47496757344f046bfa2588ba4cc8366e315",
-    "entrance/inputs/refs/title.json": "c7d80297c8cfa4a126337852b469ddbd9f7ab8997b26bee44990d63ac2b9dc28"
+    "entrance/inputs/refs/title.json": "c7d80297c8cfa4a126337852b469ddbd9f7ab8997b26bee44990d63ac2b9dc28",
+    "rooms/inputs/prints/01.jpg": "1460914e5b19369b39ebc8e672aca40b146811f3b379a929a21ce236b60091ec",
+    "rooms/inputs/prints/02.jpg": "cccf6cf4a9aeaf64244e7f1e5bfbd8ecf9a0697adf62803668501f4f1c13e2e9",
+    "rooms/inputs/prints/03.jpg": "e604e23ad12cbb1b0ac17de4b171abc3907b4d7dee600d2e27f7b660143db5b1",
+    "rooms/inputs/prints/04.jpg": "d56fdd9b3d5dcd7d7f4efec16fd9568f559eb83b2040207413bc1890b6822d88",
+    "rooms/inputs/prints/05.jpg": "7ac949f4b11244df5b20eb89f7d0a6e1a8ce7f54d2c145ccb1349d40bec98856",
+    "rooms/inputs/prints/06.jpg": "1ca6a3f0efeeeebb795faf8ca6b4bea32f96c1f1d64796ea2efcb568d5906b05",
+    "rooms/inputs/prints/07.jpg": "145659e9e53d90c0d833adf44abd601a76bcb14466defc492a661337a33860f5",
+    "rooms/inputs/prints/08.jpg": "2ebc34d9e80008fb0c89c327de106566fb0bc86d18648caaa877d6a41f65d8fc",
+    "rooms/inputs/prints/09.jpg": "9c46f0e27d9566dc990f30f7ae46254b018c0079cce5b116510cd3d681298581",
+    "rooms/inputs/prints/10.jpg": "544627b816008940f6e05c984cc8c5a144aed5f4999e9861e01a9b94490dd31a",
+    "rooms/inputs/prints/11.jpg": "32c96c29cd111a58eeba920d5251f8445613712de99bd2696f05231d3b480499",
+    "rooms/inputs/prints/12.jpg": "89b2d31031d4975c0f871d45e62e0c67d7b655dfbf98691ff879233da897e0ee",
+    "rooms/inputs/prints/13.jpg": "bdd61e1add22b878b15443d8744ed1f45e0a1f6afc57766c085d317271e5dd74",
+    "rooms/inputs/prints/14.jpg": "057f6b51d9a374ee485066be035cdbb7e073072e009e344b95cf2159552e6ab8",
+    "rooms/inputs/prints/15.jpg": "3c8daa7302a52c338c8d4856529311b690123fcf8cc334ead177bd9bbbc4c5ad",
+    "rooms/inputs/prints/16.jpg": "b443e3eff872f3641a56c7c78d81ba374e0afd506cbf28129eff585296bed8a5",
+    "rooms/inputs/prints/17.jpg": "a50f2e2e6c55d8cd7e54340eadd10f4b9201d6d0cbc2d9988c7acf38c77829ed",
+    "rooms/inputs/prints/18.jpg": "520c3af422e4cae2eac1c54ef510f98c2044af0af2f9da3c5005ae4adb9415d4",
+    "rooms/inputs/prints/19.jpg": "1209a5df64f82d487ded576e6f4081b3fbafe08b1c36ab2fd25afa74fdb73acf",
+    "rooms/inputs/prints/20.jpg": "becd1263c9996e473c071336f903fe6e751a73bd8fc54078fc8f6c1756d6752f",
+    "rooms/inputs/prints/21.jpg": "9af2101055e76e8af47094072dee5d2d4565c6359a64e4ecf9b861df7024f2a6",
+    "rooms/inputs/prints/22.jpg": "387e649e4a81274baee972d223097a8d1ff5d2980a4332b8b89055c2fbe4a93d",
+    "rooms/inputs/prints/23.jpg": "54f9e276045a04c6bcf74ae4473971b6060c12820a10939ee15b6601f262df59",
+    "rooms/inputs/prints/24.jpg": "11ea5c88239b44f73115df2d605d8584d37cc8868263140185fa802dbfb59bf2"
   }
 }

@@ -1,6 +1,6 @@
 # 河海大学常州校区（新北） · Blender 重建
 
-从空场景生成一份可编辑的校园模型。源码按 **23 个区域** 组织，随仓库提供构建所需的网格、字形、纹理和环境资源。纯模型基准为 **15,860 个对象**，其中有 15,685 个网格对象。模型不需要相机或演示时间轴。
+从空场景生成一份可编辑的校园模型。源码按 **23 个区域** 组织，随仓库提供构建所需的网格、字形、纹理和环境资源。纯模型基准为 **17,055 个对象**，其中有 16,747 个网格对象。模型不需要相机或演示时间轴。
 
 [快速构建](#在-windows-上构建) · [按地点找代码](areas/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
 
@@ -8,7 +8,26 @@
 
 [![若水路梧桐树下望向若水广场](docs/renders/ruoshui-road.jpg)](docs/renders/ruoshui-road.jpg)
 
-从[若水路](areas/avenues/)望向若水广场。这里收录了最终版 Blender 漫游的 36 个场景。点击图片查看大图，点击地名进入对应的建模目录。
+从[若水路](areas/avenues/)望向若水广场。这里收录了独立漫游的 36 个场景和[图书馆专题](areas/library/README.md)。点击图片查看大图，点击地名进入对应的建模目录。
+
+### 图书馆内外
+
+- [UE 5.9 实时漫游](demo/unreal/README.md)提供日景、暮景和夜景。首次使用需从 Blender 成品导出并生成关卡。进入后按 Tab 切换鼠标和自由漫游，按 F9 截图，按 F10 打开截图目录。
+- 按[网页漫游说明](demo/explore/README.md)生成网页后，双击[启动图书馆漫游.cmd](启动图书馆漫游.cmd)，即可在建筑内外行走、飞行、隐藏植被和测距。还可从当前视角调用本机 Blender，拖动分隔线对照实时画面与精细渲染。
+
+在本地打开 [图书馆图集](docs/library.html)，可查看 43 个视角和 4 张同机位对照图，涵盖基站塔、建筑立面、中庭楼梯、阅览区、[球场侧路口](docs/renders/library-junction.jpg)、后院、[入口转角](docs/renders/library-curb.jpg)、[柏油路近景](docs/renders/library-asphalt.jpg)、[前场井盖](docs/renders/library-cover.jpg)、[展廊步道](docs/renders/library-hatch.jpg)、夜间展廊和[宿舍方向](docs/renders/library-housing.jpg)。
+
+[![从若水广场看图书馆入口与基站塔](docs/renders/library-street.jpg)](docs/renders/library-street.jpg)
+
+| [中庭与玻璃顶](docs/renders/library-atrium.jpg) | [阅览区](docs/renders/library-shelves.jpg) | [东侧展廊](docs/renders/library-gallery.jpg) |
+| --- | --- | --- |
+| ![中庭与玻璃顶](docs/renders/library-atrium.jpg) | ![书架、阅览桌与吊扇](docs/renders/library-shelves.jpg) | ![沿街橱窗](docs/renders/library-gallery.jpg) |
+| ![楼梯的直墙与弧形平台](docs/renders/library-stair.jpg) | ![从梯间看门厅](docs/renders/library-landing.jpg) | ![夜间中庭](docs/renders/library-evening.jpg) |
+| ![门厅和门禁](docs/renders/library-entrance.jpg) | ![图书馆夜景](docs/renders/library-night.jpg) | ![雨后灯光](docs/renders/library-wet.jpg) |
+| ![题词墙圆角三层窄窗](docs/renders/library-slits.jpg) | ![展廊信箱与灰色金属柜](docs/renders/library-mailbox.jpg) | ![西门树岛与主路](docs/renders/library-island.jpg) |
+| ![七层后翼与敞廊](docs/renders/library-rear.jpg) | ![阅览室窗帘与书架](docs/renders/library-desks.jpg) | ![西门台阶](docs/renders/library-corner.jpg) |
+
+在 Blender 里选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」，即可调时间、季节、云量、直射光、天空散射光、湿度和图书馆各组灯光。[查看参数与复原范围](areas/library/README.md) · [重新渲染这些视角](demo/README.md)
 
 [校门与林荫道](#校门与林荫道) · [广场与教学区](#广场与教学区) · [文体与活动区](#文体与活动区) · [生活区](#生活区) · [园林与水岸](#园林与水岸) · [全校俯瞰](#全校俯瞰)
 

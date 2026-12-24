@@ -35,6 +35,9 @@
   "assembly/library": [
     "run"
   ],
+  "assembly/library_rooms": [
+    "run"
+  ],
   "assembly/monuments": [
     "run",
     "verify"
@@ -67,6 +70,9 @@
     "kit"
   ],
   "shared/core": [
+    "access_covers",
+    "asphalt",
+    "environment",
     "academic_grid",
     "academic_palette",
     "area_lights",

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>图书馆漫游 · 河海大学常州校区</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="viewer.css"></head>
+<body><div id="stage"></div>
+<div id="compare" hidden><img alt="Blender 精细渲染" id="photo"><div id="seam"></div><input id="split" type="range" min="0" max="100" value="50" aria-label="拖动对比实时和精细渲染"><div id="tags"><b>精细渲染</b><b>实时</b></div></div>
+<div id="ui">
+<header><div class="panel brand"><div class="seal">河</div><div class="school"><strong>图书馆</strong><small>河海大学 · 常州校区</small></div><div class="bar"></div><button id="places" data-icon="pin" title="快速前往，抵达后可自由移动">前往<span class="down">⌄</span></button></div>
+<div class="topright panel"><button id="result" hidden>查看出图</button><button id="save" data-icon="download" hidden title="保存当前精细渲染">保存</button><button id="render" data-icon="camera">精细渲染</button></div></header>
+<div class="panel pop" id="locations" hidden><h2>快速前往</h2><div id="where"></div><p>抵达后继续任意走动、环视或飞行。</p></div>
+<div id="modes" class="panel"><button data-icon="walk" id="walk" aria-label="行走模式">行走</button><button id="fly" data-icon="fly" aria-label="飞行模式">飞行</button></div>
+<aside class="panel"><button id="sun" data-icon="sun" title="日光和曝光" aria-label="光照"></button><button id="trees" data-icon="tree" title="隐藏或显示植被 · T" aria-label="植被"></button><button id="measure" data-icon="ruler" title="两点测距 · M" aria-label="测距"></button><div></div><button id="reset" data-icon="home" title="回到初始位置 · R" aria-label="回到正门"></button><button id="full" data-icon="expand" title="全屏 · F" aria-label="切换全屏"></button><button id="help" data-icon="help" title="使用说明 · H" aria-label="使用说明"></button></aside>
+<div class="panel pop" id="lighting" hidden><h2>日光与镜头</h2>
+<label>太阳时刻 <output id="timeO"></output><input id="time" type="range" min="6.5" max="17.5" step=".05" value="10.7"></label>
+<label>云量 <output id="cloudsO"></output><input id="clouds" type="range" min="0" max="1" step=".05" value=".15"></label>
+<label>曝光补偿 <output id="expO"></output><input id="exp" type="range" min="-1.5" max="2.5" step=".05" value=".05"></label>
+<label>垂直视角 <output id="fovO"></output><input id="fov" type="range" min="30" max="82" step="1" value="57"></label>
+<button id="defaults">恢复默认</button><p>实时预览采用夏季日照。精细渲染沿用当前时刻、云量、曝光、视角和植被开关。</p></div>
+<div id="manual" class="panel pop" hidden><h2>自由漫游</h2>
+<dl><dt>拖动画面</dt><dd>转头环视</dd><dt>W A S D</dt><dd>向前后左右移动</dd><dt>Q / E</dt><dd>飞行下降 / 上升</dd><dt>Shift / Ctrl</dt><dd>加速 / 慢行</dd><dt>右键拖动</dt><dd>平移镜头</dd><dt>滚轮 / 双击</dt><dd>推进后退 / 靠近所指处</dd><dt>单击构件</dt><dd>查看名称和模型标高</dd><dt>地图点选</dt><dd>移到所选位置</dd><dt>M / T</dt><dd>测距 / 隐藏植被</dd><dt>空格 / R</dt><dd>切换行走飞行 / 复位</dd><dt>Tab / Esc</dt><dd>简洁视图 / 退出工具</dd></dl>
+<p>行走时自动贴合路面和楼梯，允许穿过门窗和墙体，方便进入遮挡处。测距仅代表模型尺寸。</p>
+<p>精细渲染可在任意位置提交。出图期间能继续移动，点击“查看出图”会回到拍摄位置。拖动竖线比较，移动或按 Esc 退出对比。</p></div>
+<div id="map" class="panel"><div><button id="mapname" title="点击折叠地图">若水广场</button><span id="height"></span></div><canvas id="plan" width="480" height="296" title="点选地图移动"></canvas></div>
+<div id="status" class="panel" hidden></div>
+<div id="tips" class="panel"><span><kbd>WASD</kbd> 移动</span><i></i><span>拖动环视</span><i></i><span><kbd>Q</kbd> 降 <kbd>E</kbd> 升</span><i></i><span>滚轮推拉</span><i></i><button id="less" title="收起快捷键">×</button></div>
+<div id="loading"><div><div class="seal">河</div><h1>图书馆</h1><p id="progress">正在读取校园模型</p><div class="track"></div></div></div>
+<div id="pad" hidden><b></b></div><div id="vertical" hidden><button id="up">升</button><button id="dn">降</button></div></div>
+<script src="three.min.js"></script><script src="lighting.js"></script><script src="viewer.js"></script></body></html>

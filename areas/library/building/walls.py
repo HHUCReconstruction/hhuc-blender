@@ -24,10 +24,11 @@ for k, c in enumerate(["324457", "384857", "2f3c4e", "425265", "2b3846", "415366
     p.inputs["Coat Roughness"].default_value = 0.108
 
 
-def awin(x, y, z, width, h, k=4, bronze=False, base=False):
+def awin(x, y, z, width, h, k=4, bronze=False, base=False, clear=False):
     m = choice([0, 0, 1, 2, 2, 3, 4, 4, 5] if not bronze else [5, 7, 7, 8, 4])
     frame(x, y + 0.083, z, width, h, 0.055, 0.122, lg)
-    box(x, y + 0.188, z, width, 0.03, h, se)
+    if not clear:
+        box(x, y + 0.188, z, width, 0.03, h, se)
     for i in range(k):
         xx = x + width * ((i + 0.5) / k - 0.5)
         box(
@@ -59,12 +60,12 @@ def bank(L, H, levels, n, style="flat", first=0):
         if style == "steps":
             out = (i + 1) * 0.283
         if style == "east":
-            out = 0.0 if i >= 2 else 3.09
-            cut = [0, 4.72, 9.242, 12.461, H]
+            out = 0.0 if i >= 3 else 3.09
+            cut = [0, 3.57, 7.13, HL - 0.039, 14.49, H]
             z = cut[i]
             h = cut[i + 1] - z
-            dz, wh = (2.236, 1.756) if i == 1 else (0.773, 1.713)
-        if style == "rear":
+            dz, wh = (1.05, 1.756) if i == 2 else (0.91, 1.713)
+        if style in ("rear", "reading_back"):
             out = 0.182 if i % 3 else 0.03
         for j in range(n):
             x = (j + 0.5) * pitch
@@ -75,17 +76,19 @@ def bank(L, H, levels, n, style="flat", first=0):
                 proj -= 0.384
             w = pitch * (
                 0.762
-                if style not in ["backtower", "rear", "narrow"]
+                if style not in ["backtower", "rear", "narrow", "reading_back", "showcase"]
                 else 0.598
                 if style == "backtower"
                 else 0.817
             )
             if style == "steps" and i == levels - 1:
                 proj = 1.561
+            if style == "showcase" and i == levels - 1:
+                proj = 0.52
             if style == "side":
                 w = pitch * 0.852
             a = -proj
-            wallm = lt if style not in ["rear", "backtower"] else lh
+            wallm = lt if style not in ["rear", "backtower", "reading_back"] else lh
             dp = 1.01 + proj
             box(x, a + dp / 2, z, pitch, dp, dz, wallm)
             box(
@@ -107,12 +110,13 @@ def bank(L, H, levels, n, style="flat", first=0):
                 wh,
                 max(2, round(w / 0.913)),
                 style == "side",
-                i == 0 and style == "side",
+                i == 0 and style in ["side", "showcase"],
+                style in ("steps", "showcase", "reading_back"),
             )
-            if style in ["side", "rear", "steps", "east"] and i > 0:
+            if style in ["side", "rear", "steps", "east", "showcase", "reading_back"] and i > 0:
                 if style != "steps" or (i != levels - 1 and j < 4 + i):
                     box(x, a - 0.011, z + 0.18, w, 0.037, 0.156, lw)
-            if style in ["steps", "rear"] and j % 3 == 1 and i > 0:
+            if style in ["steps", "rear", "reading_back"] and j % 3 == 1 and i > 0:
                 box(x - w * 0.456, a - 0.224, z + 0.018, 0.815, 0.369, 0.58, "旧空调外壳")
                 box(x - w * 0.456, a - 0.422, z + 0.093, 0.648, 0.047, 0.41, ir)
                 for a1 in range(8):
@@ -125,14 +129,16 @@ def bank(L, H, levels, n, style="flat", first=0):
                         lg,
                         6,
                     )
+        if style == "showcase" and i == levels - 1:
+            box(L * 0.5, -0.26, z - 0.105, L, 0.56, 0.11, "檐底 | 灰泥")
         if style == "steps" and i == levels - 1:
             box(L * 0.5, -0.654, z - 0.094, L, 1.89, 0.103, "檐底 | 灰泥")
-    if style in ["rear", "steps", "east", "flat"]:
+    if style in ["rear", "steps", "east", "flat", "reading_back"]:
         for j in range(1, n, 3):
-            d = -0.304 if style == "rear" else (-1.692 if style == "steps" else -0.091)
+            d = -0.304 if style in ("rear", "reading_back") else (-1.692 if style == "steps" else -0.091)
             cyl(j * pitch, d, 0.12, 0.05, H - 0.21, ir, 8)
             for i in range(levels):
-                box(j * pitch, d + 0.026, i * h + 0.797, 0.144, 0.16, 0.034, ir)
+                box(j * pitch, d + 0.026, (cut[i] if style == "east" else i * h) + 0.797, 0.144, 0.16, 0.034, ir)
 
 
 def facade(label, a, b, H, l, n, sty="flat", first=0):

@@ -14,6 +14,15 @@ from tools.layout import AREAS, NAMES, ROOT, STEPS, check_code, layout, read_jso
 
 
 class ProjectTests(unittest.TestCase):
+    def test_library_exhibition(self):
+        manifest = read_json("areas/library/area.json")
+        prints = {name for name in manifest["inputs"] if name.startswith("rooms/inputs/prints/")}
+        self.assertEqual(prints, {f"rooms/inputs/prints/{i:02}.jpg" for i in range(1, 25)})
+        self.assertEqual(len({manifest["inputs"][p] for p in prints}), 24)
+        index = layout("library")
+        self.assertTrue(all(Path("library_rooms/prints", Path(p).name) in index for p in prints))
+        self.assertFalse(any("demo" in src.relative_to(ROOT).parts for src in index.values()))
+
     def test_baseline(self):
         self.assertEqual(len(NAMES), len(set(NAMES)))
         self.assertEqual(NAMES[0], "foundation")

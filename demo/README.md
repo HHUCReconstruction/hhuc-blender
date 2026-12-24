@@ -1,5 +1,31 @@
 # 独立校园漫游
 
+[UE 5.9 图书馆漫游](unreal/README.md)提供日景、暮景和夜景，可用鼠标和键盘自由移动。也可以用[浏览器漫游](explore/README.md)，从当前位置调用 Blender 精细出图。这两种方式均独立于下方的固定镜头。
+
+## 单独查看图书馆
+
+在仓库根目录运行以下命令。默认使用 CPU，使用支持 OptiX 的显卡时可在命令末尾加 `--optix`。程序仅在内存中设置时间、湿度和相机，保存 JPEG 到 `build/library/`，不会写回校园模型。
+
+```powershell
+& 'D:\Blender\blender.exe' --factory-startup -b --python-exit-code 80 -P .\demo\library.py -- --views atrium entrance shelves gallery night wet
+```
+
+所有透视视角都保留全校建筑、植被和道路。旧命令中的 `--local` 已停用。用 `--views street housing` 从同一位置看图书馆正门和右侧通向宿舍区的道路。去掉 `--views` 和后面的视角名可渲染全部视角。可用 `--width 2560 --samples 64` 调高分辨率和采样数。详见 [library.py](library.py)。
+
+使用 `--views cover hatch northdrain` 检查正门、东展廊和活动中心北侧的井口。使用 `--views upper inside westglass eastglass tower` 从房间内外查看窗框、楼板和临窗陈设。
+
+使用 `--views aerial mast west` 查看图书馆上空、搬迁前的基站塔和西翼。仅在使用 `--views elevation` 时，程序暂时隐藏树木和周边建筑，单独渲染图书馆的正投影。正门 `street`、宿舍方向 `housing`、西翼 `west` 和侧门 `corner` 使用水平相机移轴取景。
+
+用 `--views atrium stair landing evening` 查看日间中庭、双跑楼梯、二层平台和夜间中庭。日夜两张中庭图使用相同机位。用 `--clouds 1` 覆盖各视角的云量，范围为 0 到 1。
+
+用 `--views aerial curb pavement asphalt` 依次查看校园、正门台阶、人行道转角与柏油路近景。用 `--views side corner junction island` 检查球场侧的树岛、转角台阶与校道的连接。
+
+用 `--views slits mailbox` 查看题词墙的三段窄窗和展柜南端的黄色信箱。用 `--views north rear court` 从空中和院内检查后翼与敞廊，用 `--views desks shelves` 从两个方向看西阅览室。
+
+使用 `--views atrium street gallery night --comparisons` 时，程序会在输出目录下的 `library-comparison` 中另存四张对照图。中庭切到全阴天，正门和展廊关闭使用痕迹，入夜后的正门轮廓灯从蓝白改为暖白。每组对照固定时间、曝光和机位。也可以用 `--wear 0` 单独关闭使用痕迹，省略时沿用模型中的设置。
+
+## 校园漫游镜头
+
 这里包含最终漫游的 36 个镜头，共 2,754 帧，约 1 分 55 秒。输出为 2560 × 1440、24 帧/秒的可编辑 Blender 动画工程。六段移动运镜覆盖东门、若水路、西门、文体馆、北门和结尾航拍，其余镜头在固定位置摇摄与变焦。
 
 ## 从已建好的校园生成演示

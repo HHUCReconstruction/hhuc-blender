@@ -6,7 +6,7 @@
 
 | 区域 | 常用入口 |
 | --- | --- |
-| [图书馆](library/) | [门额与校训](library/entrance/characters.py) · [屋顶](library/building/roofwork.py) · [后翼](library/building/rear.py) |
+| [图书馆](library/) | [门额与校训](library/entrance/characters.py) · [屋顶](library/building/roofwork.py) · [后翼](library/building/rear.py) · [中庭](library/rooms/atrium.py) · [阅览区](library/rooms/reading.py) · [展廊](library/rooms/exhibition.py) · [灯光](library/rooms/lighting.py) |
 | [若水广场与人文河海](ruoshui/) | [广场铺地](ruoshui/square/landscape.py) · [题名石](ruoshui/rocks/stones.py) · [水景](ruoshui/renwen/bank.py) |
 | [为学楼与商学院](weixue/) | [入口](weixue/entry.py) · [连廊](weixue/arcade.py) · [造型树](weixue/topiary.py) |
 | [英才楼与实验楼](yingcai/) | [主体](yingcai/structure/) · [立面与塔楼](yingcai/facades/) · [雕塑与题名石](yingcai/monuments/) |

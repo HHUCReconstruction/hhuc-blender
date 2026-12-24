@@ -158,6 +158,14 @@
     "object_delta": 372
   },
   {
+    "name": "library_rooms",
+    "title": "图书馆中庭、阅览空间、东侧展廊与光照",
+    "areas": [
+      "library"
+    ],
+    "object_delta": 1195
+  },
+  {
     "name": "boundary",
     "title": "校园边界与全校核验",
     "areas": [

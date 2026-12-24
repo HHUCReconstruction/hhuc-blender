@@ -1,0 +1,246 @@
+"""Blender -> versioned, engine-independent FBX + material / light / placement data."""
+from collections import defaultdict
+from hashlib import sha1
+import json
+import os
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Vector, Matrix
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+from cameras import WORLD
+from surfaces import SurfaceLibrary
+
+OUT = Path(os.getenv("HHUC_EXCHANGE", ROOT / "build/unreal/Library")).resolve()
+if OUT.drive.lower() == "c:":
+    raise RuntimeError("Choose a non-system volume for the library exchange")
+(OUT / "Meshes").mkdir(exist_ok=True, parents=True)
+LOCAL = WORLD.inverted()
+CORE = set("02 03 13 14 61 62 63 64 65 66 67 68 201 202 203 204 205 206 207 208 209".split())
+# Core collections are exported in full. Other campus collections supply a
+# context band for shadows, reflections, trees and continuous street surfaces.
+SITE = (-64, 116, 49, 250)
+CONTEXT = set("04 05 08 09 15 17 18 19 20 26 29 33 34 35 36 37 38 47 69 74 75 76 77 78 94 96 97 100 102 113 114 128 129 130 182 189 194 195 196 197".split())
+# The view past the gallery continues along the road to the north gate.
+CONTEXT.update("91 112 116 117 118 127 175 178 181 184 185".split())
+VIEWS = {
+    "Entrance": [[55.22,66.43,3.03],[39.15,91.31,11.35]],
+    "Dusk": [[60.65,63.79,3.09],[39.15,91.31,7.85]],
+    "Atrium": [[30.27,103.36,2.41],[38.22,94.54,3.42]],
+    "Stair": [[32.43,101.09,2.36],[26.22,98.66,2.69]],
+    "Gallery": [[62.45,99.36,1.86],[55.4,105.35,1.92]],
+    "Reading": [[5.78,92.39,2.30],[-14.92,92.64,2.32]],
+    "Landing": [[40.94,101.73,5.22],[29.40,98.26,3.79]],
+    "West": [[-44.91,77.25,2.4],[-31.32,96.55,5.0]],
+    "Roof": [[49,85,32],[33,98,6.54]],
+    "Rear": [[13.6,146.7,27.5],[24.65,116.5,12.8]],
+}
+
+
+def xyz(v):
+    return [round(float(e), 7) for e in v]
+
+
+def uid(s):
+    return sha1(s.encode("utf8")).hexdigest()[:14]
+
+
+def site_scope(ob, group, mat):
+    if group in CORE:
+        return True
+    if group not in CONTEXT or ob.type != 'MESH':
+        return False
+    b = [mat @ Vector(p) for p in ob.bound_box]
+    lo, hi = [list(map(f, zip(*b))) for f in (min, max)]
+    if lo[0] > SITE[1] or hi[0] < SITE[0] or lo[1] > SITE[3] or hi[1] < SITE[2]:
+        return False
+    # Keep the near ground cover and avoid importing distant gardens.
+    if hi[2] < 1.7 and max(hi[0]-lo[0], hi[1]-lo[1]) < 5:
+        if not (-54 < mat.translation.x < 79 and 57 < mat.translation.y < 146):
+            return False
+    return True
+
+
+def cut_context(mesh, mat):
+    """Cull complete outlying faces of campus-wide road meshes, never resample foliage."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    drop = []
+    for f in bm.faces:
+        co = [mat @ v.co for v in f.verts]
+        if (min(v.x for v in co) > SITE[1]+5 or max(v.x for v in co) < SITE[0]-5 or
+                min(v.y for v in co) > SITE[3]+5 or max(v.y for v in co) < SITE[2]-5):
+            drop.append(f)
+    bmesh.ops.delete(bm, geom=drop, context='FACES')
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+
+
+def lights_and_exposure(scene, bank):
+    control = scene.objects["HHUC · 环境控制"]
+    lamps = [o for o in scene.objects if o.type == 'LIGHT' and not o.hide_render
+             and o.users_collection[0].name.startswith('207 ')]
+    levels = {}
+    for title, hour in (("night", 21.0), ("day", 13.0)):
+        control["当地时间"] = hour
+        control.update_tag()
+        bpy.context.view_layer.update()
+        levels[title] = {o.name: round(o.data.energy, 5) for o in lamps}
+        bank.emissions(title)
+    result = []
+    for o in lamps:
+        m = LOCAL @ o.matrix_world
+        result.append(dict(name=o.name, circuit=o.get('灯组',''), position=xyz(m.translation),
+                           forward=xyz(m.to_3x3() @ Vector((0,0,-1))),
+                           width_axis=xyz(m.to_3x3() @ Vector((1,0,0))),
+                           size=[o.data.size, o.data.size_y], color=xyz(o.data.color),
+                           watts={p: v[o.name] for p,v in levels.items()}))
+    assert len(result) == 131 and sum(levels['night'].values()) > sum(levels['day'].values())
+    return result
+
+
+def profile_segments(scene):
+    """Original un-bevelled LED centre lines, in campus metres, for wall spill."""
+    obj=scene.objects['馆外 · 塔楼、阅览楼、入口及题词墙连续线灯']
+    xf=LOCAL @ obj.matrix_world
+    mesh=obj.data
+    slot=mesh.materials.find('馆外 | 檐口蓝白灯带')
+    assert slot>=0
+    segments=[]
+    for k in range(0,len(mesh.polygons),6):
+        face=mesh.polygons[k]
+        if face.material_index!=slot:
+            continue
+        v=[xf @ mesh.vertices[i].co for i in range(min(face.vertices),min(face.vertices)+8)]
+        mid=sum(v,Vector())/8
+        tangent=v[1]-v[0]
+        out=tangent.normalized().cross(Vector((0,0,1)))
+        axis=max([tangent,v[4]-v[0]],key=lambda t:t.length)
+        a,b=mid-axis*.5,mid+axis*.5
+        segments.append([xyz(a),xyz(b),xyz(out)])
+    assert len(segments)>20
+    return segments
+
+
+def placements(scene):
+    groups = defaultdict(list)
+    for o in sorted(scene.objects, key=lambda x:x.name):
+        if o.type not in ('CURVE','MESH','FONT') or o.hide_render:
+            continue
+        group = o.users_collection[0].name.split(' ')[0]
+        mat = LOCAL @ o.matrix_world
+        if not site_scope(o,group,mat):
+            continue
+        mats = tuple(s.material.name if s.material else "" for s in o.material_slots)
+        # Distinguish actual modifiers and per-object material overrides.
+        mods = tuple((m.type, getattr(m,'width',None),getattr(m,'segments',None)) for m in o.modifiers)
+        key = repr((o.type,o.data.name,mats,mods))
+        groups["SM_"+uid(key)].append((o, group, mat))
+    return groups
+
+
+def snapshot(mesh):
+    pos = np.empty((len(mesh.vertices),3),np.float32)
+    mesh.vertices.foreach_get('co',pos.ravel())
+    assert np.isfinite(pos).all()
+    return [xyz(pos.min(0)),xyz(pos.max(0))]
+
+
+def main():
+    scene = bpy.context.scene
+    bank = SurfaceLibrary(ROOT,OUT)
+    lights = lights_and_exposure(scene,bank)
+    if os.environ.get('HHUC_SURFACES_ONLY')=='1':
+        target=OUT/'library.json'
+        previous=json.loads(target.read_text(encoding='utf8'))
+        for key,material in previous['materials'].items():
+            assert key==bank.add(bpy.data.materials.get(material['name']))
+        bank.write()
+        previous.update(materials=bank.specs,lights=lights,viewpoints=VIEWS,profiles=profile_segments(scene))
+        temp=target.with_suffix('.tmp')
+        temp.write_text(json.dumps(previous,ensure_ascii=False,indent=1,allow_nan=False),encoding='utf8')
+        temp.replace(target)
+        print('HHUC surfaces updated',len(bank.specs))
+        return
+    groups = placements(scene)
+    graph = bpy.context.evaluated_depsgraph_get()
+    assets, proxies = {}, {}
+    # Keep the large campus out of the exporter dependency graph.
+    scratch = bpy.data.scenes.new("HHUC_FBX")
+    scratch.unit_settings.system = 'METRIC'
+    scratch.unit_settings.scale_length = 0.01
+    window = bpy.context.window
+    window.scene = scratch
+    view = window.view_layer
+    print('LIBRARY EXPORT',len(groups),'unique candidates',flush=True)
+    for i,(key,refs) in enumerate(sorted(groups.items())):
+        o,g,mat = refs[0]
+        evaluated = o.evaluated_get(graph)
+        mesh = bpy.data.meshes.new_from_object(evaluated, depsgraph=graph, preserve_all_data_layers=True)
+        if g not in CORE and len(refs)==1 and max(o.dimensions)>95 and len(mesh.polygons)<180000:
+            cut_context(mesh,mat)
+        if not len(mesh.polygons):
+            bpy.data.meshes.remove(mesh)
+            continue
+        slots = []
+        ids = np.empty(len(mesh.polygons),np.int32)
+        mesh.polygons.foreach_get("material_index",ids)
+        unique = np.unique(ids)
+        remap = np.zeros(int(unique[-1])+1, np.int32)
+        for j in unique:
+            material = o.material_slots[j].material if j < len(o.material_slots) else None
+            name = bank.add(material)
+            if name not in slots:
+                slots.append(name)
+            remap[j] = slots.index(name)
+        mesh.materials.clear()
+        for name in slots:
+            if name not in proxies:
+                proxies[name]=bpy.data.materials.new(name)
+            mesh.materials.append(proxies[name])
+        mesh.polygons.foreach_set("material_index",remap[ids])
+        # FBX contains local centimetres, with identity model transform. The
+        # assembly manifest stays in right-handed Z-up metres for other engines.
+        bounds = snapshot(mesh)
+        mesh.transform(Matrix.Scale(100,4))
+        obj = bpy.data.objects.new(key, mesh)
+        scratch.collection.objects.link(obj)
+        view.update()
+        obj.select_set(True,view_layer=view)
+        view.objects.active = obj
+        target = OUT/'Meshes'/(key+'.fbx')
+        tri = len(mesh.loops)-2*len(mesh.polygons)
+        status = bpy.ops.export_scene.fbx(
+            filepath=str(target), use_selection=True, object_types={'MESH'},
+            use_mesh_modifiers=False, bake_anim=False, axis_forward='-Y', axis_up='Z',
+            apply_unit_scale=True, global_scale=1, mesh_smooth_type='FACE',
+            use_triangles=True, add_leaf_bones=False, use_custom_props=False,
+            path_mode='STRIP', use_metadata=False)
+        assert 'FINISHED' in status and target.stat().st_size>1000, key
+        assets[key]=dict(slots=slots, bounds=bounds,triangles=tri,
+                         instances=[dict(name=ob.name,group=group,matrix=[xyz(row) for row in xf])
+                                    for ob,group,xf in refs])
+        bpy.data.objects.remove(obj,do_unlink=True)
+        bpy.data.meshes.remove(mesh)
+        if i%15==0:
+            print("HHUC", i+1, len(groups),o.name,tri,len(refs),flush=True)
+    window.scene = scene
+    bank.write()
+    result=dict(schema=1, units='m', axes='RH_Z_UP', fbx_units='cm', source=Path(bpy.data.filepath).name,
+                meshes=assets,lights=lights,materials=bank.specs, viewpoints=VIEWS,profiles=profile_segments(scene))
+    path=OUT/'library.json'
+    temp=path.with_suffix('.tmp')
+    temp.write_text(json.dumps(result,ensure_ascii=False,indent=1,allow_nan=False),encoding='utf8')
+    temp.replace(path)
+    print('HHUC COMPLETE',len(assets),sum(len(v['instances']) for v in assets.values()),len(bank.specs),flush=True)
+
+
+if __name__ == '__main__':
+    main()

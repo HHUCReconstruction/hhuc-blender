@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>图书馆 · 实拍与模型对照</title>
+<style>
+:root{--bg:#111517;--ink:#eff3f3;--muted:#a7b1b4;--line:#334044;--accent:#b6e1d4;--soft:#1f292c;--panel:#171e21}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{width:min(95%,1740px,calc((100svh - 239px) * 2.35));min-width:min(95%,1050px);margin:0 auto;padding:clamp(15px,2.8vh,34px) 0}
+header,.row,.sourcebar,.tools,.seg,.filter,footer,nav{display:flex;align-items:center;gap:9px}
+header,.row,.sourcebar,footer{justify-content:space-between}
+header{margin-bottom:17px}header small{font-size:11px;color:var(--accent);letter-spacing:.16em}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,1.75vw,31px);letter-spacing:.045em;font-weight:600;line-height:1.43}
+h2{font-size:18px;font-weight:600;letter-spacing:.035em}
+button,a{font:inherit;color:var(--muted);cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:6px 12px;white-space:nowrap;border-radius:6px;font-size:13px}
+button:hover,a:hover{color:white}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{text-decoration-thickness:1px;text-decoration-color:#647478;text-underline-offset:4px}
+.filter,.seg{padding:3px;border-radius:8px;background:var(--soft);gap:2px}
+.filter button{font-size:14px;padding:7px 16px}button[aria-pressed=true]{background:#39494d;color:white}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line);gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#526268 transparent}
+nav button{padding:4px 4px 5px;text-align:left;flex:1;min-width:108px;border:1px solid transparent;background:#192124;font-size:13px}
+nav button[aria-pressed=true]{background:#243332;border-color:var(--accent);color:var(--accent)}
+nav img{display:block;width:100%;aspect-ratio:2.55;object-fit:cover;border-radius:3px;margin-bottom:4px}
+nav span{display:block;overflow:hidden;text-overflow:ellipsis;padding:0 5px}
+.row{margin:13px 0;flex-wrap:wrap}.tools{font-size:12px;color:var(--muted);gap:12px;flex-wrap:wrap}
+#prev,#next{font:19px/1 system-ui;border:1px solid var(--line);padding:6px 11px}#count{font:12px ui-monospace,monospace;letter-spacing:.05em}
+.stage{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(300px,1fr);gap:16px;align-items:start}
+figure{isolation:isolate;position:relative;width:100%;aspect-ratio:8/5;margin:0;overflow:hidden;background:#080c0d;border-radius:7px;--pos:50%;touch-action:pan-y}
+#overlay{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0);pointer-events:none}
+figure img{transform-origin:var(--focus,50% 50%);transform:scale(var(--zoom,1));position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+
+.tag{position:absolute;top:12px;left:12px;padding:4px 9px;background:#0e1519db;border:1px solid #ffffff28;border-radius:5px;font-size:12px;letter-spacing:.02em;pointer-events:none}
+.tag.r{left:auto;right:12px}
+#line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#effffa;transform:translateX(-50%);box-shadow:0 0 6px #0008;pointer-events:none}
+#line:after{content:"‹　›";position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);border:1.5px solid #fff;background:#101c27af;font:22px/39px Arial;text-align:center;width:41px;height:41px;color:white;border-radius:50%;white-space:nowrap}
+input{position:absolute;margin:0;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize}figure:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+aside{border:1px solid #2d393c;background:var(--panel);border-radius:7px;overflow:hidden}
+.sourcebar{padding:9px 14px;color:var(--accent);font-size:13px}.sourcebar button{padding:2px 5px;font-size:12px;color:var(--muted)}
+#photo{display:block;background:#0a0f11;cursor:zoom-in}
+#photo img{width:100%;height:auto;aspect-ratio:1.58;object-fit:contain;display:block}
+.content{padding:12px 16px 17px}#source{font-size:12px;color:var(--accent);margin-bottom:8px}#note{font-size:14px;line-height:1.85;color:#e4ebed}
+#limit{border-top:1px solid #2e393b;margin-top:11px;padding-top:10px;font-size:12px;line-height:1.8;color:var(--muted)}
+#jump{margin-top:10px;background:#273b39;color:var(--accent);padding:6px 10px}
+footer{margin-top:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+footer button{color:var(--accent);padding:0}#status{color:#ffce9d}kbd{font:12px ui-monospace,monospace;border:1px solid #486164;background:#1e2d30;color:#d6edeb;border-radius:4px;padding:1px 6px}
+[hidden]{display:none!important}
+@media(max-width:1020px){.stage{grid-template-columns:1fr}.row{gap:8px}aside{display:grid;grid-template-columns:minmax(220px,44%) 1fr}.sourcebar{grid-column:1/-1}#photo img{height:100%}#photo{min-height:185px}.content{padding:4px 16px 15px}.filter button{padding:6px 9px}footer{margin-bottom:14px}}
+@media(max-width:620px){header{align-items:start;flex-direction:column;gap:12px;margin-bottom:12px}.filter{width:100%;display:grid;grid-template-columns:1fr 1fr}.filter button{flex:1}nav button{min-width:108px}nav{padding-bottom:10px}.row{margin:10px 0}.row .tools:last-child{width:100%;gap:8px}.seg{width:100%}.seg button{flex:1;padding:5px 7px;font-size:12px}.tag{top:6px;left:6px;font-size:10px}.tag.r{right:6px}aside{display:block}.content{padding:13px}.stage{gap:10px}footer .tools{gap:10px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><small>河海大学　/　常州新北校区</small><h1>图书馆影像对照</h1></div>
+<div class="filter" aria-label="场景分组"></div>
+</header>
+<nav aria-label="选择场景"></nav>
+<div class="row">
+<div class="tools"><button id="prev" aria-label="上一个场景">‹</button><button id="next" aria-label="下一个场景">›</button><span id="count"></span><h2></h2></div>
+<div class="tools"><div class="seg" aria-label="比较方式">
+<button data-mode="split">左右对照</button><button data-mode="ue">只看 UE</button><button data-mode="blender">只看 Blender</button><button data-mode="before" id="before">修改前后</button>
+</div></div></div>
+<div class="stage">
+<section>
+<figure><img id="right" alt="UE 实时截图"><div id="overlay"><img id="left" alt="Blender 渲染"></div>
+<span class="tag" id="tagL"></span><span class="tag r" id="tagR"></span>
+<div id="line"></div><input type="range" min="0" max="1000" value="500" aria-label="拖动调整左右画面占比"></figure>
+<footer><span id="tip">拖动分界线，比较同一位置的画面</span><div class="tools"><button id="reset">居中</button><button id="zoom" aria-pressed="false" title="移动鼠标查看局部细节">放大 2×</button>
+<a id="original" target="_blank" rel="noopener">Blender 原图 ↗</a><a id="realtime" target="_blank" rel="noopener">UE 原图 ↗</a></div></footer>
+</section>
+<aside>
+<div class="sourcebar"><span id="refType">实拍参考</span><button id="swap" hidden>下一张实拍 ›</button></div>
+<a id="photo" target="_blank" rel="noopener" title="打开参考大图"><img id="ref" alt="校园历史影像"></a>
+<div class="content"><p id="source"></p><p id="note"></p><p id="limit"></p><button id="jump" hidden></button></div>
+</aside></div>
+<footer><span id="key"></span><span>放大后移动鼠标查看细节　·　点参考图看原片　·　← → 切换场景</span></footer>
+<div role="status" id="status"></div>
+</main>
+<script>
+const groups=['室内','窗外看馆内','建筑与展廊','井盖与路面'];
+const refs={
+ old571:'搬迁前 · 阅览室长桌与书架',v0:'闭馆前走访视频 · 阅览区与出口',main:'搬迁前 · 二层回廊望向中庭',old629:'搬迁前 · 采光顶与寄存柜',old562:'搬迁前 · 从门厅看入口',old528:'搬迁前 · 闸机与楼上回廊',
+ 'st53.4':'走访视频 · 约 53 秒，回望门厅','st51.4':'走访视频 · 约 51 秒，楼梯平台','st69.5':'走访视频 · 约 70 秒，从楼梯向外看',
+ old221:'搬迁前 · 正门上方的退台与塔楼',night74:'搬迁前 · 西翼亮灯与塔楼暗窗',night75:'搬迁前 · 退台、外机和塔楼',old499:'搬迁前 · 暖白轮廓灯',west:'搬迁前 · 西翼逐层开窗',
+ n1378:'2025 年倾斜摄影 · 仅核对建筑轮廓',east1:'第 60 号全景 · 东翼窗和展柜',east2:'东侧校道 · 展廊与行道树',display:'2023 年 8 月 · 展柜和黄色信箱',entry:'校内全景 · 正门与前场',old259:'搬迁前 · 金属馆名与玻璃门'
+};
+const list=[
+ ['desks','西阅览室',0,'日景','L',['old571','v0'],'从长桌望向褶帘，左侧是立式空调，右侧是木书架。可切到“修改前后”，看窗边采光如何照到桌面和尽头。','原片机位更低，座位与书架数量按开间估算。','westglass'],
+ ['atrium','玻璃顶中庭',0,'日景','6',['main','old629'],'沿白色钢杆找到红色球节点，再看玻璃下方的方灯和地面光斑。弧形楼梯右侧是蓝色存包柜。','UE 按采光顶的五条边估算透光。实际玻璃透射率和拍摄时刻未知。','stair'],
+ ['entrance','门厅与闸机',0,'日景','2',['old562','old528','old259'],'站在中庭向外看，入口沿斜立面展开。前后两排为独立防盗门和刷卡闸机，值班桌在左侧。','两侧展架、临时标语与随身物品没有逐件复刻。','landing'],
+ ['stair','一层楼梯',0,'日景','3',['old629','st69.5'],'楼梯从右侧起步，向后折返。入口左侧可看到斜板底部，楼上开口下沿为弧形半墙。','视频从梯内反向拍摄。首层至二层按两跑各八级推定，上层梯段没有全部贯通。','landing'],
+ ['landing','二层平台',0,'日景','P',['st53.4','st51.4'],'越过弧形半墙，回廊、展板和一层闸机应同时可见。留意栏杆与开口的相对高度。','原视频接近闭馆时段，模型为上午。墙上展板采用重新编排的校园照片。','atrium'],
+ ['inside','退台窗内',0,'夜景','K',['old571','v0','old221'],'这是正门上方退台窗内的同一个房间。右边是临窗长桌，左边是双面书架，窗帘收在窗间墙旁。','室内参考提供家具和灯具样式，未找到能确认该房间完整布置的原片。','upper'],
+ ['room','东翼阅览室',0,'日景','I',['east1','v0'],'看两面窗的交接、红椅、桌面与吊扇。窗外可见东侧展柜背面。','实拍能核对窗位。室内开间、红椅数量和排列仍为推定。','eastglass'],
+ ['upper','退台窗外',1,'夜景','J',['old221','night75'],'从采光顶上方看两层窗。切到“修改前后”，可对照原先的平面亮窗和现在的室内景深。','历史照片能确认窗排和退台，家具按其他阅览区推定。外机已移至露台。','inside'],
+ ['westglass','西翼近窗',1,'夜景','B',['west','night74','old571'],'穿过黑色窗框，依次可见桌椅、书架端板和背后的书库。点“修改前后”对比窗台的进深和被遮掉的桌椅。','原片为远景，窗框宽度、窗帘开合程度为估算。','desks'],
+ ['eastglass','东翼近窗',1,'夜景','M',['east1','v0'],'窗外正对书架与阅览桌，右侧为窗间墙。可进入东翼日景检查首层布置。','室内位置参考窗排及同馆家具，缺少这扇窗的夜间近照。','room'],
+ ['tower','塔楼侧窗',1,'夜景','H',['night74','night75'],'从中庭一侧望向塔楼。楼上保留连续暗窗，亮窗内可以看到书架与后墙。','窗后用途与开灯范围按照片推定，未找到塔楼逐层室内照片。','wing'],
+ ['wing','西翼窗排',1,'夜景','O',['night74','west','night75'],'西翼窗排沿楼层错开。对照蓝白檐口灯、窗内较暖的灯光，以及各排书架形成的明暗。','参考照片拍于傍晚，模型为夜景。校外建筑依原要求未建入。','westglass'],
+ ['street','正门日景',2,'日景','1',['old221','entry','old259'],'从若水广场看塔楼、正门转角、三开间退台和题词墙。竖向线条的差异与取景方式有关。','两边位置相同。Blender 使用移轴，UE 略微仰拍以保留塔尖。','upper'],
+ ['dusk','正门暮景',2,'暮景','0',['night75','night74'],'右图是日落后仍有余光的 UE 暮景，左图保留 Blender 夜景，便于查看窗灯随环境亮度的变化。','两边时刻不同。历史照片从西侧拍摄，主要用于核对天色与窗排。','night'],
+ ['night','正门夜景',2,'夜景','0',['old499','night74'],'看馆名背后的灯光、屋顶轮廓灯、入口台阶和正门上方的亮窗。模型采用蓝白灯带，第一张实拍为暖白。','两种灯色均见于历史照片。路面按湿地表现，灯光功率没有现场测量值。','upper'],
+ ['north','后翼退廊',2,'日景','9',['n1378'],'五层东翼北立面有三列窗，靠七层后翼的一列退成敞廊。栏墙后方可以看到楼板和侧墙。','仅依据航拍判断建筑，不使用搬迁后的植被。廊内门和后翼房间位置为推定。','tower'],
+ ['gallery','东侧展廊',2,'日景','4',['east1','east2','display'],'对照展柜的灰色边框、台座、花盆和上方阅览室的窗。第三张照片可核对展柜南端的黄色信箱。','展板采用校园影像重新排版。展廊跨数、照片内容与拍摄年代有差异。','eastglass'],
+ ['cover','正门前场',3,'日景','U',['entry','old221'],'对着台阶看井框前缘。旧盖比沥青高出 22 毫米，现在井框外沿与路面齐平，防滑纹也低于路面。可拖动中线对比。','右图用于确认场地。未找到能辨认盖面花纹的近照，防滑纹和提盖孔按常见样式建模。','street'],
+ ['hatch','展廊步道',3,'日景','Y',['east1','display','east2'],'沿花盆看向北侧。左侧圆盖原来高出铺装 8.5 毫米，右侧检修盖高出 5 毫米。两处都按步道标高嵌入，方盖内的砖缝与外侧对齐。','照片用于核对展廊与步道。井框截面、凹槽深度及防滑纹为推定。','gallery'],
+ ['northdrain','活动中心北侧',3,'日景','N',[],'旧井盖高出路面约 44 毫米。这里的三个排水井均按这段道路的高度重新开孔并嵌入井框。','没有找到清晰的井盖近照。右侧保留修改前的 UE 截图，方便比对阴影下的边缘。','cover']
+];
+const prior={cover:'before-cover.png',hatch:'before-hatch.png',northdrain:'before-northdrain.png',westglass:'before-westglass.png',upper:'before-upper.png',desks:'before-desks.png',atrium:'before-atrium.png'};
+const $=s=>document.querySelector(s),stage=$('figure'),range=$('input');
+let current,mode='split',imageIndex=0;
+function button(parent,text,action){
+ const b=document.createElement('button');b.textContent=text;b.onclick=action;$(parent).append(b);return b;
+}
+const find=id=>list.find(v=>v[0]===id);
+function slide(){
+ const p=mode==='ue'?0:mode==='blender'?100:Number(range.value)/10;
+ stage.style.setProperty('--pos',p+'%');$('#tagL').hidden=p<15;$('#tagR').hidden=p>85;
+ range.setAttribute('aria-valuetext','左侧占 '+Math.round(p)+'%');
+}
+let zoomed=false;
+function magnify(on){
+ zoomed=on;
+ stage.style.setProperty('--zoom',on?2:1);
+ stage.style.setProperty('--focus','50% 50%');
+ $('#zoom').setAttribute('aria-pressed',String(on));
+ $('#zoom').textContent=on?'还原画幅':'放大 2×';
+}
+$('#zoom').onclick=()=>magnify(!zoomed);
+stage.onpointermove=e=>{
+ if(!zoomed||e.buttons)return;
+ const r=stage.getBoundingClientRect();
+ stage.style.setProperty('--focus',((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%');
+};
+function update(){
+ const id=current[0],before=mode==='before';
+ const lhs=before?prior[id]:'blender-'+(id==='dusk'?'night':id)+'.jpg';
+ $('#original').href=$('#left').src=lhs;$('#realtime').href=$('#right').src='ue-'+id+'.png';
+ $('#left').alt=before?'UE 修改前截图':'Blender Cycles 渲染';
+ $('#original').textContent=before?'修改前原图 ↗':'Blender 原图 ↗';
+ $('#tagL').textContent=before?'UE · 调整前':id==='dusk'?'Blender · 夜景':'Blender · Cycles';
+ $('#tagR').textContent=before?'UE · 调整后':'UE 5.9 · '+current[3];
+ const single=['blender','ue'].includes(mode);
+ range.hidden=$('#line').hidden=$('#reset').hidden=single;
+ $('#tip').textContent=single?'点下方链接打开完整画幅':before?'拖动查看同机位修改前后':'拖动分界线比较两张画面';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ slide();
+}
+function source(){
+ const arr=current[5],key=arr[imageIndex];
+ $('#refType').textContent=key?'实拍参考':'修改前实机';
+ $('#photo').href=$('#ref').src=key?'refs/'+key+'.jpg':prior[current[0]];
+ $('#ref').alt=$('#source').textContent=key?refs[key]:'UE 5.9 · 同机位修改前';
+ $('#swap').hidden=arr.length<2;$('#swap').textContent=arr.length>1?(imageIndex+1)+' / '+arr.length+'　下一张 ›':'';
+}
+function show(view){
+ if(view[2]===3&&current?.[2]!==3){mode='before';range.value=500}
+ magnify(false);current=view;imageIndex=0;$('#status').textContent='';
+ const [id,name,group,time,key,images,note,limit,jump]=view;
+ $('#before').hidden=!prior[id];if(mode==='before'&&!prior[id])mode='split';
+ document.querySelectorAll('.filter button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.hidden=list[i][2]!==group;b.setAttribute('aria-pressed',String(list[i]===view))});
+ $('#count').textContent=String(list.indexOf(view)+1).padStart(2,'0')+' / '+list.length;
+ $('h2').textContent=name;$('#note').textContent=note;$('#limit').textContent=limit;
+ $('#key').textContent='UE 漫游　'+time+'　';
+ if(key){const k=document.createElement('kbd');k.textContent=key;$('#key').append(k,'　定位后可自由移动')}
+ else $('#key').append('从相邻楼层自由飞行至窗前');
+ $('#jump').hidden=!jump;if(jump){$('#jump').textContent='查看'+find(jump)[1]+'　→';$('#jump').onclick=()=>go(find(jump))}
+ source();update();
+ const active=$('nav button[aria-pressed=true]');if(active)$('nav').scrollLeft=active.offsetLeft-$('nav').offsetLeft-12;
+}
+function go(view){if(location.hash!=='#'+view[0])location.hash=view[0];else show(view)}
+function move(direction){go(list[(list.indexOf(current)+direction+list.length)%list.length])}
+groups.forEach((g,i)=>button('.filter',g,()=>go(list.find(v=>v[2]===i))));
+list.forEach(v=>{const b=button('nav','',()=>go(v)),thumb=document.createElement('img'),name=document.createElement('span');
+ thumb.alt='';thumb.loading='lazy';thumb.src='ue-'+v[0]+'.png';name.textContent=v[1];b.append(thumb,name)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;range.value=500;update()});
+$('#swap').onclick=()=>{imageIndex=(imageIndex+1)%current[5].length;source()};
+$('#reset').onclick=()=>{range.value=500;slide()};range.oninput=slide;
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+addEventListener('keydown',e=>{if(e.target===range||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+for(const img of document.images)img.onerror=()=>{$('#status').textContent='缺少图片　'+img.src.split('/').pop()};
+function route(){show(find(location.hash.slice(1))||list[0])}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
