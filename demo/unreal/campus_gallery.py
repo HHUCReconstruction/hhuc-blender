@@ -8,7 +8,7 @@ import os
 HERE=Path(__file__).resolve().parent
 VIEWS=json.loads((HERE/'roam/CampusViews.json').read_text('utf8'))
 SECTIONS=[
-('为学楼 · 院名与室内','weixue-iot weixue-cloud weixue-league weixue-classroom weixue-desk weixue-glassmark weixue-extinguisher weixue-landing weixue-terrazzo weixue-blue'),
+('为学楼 · 院名与室内','weixue-iot weixue-cloud weixue-league weixue-classroom weixue-desk weixue-glassmark weixue-glassmark-angle weixue-extinguisher weixue-landing weixue-terrazzo weixue-blue'),
 ('为学楼 · 室内通道','weixue-cross weixue-gallery weixue-stairs weixue-southhall weixue-turn weixue-business'),
 ('为学楼 · 楼群与走廊','weixue-roofs weixue-bridge weixue-walk weixue-lobby weixue-rear weixue-hhu'),
 ('为学楼 · 中庭','weixue-rocks weixue-bed weixue-flowers'),
@@ -20,6 +20,7 @@ SECTIONS=[
 ('园林与水岸','shize-pavilion sculpture leshui leshui-gallery haiyuan-flowers'),
 ('食堂与宿舍','haiyuan heyuan dining housing dorm-three dorm-room corridor')]
 REFS={
+    'weixue-glassmark-angle':'e/74_为学楼1后门/cube_faces/face_r',
     'weixue-glassmark':'e/74_为学楼1后门/cube_faces/face_r',
     'weixue-extinguisher':'e/62_为学楼1A/cube_faces/face_f','weixue-desk':'field/课堂画面.png',
     'weixue-cloud':'field/IMG_20211014_073009',
@@ -55,6 +56,7 @@ REFS={
     'haiyuan':'10/hai','heyuan':'10/heyuan','dining':'10/one','housing':'11/all',
     'dorm-three':'11/third2','dorm-room':'11/room','corridor':'11/corridor'}
 NOTES={
+    'weixue-glassmark-angle':'侧看玻璃，校徽和字形能透出门框与树影，磨砂区只留模糊的明暗过渡。全景 74 是这块玻璃的参考，拍摄角度不同。',
     'weixue-glassmark':'全景 74。校徽是磨砂玻璃上的透明留白，双语校名按相同做法推定。旁边为 1F 团委、2F 学生工作办公室楼层牌。',
     'weixue-extinguisher':'全景 62。柜体置于两道门之间，顶部图示和地面贴条按画面概括。另一处参考全景 71，均为位置估计。',
     'weixue-desk':'参考课堂视频中的浅木桌面。座架、铰链与螺钉等遮挡部位为推定。',

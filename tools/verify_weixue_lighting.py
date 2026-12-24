@@ -15,6 +15,14 @@ def verify():
     assert [m["HHUC_window"] for m in pane.materials] == ["etched", "clear"]
     assert pane.materials[1]["HHUC_opacity"] < .1 < pane.materials[0]["HHUC_opacity"]
     assert pane.materials[1]["HHUC_roughness"] < pane.materials[0]["HHUC_roughness"]
+    etched, clear_glass = pane.materials
+    assert .05 < etched["HHUC_frost_cone"] < .25 and "HHUC_frost_cone" not in clear_glass
+    blur, = [n for n in etched.node_tree.nodes if n.type == 'BSDF_REFRACTION']
+    assert blur.inputs['Normal'].links[0].from_socket.name == 'Incoming'
+    assert blur.inputs['Roughness'].is_linked and blur.outputs[0].is_linked
+    assert not any(n.type == 'BSDF_REFRACTION' for n in clear_glass.node_tree.nodes)
+    panels = [o for o in s.objects if o.type == 'LIGHT' and o.name.startswith('为学后厅 · 格栅灯盘')]
+    assert len(panels) == 2 and all(not o.visible_glossy and not o.visible_transmission for o in panels)
     assert all(abs(v.co.y) < .00001 for v in pane.vertices)
     assert abs(sum(f.area for f in pane.polygons) - 2.299 * 2.141) < .0001
     for bottom, top in ((2.08, 2.70), (1.72, 2.07), (1.5, 1.7)):

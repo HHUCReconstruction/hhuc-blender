@@ -26,15 +26,21 @@
 | --- | --- | --- |
 | [![为学楼 · 正门雨篷与楼名](renders/weixue-entrance.jpg)](renders/weixue-entrance.jpg) | [![为学楼 · 正厅陶板画](renders/weixue-lobby.jpg)](renders/weixue-lobby.jpg) | [![为学楼 · 商学院过厅](renders/weixue-business.jpg)](renders/weixue-business.jpg) |
 
-| 后门台阶与雨篷 | 后门厅立体字 | 透明校徽近景 |
-| --- | --- | --- |
-| [![为学楼 · 后门台阶与雨篷](renders/weixue-rear.jpg)](renders/weixue-rear.jpg) | [![为学楼 · 后门厅立体字](renders/weixue-hhu.jpg)](renders/weixue-hhu.jpg) | [![为学楼 · 透明校徽近景](renders/weixue-glassmark-angle.jpg)](renders/weixue-glassmark-angle.jpg) |
+| 后门台阶与雨篷 | 后门厅立体字 |
+| --- | --- |
+| [![为学楼 · 后门台阶与雨篷](renders/weixue-rear.jpg)](renders/weixue-rear.jpg) | [![为学楼 · 后门厅立体字](renders/weixue-hhu.jpg)](renders/weixue-hhu.jpg) |
 
-| 后门厅玻璃 · Blender | 同机位 · UE |
+### 后门厅的磨砂玻璃
+
+| Blender · 正面 | UE · 正面 |
 | --- | --- |
 | [![Blender · 为学楼后门厅校徽玻璃与楼层指示](renders/weixue-glassmark.jpg)](renders/weixue-glassmark.jpg) | [![UE · 为学楼后门厅校徽玻璃与楼层指示](renders/weixue-glassmark-ue.png)](renders/weixue-glassmark-ue.png) |
 
-校徽轮廓内保留透明玻璃，周围做磨砂处理。正面看时，浅色背墙让校徽显得很淡。斜看时，能透过线条看到门框和树影。中英文校名的做法按校徽推定。[玻璃与校徽的复原依据](../areas/weixue/README.md#室内构件)
+| Blender · 透明校徽近景 | UE · 透明校徽近景 |
+| --- | --- |
+| [![Blender · 磨砂面和校徽留白](renders/weixue-glassmark-angle.jpg)](renders/weixue-glassmark-angle.jpg) | [![UE · 磨砂面和校徽留白](renders/weixue-glassmark-angle-ue.png)](renders/weixue-glassmark-angle-ue.png) |
+
+全景 74 里，玻璃正面能映出门窗，磨砂区后方的景物只剩模糊的明暗。校徽轮廓内保留清玻璃，斜看时可以透过线条看到门框和树影。中英文校名的做法按校徽推定。[玻璃与校徽的复原依据](../areas/weixue/README.md#室内构件)
 
 ## 中庭
 

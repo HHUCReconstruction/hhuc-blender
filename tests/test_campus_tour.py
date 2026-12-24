@@ -71,7 +71,8 @@ class CampusTourTests(unittest.TestCase):
             self.assertFalse(inside(key,zones,True),key)
 
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 82)
+        self.assertEqual(len(VIEWS), 83)
+        self.assertLess(VIEWS["weixue-glassmark-angle"]["pose"][-1], VIEWS["weixue-glassmark"]["pose"][-1])
         self.assertEqual(VIEWS["yingcai-sign"]["pose"][3:5], [0, 0])
         self.assertEqual(VIEWS["weixue-rocks"]["pose"][:3], VIEWS["weixue-bed"]["pose"][:3])
         self.assertLess(VIEWS["weixue-bed"]["pose"][0], 0)

@@ -1,6 +1,13 @@
 """Panorama 74. The school mark is the clear part of one sandblasted pane."""
 
 
+def wx_rear_optics(etched, clear):
+    # The polished face reflects the doors on both parts of the pane. Only
+    # the back of the film spreads transmitted light. Width is a slope (m/m).
+    window_optics(etched, film=((.485, .585, .615), .053, .535, .105))
+    window_optics(clear, film=((.967, .986, .987), .036, .045, 0.))
+
+
 def wx_rear_glass(typesetter, crest, school):
     from mathutils.geometry import delaunay_2d_cdt
 
@@ -76,14 +83,10 @@ def wx_rear_glass(typesetter, crest, school):
     mask |= current
     mesh = bpy.data.meshes.new("为学后厅 · 磨砂与透明分区")
     mesh.from_pydata([(x, 0, z - 1.005) for x, z in vertices], [], triangles)
-    # Neutral grey film is local to this lobby. Classroom glazing keeps its tint.
-    for name, film in (
-        ("为学后厅 · 雾面玻璃", ((.675, .694, .690), .265, .535, .79)),
-        ("为学后厅 · 校徽留白清玻", ((.981, .988, .988), .036, .045, 0.)),
-    ):
+    for name in ("为学后厅 · 雾面玻璃", "为学后厅 · 校徽留白清玻"):
         mat(name, "ffffff")
-        window_optics(M[name], film=film)
         mesh.materials.append(M[name])
+    wx_rear_optics(*mesh.materials)
     mesh.polygons.foreach_set("material_index", mask.astype(np.int32))
     uv = mesh.uv_layers.new(name="Survey UV")
     uv.data.foreach_set("uv", np.array([vertices[loop.vertex_index][:] for loop in mesh.loops],
