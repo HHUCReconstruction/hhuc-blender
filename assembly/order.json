@@ -14,7 +14,7 @@
     "areas": [
       "weixue"
     ],
-    "object_delta": 2683
+    "object_delta": 2690
   },
   {
     "name": "yingcai",
@@ -176,9 +176,10 @@
       "east_gate",
       "west_garden",
       "student_center",
-      "ruoshui"
+      "ruoshui",
+      "library"
     ],
-    "object_delta": 9
+    "object_delta": 645
   },
   {
     "name": "boundary",

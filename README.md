@@ -1,134 +1,247 @@
-# 河海大学常州校区（新北） · Blender 重建
+# 河海大学常州校区（新北）
 
-从空场景生成一份可编辑的校园模型。源码按 **23 个区域** 组织，随仓库提供构建所需的网格、字形、纹理和环境资源。纯模型基准为 **17,064 个对象**，其中有 16,753 个网格对象。模型不需要相机或演示时间轴。
+用 Blender 重建搬迁前的新北校区。校园模型按 [23 个区域](areas/README.md)组织，支持 UE 5.9 全校自由漫游。
 
-[快速构建](#在-windows-上构建) · [按地点找代码](areas/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
+[分区效果图](#分区效果图) · [全校俯瞰](#全校俯瞰) · [启动漫游](#漫游与演示) · [构建模型](#在-windows-上构建) · [参与协作](#参与协作)
 
-[UE 5.9 全校漫游](demo/unreal/README.md) · [全校日景](启动全校漫游.cmd) · [全校暮景](demo/unreal/全校暮景.cmd) · [全校夜景](demo/unreal/全校夜景.cmd)
+[![从东门沿若水路望向若水广场](docs/renders/ruoshui-road.jpg)](docs/renders/ruoshui-road.jpg)
 
-全校地图生成后，按 F8 可在 54 个地点间定位，按 Tab 可自由飞行。建模工程保持独立。
+## 分区效果图
 
-## 校园渲染
+[东门与教学区](#东门与教学区) · [若水广场与英才楼](#若水广场与英才楼) · [图书馆](#图书馆) · [为学楼与商学院](#为学楼与商学院) · [西门与西园](#西门与西园)<br>
+[文体馆与运动场](#文体馆与运动场) · [学生活动中心与水文化长廊](#学生活动中心与水文化长廊) · [北门与宿舍区](#北门与宿舍区) · [食堂与乐水园](#食堂与乐水园)
 
-[![若水路梧桐树下望向若水广场](docs/renders/ruoshui-road.jpg)](docs/renders/ruoshui-road.jpg)
+点击图片查看原图，点击区域标题进入详细图集。未标注引擎的效果图由 Blender 渲染。
 
-从[若水路](areas/avenues/)望向若水广场。这里收录了独立漫游的 36 个场景和[图书馆专题](areas/library/README.md)。点击图片查看大图，点击地名进入对应的建模目录。
+### [东门与教学区](docs/campus.md#东门与教学区)
 
-### 图书馆内外
-
-- [UE 5.9 实时漫游](demo/unreal/README.md)提供日景、暮景和夜景。首次使用需从 Blender 成品导出并生成关卡。进入后按 Tab 切换鼠标和自由漫游，按 F9 截图，按 F10 打开截图目录。
-- 按[网页漫游说明](demo/explore/README.md)生成网页后，双击[启动图书馆漫游.cmd](启动图书馆漫游.cmd)，即可在建筑内外行走、飞行、隐藏植被和测距。还可从当前视角调用本机 Blender，拖动分隔线对照实时画面与精细渲染。
-
-在本地打开 [图书馆图集](docs/library.html)，可查看 43 个视角和 4 张同机位对照图，涵盖基站塔、建筑立面、中庭楼梯、阅览区、[球场侧路口](docs/renders/library-junction.jpg)、后院、[入口转角](docs/renders/library-curb.jpg)、[柏油路近景](docs/renders/library-asphalt.jpg)、[前场井盖](docs/renders/library-cover.jpg)、[展廊步道](docs/renders/library-hatch.jpg)、夜间展廊和[宿舍方向](docs/renders/library-housing.jpg)。
-
-[![从若水广场看图书馆入口与基站塔](docs/renders/library-street.jpg)](docs/renders/library-street.jpg)
-
-| [中庭与玻璃顶](docs/renders/library-atrium.jpg) | [阅览区](docs/renders/library-shelves.jpg) | [东侧展廊](docs/renders/library-gallery.jpg) |
+| 东门入口 | 晋陵北路 200 号 | 东门暮景 · UE 5.9 |
 | --- | --- | --- |
-| ![中庭与玻璃顶](docs/renders/library-atrium.jpg) | ![书架、阅览桌与吊扇](docs/renders/library-shelves.jpg) | ![沿街橱窗](docs/renders/library-gallery.jpg) |
-| ![楼梯的直墙与弧形平台](docs/renders/library-stair.jpg) | ![从梯间看门厅](docs/renders/library-landing.jpg) | ![夜间中庭](docs/renders/library-evening.jpg) |
-| ![门厅和门禁](docs/renders/library-entrance.jpg) | ![图书馆夜景](docs/renders/library-night.jpg) | ![雨后灯光](docs/renders/library-wet.jpg) |
-| ![题词墙圆角三层窄窗](docs/renders/library-slits.jpg) | ![展廊信箱与灰色金属柜](docs/renders/library-mailbox.jpg) | ![西门树岛与主路](docs/renders/library-island.jpg) |
-| ![七层后翼与敞廊](docs/renders/library-rear.jpg) | ![阅览室窗帘与书架](docs/renders/library-desks.jpg) | ![西门台阶](docs/renders/library-corner.jpg) |
+| [![东门入口](docs/thumbs/east-gate-day.jpg)](docs/renders/east-gate-day.jpg) | [![晋陵北路 200 号](docs/thumbs/address.jpg)](docs/renders/address.jpg) | [![东门暮景 · UE 5.9](docs/thumbs/east-gate-dusk-ue.jpg)](docs/renders/east-gate-dusk-ue.png) |
 
-在 Blender 里选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」，即可调时间、季节、云量、直射光、天空散射光、湿度和图书馆各组灯光。[查看参数与复原范围](areas/library/README.md) · [重新渲染这些视角](demo/README.md)
+| 厚德楼正门 | 东侧弧窗 | 楼梯平台 |
+| --- | --- | --- |
+| [![厚德楼正门](docs/thumbs/houde-day.jpg)](docs/renders/houde-day.jpg) | [![东侧弧窗](docs/thumbs/houde-glass.jpg)](docs/renders/houde-glass.jpg) | [![楼梯平台](docs/thumbs/houde-stair.jpg)](docs/renders/houde-stair.jpg) |
 
-[校门与林荫道](#校门与林荫道) · [广场与教学区](#广场与教学区) · [文体与活动区](#文体与活动区) · [生活区](#生活区) · [园林与水岸](#园林与水岸) · [全校俯瞰](#全校俯瞰)
+| 卓越楼 | 工程训练中心与实训场 | 醉花樱 |
+| --- | --- | --- |
+| [![卓越楼](docs/thumbs/zhuoyue.jpg)](docs/renders/zhuoyue.jpg) | [![工程训练中心与实训场](docs/thumbs/engineering.jpg)](docs/renders/engineering.jpg) | [![醉花樱](docs/thumbs/sakura.jpg)](docs/renders/sakura.jpg) |
 
-### 校门与林荫道
+### [若水广场与英才楼](docs/campus.md#若水广场与英才楼)
 
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/east-gate.jpg"><img src="docs/renders/east-gate.jpg" alt="东门的 Blender 渲染图"></a><br><a href="areas/east_gate/">东门</a></td>
-    <td align="center" width="33%"><a href="docs/renders/west-gate.jpg"><img src="docs/renders/west-gate.jpg" alt="西门的 Blender 渲染图"></a><br><a href="areas/west_gate/">西门</a></td>
-    <td align="center" width="33%"><a href="docs/renders/north-gate.jpg"><img src="docs/renders/north-gate.jpg" alt="北门的 Blender 渲染图"></a><br><a href="areas/north_gate/">北门</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/west-inscription.jpg"><img src="docs/renders/west-inscription.jpg" alt="西门校名石的 Blender 渲染图"></a><br><a href="areas/west_gate/">西门校名石</a></td>
-    <td align="center" width="33%"><a href="docs/renders/west-avenue.jpg"><img src="docs/renders/west-avenue.jpg" alt="西门林荫道的 Blender 渲染图"></a><br><a href="areas/avenues/">西门林荫道</a></td>
-    <td align="center" width="33%"><a href="docs/renders/zhizheng.jpg"><img src="docs/renders/zhizheng.jpg" alt="北门内的至正楼的 Blender 渲染图"></a><br><a href="areas/north_gate/">北门内的至正楼</a></td>
-  </tr>
-</table>
+| 广场与周边楼群 | 旗台与草坪 | 若水题名石 |
+| --- | --- | --- |
+| [![广场与周边楼群](docs/thumbs/ruoshui-square.jpg)](docs/renders/ruoshui-square.jpg) | [![旗台与草坪](docs/thumbs/ruoshui-plaza.jpg)](docs/renders/ruoshui-plaza.jpg) | [![若水题名石](docs/thumbs/ruoshui-stone.jpg)](docs/renders/ruoshui-stone.jpg) |
 
-### 广场与教学区
+| 英才楼与实验楼 | 西立面楼名 | 塔楼窗框与茶色玻璃 |
+| --- | --- | --- |
+| [![英才楼与实验楼](docs/thumbs/yingcai-day.jpg)](docs/renders/yingcai-day.jpg) | [![西立面楼名](docs/thumbs/yingcai-sign.jpg)](docs/renders/yingcai-sign.jpg) | [![塔楼窗框与茶色玻璃](docs/thumbs/yingcai-frame.jpg)](docs/renders/yingcai-frame.jpg) |
 
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/ruoshui-square.jpg"><img src="docs/renders/ruoshui-square.jpg" alt="图书馆与若水广场的 Blender 渲染图"></a><br><a href="areas/ruoshui/">图书馆与若水广场</a></td>
-    <td align="center" width="33%"><a href="docs/renders/ruoshui-plaza.jpg"><img src="docs/renders/ruoshui-plaza.jpg" alt="若水广场的 Blender 渲染图"></a><br><a href="areas/ruoshui/">若水广场</a></td>
-    <td align="center" width="33%"><a href="docs/renders/ruoshui-stone.jpg"><img src="docs/renders/ruoshui-stone.jpg" alt="若水广场题名石的 Blender 渲染图"></a><br><a href="areas/ruoshui/">若水广场题名石</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/library.jpg"><img src="docs/renders/library.jpg" alt="图书馆的 Blender 渲染图"></a><br><a href="areas/library/">图书馆</a></td>
-    <td align="center" width="33%"><a href="docs/renders/houde.jpg"><img src="docs/renders/houde.jpg" alt="厚德楼的 Blender 渲染图"></a><br><a href="areas/houde/">厚德楼</a></td>
-    <td align="center" width="33%"><a href="docs/renders/zhuoyue.jpg"><img src="docs/renders/zhuoyue.jpg" alt="卓越楼的 Blender 渲染图"></a><br><a href="areas/zhuoyue/">卓越楼</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/yingcai.jpg"><img src="docs/renders/yingcai.jpg" alt="英才楼与实验楼的 Blender 渲染图"></a><br><a href="areas/yingcai/">英才楼与实验楼</a></td>
-    <td align="center" width="33%"><a href="docs/renders/weixue.jpg"><img src="docs/renders/weixue.jpg" alt="为学楼全景的 Blender 渲染图"></a><br><a href="areas/weixue/">为学楼全景</a></td>
-    <td align="center" width="33%"><a href="docs/renders/weixue-entrance.jpg"><img src="docs/renders/weixue-entrance.jpg" alt="为学楼正门的 Blender 渲染图"></a><br><a href="areas/weixue/">为学楼正门</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/weixue-south.jpg"><img src="docs/renders/weixue-south.jpg" alt="为学楼南侧与连廊的 Blender 渲染图"></a><br><a href="areas/annex/">为学楼南侧与连廊</a></td>
-    <td align="center" width="33%"><a href="docs/renders/engineering.jpg"><img src="docs/renders/engineering.jpg" alt="工程训练中心与实训场的 Blender 渲染图"></a><br><a href="areas/engineering/">工程训练中心与实训场</a></td>
-    <td align="center" width="33%"><a href="docs/renders/sakura.jpg"><img src="docs/renders/sakura.jpg" alt="醉花樱的 Blender 渲染图"></a><br><a href="areas/sakura/">醉花樱</a></td>
-  </tr>
-</table>
+### [图书馆](docs/library.md)
 
-### 文体与活动区
+#### 正门与屋顶
 
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/gym.jpg"><img src="docs/renders/gym.jpg" alt="文体馆的 Blender 渲染图"></a><br><a href="areas/gym/">文体馆</a></td>
-    <td align="center" width="33%"><a href="docs/renders/gym-south.jpg"><img src="docs/renders/gym-south.jpg" alt="文体馆与南侧附楼的 Blender 渲染图"></a><br><a href="areas/gym/">文体馆与南侧附楼</a></td>
-    <td align="center" width="33%"><a href="docs/renders/track.jpg"><img src="docs/renders/track.jpg" alt="田径场与球场的 Blender 渲染图"></a><br><a href="areas/sports/">田径场与球场</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/student-center.jpg"><img src="docs/renders/student-center.jpg" alt="大学生活动中心的 Blender 渲染图"></a><br><a href="areas/student_center/">大学生活动中心</a></td>
-    <td align="center" width="33%"><a href="docs/renders/student-entrance.jpg"><img src="docs/renders/student-entrance.jpg" alt="学生活动中心东门的 Blender 渲染图"></a><br><a href="areas/student_center/">学生活动中心东门</a></td>
-    <td align="center" width="33%"><a href="docs/renders/water-gallery.jpg"><img src="docs/renders/water-gallery.jpg" alt="水文化长廊的 Blender 渲染图"></a><br><a href="areas/water_gallery/">水文化长廊</a></td>
-  </tr>
-</table>
+| 若水广场一侧的正门 | 屋顶与采光顶 |
+| --- | --- |
+| [![若水广场一侧的正门](docs/thumbs/library-street.jpg)](docs/renders/library-street.jpg) | [![屋顶与采光顶](docs/thumbs/library-aerial.jpg)](docs/renders/library-aerial.jpg) |
 
-### 生活区
+| 西翼阅览楼 | 屋顶基站塔 | 七层后翼与敞廊 |
+| --- | --- | --- |
+| [![西翼阅览楼](docs/thumbs/library-west.jpg)](docs/renders/library-west.jpg) | [![屋顶基站塔](docs/thumbs/library-mast.jpg)](docs/renders/library-mast.jpg) | [![七层后翼与敞廊](docs/thumbs/library-rear.jpg)](docs/renders/library-rear.jpg) |
 
-<table>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/heyuan.jpg"><img src="docs/renders/heyuan.jpg" alt="河苑餐厅的 Blender 渲染图"></a><br><a href="areas/canteens/">河苑餐厅</a></td>
-    <td align="center" width="33%"><a href="docs/renders/haiyuan.jpg"><img src="docs/renders/haiyuan.jpg" alt="海苑餐厅与西侧高楼的 Blender 渲染图"></a><br><a href="areas/canteens/">海苑餐厅与西侧高楼</a></td>
-    <td align="center" width="33%"><a href="docs/renders/housing.jpg"><img src="docs/renders/housing.jpg" alt="宿舍区全景的 Blender 渲染图"></a><br><a href="areas/housing/">宿舍区全景</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><a href="docs/renders/dorm-three.jpg"><img src="docs/renders/dorm-three.jpg" alt="宿舍三号楼的 Blender 渲染图"></a><br><a href="areas/housing/">宿舍三号楼</a></td>
-    <td align="center" width="33%"><a href="docs/renders/pool.jpg"><img src="docs/renders/pool.jpg" alt="露天泳池与北排长楼的 Blender 渲染图"></a><br><a href="areas/sports/">露天泳池与北排长楼</a></td>
-    <td align="center" width="33%"><a href="docs/renders/water-tower.jpg"><img src="docs/renders/water-tower.jpg" alt="水塔的 Blender 渲染图"></a><br><a href="areas/water_tower/">水塔</a></td>
-  </tr>
-</table>
+#### 门厅与中庭
 
-### 园林与水岸
+| 中庭与玻璃顶 | 采光顶下的网架与方灯 |
+| --- | --- |
+| [![中庭与玻璃顶](docs/thumbs/library-atrium.jpg)](docs/renders/library-atrium.jpg) | [![采光顶下的网架与方灯](docs/thumbs/library-ceiling.jpg)](docs/renders/library-ceiling.jpg) |
 
-<table>
-  <tr>
-    <td align="center" width="50%"><a href="docs/renders/shize-pavilion.jpg"><img src="docs/renders/shize-pavilion.jpg" alt="西园与师泽亭的 Blender 渲染图"></a><br><a href="areas/west_garden/">西园与师泽亭</a></td>
-    <td align="center" width="50%"><a href="docs/renders/leshui.jpg"><img src="docs/renders/leshui.jpg" alt="乐水园的 Blender 渲染图"></a><br><a href="areas/leshui/">乐水园</a></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="docs/renders/leshui-gallery.jpg"><img src="docs/renders/leshui-gallery.jpg" alt="乐水园长廊的 Blender 渲染图"></a><br><a href="areas/leshui/">乐水园长廊</a></td>
-    <td align="center" width="50%"><a href="docs/renders/haiyuan-flowers.jpg"><img src="docs/renders/haiyuan-flowers.jpg" alt="海苑花田的 Blender 渲染图"></a><br><a href="areas/leshui/">海苑花田</a></td>
-  </tr>
-</table>
+| 门厅与闸机 | 楼梯入口 | 二层平台与弧形半墙 |
+| --- | --- | --- |
+| [![门厅与闸机](docs/thumbs/library-entrance.jpg)](docs/renders/library-entrance.jpg) | [![楼梯入口](docs/thumbs/library-stair.jpg)](docs/renders/library-stair.jpg) | [![二层平台与弧形半墙](docs/thumbs/library-landing.jpg)](docs/renders/library-landing.jpg) |
+
+#### 校史陈列馆与阅览室
+
+| 弧形楼梯旁的展区 | 校史陈列馆题墙 |
+| --- | --- |
+| [![弧形楼梯旁的展区](docs/thumbs/library-history.jpg)](docs/renders/library-history.jpg) | [![校史陈列馆题墙](docs/thumbs/library-plaque.jpg)](docs/renders/library-plaque.jpg) |
+
+| 西翼长桌与书架 | 窗帘与吊扇 | 东翼阅览室 |
+| --- | --- | --- |
+| [![西翼长桌与书架](docs/thumbs/library-shelves.jpg)](docs/renders/library-shelves.jpg) | [![窗帘与吊扇](docs/thumbs/library-desks.jpg)](docs/renders/library-desks.jpg) | [![东翼阅览室](docs/thumbs/library-room.jpg)](docs/renders/library-room.jpg) |
+
+#### 东侧展廊与西门
+
+| 圆角窄窗 | 黄色信箱 | 东侧展廊 |
+| --- | --- | --- |
+| [![圆角窄窗](docs/thumbs/library-slits.jpg)](docs/renders/library-slits.jpg) | [![黄色信箱](docs/thumbs/library-mailbox.jpg)](docs/renders/library-mailbox.jpg) | [![东侧展廊](docs/thumbs/library-gallery.jpg)](docs/renders/library-gallery.jpg) |
+
+| 西门台阶与雨篷 | 西门树岛与校道 | 从校训墙看向宿舍区 |
+| --- | --- | --- |
+| [![西门台阶与雨篷](docs/thumbs/library-corner.jpg)](docs/renders/library-corner.jpg) | [![西门树岛与校道](docs/thumbs/library-island.jpg)](docs/renders/library-island.jpg) | [![从校训墙看向宿舍区](docs/thumbs/library-housing.jpg)](docs/renders/library-housing.jpg) |
+
+#### 图书馆夜景
+
+| 正门暮景 · UE 5.9 | 正门夜景 · UE 5.9 |
+| --- | --- |
+| [![正门暮景 · UE 5.9](docs/thumbs/library-dusk-ue.jpg)](docs/renders/library-dusk-ue.png) | [![正门夜景 · UE 5.9](docs/thumbs/library-night-ue.jpg)](docs/renders/library-night-ue.png) |
+
+| 正门轮廓灯 | 中庭与二层展墙 | 雨后展廊 |
+| --- | --- | --- |
+| [![正门轮廓灯](docs/thumbs/library-night.jpg)](docs/renders/library-night.jpg) | [![中庭与二层展墙](docs/thumbs/library-evening.jpg)](docs/renders/library-evening.jpg) | [![雨后展廊](docs/thumbs/library-wet.jpg)](docs/renders/library-wet.jpg) |
+
+[图书馆完整图集](docs/library.md) · [周边道路](docs/library.md#周边道路) · [灯色对照](docs/library.md#夜景) · [回到分区目录](#分区效果图)
+
+### [为学楼与商学院](docs/weixue.md)
+
+#### 楼群与门厅
+
+| 为学楼与商学院全景 | 南院屋面与双连廊 |
+| --- | --- |
+| [![为学楼与商学院全景](docs/thumbs/weixue.jpg)](docs/renders/weixue.jpg) | [![南院屋面与双连廊](docs/thumbs/weixue-roofs.jpg)](docs/renders/weixue-roofs.jpg) |
+
+| 正门与雨篷 | 正厅陶板画 | 商学院过厅 |
+| --- | --- | --- |
+| [![正门与雨篷](docs/thumbs/weixue-entrance.jpg)](docs/renders/weixue-entrance.jpg) | [![正厅陶板画](docs/thumbs/weixue-lobby.jpg)](docs/renders/weixue-lobby.jpg) | [![商学院过厅](docs/thumbs/weixue-business.jpg)](docs/renders/weixue-business.jpg) |
+
+| 后门与台阶 | 后门厅立体字 | 透明校徽近景 |
+| --- | --- | --- |
+| [![后门与台阶](docs/thumbs/weixue-rear.jpg)](docs/renders/weixue-rear.jpg) | [![后门厅立体字](docs/thumbs/weixue-hhu.jpg)](docs/renders/weixue-hhu.jpg) | [![透明校徽近景](docs/thumbs/weixue-glassmark-angle.jpg)](docs/renders/weixue-glassmark-angle.jpg) |
+
+| 后门厅玻璃 · Blender | 同机位 · UE |
+| --- | --- |
+| [![Blender · 为学楼后门厅校徽玻璃与楼层指示](docs/thumbs/weixue-glassmark.jpg)](docs/renders/weixue-glassmark.jpg) | [![UE · 为学楼后门厅校徽玻璃与楼层指示](docs/thumbs/weixue-glassmark-ue.jpg)](docs/renders/weixue-glassmark-ue.png) |
+
+#### 中庭与天井
+
+| 中庭假山与红枫 | 花池西端与卵石路 | 花池东端 |
+| --- | --- | --- |
+| [![中庭假山与红枫](docs/thumbs/weixue-rocks.jpg)](docs/renders/weixue-rocks.jpg) | [![花池西端与卵石路](docs/thumbs/weixue-bed.jpg)](docs/renders/weixue-bed.jpg) | [![花池东端](docs/thumbs/weixue-flowers.jpg)](docs/renders/weixue-flowers.jpg) |
+
+| 北院双管高窗 | 西天井首层水磨石 | 西天井二层蓝色铺面 |
+| --- | --- | --- |
+| [![北院双管高窗](docs/thumbs/weixue-vent.jpg)](docs/renders/weixue-vent.jpg) | [![西天井首层水磨石](docs/thumbs/weixue-terrazzo.jpg)](docs/renders/weixue-terrazzo.jpg) | [![西天井二层蓝色铺面](docs/thumbs/weixue-blue.jpg)](docs/renders/weixue-blue.jpg) |
+
+#### 连廊与楼梯
+
+| 首层交叉口 | 北楼走廊 | 南院内廊 |
+| --- | --- | --- |
+| [![首层交叉口](docs/thumbs/weixue-cross.jpg)](docs/renders/weixue-cross.jpg) | [![北楼走廊](docs/thumbs/weixue-gallery.jpg)](docs/renders/weixue-gallery.jpg) | [![南院内廊](docs/thumbs/weixue-southhall.jpg)](docs/renders/weixue-southhall.jpg) |
+
+| 二层蓝廊 | 挑台与转角 | 三层外廊 |
+| --- | --- | --- |
+| [![二层蓝廊](docs/thumbs/weixue-bridge.jpg)](docs/renders/weixue-bridge.jpg) | [![挑台与转角](docs/thumbs/weixue-turn.jpg)](docs/renders/weixue-turn.jpg) | [![三层外廊](docs/thumbs/weixue-walk.jpg)](docs/renders/weixue-walk.jpg) |
+
+| 北楼楼梯 | 窗下的校园剪影 | 团委导视 |
+| --- | --- | --- |
+| [![北楼楼梯](docs/thumbs/weixue-stairs.jpg)](docs/renders/weixue-stairs.jpg) | [![窗下的校园剪影](docs/thumbs/weixue-landing.jpg)](docs/renders/weixue-landing.jpg) | [![团委导视](docs/thumbs/weixue-league.jpg)](docs/renders/weixue-league.jpg) |
+
+#### 物联网工程学院与阶梯教室
+
+| 物联网工程学院院名墙 | 楼梯祥云饰带 |
+| --- | --- |
+| [![物联网工程学院院名墙](docs/thumbs/weixue-iot.jpg)](docs/renders/weixue-iot.jpg) | [![楼梯祥云饰带](docs/thumbs/weixue-cloud.jpg)](docs/renders/weixue-cloud.jpg) |
+
+| 阶梯教室样间 | 桌椅与金属支架 |
+| --- | --- |
+| [![阶梯教室样间](docs/thumbs/weixue-classroom.jpg)](docs/renders/weixue-classroom.jpg) | [![桌椅与金属支架](docs/thumbs/weixue-desk.jpg)](docs/renders/weixue-desk.jpg) |
+
+#### 为学楼夜景
+
+| 日景 · UE 5.9 | 暮景 · UE 5.9 | 夜景 · UE 5.9 |
+| --- | --- | --- |
+| [![日景 · UE 5.9](docs/thumbs/weixue-day-front-ue.jpg)](docs/renders/weixue-day-front-ue.png) | [![暮景 · UE 5.9](docs/thumbs/weixue-dusk-front-ue.jpg)](docs/renders/weixue-dusk-front-ue.png) | [![夜景 · UE 5.9](docs/thumbs/weixue-night-front-ue.jpg)](docs/renders/weixue-night-front-ue.png) |
+
+| 正门投光 · Blender Cycles | 同机位 · UE 5.9 |
+| --- | --- |
+| [![正门投光 · Blender Cycles](docs/thumbs/weixue-night-blender.jpg)](docs/renders/weixue-night-blender.jpg) | [![同机位 · UE 5.9](docs/thumbs/weixue-night-ue.jpg)](docs/renders/weixue-night-ue.png) |
+
+| 正门厅 · UE 5.9 | 三层外廊 · UE 5.9 | 阶梯教室 · UE 5.9 |
+| --- | --- | --- |
+| [![正门厅 · UE 5.9](docs/thumbs/weixue-night-lobby-ue.jpg)](docs/renders/weixue-night-lobby-ue.png) | [![三层外廊 · UE 5.9](docs/thumbs/weixue-night-walk-ue.jpg)](docs/renders/weixue-night-walk-ue.png) | [![阶梯教室 · UE 5.9](docs/thumbs/weixue-night-classroom-ue.jpg)](docs/renders/weixue-night-classroom-ue.png) |
+
+[为学楼完整图集](docs/weixue.md) · [分层通道示意](docs/renders/weixue-passages.png) · [楼名投光近景](docs/weixue.md#入口与楼名) · [回到分区目录](#分区效果图)
+
+### [西门与西园](docs/campus.md#西门与西园)
+
+| 西门入口 | 西门校名石 | 西门林荫道 |
+| --- | --- | --- |
+| [![西门入口](docs/thumbs/west-gate.jpg)](docs/renders/west-gate.jpg) | [![西门校名石](docs/thumbs/west-inscription.jpg)](docs/renders/west-inscription.jpg) | [![西门林荫道](docs/thumbs/west-avenue.jpg)](docs/renders/west-avenue.jpg) |
+
+| 西园石桥 | 水边的师泽亭 | 师生与飞鸟 |
+| --- | --- | --- |
+| [![西园石桥](docs/thumbs/west-bridge.jpg)](docs/renders/west-bridge.jpg) | [![水边的师泽亭](docs/thumbs/shize-pavilion-day.jpg)](docs/renders/shize-pavilion-day.jpg) | [![师生与飞鸟](docs/thumbs/sculpture.jpg)](docs/renders/sculpture.jpg) |
+
+### [文体馆与运动场](docs/campus.md#文体馆与运动场)
+
+| 文体馆入口 | 文体馆与南侧附楼 |
+| --- | --- |
+| [![文体馆入口](docs/thumbs/gym.jpg)](docs/renders/gym.jpg) | [![文体馆与南侧附楼](docs/thumbs/gym-south.jpg)](docs/renders/gym-south.jpg) |
+
+| 田径场与球场 | 露天泳池与北排长楼 |
+| --- | --- |
+| [![田径场与球场](docs/thumbs/track.jpg)](docs/renders/track.jpg) | [![露天泳池与北排长楼](docs/thumbs/pool.jpg)](docs/renders/pool.jpg) |
+
+### [学生活动中心与水文化长廊](docs/campus.md#学生活动中心与水文化长廊)
+
+| 活动中心俯瞰 | 东门与台阶 | 水文化长廊 |
+| --- | --- | --- |
+| [![活动中心俯瞰](docs/thumbs/student-center.jpg)](docs/renders/student-center.jpg) | [![东门与台阶](docs/thumbs/student-entrance.jpg)](docs/renders/student-entrance.jpg) | [![水文化长廊](docs/thumbs/water-gallery.jpg)](docs/renders/water-gallery.jpg) |
+
+| 礼堂与舞台 · Blender | 礼堂夜景 · UE 5.9 |
+| --- | --- |
+| [![礼堂与舞台 · Blender](docs/thumbs/hall.jpg)](docs/renders/hall.jpg) | [![礼堂夜景 · UE 5.9](docs/thumbs/hall-night-ue.jpg)](docs/renders/hall-night-ue.png) |
+
+### [北门与宿舍区](docs/campus.md#北门与宿舍区)
+
+| 北门过街楼 | 至正楼 | 水塔与校名 |
+| --- | --- | --- |
+| [![北门过街楼](docs/thumbs/north-gate.jpg)](docs/renders/north-gate.jpg) | [![至正楼](docs/thumbs/zhizheng.jpg)](docs/renders/zhizheng.jpg) | [![水塔与校名](docs/thumbs/water-tower.jpg)](docs/renders/water-tower.jpg) |
+
+| 宿舍区全景 | 宿舍 3 号楼 |
+| --- | --- |
+| [![宿舍区全景](docs/thumbs/housing-day.jpg)](docs/renders/housing-day.jpg) | [![宿舍 3 号楼](docs/thumbs/dorm-three.jpg)](docs/renders/dorm-three.jpg) |
+
+| 四人寝室样板 | 走道样板 |
+| --- | --- |
+| [![四人寝室样板](docs/thumbs/dorm-room.jpg)](docs/renders/dorm-room.jpg) | [![走道样板](docs/thumbs/corridor.jpg)](docs/renders/corridor.jpg) |
+
+### [食堂与乐水园](docs/campus.md#食堂与乐水园)
+
+| 河苑餐厅 | 海苑餐厅 | 海苑一层餐区 |
+| --- | --- | --- |
+| [![河苑餐厅](docs/thumbs/heyuan-day.jpg)](docs/renders/heyuan-day.jpg) | [![海苑餐厅](docs/thumbs/haiyuan-day.jpg)](docs/renders/haiyuan-day.jpg) | [![海苑一层餐区](docs/thumbs/dining.jpg)](docs/renders/dining.jpg) |
+
+| 海苑花田 | 乐水园水岸 | 乐水园长廊 |
+| --- | --- | --- |
+| [![海苑花田](docs/thumbs/haiyuan-flowers.jpg)](docs/renders/haiyuan-flowers.jpg) | [![乐水园水岸](docs/thumbs/leshui.jpg)](docs/renders/leshui.jpg) | [![乐水园长廊](docs/thumbs/leshui-gallery.jpg)](docs/renders/leshui-gallery.jpg) |
 
 ### 全校俯瞰
 
 [![河海大学常州校区新北校址全景](docs/renders/campus.jpg)](docs/renders/campus.jpg)
 
-[校园边界与周边道路](areas/boundary/) · [全部区域索引](areas/README.md)
+[回到分区目录](#分区效果图) · [校园各区图集](docs/campus.md) · [按地点找建模代码](areas/README.md)
+
+## 漫游与演示
+
+首次使用先[构建校园模型](#在-windows-上构建)，再按需生成地图、网页或镜头工程。三种演示各自读取 `build/HHUC.blend`，可以单独更新。
+
+| 方式 | 首次生成 | 生成后如何查看 |
+| --- | --- | --- |
+| UE 5.9 全校漫游 | [生成全校地图](demo/unreal/README.md#生成全校地图) | 在本地双击 [日景](启动全校漫游.cmd)、[暮景](demo/unreal/全校暮景.cmd) 或 [夜景](demo/unreal/全校夜景.cmd) |
+| 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
+| Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
+
+**全校漫游**中按 `F8` 选择 82 个地点之一，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
+
+**Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 
 ## 在 Windows 上构建
 
-已用 **Blender 5.3.1** 验证。需要 Git、Blender 和两款字体，建议为输出与中间文件预留 8 GB 空间。控制脚本使用 Python 3.11 或更高版本，可以直接用 Blender 随附的 Python，无需安装额外的 Python 包。
+已用 **Blender 5.3.1** 验证，建议预留 8 GB 空间。需要 Git 和 Python 3.11 或更高版本，可直接使用 Blender 随附的 Python，无需额外安装 Python 包。
 
-在有仓库读取权限的终端里运行以下 PowerShell 命令。将第一行改为自己的 Blender 安装目录。
+构建会查找系统字体黑体 `simhei.ttf` 和 Times New Roman Bold `timesbd.ttf`。字体装在其他位置时，先将 `HHUC_FONT_ZH` 和 `HHUC_FONT_EN` 分别指向对应文件。[素材和字体说明](THIRD_PARTY.md)
+
+在 PowerShell 中将第一行改为本机 Blender 安装目录。已有本地仓库时，在仓库根目录运行并跳过克隆和切换目录两行。
 
 ```powershell
 $BlenderHome = 'D:\Blender'
@@ -142,19 +255,27 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 & $py -X utf8 .\tools\verify.py
 ```
 
-构建会查找系统字体目录中的黑体 `simhei.ttf` 和 Times New Roman Bold `timesbd.ttf`。如字体装在其他位置，请先将环境变量 `HHUC_FONT_ZH`、`HHUC_FONT_EN` 分别指向相应字体文件。仓库不分发字体。其他系统尚未做完整构建验证。
+完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 17,707 个对象，其中 17,073 个为网格。
 
-运行结束后，打开 `build/HHUC.blend` 即可编辑校园。演示工程与纯模型分别生成，改镜头不需要重新建模。
+<details>
+<summary>指定输出目录、中断续建与检查范围</summary>
 
-## 构建与检查
+- 在构建命令后添加 `--output H:\HHUC-output` 可指定输出目录。默认保留已有成品，需要覆盖时添加 `--replace`。
+- 构建中断后先查看输出目录中的 `logs/`，在同一输出目录加 `--resume` 继续。如果修改了已经完成的步骤，请重新构建。
+- 使用自定义目录时，运行 `& $py .\tools\verify.py 'H:\HHUC-output\verification.json'`。校验涵盖对象、网格顶点数、局部变换、父子关系和外部依赖，不逐点比较几何、材质节点或渲染像素。
 
-- `build.py --list-areas` 列出分区标识和源码目录。`build.py --check --area yingcai` 只检查英才楼及公共依赖，不启动 Blender。
-- `build.py --output H:\HHUC-output` 可将成品、日志和临时文件都放到指定磁盘。默认不会覆盖已有成品，确需替换可加 `--replace`。
-- 每个步骤在独立的 Blender 进程内运行，生成下一步要读取的临时场景。成功后清理中间工程，保留 `HHUC.blend`、`verification.json` 与 `logs/`。若中断，请先看对应日志，再用同一输出目录和 `--resume` 继续。改动已经完成的步骤时需重新构建。
-- `tools/verify.py` 将 Blender 重新打开成品后写出的报告与原工程基准对比。若用了自定义目录，执行 `& $py .\tools\verify.py 'H:\HHUC-output\verification.json'`。它检查对象名称、类型、数据块名称、网格顶点数、局部变换、父对象和外部依赖。此检查不比较每个顶点坐标、材质节点或渲染像素。
+</details>
 
-## 项目范围
+## 参与协作
 
-复现现有校园模型。校外住宅体量已去除，保留相邻道路。建筑以外景为主，部分门厅、食堂、礼堂和走道建有室内细节。尺寸、遮挡面和植被来自影像估计，不能作为测绘成果使用。
+1. 在[区域索引](areas/README.md)找到对应建筑和周边场地。修改建筑时一并核对相邻道路、台阶、树池和通道。
+2. 运行 `& $py .\build.py --check --area weixue` 检查为学楼及公共依赖。其他区域的标识可用 `& $py .\build.py --list-areas` 查看。
+3. 按[协作指南](CONTRIBUTING.md)完成检查，附同机位前后对照和影像依据。共用几何与材质在 [shared/core](shared/core/)，[装配顺序](assembly/order.json)与[演示脚本](demo/README.md)分别维护。
 
-仓库只保留最终校园的源码、必要输入和独立演示脚本。`assets/vegetation/` 中的 Blender 文件是植物和石块资源。历次校园工程、相机比对底片、漫游片和原始相册不随仓库分发。
+更新效果图时，将原图放在 `docs/renders/`，按所属区域添加图片链接。在仓库根目录运行 `& .\tools\readme_thumbnails.ps1` 即可根据首页表格重新生成 [缩略图](docs/thumbs/)。
+
+## 复原范围
+
+建筑以外观为主。图书馆和为学楼有部分可进入的室内空间，普通宿舍等建筑主要补齐临窗陈设。尺寸、遮挡处和部分房间布局依据影像推定，不能作为测绘成果。2025 年搬迁后的照片只用于核对建筑，绿化参考搬迁前的影像。
+
+仓库提供建模代码、必要的网格和纹理、演示脚本及效果图。校园模型、UE 工程和动画在本地生成。原始相册、字体和成片不随仓库分发，构建无需原始相册。

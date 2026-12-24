@@ -104,7 +104,7 @@ def lights_and_exposure(scene, bank):
                            width_axis=xyz(m.to_3x3() @ Vector((1,0,0))),
                            size=[o.data.size, o.data.size_y if o.data.shape in ('RECTANGLE','ELLIPSE') else o.data.size], color=xyz(o.data.color),
                            watts={p: v[o.name] for p,v in levels.items()}))
-    assert sum(l['library'] for l in result)==131
+    assert sum(l['library'] for l in result)==135
     assert any(l['watts']['night'] > l['watts']['day'] for l in result if l['library'])
     return result
 
@@ -135,7 +135,7 @@ def profile_segments(scene):
 def placements(scene):
     groups = defaultdict(list)
     for o in sorted(scene.objects, key=lambda x:x.name):
-        if o.type not in ('CURVE','MESH','FONT') or o.hide_render:
+        if o.type not in ('CURVE','MESH','FONT') or o.hide_render or o.get('HHUC_cycles_volume'):
             continue
         group = o.users_collection[0].name.split(' ')[0]
         mat = LOCAL @ o.matrix_world
@@ -147,6 +147,65 @@ def placements(scene):
         key = repr((o.type,o.data.name,mats,mods))
         groups["SM_"+uid(key)].append((o, group, mat))
     return groups
+
+
+def court_edge_uv(mesh):
+    # Solidify copies the top UVs down onto the vertical returns, leaving
+    # zero-area UV triangles. Unfold only those returns in local metres.
+    layer = mesh.uv_layers.active
+    for face in mesh.polygons:
+        if abs(face.normal.z)>.5:
+            continue
+        tangent = Vector((-face.normal.y, face.normal.x, 0)).normalized()
+        origin = mesh.vertices[face.vertices[0]].co
+        for idx in face.loop_indices:
+            point = mesh.vertices[mesh.loops[idx].vertex_index].co-origin
+            layer.data[idx].uv = (point.dot(tangent),point.z)
+
+
+def entrance_bevel_uv(mesh):
+    """Give narrow bevel returns their own planar mapping in the FBX copy.
+
+    A bevel generated from one edge can inherit coincident UVs. The tangent
+    frame then collapses in UE. Keep the main tile courses and rain UVs.
+    """
+    layer=mesh.uv_layers[0]
+    bad=set()
+    mesh.calc_loop_triangles()
+    for tri in mesh.loop_triangles:
+        a,b,c=(layer.data[i].uv for i in tri.loops)
+        u,v=b-a,c-a
+        if abs(u.x*v.y-u.y*v.x)<max(1e-10,tri.area*.005):
+            bad.add(tri.polygon_index)
+    for index in bad:
+        face=mesh.polygons[index]
+        u=face.normal.orthogonal().normalized()
+        v=face.normal.cross(u)
+        origin=mesh.vertices[face.vertices[0]].co
+        for i in face.loop_indices:
+            q=mesh.vertices[mesh.loops[i].vertex_index].co-origin
+            layer.data[i].uv=(q.dot(u),q.dot(v))
+    mesh.update()
+
+
+def export_uv(mesh):
+    """Scanned fir needles read a corner vector named UVMap in Blender.
+    FBX only exports UV layers. Work on the evaluated copy, leaving the linked
+    source tree and the lower branch meshes untouched.
+    """
+    if mesh.uv_layers:
+        return
+    attr = mesh.attributes.get('UVMap')
+    if not attr or attr.domain != 'CORNER' or attr.data_type != 'FLOAT_VECTOR':
+        return
+    uvw = np.empty((len(mesh.loops), 3), np.float32)
+    attr.data.foreach_get('vector', uvw.ravel())
+    xy = np.ascontiguousarray(uvw[:, :2])
+    assert np.isfinite(xy).all() and np.ptp(xy, axis=0).min() > .001, mesh.name
+    layer = mesh.uv_layers.new(name='HHUC_Foliage', do_init=False)
+    layer.data.foreach_set('uv', xy.ravel())
+    layer.active_render = True
+    mesh.update()
 
 
 def snapshot(mesh):
@@ -220,6 +279,11 @@ def main():
         mesh.polygons.foreach_set("material_index",remap[ids])
         # FBX contains local centimetres, with identity model transform. The
         # assembly manifest stays in right-handed Z-up metres for other engines.
+        export_uv(mesh)
+        if o.name.startswith(('路网 · 中西天井卵石路','路网 · 花池环路')):
+            court_edge_uv(mesh)
+        if o.name in ('正厅 · 落地玻璃与不锈钢拉手','为学正门 · 面砖女儿墙与外挑雨篷'):
+            entrance_bevel_uv(mesh)
         bounds = snapshot(mesh)
         mesh.transform(Matrix.Scale(100,4))
         obj = bpy.data.objects.new(key, mesh)

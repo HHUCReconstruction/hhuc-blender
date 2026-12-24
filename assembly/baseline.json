@@ -1,11 +1,10 @@
 {
-  "objects": 17064,
+  "objects": 17707,
   "types": {
-    "MESH": 16753,
-    "LIGHT": 277,
-    "CURVE": 3,
-    "EMPTY": 2,
-    "FONT": 29
+    "MESH": 17073,
+    "LIGHT": 602,
+    "FONT": 30,
+    "EMPTY": 2
   },
-  "layout_digest": "4c44d3d07bf53bf8f0a209067d77c92737d498d2e8cb31b320ab7560d9312ffc"
+  "layout_digest": "7a147e33498d547084a2ccf80eb0f19d34663b473152d5b12e0474bcd73ca2ff"
 }

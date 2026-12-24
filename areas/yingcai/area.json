@@ -1,5 +1,6 @@
 {
   "title": "英才楼与实验楼",
+  "components": ["tower_sign"],
   "parts": {
     "yingcai": {
       "folder": "structure",

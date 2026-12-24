@@ -17,6 +17,12 @@ component("ground_litter")
 component("area_lights")
 component("plant_catalog")
 component("academic_palette")
+# The rear return and the north gallery have their own finishes.
+# They must survive changes in the materials used on the Weixue bridge.
+if "灰蓝隔板" not in M:
+    mat("灰蓝隔板", "8393a3", .5, .35)
+if "步廊 | 防滑面层" not in M:
+    tile("步廊 | 防滑面层", "81919e", "919fa8", "586470", .302, .302, .0029)
 component("building_parts")
 # Refit the main threshold and the adjoining inscribed return independently to the two surveyed roof edges.
 FE = W @ pose(41.725, 91.65, 0, 0.6197)

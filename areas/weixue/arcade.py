@@ -1,7 +1,7 @@
 # Surveyed rhythm of openwork bays, depressed spandrels and projecting platforms.
 tile("步廊 | 窄条陶砖", "ddddd7", "e8e5df", "77746c", 0.051, 0.179, 0.0039)
 tile("步廊 | 灰蓝立柱", "8d98a3", "aab3ba", "656667", 0.054, 0.176, 0.0033)
-tile("步廊 | 防滑面层", "81919e", "919fa8", "586470", 0.302, 0.302, 0.0029)
+
 grain("步廊 | 修补水泥", "77716b", "aaa191", 0.78, 6, 0.006)
 
 
@@ -12,7 +12,6 @@ def bridge(a, b, start=True, end=True, cross=False):
     Q = W @ pose(*a, 0, atan2(v.y, v.x))
     T = Q
     z = BASE + FH
-    w = 3.43
     if a[0] == -22.51:
         marks = [0, 5.01, 10.56, 15.88, 21.15, length]
         protrude = [0, 1, 0, 1, 0]
@@ -28,10 +27,16 @@ def bridge(a, b, start=True, end=True, cross=False):
         protrude = [(j + 1) % 2 for j in range(n)]
     face = "步廊 | 窄条陶砖"
     col = "步廊 | 灰蓝立柱"
-    deck = "步廊 | 防滑面层"
+    deck = "为学 · 连廊蓝色防滑层"
     box(length / 2, 0, 0.029, length, 3.69, 0.206, rd)
     box(length / 2, 0, z - 0.362, length, 3.294, 0.36, pl)
-    box(length / 2, 0, z - 0.002, length, 3.144, 0.055, deck)
+    box(length / 2, 0, z-.002, length, 3.144, .055, deck)
+    # Faded seams run across the deck; the middle of each bay remains continuous.
+    for t in marks[1:-1]:
+        box(t, 0, z+.053, .052, 2.916, .002, "为学 · 褪色蓝面")
+    if a[0] == 22:
+        for side in (-1,1):
+            box(length/2, side*.64, z+.053, length, .046, .002, "为学 · 褪色蓝面")
     for sg in [-1, 1]:
         box(length / 2, sg * 1.294, z - 0.566, length, 0.266, 0.211, face)
         box(length / 2, sg * 1.148, z - 0.486, length, 0.052, 0.061, gr)
@@ -52,15 +57,15 @@ def bridge(a, b, start=True, end=True, cross=False):
         for sg in [-1, 1]:
             y = sg * (1.978 if out else 1.563)
             q0 = z - (0.452 if out else 0.137)
-            q1 = z + (0.811 if out else 0.859)
+            q1 = z + (.664 if out else .704)
             if out:
                 box(mid, sg * 1.746, z - 0.413, span, 0.587, 0.414, pl)
-                box(mid, sg * 1.701, z, span, 0.423, 0.053, deck)
+                box(mid, sg * 1.744, z, span, .344, .053, deck)
                 for t in [lo + 0.063, hi - 0.063]:
                     box(t, sg * 1.771, z - 0.45, 0.137, 0.546, 1.584, face)
             box(mid, y, q0, span - 0.006, 0.175, q1 - q0, face)
             box(mid, y, q1, span, 0.193, 0.024, "暖灰石檐")
-            top = z + (1.124 if out else 0.963)
+            top = z + (1.045 if out else 1.025)
             box(mid, y, top, span - 0.002, 0.208, 0.16 if out else 0.135, face)
             box(mid, y, top - 0.024, span - 0.318, 0.138, 0.024, dark)
             if out:
@@ -78,8 +83,8 @@ def bridge(a, b, start=True, end=True, cross=False):
                         dark,
                     )
             else:
-                for k in np.arange(lo + 0.39, hi - 0.2, 0.743):
-                    box(k, y, q1, 0.031, 0.053, top - q1, dark)
+                for k in np.arange(lo+.166,hi-.112,.196):
+                    box(k, y, q1, .024, .036, top-q1, fr)
             rod((mid, y + sg * 0.073, z + 0.171), (mid, y + sg * 0.229, z + 0.118), 0.031, gr, 9)
             rod((mid, y + sg * 0.229, z + 0.118), (mid, y + sg * 0.236, z + 0.089), 0.029, dark, 9)
             # Low masonry planting walls either side of the opening. Keep a full passage at both path crossings.
@@ -91,11 +96,13 @@ def bridge(a, b, start=True, end=True, cross=False):
                 or a[0] == -7.74
             )
             if not passage:
-                box(mid, sg * 1.795, 0.048, span - 0.125, 0.185, 0.917, face)
-                box(mid, sg * 1.795, 0.956, span - 0.048, 0.242, 0.067, gr)
-                box(mid, sg * 1.795, 1.023, span - 0.048, 0.25, 0.092, face)
-                for k in np.arange(lo + 0.274, hi - 0.214, 0.57):
-                    box(k, sg * 1.892, 0.216, 0.014, 0.022, 0.717, dark)
+                box(mid, sg*1.795, .048, span-.125, .185, .608, face)
+                box(mid, sg*1.795, .656, span-.048, .242, .048, sc)
+                box(mid, sg*1.795, .977, span-.048, .25, .157, face)
+                for k in np.arange(lo+.16,hi-.116,.193):
+                    box(k, sg*1.795, .704, .024, .036, .273, fr)
+                for t in (lo+.13,hi-.13):
+                    box(t,sg*1.795,.704,.173,.184,.273,face)
             else:
                 box(mid, sg * 1.944, 0.032, span - 0.121, 0.342, 0.109, "勒脚 | 旧水泥")
                 box(mid, sg * 1.998, 0.14, span - 0.111, 0.298, 0.038, sc)

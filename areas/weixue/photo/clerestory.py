@@ -15,14 +15,15 @@ for x0,x1,y0,y1 in [(7.91,29.99,15.11,22.88),(30,51.09,15.11,26.04)]:
             if x0==7.91 and not north and abs(x-19.6)<2.875:
                 continue
             width=.646*pitch
-            z=.392+3.64+3.34
+            scale=(8.62-4.032)/3.64 if x0==30 else 1.
+            z=4.032+3.34*scale
             for j in range(9):
-                T=base@pose(x,-.091,z+.018+.042*j)@Matrix.Rotation(-.38,4,'X')
+                T=base@pose(x,-.091,z+(.018+.042*j)*scale)@Matrix.Rotation(-.38,4,'X')
                 box(0,0,0,width-.035,.041,.012,slat)
             T=base
-            box(x,-.12,z,.041,.045,.385,'铝窗')
+            box(x,-.12,z,.041,.045,.385*scale,'铝窗')
             for side in (-1,1):
-                box(x+side*width*.5,-.121,z,.044,.047,.39,'铝窗')
+                box(x+side*width*.5,-.121,z,.044,.047,.39*scale,'铝窗')
         if not north:
             edge=.19 if x0==30 else x1-x0-.19
             cyl(edge,-.144,.16,.067,7.72,'白漆',16)

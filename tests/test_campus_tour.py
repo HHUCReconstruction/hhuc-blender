@@ -1,6 +1,9 @@
 """Keep the campus bookmarks, launcher and comparison gallery in sync."""
 import math
+import os
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import runpy
 
@@ -8,9 +11,35 @@ HERE = Path(__file__).resolve().parents[1] / "demo/unreal"
 GALLERY = runpy.run_path(str(HERE / "campus_gallery.py"))
 VIEWS = GALLERY["VIEWS"]
 DAYLIGHT = runpy.run_path(str(HERE / "daylight.py"))
+BLOSSOMS = runpy.run_path(str(HERE / "blossom_lod.py"))
+FILTER = runpy.run_path(str(HERE / "surface_filter.py"))
 
 
 class CampusTourTests(unittest.TestCase):
+    def test_sprig_materials_are_local(self):
+        def slot(group, label, material):
+            mesh = {"instances": [{"group": group, "name": label}]}
+            species = BLOSSOMS["sprig_species"](mesh)
+            return BLOSSOMS["slot_key"](species, "M_test", {"name": material})
+
+        for support in ("醉花樱 · 紫褐嫩枝", "醉花樱 · 花萼"):
+            self.assertEqual(slot("prototype", "早樱 · 花枝 00盛花", support), "M_test_Cherry")
+            self.assertEqual(slot("prototype", "海棠 · 花枝 04盛花", support), "M_test_Crabapple")
+            self.assertEqual(slot("123", "醉花樱 · 早樱 03 主干", support), "M_test")
+            self.assertEqual(slot("prototype", "西园 · 海棠花枝", support), "M_test")
+        self.assertEqual(slot("prototype", "早樱 · 花枝 01盛花", "醉花樱 · 早樱花瓣 0"), "M_test")
+
+    def test_surface_filter_inputs(self):
+        self.assertEqual(FILTER["PAIRS"].keys(), FILTER["CODE"].keys())
+        for family, materials in FILTER["PAIRS"].items():
+            self.assertEqual(len(set(materials)), 2)
+            for name in materials:
+                self.assertEqual(FILTER["FAMILIES"][name], family)
+        for low, high, frequency in FILTER["TOWER"].values():
+            self.assertGreater(frequency, 0)
+            self.assertTrue(all(0 < a < b <= 1 for a, b in
+                                zip(FILTER["linear"](low), FILTER["linear"](high))))
+
     def test_daylight_zones(self):
         sunlight=DAYLIGHT["OUTDOOR"]
         self.assertLess(sunlight["auto_exposure_min_brightness"],sunlight["auto_exposure_max_brightness"])
@@ -36,13 +65,17 @@ class CampusTourTests(unittest.TestCase):
 
         for key in ("library-atrium","library-stair","library-desks"):
             self.assertTrue(inside(key,DAYLIGHT["rooms"](False)),key)
-        for key in ("hall","dining","dorm-room","corridor","houde-stair"):
+        for key in ("hall","dining","dorm-room","corridor","houde-stair","weixue-lobby","weixue-hhu","weixue-southhall","weixue-stairs","weixue-business"):
             self.assertTrue(inside(key,zones),key)
-        for key in ("ruoshui-road","ruoshui-square","west-avenue","east-gate","library","library-gallery","houde-glass"):
+        for key in ("ruoshui-road","ruoshui-square","west-avenue","east-gate","library","library-gallery","houde-glass","weixue-rear","weixue-bridge","weixue-walk"):
             self.assertFalse(inside(key,zones,True),key)
 
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 54)
+        self.assertEqual(len(VIEWS), 82)
+        self.assertEqual(VIEWS["yingcai-sign"]["pose"][3:5], [0, 0])
+        self.assertEqual(VIEWS["weixue-rocks"]["pose"][:3], VIEWS["weixue-bed"]["pose"][:3])
+        self.assertLess(VIEWS["weixue-bed"]["pose"][0], 0)
+        self.assertGreater(VIEWS["weixue-flowers"]["pose"][0], 0)
         self.assertEqual(len({v["label"] for v in VIEWS.values()}), len(VIEWS))
         for key, entry in VIEWS.items():
             self.assertRegex(key, r"^[a-z0-9-]+$")
@@ -59,6 +92,29 @@ class CampusTourTests(unittest.TestCase):
         self.assertCountEqual(keys, GALLERY["REFS"])
         self.assertTrue(GALLERY["NOTES"].keys() <= VIEWS.keys())
         self.assertIn("<!--sections-->", (HERE / "campus_gallery.html").read_text("utf8"))
+
+    def test_gallery_with_nested_panorama_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "Blender").mkdir()
+            for key in VIEWS:
+                (folder / (key + ".png")).touch()
+                (folder / "Blender" / (key + ".jpg")).touch()
+            for key in ("evening--east-gate", "evening--library", "night--library",
+                        "night--library-atrium", "night--dining", "night--hall"):
+                (folder / (key + ".png")).touch()
+            panoramas = folder / "panoramas"
+            original = panoramas / "74_为学楼1后门/cube_faces/face_r.jpg"
+            original.parent.mkdir(parents=True)
+            original.touch()
+            with patch.dict(os.environ, {"HHUC_PANORAMA_ROOT": str(panoramas)}):
+                GALLERY["build"](folder, folder)
+            html = (folder / "index.html").read_text("utf8")
+            self.assertIn(original.as_uri(), html)
+            self.assertEqual(html.count("<article "), len(VIEWS))
+            self.assertIn(f"共 {len(VIEWS)} 个地点", html)
+            self.assertIn('id="weixue-hhu"', html)
+            self.assertIn('id="weixue-rocks"', html)
 
     def test_launchers(self):
         for name, mode in [("日景","Day"),("暮景","Evening"),("夜景","Night"),("编辑器","Editor")]:
