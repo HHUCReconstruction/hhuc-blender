@@ -7,6 +7,43 @@ WINDOW_NAME = re.compile(r"(窗玻璃 \| \d+|外窗\d+|公寓窗影\d+|英才 \|
 FROST = "为学 · 窗下磨砂玻璃"
 
 
+def etched_transmission(m, geo, through, tint, width):
+    """Blur what lies behind a thin film without bending the central ray."""
+    m['HHUC_frost_cone'] = width
+    # A single physical interface would shift the image at oblique angles.
+    # Centre the microfacet lobe on the straight ray through a parallel sheet.
+    # For Beckmann near normal incidence, slope ~ roughness² * (1 - 1 / IOR).
+    ior = 1.48
+    blur = node('BsdfRefraction', -580, -340)
+    blur.label = '磨砂背面 · 透射扩散'
+    blur.distribution = 'BECKMANN'
+    blur.inputs['IOR'].default_value = ior
+    blur.inputs['Color'].default_value = (*tint, 1)
+    link(geo.outputs['Incoming'], blur.inputs['Normal'])
+    grain = noise(geo.outputs['Position'], 380., -1210, -480, 2)
+    slope = node('Math', -905, -530)
+    slope.operation = 'MULTIPLY_ADD'
+    roughness = (width / (1 - 1 / ior)) ** .5
+    slope.inputs[1].default_value = .22 * roughness
+    slope.inputs[2].default_value = .89 * roughness
+    link(grain, slope.inputs[0])
+    link(slope.outputs[0], blur.inputs['Roughness'])
+    # Broad scattering fills dark regions. The original sharp ray is used
+    # only for shadow visibility, never to draw a second, focused background.
+    haze = node('BsdfTranslucent', -580, -630)
+    haze.inputs['Color'].default_value = (*tint, 1)
+    spread = node('MixShader', -290, -360)
+    spread.inputs[0].default_value = .16
+    link(blur.outputs[0], spread.inputs[1])
+    link(haze.outputs[0], spread.inputs[2])
+    ray = node('LightPath', -320, -825)
+    shadow = node('MixShader', 0, -165)
+    link(ray.outputs['Is Shadow Ray'], shadow.inputs[0])
+    link(spread.outputs[0], shadow.inputs[1])
+    link(through, shadow.inputs[2])
+    return shadow.outputs[0]
+
+
 def window_optics(m, *, film=None):
     tower = bool(re.search(r"英才 \| 玻璃[789] · V6$",m.name))
     dorm = "公寓窗影" in m.name
@@ -18,10 +55,10 @@ def window_optics(m, *, film=None):
     tint = ((.76,.67,.56) if tower else (.32,.69,.60) if green else
             (.47,.626,.584) if frost else (.84,.90,.91) if dorm else (.875,.925,.925))
     opacity = .395 if frost else .29 if green else .21 if tower else .106 if dorm else .089
-    scatter = .615
+    cone = 0.
     if film is not None:
-        tint, rough, opacity, scatter = film
-        frost = scatter > 0
+        tint, rough, opacity, cone = film
+        frost = cone > 0
     m['HHUC_window'] = 'etched' if frost else 'bronze' if tower else 'green' if green else 'clear'
     m['HHUC_opacity'] = opacity
     m['HHUC_roughness'] = rough
@@ -61,11 +98,13 @@ def window_optics(m, *, film=None):
     reflection.inputs['Roughness'].default_value=rough
     reflection.inputs['Color'].default_value=(1,.93,.835,1) if tower else (.956,.98,1,1)
     transmitted=through.outputs[0]
-    if frost:
+    if cone:
+        transmitted = etched_transmission(m,geo,transmitted,tint,cone)
+    elif frost:
         haze=node('BsdfTranslucent',-262,-280)
         haze.inputs['Color'].default_value=(*tint,1)
         milk=node('MixShader',10,-205)
-        milk.inputs[0].default_value=scatter
+        milk.inputs[0].default_value=.615
         link(through.outputs[0],milk.inputs[1])
         link(haze.outputs[0],milk.inputs[2])
         transmitted=milk.outputs[0]

@@ -75,6 +75,10 @@ for k,y in enumerate((-41.05,-37.24)):
     data.size_y=1.64
     data.color=(1.,.948,.869)
     light=bpy.data.objects.new(data.name,data)
+    # These two large rectangles give the six modelled grilles their bounce.
+    # Only the actual grilles should appear in reflections and through glass.
+    light.visible_glossy=False
+    light.visible_transmission=False
     s.objects["为学后厅 · 台阶、三扇窄窗、落地门和棋格地面"].users_collection[0].objects.link(light)
     light.matrix_world=W@pose(20.29,y,3.55)
     data.energy=36.

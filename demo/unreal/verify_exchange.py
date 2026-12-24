@@ -88,6 +88,9 @@ if campus:
     assert set(film) == {'clear', 'etched'} and len(panel['slots']) == 2
     assert film['clear']['opacity'] < .1 < film['etched']['opacity']
     assert film['clear']['roughness'] < film['etched']['roughness']
+    assert .05 < film['etched']['frost_cone'] < .25
+    assert 'frost_cone' not in film['clear']
+    assert [m for m in panes if 'frost_cone' in m] == [film['etched']]
     print('VERIFIED',len(panes),'transmissive window materials, recessed facades and Weixue interiors')
     assert len({l['name'] for l in data['lights']})==len(data['lights'])>250
     assert any(l['name'].startswith('海苑餐区') for l in data['lights'])

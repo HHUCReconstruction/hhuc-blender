@@ -33,7 +33,7 @@ for key in sys.argv[sys.argv.index('--')+1:]:
     camera.matrix_world=WORLD@forward.to_track_quat('-Z','Y').to_matrix().to_4x4()
     camera.location=WORLD@Vector((x*.01,-y*.01,z*.01))
     camera.data.lens=18/tan(radians(fov/2))
-    scene.view_settings.exposure={'weixue-glassmark':1.15,'weixue-extinguisher':.93,'weixue-desk':.79,'weixue-cloud':1.36,'weixue-iot':1.52,'weixue-league':1.24,'weixue-classroom':.79,'weixue-blue':.82,'weixue-terrazzo':.92,'weixue-landing':.85,
+    scene.view_settings.exposure={'weixue-glassmark':1.15,'weixue-glassmark-angle':1.15,'weixue-extinguisher':.93,'weixue-desk':.79,'weixue-cloud':1.36,'weixue-iot':1.52,'weixue-league':1.24,'weixue-classroom':.79,'weixue-blue':.82,'weixue-terrazzo':.92,'weixue-landing':.85,
                                   'library-history':1.37,'library-plaque':1.52,'weixue-cross':1.35,'weixue-gallery':.93,'weixue-stairs':1.6,
                                   'weixue-southhall':1.8,'weixue-turn':.33,'weixue-business':1.65,'houde-stair':.9,'dorm-room':2,'corridor':2,'hall':1.4,
                                   'weixue-lobby':1.4,'weixue-rear':1.25,'weixue-hhu':1.15,'weixue-walk':1.18,'dining':1.3,'ruoshui-road':1.35,'shize-pavilion':.85}.get(key,.31)

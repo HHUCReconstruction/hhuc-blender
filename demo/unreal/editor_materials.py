@@ -52,15 +52,43 @@ def shader(kind,channels,textures,spec):
         m.modify()
         save(m)
         return m
-    if kind=='glass':
+    if kind in ('glass','frosted'):
         m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_TRANSLUCENT,two_sided=True,
             translucency_lighting_mode=u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING))
         fresnel=node('Fresnel',-610,590)
+        density=value('BodyOpacity',.09,-600,470)
+        output(value('GlassSpecular',.5,-310,824),'SPECULAR')
+    if kind=='frosted':
+        # Replace the view through the pane with blurred scene radiance. A
+        # normal alpha blend would superimpose an in-focus copy of the room.
+        pins={'CenterRGB':node('SceneColor',-820,-1160),
+              'FilmUV':node('TextureCoordinate',-820,-1350),
+              'BehindDepth':node('SceneDepth',-820,-970),
+              'PaneDepth':node('PixelDepth',-820,-800),
+              'Cone':value('FrostCone',.105,-820,-660),
+              'Transmission':rgb('TransmissionTint',-820,-500,(1,1,1)),
+              'FilmDensity':density,'Edge':fresnel}
+        inputs=[]
+        for label in pins:
+            pin=u.CustomInput()
+            pin.set_editor_property('input_name',label)
+            inputs.append(pin)
+        transmitted=node('Custom',-360,-970,inputs=inputs,code=surface_filter.FROSTED_TRANSMISSION,
+                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT3,description='Etched transmission')
+        for label,source in pins.items():
+            link(source,transmitted,label)
+        output(transmitted,'EMISSIVE_COLOR')
+        output(node('Constant',-280,480,r=.998),'OPACITY')
+        output(rgb('Tint',-350,-240,(.04,.05,.055)),'BASE_COLOR')
+        output(value('Roughness',.085,-340,100),'ROUGHNESS')
+        m.modify()
+        save(m)
+        return m
+    if kind=='glass':
         op=node('LinearInterpolate',-275,630,const_b=.84)
-        link(value('BodyOpacity',.09,-600,470),op,'A')
+        link(density,op,'A')
         link(fresnel,op,'Alpha')
         output(op,'OPACITY')
-        output(value('GlassSpecular',.5,-310,824),'SPECULAR')
     if kind=='foliage':
         m.set_editor_property('two_sided',True)
         m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
@@ -350,6 +378,10 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         scalar('Film',wet*1.78)
     if spec.get('pane'):
         wash={'etched':.35,'bronze':.039,'green':.094,'clear':.036}[spec['pane']]
+        if 'frost_cone' in spec:
+            wash=.11
+            scalar('FrostCone',spec['frost_cone'])
+            vector('TransmissionTint',spec['base'])
         tint=[v*wash for v in spec['base']]
     vector('Tint',tint)
     if petal_tint is not None:
@@ -363,7 +395,7 @@ def instance(name,master,spec,textures,time,petal_tint=None):
     if spec['kind']=='glass':
         opacity=.104 if spec['name']=='馆内 | 烟灰窗玻璃' else spec['opacity']
         if spec.get('pane'):
-            scalar('GlassSpecular',.72 if spec['pane']=='bronze' else .53)
+            scalar('GlassSpecular',.32 if 'frost_cone' in spec else .72 if spec['pane']=='bronze' else .53)
         elif DATA.get('campus') and not spec['name'].startswith(('馆内','馆外')):
             opacity=min(opacity,.18 if '蓝绿' in spec['name'] else .105)
         scalar('BodyOpacity',opacity)
@@ -405,6 +437,8 @@ def build_materials(textures):
     for i,(key,spec) in enumerate(DATA['materials'].items(),1):
         street=spec['name'] in EXPOSED
         kind='street' if street else spec['kind']
+        if spec.get('frost_cone'):
+            kind='frosted'
         if DATA.get('campus') and spec['name'] in ('旗帜','星'):
             kind='print'  # Single sheet with two visible sides.
         if DATA.get('campus'):

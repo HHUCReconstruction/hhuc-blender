@@ -11,6 +11,42 @@ PAIRS = {
 }
 FAMILIES = {name: kind for kind, names in PAIRS.items() for name in names}
 
+# Integrate the opaque background in linear light. Rotate a spiral per grain
+# of film to avoid repeating silhouettes. Keep the pattern fixed on the pane.
+FROSTED_TRANSMISSION = """
+#if PIXELSHADER && SHADING_PATH_DEFERRED
+float2 uv = GetSceneTextureUV(Parameters);
+float4 limits = View.BufferBilinearUVMinMax;
+// The wall behind the panel is 1.5 m away. Limit the footprint at the
+// opening so the transition there does not jump out to the sky's depth.
+float dz = clamp(BehindDepth - PaneDepth, 0., 150.);
+float gap = dz / max(PaneDepth + dz, 1.);
+float2 focal = .5 * float2(ResolvedView.ViewToClip[0][0], ResolvedView.ViewToClip[1][1]);
+float2 radius = min(.135, Cone * gap * focal) * View.ViewSizeAndInvSize.xy * View.BufferSizeAndInvSize.zw;
+float3 sum = CenterRGB.rgb * .025;
+float weight = .025;
+float3 grain = frac(floor(FilmUV.xyx * 760.) * float3(.1031, .1030, .0973));
+grain += dot(grain, grain.yzx + 33.33);
+float2 phase = frac((grain.xx+grain.yz)*grain.zy);
+float2 direction;
+sincos(6.2831853 * phase.x, direction.y, direction.x);
+[unroll] for (int i=0; i<64; ++i) {
+    float r2 = (float(i)+phase.y) / 64.;
+    float2 p = clamp(uv + direction * (sqrt(r2)*1.65) * radius, limits.xy, limits.zw);
+    float front = smoothstep(-.5, 2., CalcSceneDepth(p) - PaneDepth);
+    float w = exp2(-3.93 * r2) * front;
+    float3 tap = DecodeSceneColorForMaterialNode(p);
+    sum += w * tap;
+    weight += w;
+    direction = float2(-.73736888*direction.x - .67549029*direction.y,
+                        .67549029*direction.x - .73736888*direction.y);
+}
+return (sum / weight) * Transmission.rgb * (1. - .34 * FilmDensity) * (1. - Edge);
+#else
+return CenterRGB.rgb * Transmission.rgb;
+#endif
+"""
+
 # Same three regions as the Blender wall group. SitePos is in UE centimetres.
 # UV0 remains available for the real tile sizes and their relief.
 WEIXUE_WALL = """

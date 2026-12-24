@@ -269,6 +269,8 @@ class SurfaceLibrary:
             spec.update(kind='glass',pane=m['HHUC_window'],metal=0,emission=None,
                         base=list(m['HHUC_tint']),opacity=float(m['HHUC_opacity']),
                         roughness=float(m['HHUC_roughness']))
+            if m.get('HHUC_frost_cone'):
+                spec['frost_cone'] = float(m['HHUC_frost_cone'])
             return key
         if name in ('馆内 | 清玻','馆内 | 烟灰窗玻璃','馆内 | 蓝灰夹胶采光玻璃','馆外 | 橱窗浮法玻璃'):
             spec.update(kind='glass',metal=0,base=list(m.diffuse_color)[:3],

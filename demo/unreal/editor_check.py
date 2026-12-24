@@ -49,6 +49,10 @@ def check_materials(c,key,night):
             assert parent.get_editor_property('two_sided'),(key,i)
             actual=u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(m,'BodyOpacity')
             assert abs(actual-spec['opacity'])<.0001,(key,i,actual,spec['opacity'])
+            if 'frost_cone' in spec:
+                assert parent.get_name()=='M_Library_frosted_Plain',key
+                cone=u.MaterialEditingLibrary.get_material_instance_scalar_parameter_value(m,'FrostCone')
+                assert abs(cone-spec['frost_cone'])<.0001,(key,i,cone)
     return len(slots)
 
 
@@ -115,6 +119,8 @@ def verify(name,scatter):
                 goal=entry['position']
                 assert max(abs(v-100*g) for v,g in zip((p.x,-p.y,p.z),goal))<.05,label
                 lamp=a.get_component_by_class(u.RectLightComponent)
+                if label.startswith('为学后厅 · 格栅灯盘'):
+                    assert lamp.get_editor_property('specular_scale')==0.,label
                 assert (lamp.get_editor_property('intensity')>0)==(entry['watts']['night' if night else 'day']>0),label
                 stats['lights']+=1
             continue

@@ -180,6 +180,8 @@ def lamps(time):
                     radius,efficacy=699,46
                 if '反射' in label:
                     comp.set_editor_property('specular_scale',0.)
+            if label.startswith('为学后厅 · 格栅灯盘'):
+                comp.set_editor_property('specular_scale',0.)
             if label.startswith('门厅 · 柔光') and time=='night':
                 efficacy=23
             if label.startswith('为学室内 · '):
