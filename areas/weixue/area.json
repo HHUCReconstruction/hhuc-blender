@@ -15,6 +15,12 @@
         "trees",
         "wings"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "clerestory"
+      ]
     }
   },
   "inputs": {

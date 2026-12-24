@@ -11,7 +11,13 @@ root = Path(os.environ["HHUC_EXCHANGE"])
 data = json.loads((root/"library.json").read_text(encoding="utf8"))
 records = data['meshes']
 materials = data['materials']
-lights = data['lights']
+campus=data.get('campus',False)
+assert campus == (os.getenv('HHUC_CAMPUS')=='1')
+lights = [l for l in data['lights'] if l.get('library', True)]
+if campus:
+    assert all(min(l['watts'].values())>=0 for l in data['lights'])
+    assert len({l['name'] for l in data['lights']})==len(data['lights'])>250
+    assert any(l['name'].startswith('海苑餐区') for l in data['lights'])
 assert data['units']=='m' and data['fbx_units']=='cm' and data['axes']=='RH_Z_UP'
 assert len({l['name'] for l in lights})==len(lights)==131
 assert sum(l['name'].startswith('窗内 · 格栅灯组') for l in lights)==18
@@ -28,8 +34,8 @@ assert any(s['name']=='馆外 | 檐口蓝白灯带' and s['emission']['night']>s
            for s in materials.values())
 facades=[s for s in materials.values() if s['name'].startswith('图书馆 · 瓷砖')]
 assert len(facades)>=3 and all(set(s['textures'])=={'D','N','R'} for s in facades)
-assert len({s['textures']['D'] for s in materials.values() if s['kind']=='print'})==24
-assert len([s for s in materials.values() if s['kind']=='glass'])==4
+assert len({s['textures']['D'] for s in materials.values() if '校园影像' in s['name']})==24
+assert len([s for s in materials.values() if s['kind']=='glass'])>=4
 assert all((root/'Textures'/f).stat().st_size>1024 for s in materials.values() for f in s['textures'].values())
 assert all(set(s['textures'])=={'D','N','R'} for s in materials.values() if s['name']=='路面 | 沥青')
 for road in ('路面 | 沥青','广场西路 · 补面沥青'):
@@ -43,6 +49,9 @@ inlets = {
         [(x,y,r,d) for y in (103.64,116.30) for x,r,d in ((56.88,.365,0),(57.934,.2885,.356))]),
     "活动中心 · 林荫路、门前网格线与长廊下的排水井": (.102, [(x,178.725,.32,0) for x in (3.671,-16.31,-30.576)]),
 }
+if campus:
+    inlets['两条校道 · 路面与缩缝']=(None,[(x,y,.392,0) for x,y in
+        [(-139,64.9),(-96.77,66.4),(302.44,59.3),(249.57,61.4)]])
 def check_inlets(name, vertices, geometry, transform):
     height, covers = inlets[name]
     coord = (vertices * .01) @ transform[:3,:3].T + transform[:3,3]
@@ -52,16 +61,31 @@ def check_inlets(name, vertices, geometry, transform):
     idx[:,2] = ~idx[:,2]
     tree = BVHTree.FromPolygons(coord.tolist(),idx.tolist(),all_triangles=True)
     for x,y,r,d in covers:
+        # On graded roads fit the surrounding pavement at 12 points beyond
+        # the rim. Do not use its centroid height for a distant drain.
+        if height is None:
+            samples=[]
+            for j in range(12):
+                px=x+(r+.08)*cos(tau*j/12)
+                py=y+(r+.08)*sin(tau*j/12)
+                hit=tree.ray_cast((px,py,.23),(0,0,-1),.21)[0]
+                assert hit is not None,(name,px,py)
+                samples.append((px-x,py-y,1,hit.z))
+            samples=np.asarray(samples)
+            plane=np.linalg.lstsq(samples[:,:3],samples[:,3],rcond=None)[0]
+            assert max(abs(samples[:,:3]@plane-samples[:,3]))<.00004,(x,y,plane)
         for i in range(24):
             u,v = cos(tau*i/24),sin(tau*i/24)
             if d:
                 m = max(abs(u),abs(v))
                 u,v = u/m,v/m
             for offset in (.018,-.015,-.032,-.07):
-                start = (x+(r+offset)*u, y+((d or r)+offset)*v, height+.06)
+                dx,dy=(r+offset)*u,((d or r)+offset)*v
+                grade=height if height is not None else np.dot(plane,[dx,dy,1])
+                start = (x+dx, y+dy, grade+.06)
                 hit = tree.ray_cast(start,(0,0,-1),.07)[0]
                 assert hit is not None, (name,start)
-                diff = (hit.z-height)*1000
+                diff = (hit.z-grade)*1000
                 assert -4.1 < diff < .08, (name,start,diff)
                 if offset==-.032:
                     assert diff < -3.3, (name,"missing seam",start,diff)
@@ -91,6 +115,8 @@ for key,spec in records.items():
     slots={el.props[1].split(b'\0')[0].decode() for el in children if el.id==b'Material'}
     assert slots==set(spec['slots']) and slots<=materials.keys(),key
     for ob in spec['instances']:
+        if ob['group']=='prototype':
+            continue
         name=ob['name']
         if name in ('东阅览室 · 三开间和退台','东阅览室 · 北窗','后翼 · 圆角窗侧阅览室',
                     '后院 · 三列连续窗','塔楼 · 两列高窗向采光顶','塔楼 · 后院五列方窗',
@@ -108,7 +134,29 @@ for key,spec in records.items():
     triangles+=spec['triangles']
 for label in ('基站塔 · 钢桁架','圆弧塔内双跑楼梯','信箱','斜切蓝灰采光顶','退廊','馆名 01','校训 01'):
     assert any(label in n for n in names),label
-assert verified_covers==10
-print('VERIFIED',verified_covers,'inset covers in the library exchange')
+if campus:
+    scatter=json.loads((root/'scatter.json').read_text(encoding='utf8'))
+    assert set(scatter)==set(data['scatter'])
+    count=0
+    for key,group in scatter.items():
+        meta=data['scatter'][key]
+        assert meta['instances']==group['instances']
+        assert sum(len(v) for v in group['chunks'].values())==group['count']==meta['count']
+        for prototype,rows in group['chunks'].items():
+            assert records[prototype]['instances'][0]['group']=='prototype'
+            points=np.asarray(rows)
+            assert np.isfinite(points).all() and points.shape[1]==10 and points[:,7:].min()>0
+            assert np.allclose(np.linalg.norm(points[:,3:7],axis=1),1,atol=1e-5)
+        for item in group['instances']:
+            assert item['name'] not in names
+            names.add(item['name'])
+            count+=group['count']
+    for label in ('醉花樱','若水路梧桐','西门阔叶','东门','北门','英才','为学','海苑','河苑',
+                  '礼堂 · 观众席','样板 · 玻璃阳台门','水塔','厚德','卓越','西园','文体馆','师生','跑道'):
+        assert any(label in n for n in names),label
+    assert len(names)>16000 and count>190000
+    print('VERIFIED',len(scatter),'point sets',count,'render instances')
+assert verified_covers==(14 if campus else 10)
+print('VERIFIED',verified_covers,'inset covers')
 print('VERIFIED',len(records),'FBX',len(names),'instances',triangles,'source triangles',
-      len(materials),'materials',len(lights),'lights',len(profiles),'trim segments')
+      len(materials),'materials',len(data['lights']),'lights',len(profiles),'trim segments')

@@ -38,6 +38,12 @@
         "silver",
         "tree"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "tower_frames"
+      ]
     }
   },
   "inputs": {

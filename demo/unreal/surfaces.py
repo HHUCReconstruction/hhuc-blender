@@ -37,6 +37,11 @@ def encode_color(a):
     return np.where(a<.0031308,12.92*a,1.055*np.maximum(0,a)**(1/2.4)-.055)
 
 
+MINERAL={'若水路 · 风化混凝土','西园 · 润湿的桥侧石','西园 · 花岗岩桥柱','水园 · 斧凿灰麻',
+         '西园 · 踏步磨边','厚德东梯 · 水磨石','工训 · 水磨石','走道 · 水磨石','校门 · 紫红花岗岩','礼堂 · 吸音板',
+         '校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮'}
+
+
 def generated(spec,out):
     """Generate seamless metre-scale relief without baking sun or ambient light."""
     uid=spec['key']
@@ -68,6 +73,29 @@ def generated(spec,out):
         color*=weather[:,:,None]
         relief=.00132*fac+.000075*fine+.000035*grit
         rough+=.19*(1-fac)
+    elif spec['kind']=='bark':
+        sx=sy=1.78
+        west='纵裂' in spec['name']
+        knots=noise(rng,n,13,10)+.46*noise(rng,n,36,28)+.22*fine
+        ridge=noise(rng,n,133,17)+.45*noise(rng,n,265,40)
+        if west:
+            shade=np.maximum(.16,.69+.7*ridge+.28*knots)
+        else:
+            shade=np.interp(knots,[-.45,-.22,-.20,-.10,-.08,.035,.05,.16,.18,.42],
+                             [.42,.60,.88,.89,1.44,1.53,.89,.85,1.76,1.82])
+        color=tint*(shade+.22*ridge+.07*grit)[:,:,None]
+        relief=.0022*ridge+.0014*knots+.00015*grit
+    elif spec['name'] in MINERAL:
+        # Match aggregate without baking a second tile grid across road joints.
+        road='风化混凝土' in spec['name']
+        terrazzo='水磨石' in spec['name']
+        sx=sy=3.6 if road else .85 if terrazzo else 1.32
+        chips=noise(rng,n,251,251)
+        mottling=.26*broad+.19*fine+.15*grit+.46*chips
+        if terrazzo:
+            mottling+=np.where(chips<-.22,-.28,np.where(chips>.21,.31,0))
+        color=tint*(np.clip(1+mottling,.22,1.91)[:,:,None])*(.72 if road else .89)
+        relief=(.00006 if terrazzo else .00035 if road else .00016)*(.67*grit+chips+.9*fine)
     else:
         sx,sy=2.4,1.2
         streak=noise(rng,n,5,143)+.38*noise(rng,n,11,401)
@@ -84,6 +112,48 @@ def generated(spec,out):
         spec['textures'][channel]=name
 
 
+def relief(out,spec,height,span):
+    """Metre-space surface gradients. Positive green follows UE tangent Y."""
+    n=height.shape[0]
+    a,b=[(np.roll(height,1,axis)-np.roll(height,-1,axis))*n/(2*span) for axis in (1,0)]
+    field=np.stack([a,-b,np.ones_like(a)],axis=-1)
+    field/=np.linalg.norm(field,axis=2,keepdims=True)
+    name='T_'+spec['key'][2:]+'_N.png'
+    png(out/name,.5+.5*field[::-1])
+    spec['textures']['N']=name
+    spec['repeat']=[1/span]*2
+
+
+def campus_detail(out,spec,m,p):
+    """The colour of a linked socket is often just a dark preview swatch."""
+    nodes=m.node_tree.nodes
+    if spec['name'] in ('西园 · 近岸细波与倒影','滨水 · 天光倒影与双向细波','镜水 · 树荫与微波','泳池 · 低风速绿水'):
+        # Blend the two length scales from the campus water shader.
+        rng=np.random.default_rng(int(spec['key'][2:10],16))
+        h=.005*noise(rng,1024,14,42)+.0016*noise(rng,1024,37,74)+.00035*noise(rng,1024,130,196)
+        relief(out,spec,h,6.0)
+        spec['kind']='water'
+    if spec['name']=='西门 · 四瓣压花小方砖':
+        image=next(n.image for n in nodes if n.type=='TEX_IMAGE' and n.image)
+        w,h=image.size
+        a=np.empty(w*h*4,'f')
+        image.pixels.foreach_get(a)
+        relief(out,spec,a.reshape(h,w,4)[:,:,0]*.0028,.316)
+    if spec['kind']=='solid' and any(n.type=='BSDF_TRANSLUCENT' for n in nodes):
+        spec['kind']='foliage'
+    if p and p.inputs['Base Color'].is_linked and not spec['textures'] and not spec.get('tile'):
+        root=p.inputs['Base Color'].links[0].from_node
+        if root.type=='MIX_RGB' and root.blend_type=='MULTIPLY' and root.inputs[1].is_linked:
+            root=root.inputs[1].links[0].from_node
+        if root.type=='VALTORGB':
+            spec['base']=list(root.color_ramp.evaluate(.49))[:3]
+    for node in nodes:
+        if node.type=='VECT_MATH' and node.operation=='SCALE' and node.inputs[0].is_linked:
+            link=node.inputs[0].links[0]
+            if link.from_socket.name=='UV' and 'D' in spec['textures'] and spec['kind']=='solid':
+                spec['repeat']=[node.inputs[3].default_value]*2
+
+
 def principled(mat):
     if not mat or not mat.node_tree:
         return None
@@ -92,6 +162,7 @@ def principled(mat):
 
 class SurfaceLibrary:
     def __init__(self,root,out):
+        self.campus=out.name=='Campus'
         self.source=root/'assets/materials'
         self.prints=root/'areas/library/rooms/inputs/prints'
         self.out=out/'Textures'
@@ -133,12 +204,22 @@ class SurfaceLibrary:
             return key
         if m.node_tree:
             for node in m.node_tree.nodes:
-                if node.type=='TEX_BRICK' and name.startswith(('馆','图书馆 · 瓷砖','瓷砖','台阶','石材')):
+                if node.type=='TEX_BRICK' and (self.campus or name.startswith(('馆','图书馆 · 瓷砖','瓷砖','台阶','石材'))):
                     spec['tile']=[node.inputs[k].default_value for k in ('Brick Width','Row Height','Mortar Size')]+[
                         list(node.inputs[k].default_value)[:3] for k in ('Color1','Color2','Mortar')]
                 if node.type!='TEX_IMAGE' or not node.image:
                     continue
                 path=self.source/Path(node.image.filepath).name
+                if self.campus and path.suffix.lower() in ('.jpg','.jpeg') and '_1k' not in path.name:
+                    packed=node.image.packed_file
+                    if not packed:
+                        raise RuntimeError('Unpacked print '+name)
+                    data=packed.data
+                    target='T_Panel_'+sha1(data).hexdigest()[:16]+'_D.jpg'
+                    (self.out/target).write_bytes(data)
+                    spec['textures']['D']=target
+                    spec.update(kind='print',base=[1,1,1],emission=None)
+                    continue
                 match=re.search(r'_(diff|rough|nor_gl|alpha)_1k\.',path.name)
                 if match and path.is_file():
                     ch=dict(diff='D',rough='R',nor_gl='N',alpha='A')[match[1]]
@@ -146,6 +227,10 @@ class SurfaceLibrary:
         paving={'路面 | 沥青':('asphalt_02',3.18),'广场西路 · 补面沥青':('asphalt_02',3.18),
                 '西门 · 旧沥青':('asphalt_06',4.63),'铺地 | 刷面':('concrete_pavement_02',3.2),
                 '草地 | 冷季草':('leafy_grass',3.7)}
+        if self.campus and name in ('校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮'):
+            spec['kind']='bark'
+        if name=='若水广场 · 夏草':
+            paving[name]=paving['草地 | 冷季草']
         if name in paving:
             family,scale=paving[name]
             for ch,tag in [('D','diff'),('N','nor_gl'),('R','rough')]:
@@ -156,6 +241,13 @@ class SurfaceLibrary:
             spec['kind']='paving'
         if 'A' in spec['textures'] or re.search('绿篱叶|盆栽叶|竹叶|树叶|灌木叶|灌丛叶|枝叶|麦冬叶|草尖',name):
             spec['kind']='foliage'
+        if self.campus and m.node_tree:
+            campus_detail(self.out,spec,m,p)
+            if spec['kind']=='solid' and (any(n.type=='BSDF_TRANSPARENT' for n in m.node_tree.nodes)
+                    or p and p.inputs['Transmission Weight'].default_value>.8):
+                spec.update(kind='glass',metal=0,opacity=.105 if '厚德东梯' in name else .12 if '门厅' in name or '大厅' in name else .31)
+            if spec['kind']=='solid' and re.search('枝梢|早樱|花瓣|花蕊|花丝|海棠|麦冬|叶脉|掌状叶|阔叶|梧桐叶|枫叶|蕨叶|菖蒲|草叶|新叶|嫩叶|垂柳|睡莲',name):
+                spec['kind']='foliage'
         return key
 
     def copy(self,path,ch):
@@ -182,6 +274,6 @@ class SurfaceLibrary:
 
     def write(self):
         for item in self.specs.values():
-            if item.get('tile') or '蜂蜜色木皮' in item['name'] or '实木封板' in item['name']:
+            if (self.campus and item['name'] in MINERAL) or item.get('tile') or '蜂蜜色木皮' in item['name'] or '实木封板' in item['name']:
                 generated(item,self.out)
-        assert len({s['textures']['D'] for s in self.specs.values() if s['kind']=='print'})==24
+        assert len({s['textures']['D'] for s in self.specs.values() if '校园影像' in s['name']})==24

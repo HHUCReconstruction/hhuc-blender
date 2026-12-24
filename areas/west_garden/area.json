@@ -21,6 +21,12 @@
         "portrait",
         "woody"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "pond_light"
+      ]
     }
   },
   "components": [

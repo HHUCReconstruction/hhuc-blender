@@ -10,6 +10,12 @@
         "houde",
         "lobby"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "east_stair"
+      ]
     }
   },
   "inputs": {

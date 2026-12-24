@@ -166,6 +166,21 @@
     "object_delta": 1195
   },
   {
+    "name": "photo_review",
+    "title": "实拍核对 · 窗带、楼梯、园路与照明",
+    "areas": [
+      "avenues",
+      "houde",
+      "weixue",
+      "yingcai",
+      "east_gate",
+      "west_garden",
+      "student_center",
+      "ruoshui"
+    ],
+    "object_delta": 9
+  },
+  {
     "name": "boundary",
     "title": "校园边界与全校核验",
     "areas": [

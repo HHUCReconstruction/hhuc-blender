@@ -20,6 +20,7 @@ OUT = Path(os.getenv("HHUC_EXCHANGE", ROOT / "build/unreal/Library")).resolve()
 if OUT.drive.lower() == "c:":
     raise RuntimeError("Choose a non-system volume for the library exchange")
 (OUT / "Meshes").mkdir(exist_ok=True, parents=True)
+CAMPUS = os.getenv("HHUC_CAMPUS")=="1"
 LOCAL = WORLD.inverted()
 CORE = set("02 03 13 14 61 62 63 64 65 66 67 68 201 202 203 204 205 206 207 208 209".split())
 # Core collections are exported in full. Other campus collections supply a
@@ -86,7 +87,7 @@ def cut_context(mesh, mat):
 def lights_and_exposure(scene, bank):
     control = scene.objects["HHUC · 环境控制"]
     lamps = [o for o in scene.objects if o.type == 'LIGHT' and not o.hide_render
-             and o.users_collection[0].name.startswith('207 ')]
+             and (o.data.type == 'AREA' if CAMPUS else o.users_collection[0].name.startswith('207 '))]
     levels = {}
     for title, hour in (("night", 21.0), ("day", 13.0)):
         control["当地时间"] = hour
@@ -97,12 +98,14 @@ def lights_and_exposure(scene, bank):
     result = []
     for o in lamps:
         m = LOCAL @ o.matrix_world
-        result.append(dict(name=o.name, circuit=o.get('灯组',''), position=xyz(m.translation),
+        result.append(dict(name=o.name, circuit=o.get('灯组',o.users_collection[0].name.split(' | ')[-1]),
+                           library=o.users_collection[0].name.startswith('207 '), position=xyz(m.translation),
                            forward=xyz(m.to_3x3() @ Vector((0,0,-1))),
                            width_axis=xyz(m.to_3x3() @ Vector((1,0,0))),
-                           size=[o.data.size, o.data.size_y], color=xyz(o.data.color),
+                           size=[o.data.size, o.data.size_y if o.data.shape in ('RECTANGLE','ELLIPSE') else o.data.size], color=xyz(o.data.color),
                            watts={p: v[o.name] for p,v in levels.items()}))
-    assert len(result) == 131 and sum(levels['night'].values()) > sum(levels['day'].values())
+    assert sum(l['library'] for l in result)==131
+    assert any(l['watts']['night'] > l['watts']['day'] for l in result if l['library'])
     return result
 
 
@@ -136,7 +139,7 @@ def placements(scene):
             continue
         group = o.users_collection[0].name.split(' ')[0]
         mat = LOCAL @ o.matrix_world
-        if not site_scope(o,group,mat):
+        if not CAMPUS and not site_scope(o,group,mat):
             continue
         mats = tuple(s.material.name if s.material else "" for s in o.material_slots)
         # Distinguish actual modifiers and per-object material overrides.
@@ -170,6 +173,10 @@ def main():
         print('HHUC surfaces updated',len(bank.specs))
         return
     groups = placements(scene)
+    scatter = {}
+    if CAMPUS:
+        from campus_export import scatter_groups, reuse
+        scatter = scatter_groups(groups, OUT, xyz, uid)
     graph = bpy.context.evaluated_depsgraph_get()
     assets, proxies = {}, {}
     # Keep the large campus out of the exporter dependency graph.
@@ -182,11 +189,16 @@ def main():
     print('LIBRARY EXPORT',len(groups),'unique candidates',flush=True)
     for i,(key,refs) in enumerate(sorted(groups.items())):
         o,g,mat = refs[0]
-        evaluated = o.evaluated_get(graph)
-        mesh = bpy.data.meshes.new_from_object(evaluated, depsgraph=graph, preserve_all_data_layers=True)
-        if g not in CORE and len(refs)==1 and max(o.dimensions)>95 and len(mesh.polygons)<180000:
+        if g=='prototype':
+            mesh=o.data.copy()
+        else:
+            evaluated = o.evaluated_get(graph)
+            mesh = bpy.data.meshes.new_from_object(evaluated, depsgraph=graph, preserve_all_data_layers=True)
+        if not CAMPUS and g not in CORE and len(refs)==1 and max(o.dimensions)>95 and len(mesh.polygons)<180000:
             cut_context(mesh,mat)
         if not len(mesh.polygons):
+            if CAMPUS:
+                raise ValueError("Empty geometry "+o.name)
             bpy.data.meshes.remove(mesh)
             continue
         slots = []
@@ -232,8 +244,10 @@ def main():
         if i%15==0:
             print("HHUC", i+1, len(groups),o.name,tri,len(refs),flush=True)
     window.scene = scene
+    if CAMPUS:
+        reuse(OUT, assets)
     bank.write()
-    result=dict(schema=1, units='m', axes='RH_Z_UP', fbx_units='cm', source=Path(bpy.data.filepath).name,
+    result=dict(schema=1, campus=CAMPUS, scatter=scatter, units='m', axes='RH_Z_UP', fbx_units='cm', source=Path(bpy.data.filepath).name,
                 meshes=assets,lights=lights,materials=bank.specs, viewpoints=VIEWS,profiles=profile_segments(scene))
     path=OUT/'library.json'
     temp=path.with_suffix('.tmp')

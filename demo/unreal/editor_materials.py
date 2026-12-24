@@ -4,7 +4,7 @@ from editor_assets import BASE, TOOLS, LIB, DATA, save
 
 ME=u.MaterialEditingLibrary
 MP=u.MaterialProperty
-TARGET=BASE+'/Materials'
+TARGET=BASE+('/Campus/Materials' if DATA.get('campus') else '/Materials')
 EXPOSED={'馆外 | 方砖步道','馆 | 广场拼方','馆 | 灰色踏面','路面 | 沥青',
          '广场西路 · 补面沥青','西门 · 旧沥青'}
 
@@ -67,7 +67,28 @@ def shader(kind,channels,textures,spec):
         m.set_editor_property('two_sided',True)
     samples={}
     if channels:
-        uv=node('TextureCoordinate',-1580,-480)
+        if kind=='bark':
+            # The linked plane trees have no UV seam. Project the mottled
+            # bark in metres, then restore the whitewash up to the trunk line.
+            pos=node('WorldPosition',-2600,-480)
+            dots=[]
+            for i,axis in enumerate(((.0082,.0057,.0005),(-.0013,.0003,.01),(0,0,1))):
+                v=node('Constant3Vector',-2530,-180+i*190,constant=u.LinearColor(*axis,1))
+                dot=node('DotProduct',-2190,-270+i*190)
+                link(pos,dot,'A')
+                link(v,dot,'B')
+                dots.append(dot)
+            uv=node('AppendVector',-1790,-410)
+            link(dots[0],uv,'A')
+            link(dots[1],uv,'B')
+        elif kind=='water':
+            pos=node('WorldPosition',-2060,-480)
+            xy=node('ComponentMask',-1840,-480,r=True,g=True,b=False,a=False)
+            link(pos,xy,'')
+            uv=node('Multiply',-1580,-480,const_b=.01)
+            link(xy,uv,'A')
+        else:
+            uv=node('TextureCoordinate',-1580,-480)
         multiplier=rgb('UVScale',-1580,-310,(1,1,1))
         mask=node('ComponentMask',-1300,-310,r=True,g=True,b=False,a=False)
         link(multiplier,mask,'')
@@ -82,6 +103,22 @@ def shader(kind,channels,textures,spec):
     color=rgb('Tint',-770,-1050,(1,1,1))
     if 'D' in samples:
         color=mul(color,samples['D'],-400,-690)
+    if kind=='bark':
+        h=node('Subtract',-910,1210)
+        link(value('LimeHeight',130,-1140,1250),h,'A')
+        link(dots[2],h,'B')
+        bias=node('Add',-660,1230)
+        link(h,bias,'A')
+        link(mul(value('Flakes',19,-850,1420),color,-570,1480),bias,'B')
+        band=node('Saturate',-420,1230)
+        link(bias,band,'')
+        wash=node('LinearInterpolate',-125,1090)
+        link(color,wash,'A')
+        grey=node('Add',-335,1570,const_b=.27)
+        link(mul(color,value('Grain',1.16,-730,1610),-475,1610),grey,'A')
+        link(grey,wash,'B')
+        link(band,wash,'Alpha')
+        color=wash
     output(color,'BASE_COLOR')
     if kind=='foliage':
         output(mul(color,value('Transmission',.43,-610,1120),-300,1110),'SUBSURFACE_COLOR')
@@ -105,7 +142,7 @@ def shader(kind,channels,textures,spec):
     m.set_editor_property('two_sided',kind in ('glass','foliage','print'))
     if kind!='glass':
         m.set_editor_property('used_with_nanite',True)
-        m.set_editor_property('used_with_instanced_static_meshes',True)
+    m.set_editor_property('used_with_instanced_static_meshes',True)
     m.modify()
     save(m)
     return m
@@ -138,6 +175,23 @@ def instance(name,master,spec,textures,time):
         tint=(.53,.71,.46) if '深绿' in spec['name'] else (.75,.87,.63)
     if '冷季草' in spec['name']:
         tint=(.72,.84,.56)
+    if spec['kind']=='bark':
+        scalar('LimeHeight',122 if '纵裂' in spec['name'] else 128)
+    if DATA.get('campus'):
+        if spec['kind']=='glass' and not spec['name'].startswith(('馆内','馆外')):
+            tint=[.09*v for v in spec['base']]
+        if spec['name']=='若水广场 · 夏草':
+            tint=(.32,.67,.29)
+        if spec['name']=='泳池 · 低风速绿水':
+            tint=(.019,.064,.062)
+        if spec['name']=='师生 · 老白石与原照凿痕':
+            tint=(.74,.72,.66)
+        if spec['name']=='若水路 · 风化混凝土':
+            tint=(.63,.61,.59)
+        if spec['kind']=='foliage':
+            scalar('Transmission',.27)
+        if spec['name'].startswith(('水园 · 斧凿','西园 · 踏步','西园 · 花岗岩')):
+            tint=(.64,.62,.59)
     if spec['name'] in EXPOSED:
         # The Blender night view has wetness 0.47 on exposed pavement.
         wet=.47 if time=='night' else 0.
@@ -148,9 +202,15 @@ def instance(name,master,spec,textures,time):
         vector('UVScale',(*spec['repeat'],1))
     scalar('Metallic',spec['metal'])
     if 'R' not in maps:
-        scalar('Roughness',max(.045,spec['roughness']))
+        rough=spec['roughness']
+        if DATA.get('campus') and ('外窗' in spec['name'] or '窗玻璃 | ' in spec['name']):
+            rough=max(.145,rough)
+        scalar('Roughness',max(.045,rough))
     if spec['kind']=='glass':
-        scalar('BodyOpacity',.104 if spec['name']=='馆内 | 烟灰窗玻璃' else spec['opacity'])
+        opacity=.104 if spec['name']=='馆内 | 烟灰窗玻璃' else spec['opacity']
+        if DATA.get('campus') and not spec['name'].startswith(('馆内','馆外')):
+            opacity=min(opacity,.18 if '蓝绿' in spec['name'] else .105)
+        scalar('BodyOpacity',opacity)
     glow=spec.get('emission')
     if glow:
         gain=26 if '夜间发光边缘' in spec['name'] else 16
@@ -170,7 +230,10 @@ def build_materials(textures):
     variants={'day':{},'night':{}}
     for i,(key,spec) in enumerate(DATA['materials'].items(),1):
         street=spec['name'] in EXPOSED
-        group=('street' if street else spec['kind'],''.join(sorted(spec['textures'])))
+        kind='street' if street else spec['kind']
+        if DATA.get('campus') and spec['name'] in ('旗帜','星'):
+            kind='print'  # Single sheet with two visible sides.
+        group=(kind,''.join(sorted(spec['textures'])))
         if group not in masters:
             masters[group]=shader(*group,textures,spec)
         mat=instance('MI_'+key[2:],masters[group],spec,textures,'day')

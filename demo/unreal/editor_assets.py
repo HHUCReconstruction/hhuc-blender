@@ -11,6 +11,9 @@ LIB = u.EditorAssetLibrary
 ROOT = Path(os.environ["HHUC_EXCHANGE"])
 DATA = json.loads((ROOT/"library.json").read_text(encoding="utf8"))
 assert DATA["schema"]==1 and DATA["axes"]=="RH_Z_UP" and DATA["fbx_units"]=="cm"
+CAMPUS = DATA.get('campus', False)
+assert CAMPUS == (os.environ.get('HHUC_CAMPUS')=='1')
+PREFIX = 'Campus/' if CAMPUS else ''
 CACHE = ROOT.parent / "imported.json"
 RECEIPT = json.loads(CACHE.read_text(encoding='utf8')) if CACHE.exists() else {}
 
@@ -60,7 +63,7 @@ def load_or_import(file, folder, cls, options=None, flags=""):
 
 def textures():
     names={n for s in DATA['materials'].values() for n in s['textures'].values()}
-    return {n:load_or_import(ROOT/'Textures'/n,'Textures',u.Texture2D,flags='-dx1') for n in sorted(names)}
+    return {n:load_or_import(ROOT/'Textures'/n,PREFIX+'Textures',u.Texture2D,flags='-dx1') for n in sorted(names)}
 
 
 def geometry_detail(mesh,spec,nanite,foliage):
@@ -93,13 +96,30 @@ def geometry_detail(mesh,spec,nanite,foliage):
     u.log(f'HHUC geometry detail {label}: Nanite={use}, {keep}')
 
 
+def nanite_for(spec):
+    budget=90 if spec['instances'][0]['group']=='prototype' else 4500
+    return spec['triangles']>=budget and all(DATA['materials'][n]['kind']!='glass' for n in spec['slots'])
+
+
+def shared_folder(key,spec):
+    if not CAMPUS or not spec.get('shared'):
+        return None
+    with (ROOT/'Meshes'/(key+'.fbx')).open('rb') as src:
+        fingerprint=hashlib.file_digest(src,'sha1').hexdigest()+'-rawcm2'+str(nanite_for(spec))
+    for path in reversed(list(RECEIPT)):
+        if (path.startswith(BASE+'/Meshes/') and path.endswith('/'+key) and
+                RECEIPT[path]==fingerprint and LIB.does_asset_exist(path)):
+            return path[len(BASE)+1:].rsplit('/',1)[0]
+    return None
+
+
 def mesh_asset(key,spec):
     ui=u.FbxImportUI()
     ui.set_editor_properties(dict(automated_import_should_detect_type=False,import_as_skeletal=False,
         mesh_type_to_import=u.FBXImportType.FBXIT_STATIC_MESH,import_mesh=True,import_materials=False,
         import_textures=False,import_animations=False,override_full_name=True))
     opts=ui.static_mesh_import_data
-    nanite=spec['triangles']>=4500 and all(DATA['materials'][n]['kind']!='glass' for n in spec['slots'])
+    nanite=nanite_for(spec)
     opts.set_editor_properties(dict(combine_meshes=True,build_nanite=nanite,
         auto_generate_collision=False,generate_lightmap_u_vs=False,convert_scene=False,
         convert_scene_unit=False,transform_vertex_to_absolute=True,remove_degenerates=True,
@@ -110,14 +130,18 @@ def mesh_asset(key,spec):
     # existing assets and still enforcing exact slot names and counts.
     layout=hashlib.sha1('|'.join(spec['slots']).encode('utf8')).hexdigest()[:12]
     separate='Meshes/Slots_'+layout
-    for folder in ('Meshes',separate):
+    shared=shared_folder(key,spec)
+    folders=[PREFIX+'Meshes',PREFIX+separate]
+    if shared:
+        folders.insert(0,shared)
+    for folder in folders:
         mesh=load_or_import(ROOT/'Meshes'/(key+'.fbx'),folder,u.StaticMesh,ui,"-rawcm2"+str(nanite))
         for prop in ('material_slot_name','imported_material_slot_name'):
             slots=[str(s.get_editor_property(prop)) for s in mesh.static_materials]
             if sorted(slots)==sorted(spec['slots']):
                 break
         else:
-            if folder==separate:
+            if folder==PREFIX+separate:
                 raise ValueError(f"Material slots mismatch: {key}: {slots} vs {spec['slots']}")
             u.log(f"HHUC refresh material slots {key} in {separate}")
             continue
@@ -145,13 +169,59 @@ def mesh_asset(key,spec):
     tolerance=max(1.5,(.20 if padded else .007 if foliage else .001)*span)
     if delta>1.5:
         u.log(f"HHUC bounds delta {key} {delta:.3f} cm ({spec['instances'][0]['name']})")
+    if padded and delta>tolerance:
+        # PreserveArea can inflate a thin hedge by more than its trunk width.
+        # Read a fresh transient LOD0 from the same FBX without simplifying
+        # its leaves. Never rescale the scene to fit a Nanite culling box.
+        check=u.AssetImportTask()
+        opts.set_editor_property('build_nanite',False)
+        check.set_editor_properties(dict(filename=str(ROOT/'Meshes'/(key+'.fbx')),
+            destination_path=BASE+'/Campus/BoundsProbe',destination_name=key,
+            automated=True,save=False,replace_existing=False,options=ui,factory=u.FbxFactory()))
+        TOOLS.import_asset_tasks([check])
+        raw,=[o for o in check.get_objects() if isinstance(o,u.StaticMesh)]
+        b=raw.get_bounding_box()
+        lod=[getattr(v,a) for v in (b.min,b.max) for a in ('x','y','z')]
+        if not all(v<=l+1.5 if i<3 else v>=l-1.5 for i,(v,l) in enumerate(zip(actual,lod))):
+            raise ValueError(f'Nanite bounds clip LOD0 {key}: {actual} vs {lod}')
+        delta=max(abs(v-e*100) for v,e in zip(lod,frames[LOCAL_SIGN]))
+        tolerance=1.5
+        u.log(f'HHUC raw foliage verified {key} delta={delta:.3f} cm')
     if delta>tolerance:
         raise ValueError(f"Bounds mismatch {key}: expected {frames} m vs {actual} cm")
-    geometry_detail(mesh,spec,nanite,foliage)
+    if folder!=shared:
+        geometry_detail(mesh,spec,nanite,foliage)
     return mesh,slots
 
 
 LOCAL_SIGN=None
+
+def prime():
+    # Cold imports retain FBX scratch data until the commandlet exits.
+    # Bound each process by both triangle count and number of packages.
+    pending=[]
+    for key,spec in DATA['meshes'].items():
+        if shared_folder(key,spec):
+            continue
+        package=BASE+'/'+PREFIX+'Meshes/'+key
+        if package in RECEIPT and LIB.does_asset_exist(package):
+            with (ROOT/'Meshes'/(key+'.fbx')).open('rb') as src:
+                if RECEIPT[package]==hashlib.file_digest(src,'sha1').hexdigest()+'-rawcm2'+str(nanite_for(spec)):
+                    continue
+        pending.append((key,spec))
+    pending.sort(key=lambda p:-p[1]['triangles'])
+    total=0
+    for i,(key,spec) in enumerate(pending,1):
+        mesh_asset(key,spec)
+        total+=spec['triangles']
+        if i==1 or i%10==0:
+            u.log(f'HHUC prime {i}/{len(pending)} ({total} triangles)')
+        if total>=8500000 or i>=740:
+            break
+    done=not pending or i==len(pending)
+    (ROOT/'batch.txt').write_text('ready' if done else 'more',encoding='ascii')
+    u.log(f'HHUC batch complete {total} triangles, ready={done}')
+
 
 def meshes():
     items=sorted(DATA['meshes'].items(),key=lambda item:item[1]['triangles'])

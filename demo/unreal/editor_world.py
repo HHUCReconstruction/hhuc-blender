@@ -2,6 +2,7 @@
 from math import sqrt,ceil,dist
 import unreal as u
 import editor_assets as src
+import daylight
 
 ACTORS=u.get_editor_subsystem(u.EditorActorSubsystem)
 UTIL=u.EditorLoadingAndSavingUtils
@@ -37,11 +38,61 @@ def spawn(cls,label,folder,here=ZERO,rot=None):
     return a
 
 
+def override(volume,values):
+    settings=volume.get_editor_property('settings')
+    for name,val in values.items():
+        settings.set_editor_property('override_'+name,True)
+        settings.set_editor_property(name,val)
+    volume.set_editor_property('settings',settings)
+
+
+def day_environment(volume,mist,sky):
+    sky.set_light_color(u.LinearColor(*daylight.SKY_TINT,1))
+    mist.set_editor_property('fog_density',daylight.FOG_DENSITY)
+    mist.set_editor_property('start_distance',daylight.FOG_START_CM)
+    override(volume,daylight.OUTDOOR)
+    for i,(name,box,blend,minimum,angle) in enumerate(daylight.rooms(src.CAMPUS)):
+        axes=list(zip(box[::2],box[1::2]))
+        center=point([(a+b)/2 for a,b in axes])
+        zone=spawn(u.PostProcessVolume,'室内测光 · '+name,'环境/室内测光',center)
+        zone.set_editor_properties(dict(unbound=False,priority=10.+i,blend_radius=100*blend,
+                                        tags=['HHUC_Generated','HHUC_InteriorExposure']))
+        # Use the actual default brush dimensions, in centimetres.
+        _,half=zone.get_actor_bounds(False)
+        zone.set_actor_scale3d(V(*(50*(b-a)/d for (a,b),d in zip(axes,(half.x,half.y,half.z)))))
+        zone.set_actor_rotation(u.Rotator(yaw=-angle),False)
+        override(zone,daylight.interior(minimum))
+
+
+def refresh_daylight():
+    """Refresh just the generated metering volumes, fog and skylight on disk."""
+    name='Campus' if src.CAMPUS else 'Library'
+    package=src.BASE+'/Maps/'+name
+    world=UTIL.load_map(package)
+    if not world:
+        raise RuntimeError('Missing '+package)
+    generated=[a for a in ACTORS.get_all_level_actors() if a.actor_has_tag('HHUC_Generated')]
+    old=[a for a in generated if a.actor_has_tag('HHUC_InteriorExposure')]
+    volume,=[a for a in generated if isinstance(a,u.PostProcessVolume) and a.get_editor_property('unbound')]
+    fog,=[a for a in generated if isinstance(a,u.ExponentialHeightFog)]
+    sky,=[a for a in generated if isinstance(a,u.SkyLight)]
+    if old:
+        ACTORS.destroy_actors(old)
+    day_environment(volume,fog.get_component_by_class(u.ExponentialHeightFogComponent),
+                    sky.get_component_by_class(u.SkyLightComponent))
+    ACTORS.set_selected_level_actors([])
+    if not UTIL.save_map(world,package):
+        raise RuntimeError('Map save failed: '+package)
+    u.log('HHUC daylight updated '+package)
+
+
 def environment(night,deep=False):
     atm=spawn(u.SkyAtmosphere,"大气散射","环境").get_component_by_class(u.SkyAtmosphereComponent)
     sky_color=(.066,.236,.27) if night else (1.86,1.86,1.86)
     if deep:
         sky_color=(.013,.041,.054)
+    if src.CAMPUS and night and not deep:
+        sky_color=(.135,.292,.315)
     atm.set_editor_property('sky_luminance_factor',u.LinearColor(*sky_color,1))
     atm.set_editor_property('mie_scattering_scale',.0033 if night else .0075)
     if not night:
@@ -49,7 +100,7 @@ def environment(night,deep=False):
     # Below the horizon after sunset. Let the atmosphere attenuate the sun
     # once, keeping the facade out of the direct solar beam.
     light=spawn(u.DirectionalLight,"薄暮余晖" if night else "上午日光","环境",
-                V(0,0,8200),u.Rotator(pitch=4.4 if night else -64.73,yaw=8 if night else -167.42,roll=0))
+                V(0,0,8200),u.Rotator(pitch=(2.7 if src.CAMPUS and not deep else 4.4) if night else -64.73,yaw=8 if night else -167.42,roll=0))
     sun=light.get_component_by_class(u.DirectionalLightComponent)
     sun.set_mobility(u.ComponentMobility.MOVABLE)
     sun.set_editor_property('atmosphere_sun_light',True)
@@ -63,28 +114,24 @@ def environment(night,deep=False):
     sky.set_mobility(u.ComponentMobility.MOVABLE)
     sky.set_real_time_capture(True)
     # Preserve the cool ambient fill when fading the visible sky to night.
-    sky.set_intensity(8.7 if deep else 1.28 if night else 1.18)
+    sky.set_intensity(8.7 if deep else (2.1 if src.CAMPUS else 1.28) if night else 1.18)
     if deep:
         sky.set_light_color(u.LinearColor(.75,1,1,1))
     fog=spawn(u.ExponentialHeightFog,"远景空气透视","环境",V(0,0,-60))
     mist=fog.get_component_by_class(u.ExponentialHeightFogComponent)
-    mist.set_editor_property('fog_density',.006 if night else .009)
-    mist.set_editor_property('start_distance',3400)
     volume=spawn(u.PostProcessVolume,"室内外曝光过渡","环境")
     volume.set_editor_property('unbound',True)
-    settings=volume.get_editor_property('settings')
-    for name,val in dict(auto_exposure_min_brightness=3.8 if night else 4.2,
-                         auto_exposure_max_brightness=10.0 if night else 16.4,
-                         auto_exposure_bias=-.38 if night else .03,
-                         auto_exposure_speed_up=4.0,auto_exposure_speed_down=2.3,
-                         bloom_intensity=.195 if deep else .105 if night else .16,vignette_intensity=.16,
-                         local_exposure_highlight_contrast_scale=.84,
-                         local_exposure_shadow_contrast_scale=.91 if night else .77,
-                         lumen_scene_lighting_quality=1.5,lumen_final_gather_quality=1.5,
-                         lumen_reflection_quality=1.5).items():
-        settings.set_editor_property('override_'+name,True)
-        settings.set_editor_property(name,val)
-    volume.set_editor_property('settings',settings)
+    override(volume,dict(vignette_intensity=.16,lumen_scene_lighting_quality=1.5,
+                         lumen_final_gather_quality=1.5,lumen_reflection_quality=1.5))
+    if not night:
+        day_environment(volume,mist,sky)
+        return
+    mist.set_editor_property('fog_density',.006)
+    mist.set_editor_property('start_distance',3400)
+    override(volume,dict(auto_exposure_min_brightness=3.8,auto_exposure_max_brightness=10.,
+                         auto_exposure_bias=-.38,auto_exposure_speed_up=4.,auto_exposure_speed_down=2.3,
+                         bloom_intensity=.195 if deep else .105,local_exposure_highlight_contrast_scale=.84,
+                         local_exposure_shadow_contrast_scale=.91))
 
 
 def lamps(time):
@@ -100,6 +147,27 @@ def lamps(time):
         watts=entry['watts'][time]
         # Short throws (especially the 29 cm gap behind the name) require
         # their own conversion to avoid a completely white sign and doorway.
+        if not entry.get('library',True):
+            # Other areas include both local ceiling fixtures and broad
+            # diffuse skylight proxies. Keep the time-specific source levels.
+            w,h=entry['size']
+            proxy=any(t in label for t in ('漫射','反射','天光','补偿','散射','柔光板','补光'))
+            comp.set_source_width(100*w)
+            comp.set_source_height(100*h)
+            comp.set_light_color(u.LinearColor(*entry['color'],1))
+            efficacy=16 if proxy else 56
+            radius=min(3400,max(460,100*max(w,h)+75*sqrt(watts)))
+            if label.startswith(('礼堂 · 台口顶光','报告厅 · 暖光')):
+                # The rear tier is 4 m above the floor and the proscenium
+                # is 8-11 m from the stage bars. Avoid cutting the beam short.
+                efficacy=86 if '台口' in label else 97
+                radius=1560
+            comp.set_intensity(watts*efficacy)
+            comp.set_attenuation_radius(radius)
+            comp.set_cast_shadows(watts>2)
+            comp.set_max_draw_distance(12000)
+            comp.set_max_distance_fade_range(2400)
+            continue
         efficacy=next((k for token,k in [('字背',4.1),('门廊',22),('射灯',15),
                       ('橱窗',18),('檐下',22),('路灯',42)] if token in label),62)
         if time=='night':
@@ -237,7 +305,7 @@ def level(name,time,mesh_bank,palette):
     else:
         world=UTIL.new_blank_map(False)
     assert world
-    environment(time=='night',deep=name=='Night')
+    environment(time=='night',deep=name.endswith('Night'))
     lamps(time)
     if time=='night':
         wall_wash()
@@ -245,15 +313,26 @@ def level(name,time,mesh_bank,palette):
     else:
         west_window_light()
     position,target=src.DATA['viewpoints']['Dusk' if time=='night' else 'Entrance']
+    if src.CAMPUS:
+        position,target=(87,-246,480),(87,94,0)
     rot=u.MathLibrary.find_look_at_rotation(point(position),point(target))
-    spawn(u.PlayerStart,'图书馆正门 · 自由飞行','出发点',point(position),rot)
-    count=0
+    spawn(u.PlayerStart,'全校俯瞰 · 自由飞行' if src.CAMPUS else '图书馆正门 · 自由飞行','出发点',point(position),rot)
+    count=shared=0
     for key,(mesh,slots) in mesh_bank.items():
         items=src.DATA['meshes'][key]['instances']
+        if items[0]['group']=='prototype':
+            continue
         overrides=[palette[n] for n in slots]
+        if src.CAMPUS and len(items)>=4:
+            from editor_instances import linked
+            linked(key,items,mesh,overrides)
+            shared+=len(items)
+            continue
         for item in items:
             pos,rot,scale=transform(item['matrix'])
             actor=spawn(u.StaticMeshActor,item['name'],'建筑与场地/'+item['group'],pos,rot)
+            if src.CAMPUS:
+                actor.set_editor_property('tags',['HHUC_Generated','HHUC_Single',key])
             c=actor.static_mesh_component
             c.set_editor_property('static_mesh',mesh)
             c.set_editor_property('override_materials',overrides)
@@ -268,6 +347,10 @@ def level(name,time,mesh_bank,palette):
             count+=1
         if count%200==0:
             u.log(f'HHUC placed {count}')
+    if src.CAMPUS:
+        from editor_instances import plants
+        plants(mesh_bank,palette)
+        u.log(f'HHUC static placements {count} individual, {shared} linked')
     ACTORS.set_selected_level_actors([])
     if not UTIL.save_map(world,package):
         raise RuntimeError("Map save failed: "+package)
@@ -279,5 +362,7 @@ def level(name,time,mesh_bank,palette):
 
 def build_maps(mesh_bank,variants):
     src.LIB.make_directory(src.BASE+'/Maps')
-    for name,time in [('Library','day'),('Evening','night'),('Night','night')]:
+    levels=([('Campus','day'),('CampusEvening','night'),('CampusNight','night')] if src.CAMPUS
+            else [('Library','day'),('Evening','night'),('Night','night')])
+    for name,time in levels:
         level(name,time,mesh_bank,variants[time])

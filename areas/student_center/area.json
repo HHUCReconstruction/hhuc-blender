@@ -7,6 +7,12 @@
         "center",
         "hall"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "hall_clearance"
+      ]
     }
   },
   "inputs": {

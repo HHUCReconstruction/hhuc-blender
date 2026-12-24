@@ -29,6 +29,12 @@
         "landscape",
         "plantcourt"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "summer_lawn"
+      ]
     }
   },
   "inputs": {

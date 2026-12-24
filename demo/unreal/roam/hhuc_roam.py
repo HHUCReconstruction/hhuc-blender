@@ -1,5 +1,6 @@
 """Mouse and screenshots for the UE 5.9 editor's standalone (-game) tour."""
 from datetime import datetime
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -9,6 +10,18 @@ import unreal as u
 
 
 _tour = None
+_last_key = {}
+
+
+def key(action):
+    """A debug binding can repeat once per frame while the key is held."""
+    now = monotonic()
+    gap = now - _last_key.get(action, -10)
+    _last_key[action] = now
+    # Rendering the PNG can stall a frame, so measure the next repeat
+    # against completion as well as the original keypress.
+    if gap > (.75 if action in ('shot','folder') else .38):
+        {'places': places, 'toggle': toggle, 'shot': shot, 'folder': folder}[action]()
 
 
 def start():
@@ -29,6 +42,22 @@ def toggle():
     tour = start()
     if tour:
         tour.set_cursor(not tour.cursor)
+
+
+def places():
+    tour=start()
+    if tour and tour.campus:
+        tour.toggle_places()
+
+
+def views():
+    return json.loads(Path(__file__).with_name('CampusViews.json').read_text(encoding='utf8'))
+
+
+def teleport(pc, pose):
+    x,y,z,pitch,yaw,fov=pose
+    for cmd in (f'BugItGo {x} {y} {z} {pitch} {yaw} 0',f'FOV {fov}'):
+        u.SystemLibrary.execute_console_command(pc,cmd,pc)
 
 
 def shot():
@@ -54,7 +83,11 @@ class Tour:
         self.pending = self.copy_process = self.tick_handle = None
         self.until = 0.
         self.viewport = u.get_engine_subsystem(u.GameViewportSubsystem)
+        self.campus = level.startswith('Campus')
+        self.shortcuts = views() if self.campus else {}
+        self.callbacks = []
         self.toolbar = self.make_toolbar()
+        self.menu = self.make_places() if self.campus else None
         self.message = self.label("", 13)
         self.message.set_editor_property("justification", u.TextJustify.CENTER)
         self.toast = self.panel(self.message)
@@ -96,12 +129,13 @@ class Tour:
     def make_toolbar(self):
         row = self.make(u.HorizontalBox)
         self.buttons = []
-        for title, width, action in (
+        buttons = [("校园地点   F8", 145, places)] if self.campus else []
+        for title, width, action in buttons + [
             ("截图   F9", 112, shot),
             ("截图并复制", 136, self.copy_shot),
             ("打开目录   F10", 156, self.open_directory),
             ("自由漫游   Tab", 164, toggle),
-        ):
+        ]:
             button = self.make(u.Button)
             button.set_editor_property("is_focusable", False)
             button.set_cursor(u.MouseCursor.HAND)
@@ -116,8 +150,51 @@ class Tour:
             cell.set_content(button)
             row.add_child_to_horizontal_box(cell).set_padding(u.Margin(3, 0, 3, 0))
         bar = self.panel(row)
-        self.attach(bar, 612, 60, 31)
+        self.attach(bar, 763 if self.campus else 612, 60, 31)
         return bar
+
+    def make_places(self):
+        table = self.make(u.VerticalBox)
+        for i,(key,entry) in enumerate(self.shortcuts.items()):
+            if i%6==0:
+                row = self.make(u.HorizontalBox)
+                table.add_child_to_vertical_box(row)
+            button = self.make(u.Button)
+            button.set_editor_property("is_focusable",False)
+            button.set_cursor(u.MouseCursor.HAND)
+            button.set_background_color(u.LinearColor(.023,.211,.177,1) if i%6==0
+                                        else u.LinearColor(.042,.078,.093,1))
+            button.set_content(self.label(entry['label'],12))
+            self.callbacks.append(self.jump_callback(key))
+            button.on_clicked.add_callable(self.callbacks[-1])
+            self.buttons.append(button)
+            cell = self.make(u.SizeBox)
+            cell.set_width_override(136)
+            cell.set_height_override(37)
+            cell.set_content(button)
+            row.add_child_to_horizontal_box(cell).set_padding(u.Margin(2,2,2,2))
+        menu = self.panel(table)
+        menu.set_visibility(u.SlateVisibility.COLLAPSED)
+        self.attach(menu,862,389,100)
+        return menu
+
+    def toggle_places(self):
+        self.set_cursor(True)
+        show = self.menu.get_visibility()==u.SlateVisibility.COLLAPSED
+        self.toast.set_visibility(u.SlateVisibility.COLLAPSED)
+        self.menu.set_visibility(u.SlateVisibility.VISIBLE if show else u.SlateVisibility.COLLAPSED)
+        u.log(f'HHUC_ROAM locations={show}')
+
+    def jump_callback(self,key):
+        def go():
+            self.jump(key)
+        return go
+
+    def jump(self,key):
+        entry = self.shortcuts[key]
+        teleport(self.pc,entry['pose'])
+        self.menu.set_visibility(u.SlateVisibility.COLLAPSED)
+        self.notify(entry['label']+'    Tab 自由漫游    F8 校园地点',2.5)
 
     def set_cursor(self, visible):
         if self.cursor == visible:
@@ -136,6 +213,8 @@ class Tour:
             self.toolbar.set_visibility(u.SlateVisibility.VISIBLE)
             self.toast.set_visibility(u.SlateVisibility.COLLAPSED)
         else:
+            if self.menu:
+                self.menu.set_visibility(u.SlateVisibility.COLLAPSED)
             self.toolbar.set_visibility(u.SlateVisibility.COLLAPSED)
             u.WidgetLibrary.set_input_mode_game_only(pc, True)
             self.notify("WASD 移动    Q / E 升降    Tab 显示鼠标    F9 截图", 4)
@@ -184,6 +263,7 @@ class Tour:
             path, copy, deadline = self.pending
             if self.complete_png(path):
                 self.pending = None
+                _last_key["shot"] = now
                 u.log("HHUC_ROAM saved " + str(path))
                 if copy:
                     try:

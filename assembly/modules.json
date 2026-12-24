@@ -130,5 +130,8 @@
   "shared/gates": [
     "common16",
     "type16"
+  ],
+  "assembly/photo_review": [
+    "run"
   ]
 }

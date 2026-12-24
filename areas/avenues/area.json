@@ -12,6 +12,12 @@
         "verge",
         "wood"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "joints"
+      ]
     }
   },
   "inputs": {

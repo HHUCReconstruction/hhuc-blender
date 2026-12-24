@@ -17,6 +17,12 @@
         "east",
         "finish"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "porcelain"
+      ]
     }
   },
   "components": [
