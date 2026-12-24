@@ -1,0 +1,2104 @@
+{
+  "schema": "hhuc-annotations-1",
+  "frame": {
+    "size": [
+      1600,
+      1000
+    ],
+    "campus_jpg_sha256": "19d9bd250bca0931fbb6bff8edc8fd14f93e28a19f1702682f36450b4c4bef01"
+  },
+  "poses": [
+    {
+      "id": "p06b942021",
+      "x": 0.43165,
+      "y": 0.25669,
+      "angle": 199
+    },
+    {
+      "id": "p071f46d87",
+      "x": 0.40062,
+      "y": 0.487028,
+      "angle": 256
+    },
+    {
+      "id": "p09190c1f8",
+      "x": 0.80952,
+      "y": 0.592087,
+      "angle": 281
+    },
+    {
+      "id": "p094458f0a",
+      "x": 0.844605,
+      "y": 0.59658,
+      "angle": 278
+    },
+    {
+      "id": "p094c79804",
+      "x": 0.461985,
+      "y": 0.175446,
+      "angle": 190
+    },
+    {
+      "id": "p0f3590151",
+      "x": 0.649484,
+      "y": 0.24979,
+      "angle": 174
+    },
+    {
+      "id": "p143e9f29f",
+      "x": 0.201286,
+      "y": 0.197733,
+      "angle": 127
+    },
+    {
+      "id": "p15b1d572a",
+      "x": 0.719262,
+      "y": 0.451944,
+      "angle": 40
+    },
+    {
+      "id": "p1a2c3a999",
+      "x": 0.477268,
+      "y": 0.616604,
+      "angle": 156
+    },
+    {
+      "id": "p1a3856245",
+      "x": 0.841162,
+      "y": 0.590148,
+      "angle": 277
+    },
+    {
+      "id": "p1aa72481c",
+      "x": 0.282838,
+      "y": 0.611712,
+      "angle": 94
+    },
+    {
+      "id": "p1c957196f",
+      "x": 0.323574,
+      "y": 0.566194,
+      "angle": 226
+    },
+    {
+      "id": "p232ed2b68",
+      "x": 0.3389,
+      "y": 0.154456,
+      "angle": 171
+    },
+    {
+      "id": "p25333a4f6",
+      "x": 0.190709,
+      "y": 0.092835,
+      "angle": 190
+    },
+    {
+      "id": "p26dac978a",
+      "x": 0.760744,
+      "y": 0.70805,
+      "angle": 279
+    },
+    {
+      "id": "p29de1e6d2",
+      "x": 0.518811,
+      "y": 0.623378,
+      "angle": 13
+    },
+    {
+      "id": "p2f2964e47",
+      "x": 0.330558,
+      "y": 0.134072,
+      "angle": 192
+    },
+    {
+      "id": "p31a76b010",
+      "x": 0.774851,
+      "y": 0.590105,
+      "angle": 279
+    },
+    {
+      "id": "p341ed2cc6",
+      "x": 0.448549,
+      "y": 0.290363,
+      "angle": 107
+    },
+    {
+      "id": "p3d2af53de",
+      "x": 0.459614,
+      "y": 0.604805,
+      "angle": 266
+    },
+    {
+      "id": "p3e72398e7",
+      "x": 0.29714,
+      "y": 0.402413,
+      "angle": 45
+    },
+    {
+      "id": "p427a6480c",
+      "x": 0.305458,
+      "y": 0.47794,
+      "angle": 188
+    },
+    {
+      "id": "p490a16511",
+      "x": 0.55119,
+      "y": 0.303114,
+      "angle": 114
+    },
+    {
+      "id": "p4f834860d",
+      "x": 0.515954,
+      "y": 0.58422,
+      "angle": 279
+    },
+    {
+      "id": "p500788d10",
+      "x": 0.319851,
+      "y": 0.571599,
+      "angle": 236
+    },
+    {
+      "id": "p50a5d0a5a",
+      "x": 0.29184,
+      "y": 0.638228,
+      "angle": 280
+    },
+    {
+      "id": "p53f279acb",
+      "x": 0.481273,
+      "y": 0.617511,
+      "angle": 271
+    },
+    {
+      "id": "p5440f0d66",
+      "x": 0.22144,
+      "y": 0.322305,
+      "angle": 123
+    },
+    {
+      "id": "p5538d8126",
+      "x": 0.578909,
+      "y": 0.280371,
+      "angle": 9
+    },
+    {
+      "id": "p5775e3f64",
+      "x": 0.439431,
+      "y": 0.28393,
+      "angle": 175
+    },
+    {
+      "id": "p5a16ba6e2",
+      "x": 0.453793,
+      "y": 0.288264,
+      "angle": 189
+    },
+    {
+      "id": "p5e58967c9",
+      "x": 0.724116,
+      "y": 0.377858,
+      "angle": 337
+    },
+    {
+      "id": "p5fdfae546",
+      "x": 0.553368,
+      "y": 0.243193,
+      "angle": 278
+    },
+    {
+      "id": "p637b94d98",
+      "x": 0.554795,
+      "y": 0.30468,
+      "angle": 102
+    },
+    {
+      "id": "p68e42d575",
+      "x": 0.215156,
+      "y": 0.220519,
+      "angle": 68
+    },
+    {
+      "id": "p6d5d8e07f",
+      "x": 0.31148,
+      "y": 0.616921,
+      "angle": 278
+    },
+    {
+      "id": "p6dd175816",
+      "x": 0.335077,
+      "y": 0.524355,
+      "angle": 197
+    },
+    {
+      "id": "p6fc088df9",
+      "x": 0.836815,
+      "y": 0.420363,
+      "angle": 47
+    },
+    {
+      "id": "p72072634e",
+      "x": 0.554273,
+      "y": 0.280473,
+      "angle": 2
+    },
+    {
+      "id": "p7263b31e9",
+      "x": 0.320854,
+      "y": 0.56641,
+      "angle": 242
+    },
+    {
+      "id": "p89848d6c0",
+      "x": 0.460967,
+      "y": 0.606942,
+      "angle": 310
+    },
+    {
+      "id": "p89d4c34f2",
+      "x": 0.393185,
+      "y": 0.481483,
+      "angle": 177
+    },
+    {
+      "id": "p8cb151332",
+      "x": 0.325661,
+      "y": 0.563476,
+      "angle": 171
+    },
+    {
+      "id": "p8d79874de",
+      "x": 0.577347,
+      "y": 0.535871,
+      "angle": 255
+    },
+    {
+      "id": "p92d96f09a",
+      "x": 0.729922,
+      "y": 0.640264,
+      "angle": 321
+    },
+    {
+      "id": "p960551488",
+      "x": 0.328975,
+      "y": 0.555757,
+      "angle": 198
+    },
+    {
+      "id": "p971ec43bb",
+      "x": 0.720504,
+      "y": 0.435155,
+      "angle": 306
+    },
+    {
+      "id": "p9b26b4160",
+      "x": 0.760089,
+      "y": 0.699481,
+      "angle": 38
+    },
+    {
+      "id": "p9dd9df130",
+      "x": 0.38526,
+      "y": 0.485821,
+      "angle": 265
+    },
+    {
+      "id": "p9f1da46d9",
+      "x": 0.350028,
+      "y": 0.560868,
+      "angle": 42
+    },
+    {
+      "id": "pa010090c1",
+      "x": 0.797303,
+      "y": 0.650613,
+      "angle": 347
+    },
+    {
+      "id": "pa3c9d8662",
+      "x": 0.338162,
+      "y": 0.675083,
+      "angle": 278
+    },
+    {
+      "id": "pa3e929b5b",
+      "x": 0.715269,
+      "y": 0.620406,
+      "angle": 103
+    },
+    {
+      "id": "pa724f8afc",
+      "x": 0.535193,
+      "y": 0.708724,
+      "angle": 283
+    },
+    {
+      "id": "pa7d8fc468",
+      "x": 0.803951,
+      "y": 0.694881,
+      "angle": 292
+    },
+    {
+      "id": "pb35e6c6d9",
+      "x": 0.851103,
+      "y": 0.622949,
+      "angle": 309
+    },
+    {
+      "id": "pb8c697f8d",
+      "x": 0.731373,
+      "y": 0.310925,
+      "angle": 213
+    },
+    {
+      "id": "pc0e47d47d",
+      "x": 0.481312,
+      "y": 0.619092,
+      "angle": 269
+    },
+    {
+      "id": "pc9bafb866",
+      "x": 0.692821,
+      "y": 0.410581,
+      "angle": 279
+    },
+    {
+      "id": "pcd055969f",
+      "x": 0.498203,
+      "y": 0.616885,
+      "angle": 35
+    },
+    {
+      "id": "pce5809a49",
+      "x": 0.465677,
+      "y": 0.607815,
+      "angle": 317
+    },
+    {
+      "id": "pd0a802077",
+      "x": 0.590807,
+      "y": 0.267944,
+      "angle": 336
+    },
+    {
+      "id": "pd8bd837a6",
+      "x": 0.549731,
+      "y": 0.292951,
+      "angle": 169
+    },
+    {
+      "id": "pd95e4bd33",
+      "x": 0.466798,
+      "y": 0.607521,
+      "angle": 300
+    },
+    {
+      "id": "pdb7fe4fa0",
+      "x": 0.583035,
+      "y": 0.278354,
+      "angle": 282
+    },
+    {
+      "id": "pdbe74146f",
+      "x": 0.821119,
+      "y": 0.451515,
+      "angle": 289
+    },
+    {
+      "id": "pdc39ebde3",
+      "x": 0.712144,
+      "y": 0.455645,
+      "angle": 101
+    },
+    {
+      "id": "pdd599704b",
+      "x": 0.824166,
+      "y": 0.597834,
+      "angle": 86
+    },
+    {
+      "id": "pe4a8ae271",
+      "x": 0.732452,
+      "y": 0.239193,
+      "angle": 188
+    },
+    {
+      "id": "pe81ef491e",
+      "x": 0.218611,
+      "y": 0.275477,
+      "angle": 309
+    },
+    {
+      "id": "pe97026194",
+      "x": 0.189845,
+      "y": 0.338668,
+      "angle": 229
+    },
+    {
+      "id": "pebe60c2ea",
+      "x": 0.343088,
+      "y": 0.218428,
+      "angle": 93
+    },
+    {
+      "id": "pec027c70a",
+      "x": 0.562565,
+      "y": 0.432201,
+      "angle": 191
+    },
+    {
+      "id": "pf47d498d5",
+      "x": 0.749183,
+      "y": 0.404877,
+      "angle": 263
+    },
+    {
+      "id": "pf52d53eae",
+      "x": 0.446194,
+      "y": 0.290723,
+      "angle": 155
+    }
+  ],
+  "media": [
+    {
+      "pose": null,
+      "camera_ref": null,
+      "subject_refs": [
+        "garden"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "DJI_20211002_083122_23_video.mp4"
+      },
+      "details": [
+        "石阶",
+        "匾额",
+        "红柱",
+        "花格",
+        "屋檐"
+      ],
+      "asset_id": "a-ef63bd880f74a76baeab9d745f4c8777"
+    },
+    {
+      "pose": null,
+      "camera_ref": null,
+      "subject_refs": [
+        "ruoshui.east"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "DJI_20211002_090347_40_video.mp4"
+      },
+      "details": [
+        "水泥",
+        "接缝",
+        "行道树",
+        "绿化"
+      ],
+      "asset_id": "a-de7dcff984a7e12eef33a7d4be7b3a5e"
+    },
+    {
+      "pose": null,
+      "camera_ref": null,
+      "subject_refs": [
+        "pond"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "DJI_20211002_091035_45_hyperlapse_eis.mp4"
+      },
+      "details": [
+        "荷叶",
+        "柳树",
+        "池岸",
+        "步道"
+      ],
+      "asset_id": "a-d6c1c3c8295c6ad1a84b55c6909bf53b"
+    },
+    {
+      "pose": null,
+      "camera_ref": null,
+      "subject_refs": [
+        "pond",
+        "pond.walk"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "DJI_20211002_091206_46_hyperlapse_eis.mp4"
+      },
+      "details": [
+        "红砖小路",
+        "石桌凳",
+        "路灯",
+        "长椅"
+      ],
+      "asset_id": "a-7c6baec680481f35bfb4010f071d5768"
+    },
+    {
+      "pose": "p490a16511",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC03460.jpg"
+      },
+      "asset_id": "a-5e17e64a300afcc4273eea61ea310783"
+    },
+    {
+      "pose": "p637b94d98",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC03461.jpg"
+      },
+      "asset_id": "a-0a431d7ab4ffe3b43617ca7bd68637f3"
+    },
+    {
+      "pose": "p637b94d98",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC03462.jpg"
+      },
+      "asset_id": "a-aebacb766d5f31dc5bcc182691f1668f"
+    },
+    {
+      "pose": "pb35e6c6d9",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC04933.jpg"
+      },
+      "asset_id": "a-76f3c639f8bfc185831ebe9b51f02464"
+    },
+    {
+      "pose": "p09190c1f8",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC04942.jpg"
+      },
+      "asset_id": "a-cadfd5e45b171094bf28db02a26c531c"
+    },
+    {
+      "pose": "p09190c1f8",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC04948.jpg"
+      },
+      "asset_id": "a-c05374881960b7a7a041f2b25b081632"
+    },
+    {
+      "pose": "p25333a4f6",
+      "camera_ref": "field",
+      "subject_refs": [
+        "gym"
+      ],
+      "basis": "pose_note",
+      "precision": "vicinity",
+      "asset": {
+        "path": "DSC05320.jpg"
+      },
+      "details": [
+        "栅栏"
+      ],
+      "asset_id": "a-f6e6a29a8d7635de0c796540270d5624"
+    },
+    {
+      "pose": "p2f2964e47",
+      "camera_ref": "pool",
+      "subject_refs": [
+        "pool"
+      ],
+      "basis": "pose_note",
+      "precision": "vicinity",
+      "asset": {
+        "path": "DSC05327.jpg"
+      },
+      "details": [
+        "游泳池北门"
+      ],
+      "asset_id": "a-c4f9b36a79285e30a4ad9a3f3e0b89a2"
+    },
+    {
+      "pose": "p094c79804",
+      "camera_ref": "north",
+      "subject_refs": [
+        "north"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "DSC05334.jpg"
+      },
+      "asset_id": "a-21b9578a7043a3119f7b6ea5e3778342"
+    },
+    {
+      "pose": "p0f3590151",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "DSC05340.jpg"
+      },
+      "asset_id": "a-320d17d393e5d81b76bea97b7fbee169"
+    },
+    {
+      "pose": "pe4a8ae271",
+      "camera_ref": "haiyuan",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "asset": {
+        "path": "DSC05346.jpg"
+      },
+      "precision": "vicinity",
+      "details": [
+        "西北侧栅栏"
+      ],
+      "asset_id": "a-7f2d4c55017854cd3c93987d7e331294"
+    },
+    {
+      "pose": "p094458f0a",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1032025.jpg"
+      },
+      "asset_id": "a-1011f2d8502ddeb88e37e298be1baeb3"
+    },
+    {
+      "pose": "pdd599704b",
+      "camera_ref": "east",
+      "subject_refs": [
+        "east"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1032046.mov"
+      },
+      "details": [
+        "小台子"
+      ],
+      "asset_id": "a-eab2dfd679d6f96c60e600104e8da1da"
+    },
+    {
+      "pose": "p1a3856245",
+      "camera_ref": "east",
+      "subject_refs": [
+        "east"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1032047.jpg"
+      },
+      "details": [
+        "石材分缝",
+        "蓝色门牌",
+        "晋陵北路200号"
+      ],
+      "asset_id": "a-2f2380a60c861b05d832a7633c7872c2"
+    },
+    {
+      "pose": "p232ed2b68",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1032234.jpg"
+      },
+      "details": [
+        "二楼",
+        "空调外机"
+      ],
+      "asset_id": "a-5a1af8ddf1bed3f64a6014e325ffb770"
+    },
+    {
+      "pose": "pebe60c2ea",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1032237.jpg"
+      },
+      "asset_id": "a-9dfc61526c03162b6b7bc3ed8653478f"
+    },
+    {
+      "pose": "p9f1da46d9",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1032240.jpg"
+      },
+      "details": [
+        "白色面砖",
+        "窗框",
+        "百叶",
+        "雨水管"
+      ],
+      "asset_id": "a-f9d5a97e53204266cc63ebc4393fc0be"
+    },
+    {
+      "pose": "p50a5d0a5a",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1032242.jpg"
+      },
+      "details": [
+        "走廊",
+        "窗带",
+        "护墙",
+        "顶灯"
+      ],
+      "asset_id": "a-297fbeba3dbbd3abe92dbe400ec84de9"
+    },
+    {
+      "pose": "p50a5d0a5a",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1032243.mov"
+      },
+      "precision": "subarea_unknown",
+      "details": [
+        "二楼",
+        "走廊"
+      ],
+      "asset_id": "a-0742d141bd9234a667a552a2dfc44e5e"
+    },
+    {
+      "pose": "pa3c9d8662",
+      "camera_ref": "south",
+      "subject_refs": [
+        "south"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1032244.jpg"
+      },
+      "details": [
+        "背面小路"
+      ],
+      "asset_id": "a-63baddb6c5638474edcc93e79a9f6e85"
+    },
+    {
+      "pose": "pd8bd837a6",
+      "camera_ref": "d06",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1032870.mov"
+      },
+      "details": [
+        "车棚"
+      ],
+      "asset_id": "a-448d1bf3528be15a5caac8b966c8b018"
+    },
+    {
+      "pose": "pb8c697f8d",
+      "camera_ref": "haiyuan",
+      "subject_refs": [
+        "haiyuan"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1032885.mov"
+      },
+      "asset_id": "a-4d016df9cf7bb91b866df699cb4364dc"
+    },
+    {
+      "pose": "pc9bafb866",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1032899.mov"
+      },
+      "asset_id": "a-789e32b16e5e90285402c176eac791e0"
+    },
+    {
+      "pose": "pc9bafb866",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1032901.mov"
+      },
+      "asset_id": "a-5717b53e7271f725dc7236326dee2ad8"
+    },
+    {
+      "pose": "pa724f8afc",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033627.jpg"
+      },
+      "asset_id": "a-a5ea6d1d1ed4d6066b5766308764b0a2"
+    },
+    {
+      "pose": "pa724f8afc",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033628.jpg"
+      },
+      "asset_id": "a-cb53413269541e1f61b7cde82be52944"
+    },
+    {
+      "pose": "pa724f8afc",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033629.jpg"
+      },
+      "asset_id": "a-6d8d07ad551d2136d9cc18c580b3beb1"
+    },
+    {
+      "pose": "pa724f8afc",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033631.jpg"
+      },
+      "asset_id": "a-5fa86242af2128b1efd1197476d2902b"
+    },
+    {
+      "pose": "p7263b31e9",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033751.jpg"
+      },
+      "asset_id": "a-7e63ee7b8aaa1d26fe5864ff36a9fe92"
+    },
+    {
+      "pose": "p8cb151332",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1033754.jpg"
+      },
+      "details": [
+        "白砖",
+        "走廊",
+        "水平开口",
+        "绿植"
+      ],
+      "asset_id": "a-7e6087cacc08081df99cfb0d1f1b2ca0"
+    },
+    {
+      "pose": "p6d5d8e07f",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1033756.jpg"
+      },
+      "details": [
+        "楼梯",
+        "墙裙",
+        "管线",
+        "灯具"
+      ],
+      "asset_id": "a-1465ffbe8d3a6c4bad875b20ee9d9011"
+    },
+    {
+      "pose": "p1aa72481c",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1033758.jpg"
+      },
+      "details": [
+        "楼梯",
+        "走廊",
+        "栏杆",
+        "铺地"
+      ],
+      "asset_id": "a-61fe1a61a8db37d407c28b0e95f98f52"
+    },
+    {
+      "pose": "p1aa72481c",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1033759.mov"
+      },
+      "precision": "subarea_unknown",
+      "details": [
+        "楼梯",
+        "扶手",
+        "栏杆"
+      ],
+      "asset_id": "a-8804d88e3845d4f94b4d8cfcdc21f8af"
+    },
+    {
+      "pose": "p1aa72481c",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1033760.mov"
+      },
+      "precision": "subarea_unknown",
+      "details": [
+        "楼梯",
+        "扶手",
+        "栏杆"
+      ],
+      "asset_id": "a-13e5a2461f01182947701e6780606adb"
+    },
+    {
+      "pose": "pdb7fe4fa0",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033764.jpg"
+      },
+      "asset_id": "a-8b210d960d7efa033a4997b5b5fd6a01"
+    },
+    {
+      "pose": "p5538d8126",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033765.jpg"
+      },
+      "asset_id": "a-e1ccdd49d45dd44fa8218656b4297437"
+    },
+    {
+      "pose": "pd0a802077",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1033766.jpg"
+      },
+      "asset_id": "a-6953a04ef2d31a6cb4c099a0d8bd0c39"
+    },
+    {
+      "pose": "pd95e4bd33",
+      "camera_ref": "yingcai",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1033870.jpg"
+      },
+      "details": [
+        "楼顶"
+      ],
+      "asset_id": "a-28fd1a2aed749f6f2d777594ca6d1c5a"
+    },
+    {
+      "pose": "pd95e4bd33",
+      "camera_ref": "yingcai",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1033871.jpg"
+      },
+      "precision": "area",
+      "details": [
+        "楼顶"
+      ],
+      "asset_id": "a-793c27bb9e72998a43cfa53ca9035ace"
+    },
+    {
+      "pose": "pd95e4bd33",
+      "camera_ref": "yingcai",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1033872.jpg"
+      },
+      "precision": "area",
+      "details": [
+        "楼顶"
+      ],
+      "asset_id": "a-b540a978293bf07f3f6af0752c4a0254"
+    },
+    {
+      "pose": "pd95e4bd33",
+      "camera_ref": "yingcai",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1034127.jpg"
+      },
+      "precision": "area",
+      "details": [
+        "楼顶"
+      ],
+      "asset_id": "a-4a4dfbf37203acd2e789f865de7fbffb"
+    },
+    {
+      "pose": "pa010090c1",
+      "camera_ref": "hd.stair",
+      "subject_refs": [
+        "houde"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1034213.mov"
+      },
+      "still_asset": {
+        "path": "P1034213-frame.jpg"
+      },
+      "details": [
+        "弧形玻璃窗",
+        "圆柱",
+        "栏杆",
+        "楼梯平台"
+      ],
+      "asset_id": "a-8575a598bf87227b1b0f9c1eadf08693"
+    },
+    {
+      "pose": "pa010090c1",
+      "camera_ref": "hd.stair",
+      "subject_refs": [
+        "houde"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1034514.mov"
+      },
+      "precision": "floor_unknown",
+      "details": [
+        "弧形落地窗",
+        "楼梯",
+        "栏杆"
+      ],
+      "asset_id": "a-df515710b85cdf88bb4ae91315dc16ca"
+    },
+    {
+      "pose": "p5775e3f64",
+      "camera_ref": "heyuan",
+      "subject_refs": [
+        "heyuan"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1045026.mov"
+      },
+      "details": [
+        "树木"
+      ],
+      "asset_id": "a-f00daf320316f1e2e102de5169cc6330"
+    },
+    {
+      "pose": "p06b942021",
+      "camera_ref": "heyuan",
+      "subject_refs": [
+        "heyuan"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1045028.jpg"
+      },
+      "details": [
+        "二楼"
+      ],
+      "asset_id": "a-6239d0214fe68e3b30cce3534531b5e0"
+    },
+    {
+      "pose": "p06b942021",
+      "camera_ref": "heyuan",
+      "subject_refs": [
+        "heyuan"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1045042.jpg"
+      },
+      "precision": "area",
+      "details": [
+        "二楼"
+      ],
+      "asset_id": "a-f80bbfd2463654859bb578e87cd380b4"
+    },
+    {
+      "pose": "p3e72398e7",
+      "camera_ref": "tennis",
+      "subject_refs": [
+        "tennis"
+      ],
+      "basis": "user_description",
+      "precision": "tentative",
+      "asset": {
+        "path": "P1045085.jpg"
+      },
+      "details": [
+        "网柱",
+        "围网",
+        "球场"
+      ],
+      "asset_id": "a-49d952d716e6e377e6622bc7406f08c4"
+    },
+    {
+      "pose": "p3e72398e7",
+      "camera_ref": "tennis",
+      "subject_refs": [
+        "tennis"
+      ],
+      "basis": "user_description",
+      "precision": "tentative",
+      "asset": {
+        "path": "P1045087.jpg"
+      },
+      "details": [
+        "网柱",
+        "围网",
+        "球场"
+      ],
+      "asset_id": "a-5d0b752ed6424daf3af05423e8ad1ae9"
+    },
+    {
+      "pose": "p427a6480c",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "vicinity",
+      "asset": {
+        "path": "P1045092.jpg"
+      },
+      "details": [
+        "恐龙",
+        "绿篱",
+        "园艺",
+        "西北侧"
+      ],
+      "asset_id": "a-287c0068afe2b167d5694c31fe723661"
+    },
+    {
+      "pose": "p427a6480c",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "vicinity",
+      "asset": {
+        "path": "P1045100.jpg"
+      },
+      "details": [
+        "恐龙",
+        "绿篱",
+        "园艺",
+        "西北侧"
+      ],
+      "asset_id": "a-9150b978057ed5f8cbde625d93699fa3"
+    },
+    {
+      "pose": "p071f46d87",
+      "camera_ref": "ruoshui.west",
+      "subject_refs": [
+        "ruoshui.west"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1045112.jpg"
+      },
+      "details": [
+        "路缘",
+        "树池"
+      ],
+      "asset_id": "a-bed57eff842844a2e05b69144b894105"
+    },
+    {
+      "pose": "p89d4c34f2",
+      "camera_ref": "ruoshui.west",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1045115.jpg"
+      },
+      "details": [
+        "台阶",
+        "黄色划线"
+      ],
+      "asset_id": "a-70b6bacd559724f51ac623672d4b7d06"
+    },
+    {
+      "pose": "p89d4c34f2",
+      "camera_ref": "ruoshui.west",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1045125.jpg"
+      },
+      "details": [
+        "台阶",
+        "黄色划线"
+      ],
+      "asset_id": "a-7e73eed976c80fe997d843ca72133c87"
+    },
+    {
+      "pose": "p9dd9df130",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "approximate",
+      "asset": {
+        "path": "P1045132.jpg"
+      },
+      "details": [
+        "西门台阶",
+        "车棚"
+      ],
+      "asset_id": "a-c5c55351ce0b32b70423104676f7c775"
+    },
+    {
+      "pose": "p6dd175816",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "approximate",
+      "asset": {
+        "path": "P1045136.jpg"
+      },
+      "details": [
+        "鸡爪枫",
+        "商院入口"
+      ],
+      "asset_id": "a-845d4c9c0e488e407d283289a6482ee1"
+    },
+    {
+      "pose": "p6dd175816",
+      "camera_ref": "weixue",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1045143.jpg"
+      },
+      "precision": "tentative",
+      "details": [
+        "枫树"
+      ],
+      "asset_id": "a-4ac5b42c7d910805f172c7c5d516722f"
+    },
+    {
+      "pose": "p960551488",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "subarea_unknown",
+      "asset": {
+        "path": "P1045144.jpg"
+      },
+      "details": [
+        "一楼",
+        "连廊",
+        "走廊"
+      ],
+      "asset_id": "a-461ebe7422665aa1b6d14f78efc4034e"
+    },
+    {
+      "pose": "p960551488",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "subarea_unknown",
+      "asset": {
+        "path": "P1045145.jpg"
+      },
+      "details": [
+        "一楼",
+        "连廊",
+        "走廊"
+      ],
+      "asset_id": "a-1a36848fc73c0de27e5328b4da31aa6d"
+    },
+    {
+      "pose": "p1c957196f",
+      "camera_ref": "weixue",
+      "subject_refs": [
+        "weixue"
+      ],
+      "basis": "user_description",
+      "precision": "subarea_unknown",
+      "asset": {
+        "path": "P1045147.jpg"
+      },
+      "details": [
+        "露天院子",
+        "天井"
+      ],
+      "asset_id": "a-716900eca6aea167930cd6622654ccef"
+    },
+    {
+      "pose": "p500788d10",
+      "camera_ref": "weixue",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1045148.jpg"
+      },
+      "precision": "tentative",
+      "details": [
+        "弯曲小路",
+        "长椅"
+      ],
+      "asset_id": "a-e390b0fabbfaf8bd1061ee9deb0b9f46"
+    },
+    {
+      "pose": "p6fc088df9",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1045256.jpg"
+      },
+      "asset_id": "a-e6d203923fe3450f1979dbaf06c2deb3"
+    },
+    {
+      "pose": "pdbe74146f",
+      "camera_ref": "haiyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1045259.jpg"
+      },
+      "asset_id": "a-6c837c6e635fc96a33d538ec80c57c70"
+    },
+    {
+      "pose": "p5fdfae546",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1045262.jpg"
+      },
+      "asset_id": "a-5d3de777aad2af8514dddbd0345a3cb5"
+    },
+    {
+      "pose": "p3d2af53de",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "yingcai"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1045268.jpg"
+      },
+      "details": [
+        "塔楼",
+        "窗框",
+        "白砖",
+        "玻璃"
+      ],
+      "asset_id": "a-ddc835e7f2af1c644f966c338d68bad7"
+    },
+    {
+      "pose": "pce5809a49",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1045871-Pano.jpg"
+      },
+      "asset_id": "a-b196bfe2b49a0732bb1be426c02b736b"
+    },
+    {
+      "pose": "p53f279acb",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "yingcai"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1045891.jpg"
+      },
+      "details": [
+        "铁塔",
+        "天线",
+        "屋面"
+      ],
+      "asset_id": "a-b87e0578572ee6c6514d32bcf38ac895"
+    },
+    {
+      "pose": "p1a2c3a999",
+      "camera_ref": "yingcai",
+      "subject_refs": [],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1045892.jpg"
+      },
+      "details": [
+        "楼顶",
+        "外围居民楼"
+      ],
+      "asset_id": "a-407d06d258bc89ec52ffdebe79174751"
+    },
+    {
+      "pose": "pa3e929b5b",
+      "camera_ref": "hd.lobby",
+      "subject_refs": [
+        "hd.lobby"
+      ],
+      "basis": "pose_note",
+      "precision": "floor_unknown",
+      "asset": {
+        "path": "P1045895.jpg"
+      },
+      "details": [
+        "蓝色座椅",
+        "舞台",
+        "吊顶"
+      ],
+      "asset_id": "a-c401bc18a924d659094af815b04871a6"
+    },
+    {
+      "pose": "pa3e929b5b",
+      "camera_ref": "hd.lobby",
+      "subject_refs": [
+        "hd.lobby"
+      ],
+      "basis": "pose_note",
+      "precision": "floor_unknown",
+      "asset": {
+        "path": "P1045904.jpg"
+      },
+      "details": [
+        "蓝色座椅",
+        "舞台",
+        "吊顶"
+      ],
+      "asset_id": "a-8f77469ab8baec12240416ec64192df6"
+    },
+    {
+      "pose": "p8d79874de",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1045918.jpg"
+      },
+      "asset_id": "a-e8966c168858b02c61d3f1a2d73ddd75"
+    },
+    {
+      "pose": "p4f834860d",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1045921.jpg"
+      },
+      "asset_id": "a-0e6e868ecf29485709fdcb3f99897d6b"
+    },
+    {
+      "pose": "p143e9f29f",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046009.jpg"
+      },
+      "asset_id": "a-2096af56265984df5f2619474fe73504"
+    },
+    {
+      "pose": "p5440f0d66",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046016.jpg"
+      },
+      "asset_id": "a-940ff89ae977978f7a9bacb63341e174"
+    },
+    {
+      "pose": "pec027c70a",
+      "camera_ref": "ns",
+      "subject_refs": [
+        "ns",
+        "engineering"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046030.jpg"
+      },
+      "details": [
+        "路口",
+        "卷帘门",
+        "蓝色小字"
+      ],
+      "asset_id": "a-c1ad164415c76e02fe3318c2a4eae8d9"
+    },
+    {
+      "pose": "p15b1d572a",
+      "camera_ref": "pond",
+      "subject_refs": [
+        "pond"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046049.jpg"
+      },
+      "details": [
+        "水草",
+        "林带"
+      ],
+      "asset_id": "a-5358a021e588ca39d1ab0c2344547627"
+    },
+    {
+      "pose": "pdc39ebde3",
+      "camera_ref": "pond",
+      "subject_refs": [
+        "pond"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1046051.jpg"
+      },
+      "details": [
+        "池岸",
+        "乔木",
+        "灯杆",
+        "水生植物"
+      ],
+      "asset_id": "a-405d4f03fbd1375df0b0338f0819a34a"
+    },
+    {
+      "pose": "pdc39ebde3",
+      "camera_ref": "pond",
+      "subject_refs": [
+        "pond",
+        "pond.walk"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1046053.mov"
+      },
+      "precision": "area",
+      "details": [
+        "池岸小路",
+        "长椅",
+        "灯杆",
+        "水面倒影"
+      ],
+      "asset_id": "a-824ae47ef63758cc3fadf89252668b79"
+    },
+    {
+      "pose": "p5e58967c9",
+      "camera_ref": "haiyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046061.jpg"
+      },
+      "candidate_refs": [
+        "d14"
+      ],
+      "details": [
+        "路口",
+        "外立面"
+      ],
+      "asset_id": "a-cca9a363d68ee23ad963313696273270"
+    },
+    {
+      "pose": "p5e58967c9",
+      "camera_ref": "haiyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1046063.mov"
+      },
+      "precision": "vicinity",
+      "details": [
+        "路口",
+        "门房",
+        "院墙",
+        "宿舍外立面"
+      ],
+      "asset_id": "a-944c95e20702134460d9d296c2668a52"
+    },
+    {
+      "pose": "p5e58967c9",
+      "camera_ref": "haiyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1046064.mov"
+      },
+      "precision": "vicinity",
+      "details": [
+        "路口",
+        "门房",
+        "院墙",
+        "宿舍外立面"
+      ],
+      "asset_id": "a-29062f7dfc317f6c1875a198cf61bb66"
+    },
+    {
+      "pose": "p5e58967c9",
+      "camera_ref": "haiyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1046065.mov"
+      },
+      "precision": "vicinity",
+      "details": [
+        "路口",
+        "门房",
+        "院墙",
+        "宿舍外立面"
+      ],
+      "asset_id": "a-38525cd3b1326d6ceee80c7f8118e57d"
+    },
+    {
+      "pose": "p971ec43bb",
+      "camera_ref": "pond",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "user_description",
+      "precision": "tentative",
+      "asset": {
+        "path": "P1046066.jpg"
+      },
+      "details": [
+        "宿舍群东北角",
+        "主体西侧为11号楼",
+        "远处11号楼蓝牌",
+        "弧形阳台",
+        "空调外机",
+        "防护栏"
+      ],
+      "candidate_refs": [
+        "d15"
+      ],
+      "asset_id": "a-c8bfce57ca0d70201c3792c8a4e3c579"
+    },
+    {
+      "pose": "p971ec43bb",
+      "camera_ref": "pond",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "pose_note",
+      "asset": {
+        "path": "P1046069.mov"
+      },
+      "precision": "vicinity",
+      "details": [
+        "路面",
+        "阳台",
+        "树列"
+      ],
+      "asset_id": "a-5474d71eea94e00ef9cff6352ded0f19"
+    },
+    {
+      "pose": "pf47d498d5",
+      "camera_ref": "pond",
+      "subject_refs": [
+        "pond",
+        "pond.walk"
+      ],
+      "basis": "user_description",
+      "precision": "direction_unconfirmed",
+      "asset": {
+        "path": "P1046070.jpg"
+      },
+      "details": [
+        "环塘小路",
+        "红砖步道",
+        "矮灯",
+        "岸边水草",
+        "景石"
+      ],
+      "asset_id": "a-af96729c8c40f1b79bd71d71456a1ee2"
+    },
+    {
+      "pose": "pe97026194",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046163.jpg"
+      },
+      "asset_id": "a-8a1694a37ca5e7a7025df183819a29d7"
+    },
+    {
+      "pose": "p72072634e",
+      "camera_ref": "d06",
+      "subject_refs": [
+        "northrow"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046183.jpg"
+      },
+      "details": [
+        "北侧楼",
+        "外立面"
+      ],
+      "asset_id": "a-01db8e6a1475aec4d66c2355187d9b80"
+    },
+    {
+      "pose": "p341ed2cc6",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046184.jpg"
+      },
+      "details": [
+        "路口"
+      ],
+      "asset_id": "a-b15a505dc7987946c5b96fb859bc86c5"
+    },
+    {
+      "pose": "p5a16ba6e2",
+      "camera_ref": "heyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046185.jpg"
+      },
+      "details": [
+        "路口",
+        "展板",
+        "宿舍墙面"
+      ],
+      "asset_id": "a-4b824bfbf0ef6a8300fcc2dbbda7970e"
+    },
+    {
+      "pose": "pf52d53eae",
+      "camera_ref": "heyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046186.jpg"
+      },
+      "details": [
+        "路口",
+        "展板",
+        "宿舍墙面"
+      ],
+      "asset_id": "a-1d407dc2efbdc1958ca4ca90bd5deedd"
+    },
+    {
+      "pose": "pf52d53eae",
+      "camera_ref": "heyuan",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046193.jpg"
+      },
+      "details": [
+        "路口",
+        "展板",
+        "宿舍墙面"
+      ],
+      "asset_id": "a-a3100efe4e458190bcd89973e7a34501"
+    },
+    {
+      "pose": "p92d96f09a",
+      "camera_ref": "houde",
+      "subject_refs": [
+        "hd.lobby"
+      ],
+      "basis": "pose_note",
+      "precision": "tentative",
+      "asset": {
+        "path": "P1046206.jpg"
+      },
+      "details": [
+        "走廊",
+        "木门"
+      ],
+      "asset_id": "a-e9ec9bf2e1b3da369357dfff9ef3f4dd"
+    },
+    {
+      "pose": "p9b26b4160",
+      "camera_ref": null,
+      "subject_refs": [
+        "houde"
+      ],
+      "basis": "pose_note",
+      "precision": "tentative",
+      "asset": {
+        "path": "P1046208.jpg"
+      },
+      "details": [
+        "南立面",
+        "白墙",
+        "窄横窗"
+      ],
+      "asset_id": "a-e16594a4d0d4f32adc43cfa67ff398c3"
+    },
+    {
+      "pose": "p26dac978a",
+      "camera_ref": "houde.back",
+      "subject_refs": [
+        "houde.back",
+        "zhuoyue.entry"
+      ],
+      "basis": "user_description",
+      "precision": "area",
+      "asset": {
+        "path": "P1046209.mov"
+      },
+      "details": [
+        "林荫校道",
+        "黄色网格",
+        "树池",
+        "台阶",
+        "路灯",
+        "路口"
+      ],
+      "asset_id": "a-4b0d084dc06fa8dc1268e71c543a673a"
+    },
+    {
+      "pose": "pa7d8fc468",
+      "camera_ref": "houde",
+      "subject_refs": [
+        "houde"
+      ],
+      "basis": "pose_note",
+      "precision": "approximate",
+      "asset": {
+        "path": "P1046210.jpg"
+      },
+      "details": [
+        "东南角",
+        "人防工程",
+        "下行台阶",
+        "橙色箭头",
+        "蓝牌",
+        "红管"
+      ],
+      "asset_id": "a-150eb660445c87f3563b940182334324"
+    },
+    {
+      "pose": "p68e42d575",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046248.jpg"
+      },
+      "asset_id": "a-70a58acdfb79c36c0638fea0c5dba88c"
+    },
+    {
+      "pose": "p31a76b010",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046273.jpg"
+      },
+      "asset_id": "a-2b756dec2f27a1992224634015bbc14f"
+    },
+    {
+      "pose": "p31a76b010",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046275.jpg"
+      },
+      "asset_id": "a-dc5a3518720a341868f69866bd43e943"
+    },
+    {
+      "pose": "pe81ef491e",
+      "camera_ref": null,
+      "subject_refs": [],
+      "basis": "unreviewed",
+      "asset": {
+        "path": "P1046286.jpg"
+      },
+      "asset_id": "a-a6987f8f0576c6f4b46f74854877957c"
+    },
+    {
+      "pose": "p89848d6c0",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "library"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1046304.jpg"
+      },
+      "details": [
+        "夜景",
+        "窗内灯光",
+        "蓝色灯带"
+      ],
+      "asset_id": "a-0faa43fef9f012fe27c9da86b0bef90e"
+    },
+    {
+      "pose": "p89848d6c0",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "library"
+      ],
+      "basis": "reviewed",
+      "precision": "area",
+      "asset": {
+        "path": "P1046970.mov"
+      },
+      "still_asset": {
+        "path": "P1046970-frame.jpg"
+      },
+      "details": [
+        "黄昏",
+        "外立面",
+        "窗洞",
+        "屋顶"
+      ],
+      "asset_id": "a-bd89a8b221ddc23692e09cd3c299ed76"
+    },
+    {
+      "pose": "pc0e47d47d",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "yingcai"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1046975.jpg"
+      },
+      "details": [
+        "楼顶",
+        "塔楼",
+        "铁塔"
+      ],
+      "asset_id": "a-4801dd8a694cbeef1977800e3536d283"
+    },
+    {
+      "pose": "pcd055969f",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "square",
+        "housing"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1046976.jpg"
+      },
+      "details": [
+        "楼顶"
+      ],
+      "asset_id": "a-a5f22484adda0ecd59574d55356c74fb"
+    },
+    {
+      "pose": "p29de1e6d2",
+      "camera_ref": "yingcai",
+      "subject_refs": [
+        "housing"
+      ],
+      "basis": "pose_note",
+      "precision": "area",
+      "asset": {
+        "path": "P1046977.jpg"
+      },
+      "details": [
+        "楼顶"
+      ],
+      "asset_id": "a-8cbf1ce8ba8a37055501ab1b2a1af0d7"
+    }
+  ]
+}

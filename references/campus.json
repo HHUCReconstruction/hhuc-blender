@@ -1,0 +1,4378 @@
+{
+  "schema": "hhuc-map-1",
+  "guide": {
+    "geometry": "xy lists use local planar units. Features are implicitly closed rings except road polylines. Complex rings include courtyards. width is illustrative. Road segments link at shared vertices. No walkability guarantee.",
+    "sources": "Manually traced roofs, grounds and approximate centerlines on the 3DGS orthographic campus view. Labels from the alumni campus maps, user descriptions and HHUC Blender area index. Descriptive part labels are unofficial. Dorm 9 is model-only. Map is not a cadastral survey.",
+    "query": "inside = point in approximate polygon. nearby = 3 nearest exterior features by outline. nearest_roads = 2 centerlines by perpendicular or end distance. axis_intersections = first 5 distinct non-parented outlines crossed within 450 units, excluding enclosing features. local_intersections = first 6 other subareas in the enclosing complex crossed within 220 units. off_axis lists non-intersecting nearby outlines under 450 units with <=15 degrees of signed rotation to the nearest angular edge. Positive clockwise. No height, obstruction or field of view model.",
+    "places": "Groups use the extent of their mapped members. Segment vertices are inclusive, zero-based offsets in the parent road. Extents and junctions are estimates."
+  },
+  "frame": {
+    "size": [
+      1600,
+      1000
+    ],
+    "origin": "top left",
+    "axes": "x right, y down. angle clockwise from map up. Preserve original angles.",
+    "xy": "[1600*x,1000*y] for original normalized x,y. All spatial distances use this frame.",
+    "original_pixel_xy": "[4*X,4*Y] for map point X,Y",
+    "original_size": [
+      6400,
+      4000
+    ],
+    "sog_xz": "[6.24*(x-0.5),3.9*(y-0.5)] from normalized x,y",
+    "north": "图上方近似真北，估计方位角约 0.16°，依据 227 个航拍相机的 GPS 及 SOG 配准推算。仅供粗定位，未按此改写手工朝向。"
+  },
+  "blender": {
+    "repo": "https://github.com/HHUCReconstruction/hhuc-blender",
+    "commit": "9498c85a42b9197bffdcd03463eddf0e4218efe3",
+    "area_path": "areas/{area}/",
+    "xy_matrix": [
+      [
+        0.5456574514071283,
+        -0.15669319261169815,
+        -285.64064236384877
+      ],
+      [
+        -0.15669319261169815,
+        -0.5456574514071283,
+        346.1385463806388
+      ]
+    ],
+    "method": "Similarity fit with vertical sign flip. Multiply matrix by [X,Y,1]. World-XY object-box centers matched to visually estimated roof centers. Direction is unit XY. Only for coarse navigation. No Z or camera calibration.",
+    "fit_rms": 3.584,
+    "fit_max": 8.345,
+    "error_unit": "Blender world units. In-sample center residuals only, not camera accuracy.",
+    "control_points": [
+      {
+        "feature": "d02",
+        "xy": [
+          774.0,
+          265.0
+        ],
+        "blender_xy": [
+          95.2,
+          80.2
+        ],
+        "residual": 0.064
+      },
+      {
+        "feature": "d03",
+        "xy": [
+          765.0,
+          323.0
+        ],
+        "blender_xy": [
+          80.4,
+          49.8
+        ],
+        "residual": 0.806
+      },
+      {
+        "feature": "d04",
+        "xy": [
+          760.0,
+          379.0
+        ],
+        "blender_xy": [
+          69.1,
+          22.8
+        ],
+        "residual": 2.616
+      },
+      {
+        "feature": "d06",
+        "xy": [
+          871.0,
+          280.0
+        ],
+        "blender_xy": [
+          145.7,
+          55.7
+        ],
+        "residual": 1.176
+      },
+      {
+        "feature": "d07",
+        "xy": [
+          861.0,
+          340.0
+        ],
+        "blender_xy": [
+          131.0,
+          25.6
+        ],
+        "residual": 0.147
+      },
+      {
+        "feature": "d08",
+        "xy": [
+          853.0,
+          391.0
+        ],
+        "blender_xy": [
+          116.6,
+          -2.3
+        ],
+        "residual": 2.407
+      },
+      {
+        "feature": "d10",
+        "xy": [
+          980.0,
+          302.0
+        ],
+        "blender_xy": [
+          203.5,
+          28.0
+        ],
+        "residual": 1.73
+      },
+      {
+        "feature": "d11",
+        "xy": [
+          971.0,
+          356.0
+        ],
+        "blender_xy": [
+          190.5,
+          0.9
+        ],
+        "residual": 2.393
+      },
+      {
+        "feature": "d12",
+        "xy": [
+          962.0,
+          413.0
+        ],
+        "blender_xy": [
+          176.6,
+          -27.5
+        ],
+        "residual": 3.189
+      },
+      {
+        "feature": "d14",
+        "xy": [
+          1091.0,
+          316.0
+        ],
+        "blender_xy": [
+          262.5,
+          4.4
+        ],
+        "residual": 2.861
+      },
+      {
+        "feature": "d15",
+        "xy": [
+          1080.0,
+          375.0
+        ],
+        "blender_xy": [
+          247.5,
+          -26.2
+        ],
+        "residual": 2.999
+      },
+      {
+        "feature": "d16",
+        "xy": [
+          1071.0,
+          430.0
+        ],
+        "blender_xy": [
+          233.6,
+          -54.4
+        ],
+        "residual": 2.93
+      },
+      {
+        "feature": "d09",
+        "xy": [
+          996.0,
+          232.0
+        ],
+        "blender_xy": [
+          220.2,
+          61.2
+        ],
+        "residual": 2.615
+      },
+      {
+        "feature": "zhizheng",
+        "xy": [
+          786.0,
+          203.0
+        ],
+        "blender_xy": [
+          110.3,
+          113.8
+        ],
+        "residual": 1.956
+      },
+      {
+        "feature": "gym",
+        "xy": [
+          234.0,
+          567.0
+        ],
+        "blender_xy": [
+          -243.1,
+          2.9
+        ],
+        "residual": 4.651
+      },
+      {
+        "feature": "houde",
+        "xy": [
+          1204.0,
+          660.0
+        ],
+        "blender_xy": [
+          272.0,
+          -207.7
+        ],
+        "residual": 6.493
+      },
+      {
+        "feature": "zhuoyue",
+        "xy": [
+          1216.0,
+          785.0
+        ],
+        "blender_xy": [
+          250.9,
+          -271.9
+        ],
+        "residual": 4.063
+      },
+      {
+        "feature": "haiyuan",
+        "xy": [
+          1221.0,
+          305.0
+        ],
+        "blender_xy": [
+          328.0,
+          -12.6
+        ],
+        "residual": 4.917
+      },
+      {
+        "feature": "center",
+        "xy": [
+          577.0,
+          327.0
+        ],
+        "blender_xy": [
+          -28.4,
+          71.9
+        ],
+        "residual": 8.345
+      }
+    ]
+  },
+  "features": [
+    {
+      "id": "campus",
+      "name": "老常州校区",
+      "kind": "boundary",
+      "area": "boundary",
+      "xy": [
+        [
+          183,
+          68
+        ],
+        [
+          1407,
+          281
+        ],
+        [
+          1321,
+          857
+        ],
+        [
+          105,
+          669
+        ]
+      ]
+    },
+    {
+      "id": "field",
+      "name": "田径场",
+      "kind": "sport",
+      "area": "sports",
+      "xy": [
+        [
+          222,
+          100
+        ],
+        [
+          335,
+          118
+        ],
+        [
+          371,
+          148
+        ],
+        [
+          335,
+          375
+        ],
+        [
+          302,
+          398
+        ],
+        [
+          188,
+          379
+        ],
+        [
+          170,
+          348
+        ],
+        [
+          201,
+          128
+        ]
+      ],
+      "label": [
+        268,
+        246
+      ],
+      "aliases": [
+        "操场",
+        "运动场"
+      ]
+    },
+    {
+      "id": "stand",
+      "name": "看台",
+      "kind": "building",
+      "area": "sports",
+      "xy": [
+        [
+          200,
+          112
+        ],
+        [
+          220,
+          116
+        ],
+        [
+          184,
+          343
+        ],
+        [
+          163,
+          338
+        ]
+      ]
+    },
+    {
+      "id": "volley",
+      "name": "排球场",
+      "kind": "sport",
+      "area": "sports",
+      "xy": [
+        [
+          387,
+          145
+        ],
+        [
+          464,
+          157
+        ],
+        [
+          452,
+          241
+        ],
+        [
+          374,
+          229
+        ]
+      ],
+      "label": [
+        418,
+        196
+      ]
+    },
+    {
+      "id": "pool",
+      "name": "游泳池",
+      "kind": "water",
+      "area": "sports",
+      "xy": [
+        [
+          474,
+          147
+        ],
+        [
+          534,
+          156
+        ],
+        [
+          519,
+          248
+        ],
+        [
+          459,
+          240
+        ]
+      ],
+      "label": [
+        495,
+        194
+      ]
+    },
+    {
+      "id": "basket",
+      "name": "篮球场",
+      "kind": "sport",
+      "area": "sports",
+      "xy": [
+        [
+          375,
+          237
+        ],
+        [
+          525,
+          260
+        ],
+        [
+          506,
+          369
+        ],
+        [
+          357,
+          347
+        ]
+      ],
+      "label": [
+        439,
+        299
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "网球场",
+      "kind": "sport",
+      "area": "sports",
+      "xy": [
+        [
+          356,
+          352
+        ],
+        [
+          508,
+          375
+        ],
+        [
+          500,
+          424
+        ],
+        [
+          346,
+          402
+        ]
+      ],
+      "label": [
+        426,
+        389
+      ]
+    },
+    {
+      "id": "service",
+      "name": "后勤用房",
+      "kind": "building",
+      "area": "annex",
+      "xy": [
+        [
+          380,
+          115
+        ],
+        [
+          619,
+          152
+        ],
+        [
+          615,
+          171
+        ],
+        [
+          477,
+          150
+        ],
+        [
+          476,
+          158
+        ],
+        [
+          387,
+          140
+        ],
+        [
+          385,
+          150
+        ],
+        [
+          377,
+          149
+        ]
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "水塔",
+      "kind": "building",
+      "area": "water_tower",
+      "xy": [
+        [
+          562,
+          167
+        ],
+        [
+          571,
+          162
+        ],
+        [
+          582,
+          169
+        ],
+        [
+          582,
+          179
+        ],
+        [
+          569,
+          186
+        ],
+        [
+          561,
+          180
+        ]
+      ],
+      "label": [
+        571,
+        198
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "原校内商店附近",
+      "kind": "building",
+      "area": "annex",
+      "xy": [
+        [
+          552,
+          235
+        ],
+        [
+          610,
+          243
+        ],
+        [
+          610,
+          261
+        ],
+        [
+          550,
+          254
+        ]
+      ],
+      "confidence": "approximate"
+    },
+    {
+      "id": "center",
+      "name": "大学生活动中心",
+      "kind": "building",
+      "area": "student_center",
+      "xy": [
+        [
+          544,
+          275
+        ],
+        [
+          613,
+          284
+        ],
+        [
+          607,
+          331
+        ],
+        [
+          621,
+          334
+        ],
+        [
+          613,
+          372
+        ],
+        [
+          532,
+          360
+        ],
+        [
+          536,
+          314
+        ],
+        [
+          541,
+          315
+        ]
+      ],
+      "aliases": [
+        "礼堂",
+        "大活"
+      ],
+      "label": [
+        575,
+        320
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "大学生活动中心·礼堂蓝顶",
+      "kind": "wing",
+      "area": "student_center",
+      "xy": [
+        [
+          547,
+          321
+        ],
+        [
+          608,
+          331
+        ],
+        [
+          601,
+          365
+        ],
+        [
+          545,
+          357
+        ]
+      ],
+      "parent": "center",
+      "aliases": [
+        "礼堂蓝顶"
+      ]
+    },
+    {
+      "id": "gallery",
+      "name": "水文化长廊",
+      "kind": "grounds",
+      "area": "water_gallery",
+      "xy": [
+        [
+          532,
+          366
+        ],
+        [
+          606,
+          378
+        ],
+        [
+          604,
+          396
+        ],
+        [
+          529,
+          385
+        ]
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "qingfeng",
+      "name": "青锋广场",
+      "kind": "grounds",
+      "area": "student_center",
+      "xy": [
+        [
+          620,
+          272
+        ],
+        [
+          715,
+          282
+        ],
+        [
+          703,
+          361
+        ],
+        [
+          620,
+          349
+        ]
+      ],
+      "confidence": "approximate",
+      "label": [
+        663,
+        311
+      ]
+    },
+    {
+      "id": "gym",
+      "name": "文体馆",
+      "kind": "building",
+      "area": "gym",
+      "xy": [
+        [
+          202,
+          515
+        ],
+        [
+          211,
+          516
+        ],
+        [
+          214,
+          502
+        ],
+        [
+          274,
+          511
+        ],
+        [
+          273,
+          524
+        ],
+        [
+          283,
+          526
+        ],
+        [
+          268,
+          617
+        ],
+        [
+          188,
+          606
+        ]
+      ],
+      "aliases": [
+        "体育馆"
+      ],
+      "label": [
+        235,
+        563
+      ],
+      "related": [
+        "gym.road"
+      ]
+    },
+    {
+      "id": "annex",
+      "name": "辅楼",
+      "kind": "building",
+      "area": "annex",
+      "xy": [
+        [
+          135,
+          593
+        ],
+        [
+          156,
+          596
+        ],
+        [
+          151,
+          620
+        ],
+        [
+          274,
+          639
+        ],
+        [
+          271,
+          656
+        ],
+        [
+          132,
+          634
+        ]
+      ],
+      "label": [
+        206,
+        639
+      ]
+    },
+    {
+      "id": "garden",
+      "name": "西园 · 师泽亭",
+      "kind": "grounds",
+      "area": "west_garden",
+      "xy": [
+        [
+          342,
+          450
+        ],
+        [
+          467,
+          468
+        ],
+        [
+          453,
+          538
+        ],
+        [
+          438,
+          636
+        ],
+        [
+          289,
+          613
+        ],
+        [
+          308,
+          533
+        ],
+        [
+          324,
+          509
+        ]
+      ],
+      "label": [
+        377,
+        538
+      ],
+      "aliases": [
+        "师泽亭",
+        "施泽亭",
+        "西园"
+      ]
+    },
+    {
+      "id": "library",
+      "name": "图书馆",
+      "kind": "building",
+      "area": "library",
+      "xy": [
+        [
+          530,
+          416
+        ],
+        [
+          540,
+          400
+        ],
+        [
+          551,
+          405
+        ],
+        [
+          576,
+          410
+        ],
+        [
+          596,
+          412
+        ],
+        [
+          598,
+          388
+        ],
+        [
+          664,
+          397
+        ],
+        [
+          665,
+          403
+        ],
+        [
+          689,
+          406
+        ],
+        [
+          683,
+          436
+        ],
+        [
+          666,
+          434
+        ],
+        [
+          644,
+          450
+        ],
+        [
+          626,
+          457
+        ],
+        [
+          623,
+          442
+        ],
+        [
+          555,
+          434
+        ],
+        [
+          553,
+          429
+        ]
+      ],
+      "label": [
+        607,
+        422
+      ]
+    },
+    {
+      "id": "lib.read",
+      "name": "图书馆·五层阅览室侧翼",
+      "kind": "wing",
+      "area": "library",
+      "xy": [
+        [
+          531,
+          416
+        ],
+        [
+          539,
+          401
+        ],
+        [
+          554,
+          409
+        ],
+        [
+          626,
+          418
+        ],
+        [
+          623,
+          443
+        ],
+        [
+          556,
+          435
+        ],
+        [
+          555,
+          429
+        ]
+      ],
+      "parent": "library",
+      "aliases": [
+        "五层阅览室侧翼"
+      ]
+    },
+    {
+      "id": "lib.back",
+      "name": "图书馆·后翼",
+      "kind": "wing",
+      "area": "library",
+      "xy": [
+        [
+          597,
+          388
+        ],
+        [
+          664,
+          397
+        ],
+        [
+          665,
+          402
+        ],
+        [
+          688,
+          406
+        ],
+        [
+          683,
+          436
+        ],
+        [
+          662,
+          433
+        ],
+        [
+          664,
+          410
+        ],
+        [
+          638,
+          407
+        ],
+        [
+          635,
+          431
+        ],
+        [
+          621,
+          429
+        ],
+        [
+          623,
+          406
+        ],
+        [
+          594,
+          403
+        ]
+      ],
+      "parent": "library",
+      "aliases": [
+        "后翼"
+      ]
+    },
+    {
+      "id": "lib.entry",
+      "name": "图书馆·临广场入口平台",
+      "kind": "platform",
+      "area": "library",
+      "xy": [
+        [
+          629,
+          433
+        ],
+        [
+          664,
+          435
+        ],
+        [
+          685,
+          439
+        ],
+        [
+          651,
+          461
+        ],
+        [
+          625,
+          453
+        ]
+      ],
+      "parent": "library",
+      "aliases": [
+        "临广场入口平台"
+      ]
+    },
+    {
+      "id": "square",
+      "name": "若水广场",
+      "kind": "grounds",
+      "area": "ruoshui",
+      "xy": [
+        [
+          714,
+          407
+        ],
+        [
+          893,
+          431
+        ],
+        [
+          873,
+          580
+        ],
+        [
+          692,
+          551
+        ]
+      ],
+      "label": [
+        807,
+        498
+      ]
+    },
+    {
+      "id": "square.lawn",
+      "name": "若水广场·广场草坪",
+      "kind": "lawn",
+      "area": "ruoshui",
+      "xy": [
+        [
+          794,
+          456
+        ],
+        [
+          887,
+          468
+        ],
+        [
+          877,
+          574
+        ],
+        [
+          784,
+          556
+        ],
+        [
+          764,
+          529
+        ],
+        [
+          765,
+          485
+        ]
+      ],
+      "parent": "square",
+      "aliases": [
+        "广场草坪"
+      ]
+    },
+    {
+      "id": "square.stone",
+      "name": "若水广场·题名石附近",
+      "kind": "platform",
+      "area": "ruoshui",
+      "xy": [
+        [
+          762,
+          490
+        ],
+        [
+          782,
+          481
+        ],
+        [
+          792,
+          502
+        ],
+        [
+          787,
+          525
+        ],
+        [
+          765,
+          535
+        ],
+        [
+          754,
+          519
+        ]
+      ],
+      "parent": "square",
+      "confidence": "approximate",
+      "aliases": [
+        "题名石附近"
+      ]
+    },
+    {
+      "id": "weixue",
+      "name": "为学楼",
+      "kind": "complex",
+      "area": "weixue",
+      "xy": [
+        [
+          459,
+          539
+        ],
+        [
+          518,
+          546
+        ],
+        [
+          524,
+          507
+        ],
+        [
+          633,
+          522
+        ],
+        [
+          662,
+          542
+        ],
+        [
+          657,
+          557
+        ],
+        [
+          667,
+          562
+        ],
+        [
+          653,
+          641
+        ],
+        [
+          598,
+          634
+        ],
+        [
+          591,
+          675
+        ],
+        [
+          440,
+          652
+        ]
+      ],
+      "aliases": [
+        "为学楼与商学院",
+        "文学楼",
+        "维修楼",
+        "商学院",
+        "商院"
+      ],
+      "label": [
+        558,
+        591
+      ],
+      "related": [
+        "south",
+        "wx.entryroad"
+      ]
+    },
+    {
+      "id": "wx.n",
+      "name": "为学楼·北翼与商院入口",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          517,
+          545
+        ],
+        [
+          524,
+          508
+        ],
+        [
+          631,
+          523
+        ],
+        [
+          629,
+          545
+        ],
+        [
+          536,
+          531
+        ],
+        [
+          533,
+          548
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "商院入口",
+        "商学院入口",
+        "北翼与商院入口"
+      ]
+    },
+    {
+      "id": "wx.entry",
+      "name": "为学楼·斜向入口",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          630,
+          527
+        ],
+        [
+          665,
+          549
+        ],
+        [
+          660,
+          566
+        ],
+        [
+          625,
+          541
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "斜向入口"
+      ]
+    },
+    {
+      "id": "wx.midN",
+      "name": "为学楼·北侧横廊",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          459,
+          541
+        ],
+        [
+          577,
+          557
+        ],
+        [
+          578,
+          550
+        ],
+        [
+          614,
+          556
+        ],
+        [
+          616,
+          548
+        ],
+        [
+          660,
+          555
+        ],
+        [
+          656,
+          577
+        ],
+        [
+          613,
+          570
+        ],
+        [
+          613,
+          567
+        ],
+        [
+          578,
+          563
+        ],
+        [
+          576,
+          574
+        ],
+        [
+          457,
+          554
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "北侧横廊"
+      ]
+    },
+    {
+      "id": "wx.w",
+      "name": "为学楼·西侧连廊",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          458,
+          552
+        ],
+        [
+          470,
+          554
+        ],
+        [
+          458,
+          640
+        ],
+        [
+          444,
+          649
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "西侧连廊"
+      ]
+    },
+    {
+      "id": "wx.midS",
+      "name": "为学楼·南侧横廊",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          450,
+          601
+        ],
+        [
+          535,
+          615
+        ],
+        [
+          536,
+          605
+        ],
+        [
+          657,
+          624
+        ],
+        [
+          654,
+          639
+        ],
+        [
+          536,
+          619
+        ],
+        [
+          536,
+          630
+        ],
+        [
+          448,
+          617
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "南侧横廊"
+      ]
+    },
+    {
+      "id": "wx.e",
+      "name": "为学楼·东侧连廊",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          655,
+          571
+        ],
+        [
+          666,
+          571
+        ],
+        [
+          657,
+          627
+        ],
+        [
+          645,
+          626
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "东侧连廊"
+      ]
+    },
+    {
+      "id": "wx.s",
+      "name": "为学楼·南翼",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          447,
+          634
+        ],
+        [
+          491,
+          640
+        ],
+        [
+          492,
+          636
+        ],
+        [
+          553,
+          645
+        ],
+        [
+          551,
+          650
+        ],
+        [
+          591,
+          656
+        ],
+        [
+          589,
+          670
+        ],
+        [
+          551,
+          663
+        ],
+        [
+          551,
+          672
+        ],
+        [
+          491,
+          662
+        ],
+        [
+          491,
+          658
+        ],
+        [
+          443,
+          651
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "南翼"
+      ]
+    },
+    {
+      "id": "wx.bridge1",
+      "name": "为学楼·西内廊",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          516,
+          562
+        ],
+        [
+          523,
+          563
+        ],
+        [
+          515,
+          610
+        ],
+        [
+          508,
+          609
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "西内廊"
+      ]
+    },
+    {
+      "id": "wx.bridge2",
+      "name": "为学楼·折形内廊",
+      "kind": "wing",
+      "area": "weixue",
+      "xy": [
+        [
+          608,
+          567
+        ],
+        [
+          615,
+          569
+        ],
+        [
+          613,
+          587
+        ],
+        [
+          603,
+          586
+        ],
+        [
+          599,
+          615
+        ],
+        [
+          592,
+          613
+        ],
+        [
+          597,
+          580
+        ],
+        [
+          606,
+          581
+        ]
+      ],
+      "parent": "weixue",
+      "aliases": [
+        "折形内廊"
+      ]
+    },
+    {
+      "id": "wx.yard.n",
+      "name": "为学楼·北侧小院",
+      "kind": "courtyard",
+      "area": "weixue",
+      "xy": [
+        [
+          535,
+          531
+        ],
+        [
+          625,
+          545
+        ],
+        [
+          620,
+          550
+        ],
+        [
+          578,
+          550
+        ],
+        [
+          577,
+          556
+        ],
+        [
+          532,
+          550
+        ]
+      ],
+      "parent": "weixue",
+      "naming": "descriptive",
+      "aliases": [
+        "北侧小院"
+      ]
+    },
+    {
+      "id": "wx.yard.w",
+      "name": "为学楼·西侧露天院",
+      "kind": "courtyard",
+      "area": "weixue",
+      "xy": [
+        [
+          469,
+          555
+        ],
+        [
+          515,
+          562
+        ],
+        [
+          508,
+          609
+        ],
+        [
+          461,
+          601
+        ]
+      ],
+      "parent": "weixue",
+      "naming": "descriptive",
+      "aliases": [
+        "西侧露天院"
+      ]
+    },
+    {
+      "id": "wx.yard.m",
+      "name": "为学楼·中部露天院",
+      "kind": "courtyard",
+      "area": "weixue",
+      "xy": [
+        [
+          523,
+          566
+        ],
+        [
+          576,
+          574
+        ],
+        [
+          577,
+          565
+        ],
+        [
+          606,
+          569
+        ],
+        [
+          596,
+          581
+        ],
+        [
+          591,
+          614
+        ],
+        [
+          536,
+          605
+        ],
+        [
+          535,
+          614
+        ],
+        [
+          515,
+          610
+        ]
+      ],
+      "parent": "weixue",
+      "naming": "descriptive",
+      "aliases": [
+        "中部露天院"
+      ]
+    },
+    {
+      "id": "wx.yard.e",
+      "name": "为学楼·东侧露天院",
+      "kind": "courtyard",
+      "area": "weixue",
+      "xy": [
+        [
+          615,
+          571
+        ],
+        [
+          655,
+          577
+        ],
+        [
+          645,
+          622
+        ],
+        [
+          600,
+          615
+        ],
+        [
+          604,
+          589
+        ],
+        [
+          614,
+          588
+        ]
+      ],
+      "parent": "weixue",
+      "naming": "descriptive",
+      "aliases": [
+        "东侧露天院"
+      ]
+    },
+    {
+      "id": "wx.yard.s",
+      "name": "为学楼·南侧窄院",
+      "kind": "courtyard",
+      "area": "weixue",
+      "xy": [
+        [
+          461,
+          620
+        ],
+        [
+          534,
+          630
+        ],
+        [
+          538,
+          622
+        ],
+        [
+          589,
+          631
+        ],
+        [
+          585,
+          653
+        ],
+        [
+          461,
+          634
+        ]
+      ],
+      "parent": "weixue",
+      "naming": "descriptive",
+      "aliases": [
+        "南侧窄院"
+      ]
+    },
+    {
+      "id": "yingcai",
+      "name": "英才楼",
+      "kind": "complex",
+      "area": "yingcai",
+      "xy": [
+        [
+          697,
+          588
+        ],
+        [
+          856,
+          617
+        ],
+        [
+          850,
+          652
+        ],
+        [
+          817,
+          646
+        ],
+        [
+          810,
+          679
+        ],
+        [
+          844,
+          683
+        ],
+        [
+          838,
+          713
+        ],
+        [
+          866,
+          718
+        ],
+        [
+          860,
+          747
+        ],
+        [
+          694,
+          717
+        ],
+        [
+          672,
+          699
+        ],
+        [
+          681,
+          659
+        ]
+      ],
+      "label": [
+        769,
+        687
+      ]
+    },
+    {
+      "id": "yc.n",
+      "name": "英才楼·北翼",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          697,
+          589
+        ],
+        [
+          756,
+          599
+        ],
+        [
+          756,
+          605
+        ],
+        [
+          811,
+          612
+        ],
+        [
+          815,
+          619
+        ],
+        [
+          854,
+          620
+        ],
+        [
+          851,
+          650
+        ],
+        [
+          718,
+          629
+        ],
+        [
+          714,
+          656
+        ],
+        [
+          687,
+          650
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "北翼"
+      ]
+    },
+    {
+      "id": "yc.tower",
+      "name": "英才楼·塔楼附近",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          695,
+          590
+        ],
+        [
+          731,
+          594
+        ],
+        [
+          727,
+          628
+        ],
+        [
+          690,
+          623
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "塔楼附近"
+      ]
+    },
+    {
+      "id": "yc.s",
+      "name": "英才楼·南翼",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          706,
+          685
+        ],
+        [
+          795,
+          700
+        ],
+        [
+          793,
+          729
+        ],
+        [
+          706,
+          715
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "南翼"
+      ]
+    },
+    {
+      "id": "yc.court",
+      "name": "英才楼·内院",
+      "kind": "courtyard",
+      "area": "yingcai",
+      "xy": [
+        [
+          727,
+          632
+        ],
+        [
+          803,
+          645
+        ],
+        [
+          794,
+          699
+        ],
+        [
+          716,
+          686
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "内院"
+      ]
+    },
+    {
+      "id": "yc.mid",
+      "name": "英才楼·中央实验室",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          774,
+          651
+        ],
+        [
+          805,
+          656
+        ],
+        [
+          799,
+          686
+        ],
+        [
+          767,
+          681
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "中央实验室"
+      ]
+    },
+    {
+      "id": "yc.sw",
+      "name": "英才楼·西南实验室",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          677,
+          659
+        ],
+        [
+          710,
+          664
+        ],
+        [
+          704,
+          699
+        ],
+        [
+          671,
+          692
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "西南实验室"
+      ]
+    },
+    {
+      "id": "yc.se",
+      "name": "英才楼·东南实验室",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          798,
+          708
+        ],
+        [
+          863,
+          720
+        ],
+        [
+          859,
+          747
+        ],
+        [
+          792,
+          736
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "东南实验室"
+      ]
+    },
+    {
+      "id": "yc.east",
+      "name": "英才楼·东侧实验室",
+      "kind": "wing",
+      "area": "yingcai",
+      "xy": [
+        [
+          813,
+          677
+        ],
+        [
+          844,
+          682
+        ],
+        [
+          838,
+          712
+        ],
+        [
+          808,
+          705
+        ]
+      ],
+      "parent": "yingcai",
+      "aliases": [
+        "东侧实验室"
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "工程训练中心",
+      "kind": "complex",
+      "area": "engineering",
+      "xy": [
+        [
+          884,
+          558
+        ],
+        [
+          977,
+          574
+        ],
+        [
+          954,
+          723
+        ],
+        [
+          870,
+          710
+        ]
+      ],
+      "aliases": [
+        "工训中心",
+        "工程实训中心",
+        "实训中心"
+      ],
+      "label": [
+        927,
+        616
+      ],
+      "related": [
+        "engineering.road"
+      ]
+    },
+    {
+      "id": "eng.w",
+      "name": "工程训练中心·西侧楼",
+      "kind": "wing",
+      "area": "engineering",
+      "xy": [
+        [
+          884,
+          561
+        ],
+        [
+          903,
+          564
+        ],
+        [
+          888,
+          657
+        ],
+        [
+          872,
+          652
+        ]
+      ],
+      "parent": "engineering",
+      "aliases": [
+        "西侧楼"
+      ]
+    },
+    {
+      "id": "eng.work",
+      "name": "工程训练中心·工场",
+      "kind": "wing",
+      "area": "engineering",
+      "xy": [
+        [
+          904,
+          568
+        ],
+        [
+          975,
+          578
+        ],
+        [
+          971,
+          600
+        ],
+        [
+          900,
+          590
+        ]
+      ],
+      "parent": "engineering",
+      "aliases": [
+        "工场"
+      ]
+    },
+    {
+      "id": "eng.middle",
+      "name": "工程训练中心·工场中部",
+      "kind": "wing",
+      "area": "engineering",
+      "xy": [
+        [
+          896,
+          612
+        ],
+        [
+          964,
+          621
+        ],
+        [
+          958,
+          664
+        ],
+        [
+          889,
+          652
+        ]
+      ],
+      "parent": "engineering",
+      "aliases": [
+        "工场中部"
+      ]
+    },
+    {
+      "id": "eng.s",
+      "name": "工程训练中心·南侧蓝顶",
+      "kind": "wing",
+      "area": "engineering",
+      "xy": [
+        [
+          875,
+          659
+        ],
+        [
+          964,
+          673
+        ],
+        [
+          952,
+          724
+        ],
+        [
+          939,
+          722
+        ],
+        [
+          945,
+          702
+        ],
+        [
+          902,
+          694
+        ],
+        [
+          903,
+          679
+        ],
+        [
+          872,
+          674
+        ]
+      ],
+      "parent": "engineering",
+      "aliases": [
+        "南侧蓝顶"
+      ]
+    },
+    {
+      "id": "lot",
+      "name": "南侧空地",
+      "kind": "grounds",
+      "area": "engineering",
+      "xy": [
+        [
+          871,
+          702
+        ],
+        [
+          949,
+          721
+        ],
+        [
+          1079,
+          728
+        ],
+        [
+          1089,
+          787
+        ],
+        [
+          853,
+          751
+        ]
+      ],
+      "aliases": [
+        "驾校空地"
+      ],
+      "label": [
+        983,
+        746
+      ]
+    },
+    {
+      "id": "sakura",
+      "name": "醉花樱",
+      "kind": "grounds",
+      "area": "sakura",
+      "xy": [
+        [
+          986,
+          583
+        ],
+        [
+          1117,
+          601
+        ],
+        [
+          1090,
+          722
+        ],
+        [
+          965,
+          710
+        ]
+      ],
+      "label": [
+        1040,
+        655
+      ],
+      "related": [
+        "sakura.road"
+      ]
+    },
+    {
+      "id": "houde",
+      "name": "厚德楼",
+      "kind": "building",
+      "area": "houde",
+      "xy": [
+        [
+          1126,
+          634
+        ],
+        [
+          1133,
+          629
+        ],
+        [
+          1132,
+          610
+        ],
+        [
+          1141,
+          600
+        ],
+        [
+          1155,
+          597
+        ],
+        [
+          1167,
+          602
+        ],
+        [
+          1175,
+          619
+        ],
+        [
+          1172,
+          640
+        ],
+        [
+          1193,
+          644
+        ],
+        [
+          1196,
+          630
+        ],
+        [
+          1253,
+          639
+        ],
+        [
+          1250,
+          647
+        ],
+        [
+          1288,
+          653
+        ],
+        [
+          1283,
+          686
+        ],
+        [
+          1121,
+          663
+        ]
+      ],
+      "label": [
+        1210,
+        660
+      ],
+      "related": [
+        "houde.front",
+        "houde.back",
+        "houde.e",
+        "houde.w"
+      ]
+    },
+    {
+      "id": "hd.lobby",
+      "name": "厚德楼·椭圆大厅",
+      "kind": "wing",
+      "area": "houde",
+      "xy": [
+        [
+          1132,
+          611
+        ],
+        [
+          1138,
+          602
+        ],
+        [
+          1148,
+          598
+        ],
+        [
+          1161,
+          600
+        ],
+        [
+          1171,
+          611
+        ],
+        [
+          1174,
+          625
+        ],
+        [
+          1169,
+          636
+        ],
+        [
+          1157,
+          641
+        ],
+        [
+          1146,
+          638
+        ],
+        [
+          1136,
+          630
+        ]
+      ],
+      "parent": "houde",
+      "aliases": [
+        "厚德楼圆形大厅",
+        "厚德楼椭圆大厅",
+        "厚德楼椭圆形大厅",
+        "椭圆大厅"
+      ]
+    },
+    {
+      "id": "hd.stair",
+      "name": "厚德楼·东侧弧形楼梯间附近",
+      "kind": "wing",
+      "area": "houde",
+      "xy": [
+        [
+          1258,
+          647
+        ],
+        [
+          1288,
+          652
+        ],
+        [
+          1283,
+          684
+        ],
+        [
+          1254,
+          678
+        ]
+      ],
+      "parent": "houde",
+      "confidence": "approximate",
+      "aliases": [
+        "东侧弧形楼梯间附近"
+      ]
+    },
+    {
+      "id": "zhuoyue",
+      "name": "卓越楼",
+      "kind": "building",
+      "area": "zhuoyue",
+      "xy": [
+        [
+          1172,
+          759
+        ],
+        [
+          1267,
+          773
+        ],
+        [
+          1258,
+          814
+        ],
+        [
+          1165,
+          799
+        ]
+      ],
+      "label": [
+        1216,
+        785
+      ],
+      "related": [
+        "houde.back"
+      ]
+    },
+    {
+      "id": "leshui",
+      "name": "乐水园",
+      "kind": "grounds",
+      "area": "leshui",
+      "xy": [
+        [
+          920,
+          436
+        ],
+        [
+          1124,
+          469
+        ],
+        [
+          1117,
+          546
+        ],
+        [
+          916,
+          524
+        ]
+      ],
+      "label": [
+        1014,
+        467
+      ]
+    },
+    {
+      "id": "lake",
+      "name": "乐水园水面",
+      "kind": "water",
+      "area": "leshui",
+      "xy": [
+        [
+          941,
+          480
+        ],
+        [
+          971,
+          488
+        ],
+        [
+          990,
+          480
+        ],
+        [
+          1024,
+          484
+        ],
+        [
+          1041,
+          494
+        ],
+        [
+          1088,
+          493
+        ],
+        [
+          1094,
+          509
+        ],
+        [
+          1056,
+          515
+        ],
+        [
+          1025,
+          505
+        ],
+        [
+          1006,
+          512
+        ],
+        [
+          981,
+          500
+        ],
+        [
+          948,
+          502
+        ]
+      ],
+      "confidence": "approximate"
+    },
+    {
+      "id": "pond",
+      "name": "海苑门前池塘",
+      "kind": "water",
+      "area": "leshui",
+      "xy": [
+        [
+          1167,
+          395
+        ],
+        [
+          1189,
+          408
+        ],
+        [
+          1180,
+          449
+        ],
+        [
+          1184,
+          478
+        ],
+        [
+          1176,
+          518
+        ],
+        [
+          1159,
+          535
+        ],
+        [
+          1141,
+          514
+        ],
+        [
+          1152,
+          482
+        ],
+        [
+          1148,
+          450
+        ]
+      ],
+      "confidence": "approximate",
+      "label": [
+        1165,
+        472
+      ],
+      "aliases": [
+        "池塘",
+        "海苑池塘",
+        "海苑门口池塘",
+        "海苑门口的池塘",
+        "海苑门前的池塘",
+        "海苑门口的池子",
+        "海苑门口那个池塘",
+        "海苑池子",
+        "海院门口的池塘"
+      ],
+      "related": [
+        "pond.walk"
+      ]
+    },
+    {
+      "id": "flowers",
+      "name": "花海",
+      "kind": "grounds",
+      "area": "leshui",
+      "xy": [
+        [
+          1214,
+          395
+        ],
+        [
+          1370,
+          417
+        ],
+        [
+          1354,
+          582
+        ],
+        [
+          1181,
+          553
+        ],
+        [
+          1201,
+          515
+        ]
+      ],
+      "label": [
+        1275,
+        484
+      ]
+    },
+    {
+      "id": "heyuan",
+      "name": "河苑餐厅",
+      "kind": "building",
+      "area": "canteens",
+      "xy": [
+        [
+          636,
+          198
+        ],
+        [
+          721,
+          212
+        ],
+        [
+          710,
+          279
+        ],
+        [
+          628,
+          267
+        ]
+      ],
+      "aliases": [
+        "河苑食堂",
+        "河苑",
+        "河苑门口",
+        "河苑食堂门口"
+      ],
+      "label": [
+        674,
+        239
+      ],
+      "related": [
+        "river.road"
+      ]
+    },
+    {
+      "id": "haiyuan",
+      "name": "海苑餐厅",
+      "kind": "building",
+      "area": "canteens",
+      "xy": [
+        [
+          1174,
+          257
+        ],
+        [
+          1280,
+          274
+        ],
+        [
+          1274,
+          307
+        ],
+        [
+          1264,
+          307
+        ],
+        [
+          1261,
+          328
+        ],
+        [
+          1243,
+          325
+        ],
+        [
+          1230,
+          338
+        ],
+        [
+          1206,
+          339
+        ],
+        [
+          1185,
+          328
+        ],
+        [
+          1181,
+          313
+        ],
+        [
+          1165,
+          310
+        ]
+      ],
+      "aliases": [
+        "海苑食堂",
+        "海苑",
+        "海院",
+        "海苑门口"
+      ],
+      "label": [
+        1223,
+        298
+      ],
+      "related": [
+        "sea.walk"
+      ]
+    },
+    {
+      "id": "zhishan",
+      "name": "至善楼",
+      "kind": "building",
+      "area": "north_gate",
+      "xy": [
+        [
+          648,
+          156
+        ],
+        [
+          721,
+          168
+        ],
+        [
+          717,
+          188
+        ],
+        [
+          644,
+          178
+        ]
+      ],
+      "label": [
+        681,
+        172
+      ]
+    },
+    {
+      "id": "zhizheng",
+      "name": "至正楼",
+      "kind": "building",
+      "area": "north_gate",
+      "xy": [
+        [
+          750,
+          183
+        ],
+        [
+          827,
+          194
+        ],
+        [
+          823,
+          228
+        ],
+        [
+          744,
+          214
+        ]
+      ],
+      "label": [
+        786,
+        205
+      ]
+    },
+    {
+      "id": "northrow",
+      "name": "6 号楼北侧建筑",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          838,
+          194
+        ],
+        [
+          937,
+          207
+        ],
+        [
+          935,
+          229
+        ],
+        [
+          898,
+          223
+        ],
+        [
+          896,
+          227
+        ],
+        [
+          835,
+          215
+        ]
+      ],
+      "confidence": "use_unknown",
+      "label": [
+        887,
+        211
+      ],
+      "aliases": [
+        "6号楼北面的楼"
+      ]
+    },
+    {
+      "id": "grad",
+      "name": "研究生新公寓",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          1054,
+          239
+        ],
+        [
+          1158,
+          256
+        ],
+        [
+          1150,
+          294
+        ],
+        [
+          1047,
+          279
+        ]
+      ],
+      "label": [
+        1102,
+        267
+      ],
+      "aliases": [
+        "新研究生宿舍",
+        "研究生宿舍楼",
+        "新研究生宿舍楼"
+      ]
+    },
+    {
+      "id": "d02",
+      "name": "2 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          739,
+          245
+        ],
+        [
+          817,
+          257
+        ],
+        [
+          812,
+          282
+        ],
+        [
+          734,
+          270
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "2",
+      "label": [
+        776,
+        264
+      ],
+      "aliases": [
+        "2栋",
+        "2号宿舍楼",
+        "宿舍2号楼"
+      ]
+    },
+    {
+      "id": "d03",
+      "name": "3 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          727,
+          305
+        ],
+        [
+          807,
+          317
+        ],
+        [
+          803,
+          341
+        ],
+        [
+          724,
+          328
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "3",
+      "label": [
+        766,
+        323
+      ],
+      "aliases": [
+        "3栋",
+        "3号宿舍楼",
+        "宿舍3号楼"
+      ]
+    },
+    {
+      "id": "d04",
+      "name": "4 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          727,
+          359
+        ],
+        [
+          751,
+          363
+        ],
+        [
+          749,
+          370
+        ],
+        [
+          773,
+          374
+        ],
+        [
+          775,
+          366
+        ],
+        [
+          798,
+          370
+        ],
+        [
+          793,
+          398
+        ],
+        [
+          724,
+          387
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "4",
+      "label": [
+        761,
+        378
+      ],
+      "aliases": [
+        "4栋",
+        "4号宿舍楼",
+        "宿舍4号楼"
+      ]
+    },
+    {
+      "id": "d06",
+      "name": "6 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          827,
+          261
+        ],
+        [
+          920,
+          275
+        ],
+        [
+          915,
+          299
+        ],
+        [
+          823,
+          285
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "6",
+      "label": [
+        872,
+        280
+      ],
+      "aliases": [
+        "6栋",
+        "6号宿舍楼",
+        "宿舍6号楼"
+      ]
+    },
+    {
+      "id": "d07",
+      "name": "7 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          819,
+          322
+        ],
+        [
+          907,
+          335
+        ],
+        [
+          905,
+          359
+        ],
+        [
+          813,
+          345
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "7",
+      "label": [
+        860,
+        340
+      ],
+      "aliases": [
+        "7栋",
+        "7号宿舍楼",
+        "宿舍7号楼"
+      ]
+    },
+    {
+      "id": "d08",
+      "name": "8 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          809,
+          373
+        ],
+        [
+          899,
+          387
+        ],
+        [
+          895,
+          408
+        ],
+        [
+          856,
+          402
+        ],
+        [
+          855,
+          398
+        ],
+        [
+          841,
+          396
+        ],
+        [
+          840,
+          400
+        ],
+        [
+          804,
+          395
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "8",
+      "label": [
+        852,
+        390
+      ],
+      "aliases": [
+        "8栋",
+        "8号宿舍楼",
+        "宿舍8号楼"
+      ]
+    },
+    {
+      "id": "d09",
+      "name": "9 号楼（待核）",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          954,
+          214
+        ],
+        [
+          1040,
+          228
+        ],
+        [
+          1036,
+          250
+        ],
+        [
+          950,
+          237
+        ]
+      ],
+      "confidence": "model_number_only",
+      "short": "9?",
+      "label": [
+        995,
+        232
+      ],
+      "aliases": [
+        "9号楼",
+        "9栋",
+        "9号宿舍楼",
+        "宿舍9号楼"
+      ]
+    },
+    {
+      "id": "d10",
+      "name": "10 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          946,
+          286
+        ],
+        [
+          1018,
+          298
+        ],
+        [
+          1014,
+          317
+        ],
+        [
+          942,
+          306
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "10",
+      "label": [
+        980,
+        302
+      ],
+      "aliases": [
+        "10栋",
+        "10号宿舍楼",
+        "宿舍10号楼"
+      ]
+    },
+    {
+      "id": "d11",
+      "name": "11 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          935,
+          334
+        ],
+        [
+          949,
+          337
+        ],
+        [
+          949,
+          347
+        ],
+        [
+          993,
+          355
+        ],
+        [
+          996,
+          345
+        ],
+        [
+          1012,
+          348
+        ],
+        [
+          1007,
+          377
+        ],
+        [
+          932,
+          364
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "11",
+      "label": [
+        972,
+        356
+      ],
+      "aliases": [
+        "11栋",
+        "11号宿舍楼",
+        "宿舍11号楼"
+      ]
+    },
+    {
+      "id": "d12",
+      "name": "12 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          925,
+          391
+        ],
+        [
+          947,
+          394
+        ],
+        [
+          944,
+          407
+        ],
+        [
+          976,
+          412
+        ],
+        [
+          978,
+          401
+        ],
+        [
+          1003,
+          405
+        ],
+        [
+          998,
+          433
+        ],
+        [
+          922,
+          420
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "12",
+      "label": [
+        962,
+        412
+      ],
+      "aliases": [
+        "12栋",
+        "12号宿舍楼",
+        "宿舍12号楼"
+      ]
+    },
+    {
+      "id": "d14",
+      "name": "14 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          1042,
+          292
+        ],
+        [
+          1066,
+          296
+        ],
+        [
+          1063,
+          308
+        ],
+        [
+          1115,
+          316
+        ],
+        [
+          1116,
+          306
+        ],
+        [
+          1142,
+          310
+        ],
+        [
+          1137,
+          337
+        ],
+        [
+          1038,
+          322
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "14",
+      "label": [
+        1090,
+        314
+      ],
+      "aliases": [
+        "14栋",
+        "14号宿舍楼",
+        "宿舍14号楼"
+      ]
+    },
+    {
+      "id": "d15",
+      "name": "15 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          1033,
+          351
+        ],
+        [
+          1060,
+          355
+        ],
+        [
+          1059,
+          368
+        ],
+        [
+          1104,
+          375
+        ],
+        [
+          1107,
+          365
+        ],
+        [
+          1133,
+          367
+        ],
+        [
+          1127,
+          396
+        ],
+        [
+          1029,
+          381
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "15",
+      "label": [
+        1081,
+        374
+      ],
+      "aliases": [
+        "15栋",
+        "15号宿舍楼",
+        "宿舍15号楼"
+      ]
+    },
+    {
+      "id": "d16",
+      "name": "16 号楼",
+      "kind": "building",
+      "area": "housing",
+      "xy": [
+        [
+          1024,
+          407
+        ],
+        [
+          1050,
+          412
+        ],
+        [
+          1048,
+          423
+        ],
+        [
+          1094,
+          430
+        ],
+        [
+          1097,
+          421
+        ],
+        [
+          1122,
+          424
+        ],
+        [
+          1117,
+          454
+        ],
+        [
+          1019,
+          438
+        ]
+      ],
+      "confidence": "cross_reference",
+      "short": "16",
+      "label": [
+        1070,
+        430
+      ],
+      "aliases": [
+        "16栋",
+        "16号宿舍楼",
+        "宿舍16号楼"
+      ]
+    },
+    {
+      "id": "east",
+      "name": "东门",
+      "kind": "gate",
+      "area": "east_gate",
+      "xy": [
+        [
+          1334,
+          586
+        ],
+        [
+          1353,
+          589
+        ],
+        [
+          1349,
+          619
+        ],
+        [
+          1328,
+          615
+        ]
+      ],
+      "label": [
+        1360,
+        575
+      ],
+      "aliases": [
+        "学校东门",
+        "晋陵北路200号"
+      ],
+      "related": [
+        "ruoshui.east"
+      ]
+    },
+    {
+      "id": "west",
+      "name": "西门",
+      "kind": "gate",
+      "area": "west_gate",
+      "xy": [
+        [
+          143,
+          389
+        ],
+        [
+          165,
+          393
+        ],
+        [
+          160,
+          419
+        ],
+        [
+          137,
+          416
+        ]
+      ],
+      "label": [
+        135,
+        375
+      ],
+      "related": [
+        "ruoshui.west"
+      ]
+    },
+    {
+      "id": "north",
+      "name": "北门",
+      "kind": "gate",
+      "area": "north_gate",
+      "xy": [
+        [
+          724,
+          183
+        ],
+        [
+          749,
+          186
+        ],
+        [
+          746,
+          204
+        ],
+        [
+          721,
+          201
+        ]
+      ],
+      "label": [
+        736,
+        166
+      ],
+      "related": [
+        "north.road"
+      ]
+    },
+    {
+      "id": "ruoshui",
+      "name": "若水路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          153,
+          405
+        ],
+        [
+          177,
+          409
+        ],
+        [
+          332,
+          433
+        ],
+        [
+          511,
+          458
+        ],
+        [
+          558,
+          466
+        ],
+        [
+          639,
+          481
+        ],
+        [
+          679,
+          485
+        ],
+        [
+          669,
+          556
+        ],
+        [
+          883,
+          590
+        ],
+        [
+          899,
+          551
+        ],
+        [
+          978,
+          563
+        ],
+        [
+          1126,
+          585
+        ],
+        [
+          1189,
+          594
+        ],
+        [
+          1300,
+          607
+        ],
+        [
+          1340,
+          605
+        ]
+      ],
+      "width": 14
+    },
+    {
+      "id": "ns",
+      "name": "宿舍区南北路",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          946,
+          244
+        ],
+        [
+          927,
+          316
+        ],
+        [
+          914,
+          371
+        ],
+        [
+          905,
+          427
+        ],
+        [
+          899,
+          551
+        ],
+        [
+          883,
+          590
+        ]
+      ],
+      "width": 8,
+      "aliases": [
+        "宿舍群往若水广场",
+        "宿舍群通往若水广场的路"
+      ]
+    },
+    {
+      "id": "north.road",
+      "name": "北门至图书馆",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          735,
+          193
+        ],
+        [
+          727,
+          238
+        ],
+        [
+          716,
+          292
+        ],
+        [
+          706,
+          350
+        ],
+        [
+          698,
+          402
+        ],
+        [
+          679,
+          485
+        ]
+      ],
+      "width": 11
+    },
+    {
+      "id": "h1",
+      "name": "宿舍北排及海苑西侧通路",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          727,
+          238
+        ],
+        [
+          832,
+          254
+        ],
+        [
+          946,
+          244
+        ],
+        [
+          1041,
+          264
+        ],
+        [
+          1040,
+          281
+        ],
+        [
+          1160,
+          301
+        ],
+        [
+          1156,
+          327
+        ],
+        [
+          1150,
+          351
+        ],
+        [
+          1150,
+          366
+        ],
+        [
+          1140,
+          410
+        ],
+        [
+          1126,
+          459
+        ],
+        [
+          1114,
+          537
+        ],
+        [
+          1126,
+          585
+        ]
+      ],
+      "width": 7
+    },
+    {
+      "id": "h2",
+      "name": "宿舍区 2、6、10、14 号楼南侧",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          716,
+          292
+        ],
+        [
+          818,
+          305
+        ],
+        [
+          927,
+          316
+        ],
+        [
+          1027,
+          335
+        ],
+        [
+          1150,
+          351
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "h3",
+      "name": "宿舍区 3、7、11、15 号楼南侧",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          706,
+          350
+        ],
+        [
+          808,
+          362
+        ],
+        [
+          914,
+          371
+        ],
+        [
+          1016,
+          389
+        ],
+        [
+          1140,
+          410
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "h4",
+      "name": "宿舍南缘步道",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          698,
+          402
+        ],
+        [
+          802,
+          416
+        ],
+        [
+          905,
+          427
+        ],
+        [
+          1005,
+          445
+        ],
+        [
+          1126,
+          459
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "h5",
+      "name": "宿舍西区纵路",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          832,
+          254
+        ],
+        [
+          818,
+          305
+        ],
+        [
+          808,
+          362
+        ],
+        [
+          802,
+          416
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "h6",
+      "name": "宿舍东区纵路",
+      "kind": "road",
+      "area": "housing",
+      "xy": [
+        [
+          1040,
+          281
+        ],
+        [
+          1027,
+          335
+        ],
+        [
+          1016,
+          389
+        ],
+        [
+          1005,
+          445
+        ]
+      ],
+      "width": 5
+    },
+    {
+      "id": "sea.walk",
+      "name": "海苑门前路",
+      "kind": "road",
+      "area": "canteens",
+      "xy": [
+        [
+          1150,
+          366
+        ],
+        [
+          1201,
+          367
+        ],
+        [
+          1297,
+          381
+        ],
+        [
+          1377,
+          390
+        ]
+      ],
+      "width": 8
+    },
+    {
+      "id": "pond.walk",
+      "name": "池边小路",
+      "kind": "road",
+      "area": "leshui",
+      "xy": [
+        [
+          1201,
+          367
+        ],
+        [
+          1199,
+          405
+        ],
+        [
+          1191,
+          451
+        ],
+        [
+          1184,
+          518
+        ],
+        [
+          1189,
+          550
+        ],
+        [
+          1189,
+          594
+        ]
+      ],
+      "width": 5,
+      "aliases": [
+        "环塘小路",
+        "环池小路",
+        "池塘步道"
+      ]
+    },
+    {
+      "id": "west.walk",
+      "name": "运动场东侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          381,
+          107
+        ],
+        [
+          354,
+          236
+        ],
+        [
+          332,
+          433
+        ],
+        [
+          297,
+          625
+        ]
+      ],
+      "width": 8
+    },
+    {
+      "id": "gym.road",
+      "name": "文体馆西侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          177,
+          409
+        ],
+        [
+          151,
+          578
+        ]
+      ],
+      "width": 8
+    },
+    {
+      "id": "sports.road",
+      "name": "球场东侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          548,
+          166
+        ],
+        [
+          531,
+          265
+        ],
+        [
+          515,
+          363
+        ],
+        [
+          511,
+          458
+        ]
+      ],
+      "width": 7
+    },
+    {
+      "id": "river.road",
+      "name": "河苑门前路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          531,
+          265
+        ],
+        [
+          619,
+          278
+        ],
+        [
+          716,
+          292
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "lib.road",
+      "name": "活动中心东侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          619,
+          278
+        ],
+        [
+          613,
+          370
+        ],
+        [
+          698,
+          402
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "wx.entryroad",
+      "name": "为学楼门前步道",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          639,
+          521
+        ],
+        [
+          639,
+          481
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "west.yard",
+      "name": "西园东侧步道",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          511,
+          458
+        ],
+        [
+          461,
+          520
+        ],
+        [
+          431,
+          645
+        ]
+      ],
+      "width": 4
+    },
+    {
+      "id": "teaching",
+      "name": "为学楼与英才楼之间",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          669,
+          556
+        ],
+        [
+          661,
+          635
+        ],
+        [
+          652,
+          684
+        ]
+      ],
+      "width": 8
+    },
+    {
+      "id": "south",
+      "name": "为学楼南侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          297,
+          625
+        ],
+        [
+          431,
+          645
+        ],
+        [
+          552,
+          666
+        ],
+        [
+          652,
+          684
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "engineering.road",
+      "name": "英才楼与工训之间",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          883,
+          590
+        ],
+        [
+          865,
+          702
+        ],
+        [
+          849,
+          722
+        ]
+      ],
+      "width": 7
+    },
+    {
+      "id": "sakura.road",
+      "name": "醉花樱西路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          978,
+          563
+        ],
+        [
+          963,
+          715
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "houde.front",
+      "name": "厚德楼正面通路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          1189,
+          594
+        ],
+        [
+          1183,
+          625
+        ]
+      ],
+      "width": 9
+    },
+    {
+      "id": "houde.e",
+      "name": "厚德楼东侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          1300,
+          607
+        ],
+        [
+          1291,
+          691
+        ],
+        [
+          1284,
+          716
+        ],
+        [
+          1267,
+          817
+        ]
+      ],
+      "width": 8
+    },
+    {
+      "id": "houde.back",
+      "name": "厚德楼南 · 卓越楼北侧道路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          1284,
+          716
+        ],
+        [
+          1217,
+          708
+        ],
+        [
+          1138,
+          697
+        ],
+        [
+          1092,
+          690
+        ],
+        [
+          1070,
+          742
+        ],
+        [
+          963,
+          715
+        ],
+        [
+          865,
+          702
+        ]
+      ],
+      "width": 9,
+      "aliases": [
+        "厚德楼背面道路",
+        "厚德楼与卓越楼之间",
+        "厚德楼和卓越楼之间的路",
+        "卓越楼北侧道路"
+      ]
+    },
+    {
+      "id": "houde.w",
+      "name": "厚德楼西侧路",
+      "kind": "road",
+      "area": "avenues",
+      "xy": [
+        [
+          1126,
+          585
+        ],
+        [
+          1092,
+          690
+        ]
+      ],
+      "width": 6
+    },
+    {
+      "id": "zhuoyue.entry",
+      "name": "卓越楼正门路",
+      "kind": "road",
+      "area": "zhuoyue",
+      "xy": [
+        [
+          1217,
+          708
+        ],
+        [
+          1209,
+          756
+        ]
+      ],
+      "width": 8,
+      "aliases": [
+        "卓越楼正门"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "housing",
+      "name": "宿舍群",
+      "aliases": [
+        "宿舍区",
+        "学生宿舍",
+        "宿舍楼群",
+        "宿舍楼"
+      ],
+      "area": "housing",
+      "kind": "group"
+    },
+    {
+      "id": "ruoshui.east",
+      "name": "若水路东门段",
+      "aliases": [
+        "东门段",
+        "若水路东段",
+        "若水路到东门段"
+      ],
+      "area": "avenues",
+      "kind": "segment",
+      "parent": "ruoshui",
+      "vertices": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "ruoshui.west",
+      "name": "若水路西门段",
+      "aliases": [
+        "西门段",
+        "若水路西段",
+        "为学楼与图书馆之间",
+        "为学楼和图书馆之间"
+      ],
+      "area": "avenues",
+      "kind": "segment",
+      "parent": "ruoshui",
+      "vertices": [
+        0,
+        6
+      ]
+    }
+  ]
+}

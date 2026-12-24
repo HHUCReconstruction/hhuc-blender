@@ -2,7 +2,7 @@
 
 从空场景生成一份可编辑的校园模型。源码按 **23 个区域** 组织，随仓库提供构建所需的网格、字形、纹理和环境资源。纯模型基准为 **17,064 个对象**，其中有 16,753 个网格对象。模型不需要相机或演示时间轴。
 
-[快速构建](#在-windows-上构建) · [按地点找代码](areas/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
+[快速构建](#在-windows-上构建) · [按地点找代码](areas/README.md) · [结构地图与标注](references/README.md) · [独立演示](demo/README.md) · [协作指南](CONTRIBUTING.md) · [素材与字体](THIRD_PARTY.md)
 
 [UE 5.9 全校漫游](demo/unreal/README.md) · [全校日景](启动全校漫游.cmd) · [全校暮景](demo/unreal/全校暮景.cmd) · [全校夜景](demo/unreal/全校夜景.cmd)
 
