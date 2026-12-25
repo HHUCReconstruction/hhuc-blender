@@ -34,10 +34,23 @@ def load_or_import(file, folder, cls, options=None, flags=""):
     package=BASE+"/"+folder+"/"+name
     with file.open('rb') as stream:
         fingerprint=hashlib.file_digest(stream,'sha1').hexdigest()+flags
-    if RECEIPT.get(package)==fingerprint and LIB.does_asset_exist(package):
+    cached=RECEIPT.get(package)==fingerprint
+    # Reimport can retain the old normals-only policy even when the new
+    # FBX contains its own basis. Update that saved policy before reimport.
+    explicit=(cls==u.StaticMesh and options and
+              options.static_mesh_import_data.get_editor_property('normal_import_method')==
+              u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS_AND_TANGENTS)
+    if (cached or explicit) and LIB.does_asset_exist(package):
         asset=LIB.load_asset(package)
         if isinstance(asset,cls):
-            return asset
+            if explicit:
+                source=asset.get_editor_property('asset_import_data')
+                method=u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS_AND_TANGENTS
+                if source.get_editor_property('normal_import_method')!=method:
+                    source.set_editor_property('normal_import_method',method)
+                    cached=False
+            if cached:
+                return asset
     task=u.AssetImportTask()
     task.set_editor_properties(dict(filename=str(file),destination_path=BASE+"/"+folder,
         destination_name=name,automated=True,replace_existing=True,replace_existing_settings=True,save=False))
@@ -89,9 +102,16 @@ def geometry_detail(mesh,spec,nanite,foliage):
     mode=u.NaniteShapePreservation
     keep=mode.PRESERVE_AREA if use and foliage else mode.NONE
     opts=mesh.get_editor_property('nanite_settings').copy()
-    if opts.get_editor_property('enabled')==use and opts.get_editor_property('shape_preservation')==keep:
+    settings=dict(enabled=use,shape_preservation=keep)
+    if use and label.startswith('英才EC · '):
+        # The reduced fallback for the S-shaped desk returns and exposed
+        # conduits merged tangent frames. Keep these four small assets exact.
+        settings.update(explicit_tangents=True,fallback_relative_error=0.,
+                        fallback_target=u.NaniteFallbackTarget.PERCENT_TRIANGLES,
+                        fallback_percent_triangles=1.)
+    if all(opts.get_editor_property(k)==v for k,v in settings.items()):
         return
-    opts.set_editor_properties(dict(enabled=use,shape_preservation=keep))
+    opts.set_editor_properties(settings)
     mesh.set_editor_property('nanite_settings',opts)
     save(mesh)
     u.log(f'HHUC geometry detail {label}: Nanite={use}, {keep}')
@@ -124,7 +144,8 @@ def mesh_asset(key,spec):
     opts.set_editor_properties(dict(combine_meshes=True,build_nanite=nanite,
         auto_generate_collision=False,generate_lightmap_u_vs=False,convert_scene=False,
         convert_scene_unit=False,transform_vertex_to_absolute=True,remove_degenerates=True,
-        normal_import_method=u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS,
+        normal_import_method=(u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS_AND_TANGENTS
+                              if spec.get('tangents') else u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS),
         reorder_material_to_fbx_order=True))
     # On reimport UE may retain unused material slots after a detail moves
     # to a different mesh. Import that layout to a clean package, preserving
@@ -170,8 +191,10 @@ def mesh_asset(key,spec):
     tolerance=max(1.5,(.20 if padded else .007 if foliage else .001)*span)
     if delta>1.5:
         u.log(f"HHUC bounds delta {key} {delta:.3f} cm ({spec['instances'][0]['name']})")
-    if padded and delta>tolerance:
-        # PreserveArea can inflate a thin hedge by more than its trunk width.
+    # Reopening a saved Nanite asset can report expanded cluster bounds,
+    # including on fixtures with explicit tangents. Check a raw import in
+    # centimetres and require the saved render bounds to contain all of LOD0.
+    if delta>tolerance and mesh.get_editor_property('nanite_settings').get_editor_property('enabled'):
         # Read a fresh transient LOD0 from the same FBX without simplifying
         # its leaves. Never rescale the scene to fit a Nanite culling box.
         check=u.AssetImportTask()
@@ -185,9 +208,10 @@ def mesh_asset(key,spec):
         lod=[getattr(v,a) for v in (b.min,b.max) for a in ('x','y','z')]
         if not all(v<=l+1.5 if i<3 else v>=l-1.5 for i,(v,l) in enumerate(zip(actual,lod))):
             raise ValueError(f'Nanite bounds clip LOD0 {key}: {actual} vs {lod}')
-        delta=max(abs(v-e*100) for v,e in zip(lod,frames[LOCAL_SIGN]))
+        raw_errors={k:max(abs(v-e*100) for v,e in zip(lod,b)) for k,b in frames.items()}
+        delta=raw_errors[LOCAL_SIGN] if LOCAL_SIGN else min(raw_errors.values())
         tolerance=1.5
-        u.log(f'HHUC raw foliage verified {key} delta={delta:.3f} cm')
+        u.log(f'HHUC raw LOD0 verified {key} delta={delta:.3f} cm')
     if delta>tolerance:
         raise ValueError(f"Bounds mismatch {key}: expected {frames} m vs {actual} cm")
     if folder!=shared:

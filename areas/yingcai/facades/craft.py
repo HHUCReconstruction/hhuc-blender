@@ -79,12 +79,17 @@ def win(x, z, w, h, count=4, bar=False, deep=0.196, y=0, matl=rb, blue=False):
             box(x, y + 0.022, z + h * t, w, 0.039, 0.024, "铝窗")
 
 
-def gate(x, w, z, h, y=0, count=4):
-    box(x, y + 0.26, z, w, 0.035, h, "暗部")
+def gate(x, w, z, h, y=0, count=4, through=False):
+    if not through:
+        box(x, y + 0.26, z, w, 0.035, h, "暗部")
     frame(x, y + 0.014, z, w, h, 0.072, 0.114, "铝窗")
     for j in range(count):
         xx = x - w / 2 + (j + 0.5) * w / count
-        box(xx, y + 0.03, z + 0.03, w / count - 0.04, 0.025, h - 0.05, "大厅玻璃")
+        if through:
+            a, b = xx - w / count / 2 + .022, xx + w / count / 2 - .022
+            build([(a,y,z+.03),(b,y,z+.03),(b,y,z+h-.02),(a,y,z+h-.02)], [(0,1,2,3)], "英才 | 门厅净玻")
+        else:
+            box(xx, y + 0.03, z + 0.03, w / count - 0.04, 0.025, h - 0.05, "大厅玻璃")
         box(xx - w / count / 2, y - 0.006, z, 0.054, 0.084, h, steel)
         box(xx, y - 0.027, z + 1.105, w / count, 0.022, 0.095, "防撞条 | 蓝")
         if j in [count // 2 - 1, count // 2]:

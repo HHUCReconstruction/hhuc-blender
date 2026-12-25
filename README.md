@@ -8,7 +8,7 @@
 
 ## 分区效果图
 
-[东门与教学区](#东门与教学区) · [若水广场与英才楼](#若水广场与英才楼) · [图书馆](#图书馆) · [为学楼与商学院](#为学楼与商学院) · [西门与西园](#西门与西园)<br>
+[东门与教学区](#东门与教学区) · [若水广场](#若水广场) · [英才楼与实验楼](#英才楼与实验楼) · [图书馆](#图书馆) · [为学楼与商学院](#为学楼与商学院) · [西门与西园](#西门与西园)<br>
 [文体馆与运动场](#文体馆与运动场) · [学生活动中心与水文化长廊](#学生活动中心与水文化长廊) · [北门与宿舍区](#北门与宿舍区) · [食堂与乐水园](#食堂与乐水园)
 
 点击图片查看原图，点击区域标题进入详细图集。未标注引擎的效果图由 Blender 渲染。
@@ -27,15 +27,215 @@
 | --- | --- | --- |
 | [![卓越楼](docs/thumbs/zhuoyue.jpg)](docs/renders/zhuoyue.jpg) | [![工程训练中心与实训场](docs/thumbs/engineering.jpg)](docs/renders/engineering.jpg) | [![醉花樱](docs/thumbs/sakura.jpg)](docs/renders/sakura.jpg) |
 
-### [若水广场与英才楼](docs/campus.md#若水广场与英才楼)
+<a id="若水广场与英才楼"></a>
+
+### [若水广场](docs/campus.md#若水广场)
 
 | 广场与周边楼群 | 旗台与草坪 | 若水题名石 |
 | --- | --- | --- |
 | [![广场与周边楼群](docs/thumbs/ruoshui-square.jpg)](docs/renders/ruoshui-square.jpg) | [![旗台与草坪](docs/thumbs/ruoshui-plaza.jpg)](docs/renders/ruoshui-plaza.jpg) | [![若水题名石](docs/thumbs/ruoshui-stone.jpg)](docs/renders/ruoshui-stone.jpg) |
 
-| 英才楼与实验楼 | 西立面楼名 | 塔楼窗框与茶色玻璃 |
+### [英才楼与实验楼](docs/yingcai.md)
+
+[完整图集 · 136 张](docs/yingcai.md) · [13 组 Blender 与 UE 对照](docs/yingcai.md#双引擎同机位对照) · [二层平面](#二层平面与环廊) · [科协与会议室](#科协工作室与会议室) · [EC 与咖啡屋](#ec-实验室与咖啡屋) · [夜景](#暮色与夜间照明) · [建模依据](areas/yingcai/README.md)
+
+#### 楼群与入口
+
+从若水广场向南看是英才楼北翼。西面塔楼上是蓝色的「英才楼」，西门上方是金色的「实验楼」。
+
+| 西北角俯瞰 | 屋面与两座内院 |
+| --- | --- |
+| [![英才楼 · 西北角俯瞰](docs/thumbs/yingcai-northwest.jpg)](docs/renders/yingcai-northwest.jpg) | [![英才楼 · 屋面与两座内院](docs/thumbs/yingcai-roof-plan.jpg)](docs/renders/yingcai-roof-plan.jpg) |
+
+| 从若水广场看北翼 | 南楼与退台 | 东侧楼群与连廊 |
 | --- | --- | --- |
-| [![英才楼与实验楼](docs/thumbs/yingcai-day.jpg)](docs/renders/yingcai-day.jpg) | [![西立面楼名](docs/thumbs/yingcai-sign.jpg)](docs/renders/yingcai-sign.jpg) | [![塔楼窗框与茶色玻璃](docs/thumbs/yingcai-frame.jpg)](docs/renders/yingcai-frame.jpg) |
+| [![英才楼 · 从若水广场看北翼](docs/thumbs/yingcai-north-elevation.jpg)](docs/renders/yingcai-north-elevation.jpg) | [![英才楼 · 南楼与退台](docs/thumbs/yingcai-south-elevation.jpg)](docs/renders/yingcai-south-elevation.jpg) | [![英才楼 · 东侧楼群与连廊](docs/thumbs/yingcai-east-elevation.jpg)](docs/renders/yingcai-east-elevation.jpg) |
+
+| 英才楼竖排楼名 | 塔楼茶色玻璃 | 塔后检修台与天线 |
+| --- | --- | --- |
+| [![英才楼 · 英才楼竖排楼名](docs/thumbs/yingcai-sign.jpg)](docs/renders/yingcai-sign.jpg) | [![英才楼 · 塔楼茶色玻璃](docs/thumbs/yingcai-frame.jpg)](docs/renders/yingcai-frame.jpg) | [![英才楼 · 塔后检修台与天线](docs/thumbs/yingcai-return.jpg)](docs/renders/yingcai-return.jpg) |
+
+| 西门实验楼金字 | 机电工程学院竖匾 | 花砖步道与行道树 |
+| --- | --- | --- |
+| [![英才楼 · 西门实验楼金字](docs/thumbs/yingcai-west.jpg)](docs/renders/yingcai-west.jpg) | [![英才楼 · 机电工程学院竖匾](docs/thumbs/yingcai-detail.jpg)](docs/renders/yingcai-detail.jpg) | [![英才楼 · 花砖步道与行道树](docs/thumbs/yingcai-path.jpg)](docs/renders/yingcai-path.jpg) |
+
+| 北翼与树阵 | 屋顶斜梁 | 北门林荫道 |
+| --- | --- | --- |
+| [![英才楼 · 北翼与树阵](docs/thumbs/yingcai-day.jpg)](docs/renders/yingcai-day.jpg) | [![英才楼 · 屋顶斜梁](docs/thumbs/yingcai-oblique.jpg)](docs/renders/yingcai-oblique.jpg) | [![英才楼 · 北门林荫道](docs/thumbs/yingcai-north.jpg)](docs/renders/yingcai-north.jpg) |
+
+#### 心系河海与东院绞刀
+
+西北角的「心系河海」沿用照片里的笔迹，刻槽随石身起伏。往东穿过天井，能看到绞刀和底座上的研究中心题字。
+
+| 心系河海正面 | 阴刻描金与晶粒 |
+| --- | --- |
+| [![英才楼 · 心系河海正面](docs/thumbs/yingcai-stone.jpg)](docs/renders/yingcai-stone.jpg) | [![英才楼 · 阴刻描金与晶粒](docs/thumbs/yingcai-stone-lettering.jpg)](docs/renders/yingcai-stone-lettering.jpg) |
+
+| 石脚黄石与麦冬 | 左侧圆肩 | 从右侧花丛看题字 |
+| --- | --- | --- |
+| [![英才楼 · 石脚黄石与麦冬](docs/thumbs/yingcai-stone-angle.jpg)](docs/renders/yingcai-stone-angle.jpg) | [![英才楼 · 左侧圆肩](docs/thumbs/yingcai-stone-left.jpg)](docs/renders/yingcai-stone-left.jpg) | [![英才楼 · 从右侧花丛看题字](docs/thumbs/yingcai-stone-side.jpg)](docs/renders/yingcai-stone-side.jpg) |
+
+| 绞刀与底座 | 俯看刀臂 | 刀齿与轴毂 |
+| --- | --- | --- |
+| [![英才楼 · 绞刀与底座](docs/thumbs/yingcai-cutter.jpg)](docs/renders/yingcai-cutter.jpg) | [![英才楼 · 俯看刀臂](docs/thumbs/yingcai-cutter-above.jpg)](docs/renders/yingcai-cutter-above.jpg) | [![英才楼 · 刀齿与轴毂](docs/thumbs/yingcai-teeth.jpg)](docs/renders/yingcai-teeth.jpg) |
+
+#### 西门大厅
+
+面朝天井，金色地球仪在左，红帆船在右。《迎客松》落地靠墙，位于地球仪左后方。画芯、地图和部分标志参考实拍生成。
+
+| 从西门望向天井 | 靠天井的两根题字柱 |
+| --- | --- |
+| [![英才楼 · 从西门望向天井](docs/thumbs/yingcai-foyer.jpg)](docs/renders/yingcai-foyer.jpg) | [![英才楼 · 靠天井的两根题字柱](docs/thumbs/yingcai-columns.jpg)](docs/renders/yingcai-columns.jpg) |
+
+| 学院展墙 | 金色地球仪 | 三桅红帆船 |
+| --- | --- | --- |
+| [![英才楼 · 学院展墙](docs/thumbs/yingcai-faculty.jpg)](docs/renders/yingcai-faculty.jpg) | [![英才楼 · 金色地球仪](docs/thumbs/yingcai-globe.jpg)](docs/renders/yingcai-globe.jpg) | [![英才楼 · 三桅红帆船](docs/thumbs/yingcai-junk.jpg)](docs/renders/yingcai-junk.jpg) |
+
+| 迎客松落地画屏 | 画屏与地球仪 | 回望西门的山水瓷瓶 |
+| --- | --- | --- |
+| [![英才楼 · 迎客松落地画屏](docs/thumbs/yingcai-pine.jpg)](docs/renders/yingcai-pine.jpg) | [![英才楼 · 画屏与地球仪](docs/thumbs/yingcai-pine-context.jpg)](docs/renders/yingcai-pine-context.jpg) | [![英才楼 · 回望西门的山水瓷瓶](docs/thumbs/yingcai-porcelain.jpg)](docs/renders/yingcai-porcelain.jpg) |
+
+#### 天井与连桥
+
+| 俯看天井与庭园 | 天井西端 |
+| --- | --- |
+| [![英才楼 · 俯看天井与庭园](docs/thumbs/yingcai-court-above.jpg)](docs/renders/yingcai-court-above.jpg) | [![英才楼 · 天井西端](docs/thumbs/yingcai-garden.jpg)](docs/renders/yingcai-garden.jpg) |
+
+| 银杏旁的园路 | 不锈钢雕塑 | 连桥下的通道 |
+| --- | --- | --- |
+| [![英才楼 · 银杏旁的园路](docs/thumbs/yingcai-court-path.jpg)](docs/renders/yingcai-court-path.jpg) | [![英才楼 · 不锈钢雕塑](docs/thumbs/yingcai-sculpture.jpg)](docs/renders/yingcai-sculpture.jpg) | [![英才楼 · 连桥下的通道](docs/thumbs/yingcai-bridge-below.jpg)](docs/renders/yingcai-bridge-below.jpg) |
+
+#### 北梯与西梯
+
+北梯只在梯井侧设扶手。西梯南面临窗，从二层北门出来正对电梯，向左去科协和 215，向右进 EC。
+
+| 北翼三层内廊 | 北梯入口 | 六层楼梯口 |
+| --- | --- | --- |
+| [![英才楼 · 北翼三层内廊](docs/thumbs/yingcai-corridor.jpg)](docs/renders/yingcai-corridor.jpg) | [![英才楼 · 北梯入口](docs/thumbs/yingcai-stairs.jpg)](docs/renders/yingcai-stairs.jpg) | [![英才楼 · 六层楼梯口](docs/thumbs/yingcai-upper.jpg)](docs/renders/yingcai-upper.jpg) |
+
+| 北梯半层平台 | 朝北窗上行 | 北门内侧 |
+| --- | --- | --- |
+| [![英才楼 · 北梯半层平台](docs/thumbs/yingcai-landing.jpg)](docs/renders/yingcai-landing.jpg) | [![英才楼 · 朝北窗上行](docs/thumbs/yingcai-rise.jpg)](docs/renders/yingcai-rise.jpg) | [![英才楼 · 北门内侧](docs/thumbs/yingcai-entry.jpg)](docs/renders/yingcai-entry.jpg) |
+
+| 西梯南窗 | 西梯双跑 | 西梯二层北门 |
+| --- | --- | --- |
+| [![英才楼 · 西梯南窗](docs/thumbs/yingcai-south.jpg)](docs/renders/yingcai-south.jpg) | [![英才楼 · 西梯双跑](docs/thumbs/yingcai-flight.jpg)](docs/renders/yingcai-flight.jpg) | [![英才楼 · 西梯二层北门](docs/thumbs/yingcai-turn.jpg)](docs/renders/yingcai-turn.jpg) |
+
+| 出西梯正对电梯 | 向左看科协方向 | 电梯右侧的 EC 蓝门 |
+| --- | --- | --- |
+| [![英才楼 · 出西梯正对电梯](docs/thumbs/yingcai-lift.jpg)](docs/renders/yingcai-lift.jpg) | [![英才楼 · 向左看科协方向](docs/thumbs/yingcai-lift-west.jpg)](docs/renders/yingcai-lift-west.jpg) | [![英才楼 · 电梯右侧的 EC 蓝门](docs/thumbs/yingcai-ec.jpg)](docs/renders/yingcai-ec.jpg) |
+
+[北梯竖幅](docs/renders/yingcai-rise-portrait.jpg) · [北翼通道的实拍依据](areas/yingcai/README.md#北翼通道)
+
+#### 二层平面与环廊
+
+左图上方为北，科协在左上，215 在左下，EC 在右上。右图可沿西侧窗廊、南楼横廊和跨院连桥绕回北梯。剖视图加了补光，尺寸和未拍到的门位为推定。
+
+| 北翼二层房间与工位 | 二层绕天井一圈 |
+| --- | --- |
+| [![英才楼 · 北翼二层房间与工位](docs/thumbs/yingcai-north-plan.jpg)](docs/renders/yingcai-north-plan.jpg) | [![英才楼 · 二层绕天井一圈](docs/thumbs/yingcai-court-plan.jpg)](docs/renders/yingcai-court-plan.jpg) |
+
+| 电梯厅与广场的直角墙 | 西侧窗廊 | 南楼转角 |
+| --- | --- | --- |
+| [![英才楼 · 电梯厅与广场的直角墙](docs/thumbs/yingcai-loop-wall.jpg)](docs/renders/yingcai-loop-wall.jpg) | [![英才楼 · 西侧窗廊](docs/thumbs/yingcai-loop-west.jpg)](docs/renders/yingcai-loop-west.jpg) | [![英才楼 · 南楼转角](docs/thumbs/yingcai-loop-turn.jpg)](docs/renders/yingcai-loop-turn.jpg) |
+
+| 南楼横廊 | 跨院连桥 | 回到北梯 |
+| --- | --- | --- |
+| [![英才楼 · 南楼横廊](docs/thumbs/yingcai-loop-south.jpg)](docs/renders/yingcai-loop-south.jpg) | [![英才楼 · 跨院连桥](docs/thumbs/yingcai-loop-bridge.jpg)](docs/renders/yingcai-loop-bridge.jpg) | [![英才楼 · 回到北梯](docs/thumbs/yingcai-loop-north.jpg)](docs/renders/yingcai-loop-north.jpg) |
+
+#### 215 与科协入口
+
+正对 215，门右是挂着 STC 牌的方柱和 ESTA 题字墙。左边的机电题字墙与它垂直。科协蓝门朝向广场。
+
+| 215 与科协两扇蓝门 | 门边方柱与 ESTA 题字 |
+| --- | --- |
+| [![英才楼 · 215 与科协两扇蓝门](docs/thumbs/yingcai-plaza.jpg)](docs/renders/yingcai-plaza.jpg) | [![英才楼 · 门边方柱与 ESTA 题字](docs/thumbs/yingcai-plaza-pier.jpg)](docs/renders/yingcai-plaza-pier.jpg) |
+
+| 机电学院题字与 215 | 大创基地蓝色隔板 | N5 与 N6 转角工位 |
+| --- | --- | --- |
+| [![英才楼 · 机电学院题字与 215](docs/thumbs/yingcai-215-door.jpg)](docs/renders/yingcai-215-door.jpg) | [![英才楼 · 大创基地蓝色隔板](docs/thumbs/yingcai-215.jpg)](docs/renders/yingcai-215.jpg) | [![英才楼 · N5 与 N6 转角工位](docs/thumbs/yingcai-215-n5.jpg)](docs/renders/yingcai-215-n5.jpg) |
+
+| 创新创业实践基地 | ESTA 立体标志 | 机电训练基地标志 |
+| --- | --- | --- |
+| [![英才楼 · 创新创业实践基地](docs/thumbs/yingcai-esta.jpg)](docs/renders/yingcai-esta.jpg) | [![英才楼 · ESTA 立体标志](docs/thumbs/yingcai-esta-mark.jpg)](docs/renders/yingcai-esta-mark.jpg) | [![英才楼 · 机电训练基地标志](docs/thumbs/yingcai-mechanical-mark.jpg)](docs/renders/yingcai-mechanical-mark.jpg) |
+
+#### 科协工作室与会议室
+
+进 A217-1 后，前厅尽头的木门通向工作室，侧门进入会议室。工作室有四个回形工位，六个部门各用半回，主席团独占右后整回。215 的工位数量为推定。
+
+| A217-1 门牌与门禁 | 科协前厅 | 学术交流中心题字 |
+| --- | --- | --- |
+| [![英才楼 · A217-1 门牌与门禁](docs/thumbs/yingcai-kexie.jpg)](docs/renders/yingcai-kexie.jpg) | [![英才楼 · 科协前厅](docs/thumbs/yingcai-passage.jpg)](docs/renders/yingcai-passage.jpg) | [![英才楼 · 学术交流中心题字](docs/thumbs/yingcai-center.jpg)](docs/renders/yingcai-center.jpg) |
+
+| 长桌与两侧展柜 | 工作室蓝隔板 |
+| --- | --- |
+| [![英才楼 · 长桌与两侧展柜](docs/thumbs/yingcai-meeting.jpg)](docs/renders/yingcai-meeting.jpg) | [![英才楼 · 工作室蓝隔板](docs/thumbs/yingcai-studio.jpg)](docs/renders/yingcai-studio.jpg) |
+
+| 七块部门牌的分布 | 四回工位的模型剖视 |
+| --- | --- |
+| [![英才楼 · 七块部门牌的分布](docs/thumbs/yingcai-studio-plan.jpg)](docs/renders/yingcai-studio-plan.png) | [![英才楼 · 四回工位的模型剖视](docs/thumbs/yingcai-studio-rings.jpg)](docs/renders/yingcai-studio-rings.jpg) |
+
+| 总务部桌牌 | 中央通道与方柱 | 主席团整回 |
+| --- | --- | --- |
+| [![英才楼 · 总务部桌牌](docs/thumbs/yingcai-departments.jpg)](docs/renders/yingcai-departments.jpg) | [![英才楼 · 中央通道与方柱](docs/thumbs/yingcai-studio-aisle.jpg)](docs/renders/yingcai-studio-aisle.jpg) | [![英才楼 · 主席团整回](docs/thumbs/yingcai-studio-president.jpg)](docs/renders/yingcai-studio-president.jpg) |
+
+| 证书墙下的工作台 | 双目显微镜 | 焊台与烙铁架 |
+| --- | --- | --- |
+| [![英才楼 · 证书墙下的工作台](docs/thumbs/yingcai-workbench.jpg)](docs/renders/yingcai-workbench.jpg) | [![英才楼 · 双目显微镜](docs/thumbs/yingcai-microscope.jpg)](docs/renders/yingcai-microscope.jpg) | [![英才楼 · 焊台与烙铁架](docs/thumbs/yingcai-soldering.jpg)](docs/renders/yingcai-soldering.jpg) |
+
+#### EC 实验室与咖啡屋
+
+EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到窗边木门，左转进入外窗廊。右侧是外窗，左侧依次是咖啡屋和办公室，尽头是会议室后门。
+
+| A217-2 与内木门 | EC 实验室 | 长桌与灰隔板 |
+| --- | --- | --- |
+| [![英才楼 · A217-2 与内木门](docs/thumbs/yingcai-ec-sign.jpg)](docs/renders/yingcai-ec-sign.jpg) | [![英才楼 · EC 实验室](docs/thumbs/yingcai-ec-lab.jpg)](docs/renders/yingcai-ec-lab.jpg) | [![英才楼 · 长桌与灰隔板](docs/thumbs/yingcai-ec-desk.jpg)](docs/renders/yingcai-ec-desk.jpg) |
+
+| 三排共 30 位 | 从窗边回看入口 |
+| --- | --- |
+| [![英才楼 · 三排共 30 位](docs/thumbs/yingcai-ec-plan.jpg)](docs/renders/yingcai-ec-plan.jpg) | [![英才楼 · 从窗边回看入口](docs/thumbs/yingcai-ec-return.jpg)](docs/renders/yingcai-ec-return.jpg) |
+
+| 通往窗廊的木门 | 窗廊与咖啡屋内窗 | 内窗下的清漆木桌 |
+| --- | --- | --- |
+| [![英才楼 · 通往窗廊的木门](docs/thumbs/yingcai-ec-exit.jpg)](docs/renders/yingcai-ec-exit.jpg) | [![英才楼 · 窗廊与咖啡屋内窗](docs/thumbs/yingcai-window-walk.jpg)](docs/renders/yingcai-window-walk.jpg) | [![英才楼 · 内窗下的清漆木桌](docs/thumbs/yingcai-coffee-table.jpg)](docs/renders/yingcai-coffee-table.jpg) |
+
+| 咖啡屋沙发 | 创梦墙贴与空相框 | 黑色矮藤桌与藤椅 |
+| --- | --- | --- |
+| [![英才楼 · 咖啡屋沙发](docs/thumbs/yingcai-coffee.jpg)](docs/renders/yingcai-coffee.jpg) | [![英才楼 · 创梦墙贴与空相框](docs/thumbs/yingcai-coffee-wall.jpg)](docs/renders/yingcai-coffee-wall.jpg) | [![英才楼 · 黑色矮藤桌与藤椅](docs/thumbs/yingcai-cane.jpg)](docs/renders/yingcai-cane.jpg) |
+
+#### 双引擎同机位对照
+
+[查看全部 13 组日景对照](docs/yingcai.md#双引擎同机位对照) · [在 UE 中定位英才楼](demo/unreal/README.md#英才楼北翼通道)
+
+| 心系河海 · Blender | 心系河海 · UE 5.9 |
+| --- | --- |
+| [![英才楼 · 心系河海 · Blender](docs/thumbs/yingcai-stone-side.jpg)](docs/renders/yingcai-stone-side.jpg) | [![英才楼 · 心系河海 · UE 5.9](docs/thumbs/yingcai-stone-day-ue.jpg)](docs/renders/yingcai-stone-day-ue.jpg) |
+
+| 西门大厅 · Blender | 西门大厅 · UE 5.9 |
+| --- | --- |
+| [![英才楼 · 西门大厅 · Blender](docs/thumbs/yingcai-foyer.jpg)](docs/renders/yingcai-foyer.jpg) | [![英才楼 · 西门大厅 · UE 5.9](docs/thumbs/yingcai-foyer-day-ue.jpg)](docs/renders/yingcai-foyer-day-ue.jpg) |
+
+| 科协工作室 · Blender | 科协工作室 · UE 5.9 |
+| --- | --- |
+| [![英才楼 · 科协工作室 · Blender](docs/thumbs/yingcai-studio.jpg)](docs/renders/yingcai-studio.jpg) | [![英才楼 · 科协工作室 · UE 5.9](docs/thumbs/yingcai-studio-day-ue.jpg)](docs/renders/yingcai-studio-day-ue.jpg) |
+
+#### 暮色与夜间照明
+
+以下为 UE 5.9 实时截图。灯具位置参考影像，亮度为估算。
+
+| 西门暮景 | 西门大厅 | 西梯平台 |
+| --- | --- | --- |
+| [![英才楼 · 西门暮景](docs/thumbs/yingcai-west-evening-ue.jpg)](docs/renders/yingcai-west-evening-ue.jpg) | [![英才楼 · 西门大厅](docs/thumbs/yingcai-foyer-night-ue.jpg)](docs/renders/yingcai-foyer-night-ue.jpg) | [![英才楼 · 西梯平台](docs/thumbs/yingcai-flight-night-ue.jpg)](docs/renders/yingcai-flight-night-ue.jpg) |
+
+| 二层广场 | 会议室 | 天井连桥 |
+| --- | --- | --- |
+| [![英才楼 · 二层广场](docs/thumbs/yingcai-plaza-night-ue.jpg)](docs/renders/yingcai-plaza-night-ue.jpg) | [![英才楼 · 会议室](docs/thumbs/yingcai-meeting-night-ue.jpg)](docs/renders/yingcai-meeting-night-ue.jpg) | [![英才楼 · 天井连桥](docs/thumbs/yingcai-loop-bridge-night-ue.jpg)](docs/renders/yingcai-loop-bridge-night-ue.jpg) |
+
+| 科协工作室 | 窗边工位 | 咖啡屋 |
+| --- | --- | --- |
+| [![英才楼 · 科协工作室](docs/thumbs/yingcai-studio-night-ue.jpg)](docs/renders/yingcai-studio-night-ue.jpg) | [![英才楼 · 窗边工位](docs/thumbs/yingcai-ec-lab-night-ue.jpg)](docs/renders/yingcai-ec-lab-night-ue.jpg) | [![英才楼 · 咖啡屋](docs/thumbs/yingcai-coffee-night-ue.jpg)](docs/renders/yingcai-coffee-night-ue.jpg) |
+
+[查看英才楼完整图集](docs/yingcai.md) · [回到全校分区目录](#分区效果图)
 
 ### [图书馆](docs/library.md)
 
@@ -231,7 +431,7 @@
 | 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
 | Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
 
-**全校漫游**中按 `F8` 选择 83 个地点之一，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
+**全校漫游**中按 `F8` 选择 138 个地点之一，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
 
 **Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 
@@ -255,7 +455,7 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 & $py -X utf8 .\tools\verify.py
 ```
 
-完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 17,707 个对象，其中 17,073 个为网格。
+完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 17,864 个对象，其中 17,143 个为网格。
 
 <details>
 <summary>指定输出目录、中断续建与检查范围</summary>
@@ -276,6 +476,6 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 
 ## 复原范围
 
-建筑以外观为主。图书馆和为学楼有部分可进入的室内空间，普通宿舍等建筑主要补齐临窗陈设。尺寸、遮挡处和部分房间布局依据影像推定，不能作为测绘成果。2025 年搬迁后的照片只用于核对建筑，绿化参考搬迁前的影像。
+建筑以外观为主。图书馆、为学楼和英才楼北翼有部分可进入的室内空间，普通宿舍等建筑主要补齐临窗陈设。尺寸、遮挡处和部分房间布局依据影像推定，不能作为测绘成果。2025 年搬迁后的照片只用于核对建筑，绿化参考搬迁前的影像。
 
 仓库提供建模代码、必要的网格和纹理、演示脚本及效果图。校园模型、UE 工程和动画在本地生成。原始相册、字体和成片不随仓库分发，构建无需原始相册。

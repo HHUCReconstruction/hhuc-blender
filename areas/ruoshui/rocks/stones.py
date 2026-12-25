@@ -7,54 +7,7 @@ def remove9(o):
     bpy.data.objects.remove(o, do_unlink=True)
 
 
-SX = tree0("心系河海 · 原石")
-ST = SX.matrix_world.copy()
-me = SX.data
-xyzw = np.empty((len(me.vertices), 3), "f")
-me.vertices.foreach_get("co", xyzw.ravel())
-sx, sy, sz = xyzw.T.copy()
-ax = sx / 1.095
-az = (sz - 0.778) / 0.985
-front = np.clip((0.162 - sy) / 0.348, 0, 1)
-rear = np.clip((sy + 0.045) / 0.79, 0, 1)
-# Preserve all V7 engraved contours. Increase the curvature even through the carved field.
-delta = (
-    0.198 * ax**2
-    + 0.094 * az**2
-    + 0.093 * az
-    + 0.041 * ax * az
-    + 0.039 * np.sin(3.63 * sx + 1.26 * sz)
-    + 0.018 * np.sin(7.6 * sz - 3.1 * sx)
-    + 0.008 * np.cos(13.6 * sx + 5 * sz) * np.sin(11.6 * sz)
-)
-xyzw[:, 1] = (
-    sy * 1.34
-    - 0.042
-    + delta * (0.89 - 0.48 * rear)
-    + 0.29 * rear
-    + 0.055 * np.sin(4.68 * sz + sx * 2) * rear
-)
-xyzw[:, 0] = (
-    sx * (1.003 + 0.047 * rear + 0.048 * np.maximum(0, -az))
-    + 0.092 * rear
-    - 0.054 * az * az
-    + 0.009 * np.sin(sz * 18.3 + sx * 9)
-)
-xyzw[:, 2] = (
-    sz
-    - 0.031
-    + 0.076 * rear
-    + 0.049 * np.sin(3.932 * sx + 0.36) * np.maximum(0, az) ** 2
-    + 0.031 * ax
-    - 0.027 * ax**2
-    + 0.013 * np.cos(7.23 * sx + 2.44 * sz)
-)
-me.vertices.foreach_set("co", xyzw.ravel())
-me.update()
-changed.append(SX.name)
-SX["石形"] = "V9 按正侧照片增大前拱与后背，石肩高低不等。保留原稿槽线。"
-SX["外包尺寸 m"] = (xyzw.max(0) - xyzw.min(0)).tolist()
-print("Heart", list(SX["外包尺寸 m"]), flush=True)
+# The Yingcai inscription and shoulder are built together in monuments/rock.py.
 og = tree0("若水广场 · 不规则赭色主石")
 BR = P @ pose(6.4, 46.5, -0.054, radians(-3)) @ Matrix.Rotation(-0.103, 4, "X")
 print("Check Ruoshui frame", list(BR.inverted() @ og.matrix_world.translation), flush=True)

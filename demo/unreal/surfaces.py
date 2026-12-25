@@ -37,16 +37,26 @@ def encode_color(a):
     return np.where(a<.0031308,12.92*a,1.055*np.maximum(0,a)**(1/2.4)-.055)
 
 
-WEIXUE_TIMBER={'为学 · 浅榉木桌椅','为学 · 曲木椅背','为学 · 榉木压边'}
-MINERAL={'商院米白花岗岩','商院浅灰花岗岩','若水路 · 风化混凝土','西园 · 润湿的桥侧石','西园 · 花岗岩桥柱','水园 · 斧凿灰麻',
+WEIXUE_TIMBER={'为学 · 浅榉木桌椅','为学 · 曲木椅背','为学 · 榉木压边','英才内装 · 涂装木门','英才内装 · 胡桃木',
+               '英才内装 · EC深色木门','英才内装 · EC榉木方凳','英才内装 · 咖啡屋清漆浅木桌面'}
+YC_FINISH={'英才内装 · EC黑网布','英才内装 · EC浅灰隔板','英才内装 · EC灰白台面','英才内装 · EC米灰铁皮柜',
+           '英才内装 · 大厅雅白石','英才内装 · 绞刀紫红石','英才内装 · 大厅深绿拼石',
+           '英才内装 · 科协钴蓝布屏','英才内装 · 驼色绒面'}
+YC_ENTRY={f'英才内装 · {key}' for key in ('科协铁门蓝漆','门板磨边蓝漆','拉丝铝框','铭牌银底','科协墙粉','黑色软包','等候椅弯管')}
+MINERAL=YC_FINISH | YC_ENTRY | {'英才内装 · 题名石紫褐花岗岩','英才内装 · 门槛深麻石','英才内装 · 前厅灰水磨石','英才内装 · 门厅灰麻水磨石','商院米白花岗岩','商院浅灰花岗岩','若水路 · 风化混凝土','西园 · 润湿的桥侧石','西园 · 花岗岩桥柱','水园 · 斧凿灰麻',
          '西园 · 踏步磨边','厚德东梯 · 水磨石','工训 · 水磨石','走道 · 水磨石','后厅 · 旧红水磨石','后厅 · 绿灰水磨石','校门 · 紫红花岗岩','礼堂 · 吸音板',
-         '校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮'}
+         '校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮',
+         '英才 · 灰麻踏步','英才 · 旧花岗岩边石','英才 · 红石门套','英才 · 雨篷混凝土',
+         '英才内装 · 米灰水磨石','英才内装 · 灰黑磨边','英才内装 · 黄褐水磨石',
+         '英才内装 · 北梯红褐水磨石','英才内装 · 北梯浅灰砂浆','英才内装 · 北梯粉刷',
+         '英才 · 赭红十字砖', *('英才 · 广场方砖'+str(i) for i in range(4))}
 
 
 def generated(spec,out):
     """Generate seamless metre-scale relief without baking sun or ambient light."""
     uid=spec['key']
-    n=1024
+    memorial=spec['name']=='英才内装 · 题名石紫褐花岗岩'
+    n=2048 if memorial else 1024
     rng=np.random.default_rng(int(uid[2:10],16))
     y,x=np.mgrid[:n,:n].astype('f')/n
     grit=rng.normal(0,1,(n,n)).astype('f')
@@ -133,6 +143,23 @@ def generated(spec,out):
                              [.42,.60,.88,.89,1.44,1.53,.89,.85,1.76,1.82])
         color=tint*(shade+.22*ridge+.07*grit)[:,:,None]
         relief=.0022*ridge+.0014*knots+.00015*grit
+    elif memorial:
+        # The incised face is mapped in local X/Z metres. Use a complete
+        # chart for the pale left flank, with finer seams in the granite.
+        sx=sy=3.84
+        feldspar=noise(rng,n,17,15)+.32*noise(rng,n,36,39)
+        chips=noise(rng,n,721,716)+.093*grit
+        mica=np.clip((-.191-chips)*6.,0,1)
+        quartz=np.clip((chips-.215)*6.,0,1)
+        runoff=noise(rng,n,53,8)+.34*noise(rng,n,129,21)
+        u,v=(x*sx+.79+sx/2)%sx-sx/2,(y*sy-.61+sy/2)%sy-sy/2
+        pale=np.clip((1.4-np.hypot(u,v))*.85,0,1)**2
+        value=.48+.39*broad+.34*feldspar+.26*runoff+.15*fine+.07*grit
+        color=tint*np.clip(value,.13,1.15)[:,:,None]*(1-.78*mica[:,:,None])
+        color+=np.array([.123,.108,.092])*quartz[:,:,None]
+        color+=np.array([.096,.067,.041])*(pale*(1+.92*runoff))[:,:,None]
+        relief=.00198*feldspar+.00097*fine+.00068*chips+.00019*grit-.00036*mica
+        rough=np.clip(.79+.09*feldspar+.034*grit+.057*mica-.104*quartz,.48,.965)
     elif spec['name'] in MINERAL:
         # Match aggregate without baking a second tile grid across road joints.
         road='风化混凝土' in spec['name']
@@ -142,8 +169,28 @@ def generated(spec,out):
         mottling=.26*broad+.19*fine+.15*grit+.46*chips
         if terrazzo:
             mottling+=np.where(chips<-.22,-.28,np.where(chips>.21,.31,0))
+        if spec['name'] in YC_FINISH:
+            textile=spec['name'].endswith(('布屏','绒面','网布'))
+            mottling=.093*broad+.057*fine+(.096 if textile else .031)*grit
+            if '石' in spec['name']:
+                mottling-=.185*np.exp(-abs(broad+fine*.12)*13)
+            rough=spec['roughness']+.062*broad+.023*fine+.009*grit
+        if spec['name']=='英才内装 · 北梯粉刷':
+            mottling=.06*broad+.048*fine+.072*grit
         color=tint*(np.clip(1+mottling,.22,1.91)[:,:,None])*(.72 if road else .89)
         relief=(.00006 if terrazzo else .00035 if road else .00016)*(.67*grit+chips+.9*fine)
+        if spec['name'] in YC_FINISH:
+            relief*=.23 if textile else .047
+        if spec['name'] in YC_ENTRY:
+            # Distinguish rolled wall paint, vinyl grain and brushed metal.
+            wall=spec['name'].endswith('墙粉')
+            fabric=spec['name'].endswith('软包')
+            brushed=spec['name'].endswith(('铝框','银底'))
+            sx=sy=1.64 if wall else .39 if fabric else .61
+            texture=noise(rng,n,8,376) if brushed else noise(rng,n,290,290)
+            color=tint*(1+.115*broad+.038*fine+.061*texture+.016*grit)[:,:,None]
+            rough=spec['roughness']+.124*broad+.063*fine+.068*texture+.018*grit
+            relief=(.00017 if wall else .00009 if fabric else .000022)*(.5*fine+texture+.08*grit)
     elif spec['name'] in WEIXUE_TIMBER:
         sx,sy=2.21,.81
         streak=noise(rng,n,7,81)+.42*noise(rng,n,21,294)
@@ -263,6 +310,15 @@ class SurfaceLibrary:
         self.specs[key]=spec
         if not m:
             return key
+        if self.campus and m.get('HHUC_wall_transfer'):
+            image,=[n.image for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]
+            if not image.packed_file or image.channels!=4:
+                raise RuntimeError('Expected a packed RGBA wall transfer: '+name)
+            data=image.packed_file.data
+            target='T_Transfer_'+sha1(data).hexdigest()[:16]+'_D.png'
+            (self.out/target).write_bytes(data)
+            spec.update(kind='wallTransfer',base=[1,1,1],textures={'D':target},emission=None)
+            return key
         if m.get('HHUC_window'):
             # Thin facade sheets are authored separately from the two-sided
             # solid doors. Never import their old viewport colours as paint.
@@ -288,12 +344,13 @@ class SurfaceLibrary:
                 if node.type!='TEX_IMAGE' or not node.image:
                     continue
                 path=self.source/Path(node.image.filepath).name
-                if self.campus and path.suffix.lower() in ('.jpg','.jpeg') and '_1k' not in path.name:
+                if self.campus and (m.get('HHUC_lobby_art') or (
+                        path.suffix.lower() in ('.jpg','.jpeg') and '_1k' not in path.name)):
                     packed=node.image.packed_file
                     if not packed:
                         raise RuntimeError('Unpacked print '+name)
                     data=packed.data
-                    target='T_Panel_'+sha1(data).hexdigest()[:16]+'_D.jpg'
+                    target='T_Panel_'+sha1(data).hexdigest()[:16]+'_D'+('.png' if m.get('HHUC_lobby_art') else '.jpg')
                     (self.out/target).write_bytes(data)
                     spec['textures']['D']=target
                     spec.update(kind='print',base=[1,1,1],emission=None)

@@ -12,14 +12,68 @@ SECTIONS=[
 ('为学楼 · 室内通道','weixue-cross weixue-gallery weixue-stairs weixue-southhall weixue-turn weixue-business'),
 ('为学楼 · 楼群与走廊','weixue-roofs weixue-bridge weixue-walk weixue-lobby weixue-rear weixue-hhu'),
 ('为学楼 · 中庭','weixue-rocks weixue-bed weixue-flowers'),
-('重点复核','houde-stair houde-glass weixue-vent yingcai-sign yingcai-frame address west-bridge ruoshui-road ruoshui-square hall'),
+('英才楼 · 实验楼','yingcai yingcai-west yingcai-detail yingcai-path yingcai-north yingcai-garden yingcai-sign yingcai-frame yingcai-return yingcai-oblique'),
+('英才楼 · 大厅与题刻','yingcai-foyer yingcai-faculty yingcai-pine yingcai-globe yingcai-junk yingcai-porcelain yingcai-stone yingcai-cutter'),
+('英才楼 · 北翼通道','yingcai-rise yingcai-stairs yingcai-landing yingcai-upper yingcai-corridor yingcai-entry yingcai-lobby'),
+('英才楼 · 西梯与电梯厅','yingcai-turn yingcai-south yingcai-flight yingcai-lift yingcai-lift-west yingcai-plaza yingcai-esta'),
+('英才楼 · 二层天井环廊','yingcai-loop-wall yingcai-loop-west yingcai-loop-turn yingcai-loop-south yingcai-loop-bridge yingcai-loop-north'),
+('英才楼 · 科协与大创基地','yingcai-kexie yingcai-kexie-out yingcai-center yingcai-passage yingcai-meeting yingcai-studio yingcai-departments yingcai-workbench yingcai-microscope yingcai-215-door yingcai-215 yingcai-215-n5'),
+('英才楼 · EC 与咖啡屋','yingcai-ec yingcai-ec-sign yingcai-ec-lab yingcai-ec-desk yingcai-ec-exit yingcai-window-walk yingcai-coffee yingcai-cane'),
+('重点复核','houde-stair houde-glass weixue-vent address west-bridge ruoshui-road ruoshui-square hall'),
 ('校门与道路','campus east-gate west-gate north-gate west-inscription west-avenue ruoshui-stone ruoshui-plaza'),
-('教学楼与实训','weixue weixue-entrance weixue-south yingcai houde zhuoyue engineering sakura zhizheng'),
+('教学楼与实训','weixue weixue-entrance weixue-south houde zhuoyue engineering sakura zhizheng'),
 ('图书馆','library library-atrium library-history library-plaque library-stair library-desks library-gallery library-roof library-cover library-rear'),
 ('活动与体育','student-center student-entrance water-gallery gym gym-south track pool water-tower'),
 ('园林与水岸','shize-pavilion sculpture leshui leshui-gallery haiyuan-flowers'),
 ('食堂与宿舍','haiyuan heyuan dining housing dorm-three dorm-room corridor')]
 REFS={
+    'yingcai-foyer':'association/大厅朝天井',
+    'yingcai-faculty':'association/学院展墙',
+    'yingcai-pine':'association/落地画屏',
+    'yingcai-globe':'association/大厅朝天井',
+    'yingcai-junk':'association/大厅朝天井',
+    'yingcai-porcelain':'association/回看西门',
+    'yingcai-stone':'association/心系河海.png',
+    'yingcai-cutter':'association/绞刀',
+    'yingcai-kexie-out':'association/215与机电训练基地',
+    'yingcai-loop-wall':'association/215与机电训练基地',
+    'yingcai-loop-west':'association/215与机电训练基地',
+    'yingcai-loop-turn':'y/DJI_0273',
+    'yingcai-loop-south':'y/DJI_0347',
+    'yingcai-loop-bridge':'local/英才楼天井-2-全景',
+    'yingcai-loop-north':'local/英才楼天井-5-全景',
+    'yingcai-215':'association/215室',
+    'yingcai-rise':'association/北梯',
+    'yingcai-lift':'association/电梯厅.png',
+    'yingcai-lift-west':'association/电梯向科协.png',
+    'yingcai-ec':'association/EC蓝门',
+    'yingcai-ec-sign':'association/EC门牌',
+    'yingcai-ec-lab':'association/EC工位',
+    'yingcai-ec-desk':'association/EC侧面',
+    'yingcai-center':'association/交流中心',
+    'yingcai-studio':'association/科协二层-实拍/进门最左侧',
+    'yingcai-meeting':'association/会议室',
+    'yingcai-plaza':'association/215与ESTA',
+    'yingcai-esta':'association/215与ESTA',
+    'yingcai-215-door':'association/215与机电训练基地',
+    'yingcai-workbench':'association/科协工位',
+    'yingcai-departments':'association/科协总务部桌牌-实拍.png',
+    'yingcai-microscope':'association/科协工位',
+    'yingcai-passage':'association/会议室前厅',
+    'yingcai-215-n5':'association/215室',
+    'yingcai-ec-exit':'association/EC工位',
+    'yingcai-window-walk':'association/二层示意.png',
+    'yingcai-coffee':'association/咖啡屋',
+    'yingcai-cane':'association/咖啡屋',
+    'yingcai-entry':'e/94_英才楼入口2/cube_faces/face_b','yingcai-lobby':'e/93_英才楼入口1/cube_faces/face_f',
+    'yingcai-corridor':'y/DJI_0357','yingcai-stairs':'association/北梯',
+    'yingcai-landing':'association/北梯','yingcai-turn':'association/科协',
+    'yingcai-south':'local/英才楼天井-5-全景','yingcai-flight':'association/科协','yingcai-kexie':'association/科协',
+    'yingcai-upper':'y/DJI_0356',
+    'yingcai-west':'e/93_英才楼入口1/cube_faces/face_f','yingcai-detail':'e/93_英才楼入口1/cube_faces/face_f',
+    'yingcai-path':'e/93_英才楼入口1/cube_faces/face_l','yingcai-north':'e/94_英才楼入口2/cube_faces/face_b',
+    'yingcai-return':'a/P1045891','yingcai-oblique':'y/DJI_0357',
+    'yingcai-garden':'local/英才楼天井-5-全景',
     'weixue-glassmark-angle':'e/74_为学楼1后门/cube_faces/face_r',
     'weixue-glassmark':'e/74_为学楼1后门/cube_faces/face_r',
     'weixue-extinguisher':'e/62_为学楼1A/cube_faces/face_f','weixue-desk':'field/课堂画面.png',
@@ -56,6 +110,61 @@ REFS={
     'haiyuan':'10/hai','heyuan':'10/heyuan','dining':'10/one','housing':'11/all',
     'dorm-three':'11/third2','dorm-room':'11/room','corridor':'11/corridor'}
 NOTES={
+    'yingcai-foyer':'近排是回归本分、回归常识，远排是回归梦想、回归初心。金色地球仪在天井门左边，红帆船在右边。',
+    'yingcai-faculty':'根据照片恢复蓝色双语版面与八块展板。板内标题和图表为示意。',
+    'yingcai-pine':'木屏在地球仪左后方靠墙落地，画面朝西门。背墙与天井门齐平。画芯据实拍生成，底脚和尺寸为推定。',
+    'yingcai-globe':'按实拍建模球体、倾斜转轴、铜圈和绞柱木座，球面地图按照片色调生成。',
+    'yingcai-junk':'按天井门旁的木展台、红色帆骨和桅杆估算比例。铭牌小字无法辨认。',
+    'yingcai-porcelain':'西门内侧两只瓷瓶按照片轮廓建模，山水纹饰借用生成画芯的局部。',
+    'yingcai-stone':'左侧石顶较高，右肩缓缓下落。原笔刻槽保留描金，石脚可见两块黄石。背面和埋深按照片推定。',
+    'yingcai-cutter':'东院绞刀头与台座，按照片轮廓恢复“疏浚技术教育部工程研究中心”题刻。',
+    'yingcai-215':'215 暂按四对围合工位布置，两列都朝中央开口。组数与间距按室内净宽推定，仅在二楼。',
+    'yingcai-rise':'北梯的弧形粉刷墙直接收到窗洞。上方两格固定，下方两扇外开，室内没有贴砖窗套和外凸窗台。五处半层按同一张照片复原，开窗角度为推定。',
+    'yingcai-lift':'从西梯二楼北门出来，正对退入墙内的电梯。2F 层牌和按钮板按视频设置。电梯为静态关闭状态。',
+    'yingcai-lift-west':'从西梯出来，面向电梯左转，经过消防箱和直角墙，进入广场后右手是科协 A217-1 蓝门。前方能看到与 215 同墙的 ESTA 标志。',
+    'yingcai-ec':'电梯右侧的蓝门通向 EC，旁边的灰色双开门沿走廊向东。两处门洞分开。',
+    'yingcai-ec-sign':'门号 A217-2，侧牌为「大学生创新实践2室」。福字、菱形铁花和指纹门禁按近照复原。右扇打开，短门厅内另有木门。',
+    'yingcai-ec-lab':'由 A217-2 蓝门和内木门进来。前两排双面各 12 位，靠窗一排单面 6 位。主区净宽约 7.50 米，三格连成一排约 5.40 米，左侧柜前通道约 1.48 米，尺寸按实拍推定。北墙一处三格窗，去窗廊走最左侧。',
+    'yingcai-ec-desk':'从左侧往两排之间看。每排三大格，每格每面两人。实拍可见弧形侧挡、三抽屉、插座、方凳和网椅。椅凳混排位置为推定，省略个人物品。',
+    'yingcai-center':'蓝门进来左转，前厅尽头的木门通向工作室。会议室正门在蓝字旁的侧墙上，两门互相垂直。根据 P1010707 两端的留白，深蓝烤漆字在净墙面居中。主行宽约 2.06 米，两端各留约 52 厘米，均为估算。',
+    'yingcai-studio':'从木门往里看，左右各两个回形工位。左前是总务部和创新实践部，右前是电子技术部和竞赛服务部，左后是宣传部和软件技术部，右后整回归主席团。每回共用一个朝中央通道的开口。',
+    'yingcai-meeting':'按修订草图改为矩形，净宽约 5.1 米，进深约 8.8 米，尺寸为推定。依照 2022 年 4 月 25 日录像，中间长桌，两侧奖柜，顶部为分格吊顶与投影仪。相框留空，证书和奖杯为示意。',
+    'yingcai-loop-wall':'从 215 门前看向电梯厅，正对的是通向西梯的直角墙，向右沿窗廊走到南楼。墙位按校友红线修正。',
+    'yingcai-loop-west':'机电题字左侧直通南楼。原先封路的灰门和背墙已移除。左侧是天井窗，右侧门数与间距为推定。',
+    'yingcai-loop-turn':'看向南楼，向左转进入横廊。DJI_0273 显示相连的低楼屋面，转角位置按楼体估算。',
+    'yingcai-loop-south':'沿南楼二层向东，到尽头左转上连桥。横廊走向、两侧分隔与灯具按窗跨推定，未取得室内底图。',
+    'yingcai-loop-bridge':'向北走过架空车道和中段连廊。天井全景和航片能看到桥身与侧窗，内装为推定。',
+    'yingcai-loop-north':'接回北翼内廊，前方是北梯，左转沿北翼经过电梯厅回到科协和 215。接入口按桥体轴线推定。',
+    'yingcai-esta':'从挂 STC 牌的方柱右边量到科协门一侧的内墙角，模型净宽 3.78 米。校徽、院名、弧形题字和 ESTA 整组在这段墙上居中，最宽处左右各留约 70 厘米。',
+    'yingcai-plaza':'面向 215，右门框紧邻白色方柱，STC 牌装在柱面。从柱边到内墙角，整组题字居中，两边各留约 70 厘米。215 门与 ESTA 中心相距约 3.31 米。右侧是科协蓝门。',
+    'yingcai-215-door':'机电工程学院「学生创新与创业训练基地」题字墙与 215 垂直，左端通往南向窗廊。右侧蓝门是 215，侧牌为「大学生创新实践3室」。门距和窗廊门数为推定。',
+    'yingcai-departments':'台牌按实拍复原，透明厚底座托住后倾的印刷内页。牌头为「信息学部物联网工程学院学生科协」。背景参考原图生成，英文小字按中文译配。六个部门各占半回，主席团独占右后整回，共七块桌牌。',
+    'yingcai-workbench':'证书墙下的长桌铺深绿防静电台垫，放置三组焊台和一台双目显微镜。普通工位不摆放桌面设备。证书只示意版式。',
+    'yingcai-microscope':'斜双目镜筒、调焦旋钮、物镜红环、烙铁弹簧架和焊锡卷按照片建模。设备型号、数量、间距与线缆走向为推定。',
+    'yingcai-passage':'对照等候区域的椅子、木门、灯和展柜。机位与 2022 年 4 月 11 日录像角度不同。',
+    'yingcai-215-n5':'按照片复原 N5、N6 转角、蓝布隔板、浅色台面和方凳。其余工位数量与位置待核对。',
+    'yingcai-ec-exit':'柜机左侧的深色木门单独通向窗廊。门的开向与窗跨位置按现有资料推定。',
+    'yingcai-window-walk':'从 EC 出来向西，右边是外立面窗。左边先到咖啡屋，再到办公室。直走到会议室后门。手绘图右方为北。',
+    'yingcai-coffee':'依据实拍中双人沙发、两侧木几和单椅的比例，咖啡屋与隔壁办公室的净尺寸暂取 3.10 × 4.46 米。弧背沙发、茶几、吧台、灯管和「创梦」照片墙参考实拍。双树干、鸟和照片绳从侧墙延至沙发背墙，墙贴按实拍引导生成，相框都留空。',
+    'yingcai-cane':'清漆浅木桌沿进门左手的内窗摆放，四条黑色桌腿。桌面长约 1.26 米，两端比窗台各短约 1.5 厘米。黑色矮圆藤桌配四把藤椅，按校友说明补齐。窗的尺寸与桌椅间距为估算。',
+    'yingcai-west':'西门正面。看三开间折面玻璃、实验楼金字、四级踏步和红十字花砖。',
+    'yingcai-detail':'左柱为河海大学机电工程学院竖匾。中间半开门通向天井，两侧为固定窗。蓝牌小字和告示内容未辨清。',
+    'yingcai-path':'全景93和航拍均可见树列。中间三处树位按两端间距估算，树冠随季节有别。井盖位置依据全景估计。',
+    'yingcai-north':'若水广场南侧。核对退入门斗、右侧三块标牌、挑窗及沥青路口弧形侧石。',
+    'yingcai-entry':'从内廊向若水广场看。全景 94 位于室外，门斗深度、墙裙、灯具及开门状态为推定。',
+    'yingcai-lobby':'西门向北转入首层走廊。全景 93 能确认入口。转角和楼层索引的位置按大厅实拍与现有柱网推定。',
+    'yingcai-corridor':'航拍只约束外墙和开间。暂按中间走道、两侧门洞布置，未标房号，房内未陈设。',
+    'yingcai-stairs':'从三层进入北梯。实拍中扶手沿梯井布置，两侧靠墙处留空。右侧上行，左侧折返。',
+    'yingcai-landing':'在三至四层之间回望。圆灯、上亮窗、深色竖栏与灰色踢脚参考北梯照片，五处平台重复布置。',
+    'yingcai-turn':'对照科协上图。二楼西梯朝北开门，门扇各有方窗，门楣上是双格气窗。右侧有一台米黄色柜机。',
+    'yingcai-south':'从北门内侧回看天井窗和两跑楼梯。梯段沿东西向，南面为窗。窗格沿用天井立面，梯井在窗跨中的精确位置待核。',
+    'yingcai-flight':'沿梯段向东看。扶手、竖栏和水磨石参考科协上图，南侧上行、北侧返回的次序及每跑的级数仍为推定。',
+    'yingcai-kexie-out':'站在科协门内面向南方，门外是广场。左侧为电梯厅直角墙和南楼窗廊，前方是机电题字，右侧是 215。实拍供定位，拍摄点与模型机位略有不同。',
+    'yingcai-kexie':'出西梯正对电梯，向左走入广场，右转进科协。蓝门朝向广场，门位按照片估算。门楣 A217-1。左侧双面牌为「大学生创新实践1室」「学生科学技术协会」，右侧两块基地牌下方有指纹门禁。',
+    'yingcai-upper':'六层走廊，最上层的上行口改为护栏。航拍只确认北翼外部轮廓，未取得楼层图。',
+    'yingcai-return':'塔楼后墙的检修门、混凝土挑檐、短爬梯和两角天线。设备尺寸与线缆走向为近似。',
+    'yingcai-oblique':'按2023年航拍核对塔楼露台、两侧斜梁开口与底层屋面板列。另见 P1046975。',
+    'yingcai-garden':'从天井看门厅另一端和雕塑。全景5用来核对建筑与雕塑的相对位置，树冠、花期及停车情况会随拍摄时间变化。',
     'weixue-glassmark-angle':'侧看玻璃，校徽和字形能透出门框与树影，磨砂区只留模糊的明暗过渡。全景 74 是这块玻璃的参考，拍摄角度不同。',
     'weixue-glassmark':'全景 74。校徽是磨砂玻璃上的透明留白，双语校名按相同做法推定。旁边为 1F 团委、2F 学生工作办公室楼层牌。',
     'weixue-extinguisher':'全景 62。柜体置于两道门之间，顶部图示和地面贴条按画面概括。另一处参考全景 71，均为位置估计。',
@@ -114,12 +223,79 @@ NOTES={
     'sakura':'参考树阵、绿篱和题名石。花量按盛花期表现。'}
 
 
+def yingcai_route(output):
+    """The plan marker follows the same local coordinate frame as the model."""
+    views=[]
+    for name,group in SECTIONS:
+        if not name.startswith('英才楼 · ') or name=='英才楼 · 实验楼':
+            continue
+        for key in group.split():
+            title=VIEWS[key]['label']
+            code,stem=REFS[key].split('/',1)
+            ref=None
+            if code=='association':
+                file=stem if stem.endswith('.png') else stem+'.jpg'
+                if (output.parent/'Yingcai'/file).is_file():
+                    position=('bottom' if key=='yingcai-kexie' else 'top') if stem=='科协' else None
+                    ref=dict(src='../Yingcai/'+file,position=position,
+                             caption='校友手绘平面' if stem=='二层示意.png' else '实拍 · '+Path(file).stem)
+            if key.startswith('yingcai-loop-') and code!='association':
+                ref=dict(src='refs/'+key+'.jpg',position=None,caption='外部定位 · '+stem) if (output/'refs'/(key+'.jpg')).is_file() else None
+            views.append(dict(key=key,title=title,short=title.split(' · ')[-1].split('（')[0],
+                              group=name.split(' · ')[-1],pose=VIEWS[key]['pose'],note=NOTES[key],
+                              reference=ref,night=(output/('night--'+key+'.png')).is_file()))
+    template=(HERE/'yingcai_route.html').read_text('utf8')
+    payload=json.dumps(views,ensure_ascii=False,allow_nan=False).replace('<',r'\u003c')
+    sheets=[('外围与中庭/index.html','外围、大厅与题刻图集'),
+            ('外围与中庭/心系河海-实拍对照.png','心系河海实拍对照'),
+            ('外围与中庭/心系河海-UE对照.png','心系河海 UE 调整前后'),
+            ('外围与中庭/心系河海-刻槽近景.jpg','心系河海刻槽近景'),
+            ('外围与中庭/迎客松位置.png','西门大厅平面图'),
+            ('外围与中庭/44-pine-context.jpg','画屏与地球仪'),
+            ('外围与中庭/41-pine-angle.jpg','木屏靠墙侧视'),
+            ('外围与中庭/45-pine-line.jpg','沿墙看天井门'),
+            ('科协蓝门与广场.png','蓝门位置核对'),
+            ('学术交流中心-题字对照.png','前厅题字对照'),
+            ('学术交流中心-正面.jpg','正看深蓝题字'),
+            ('英才楼二层-环廊与直角墙.png','二层环廊路线'),
+            ('215标志-生成与上墙.png','215 标志近景'),
+            ('北梯窗洞与215方柱.png','北梯窗洞与 215 方柱'),
+            ('215门距与方柱.png','215 门距前后对照'),
+            ('ESTA题字-中线核对.png','ESTA 整墙居中对照'),
+            ('215转角-实拍对照.png','215 与科协入口'),
+            ('英才楼二层-布局核对.png','二层平面图'),
+            ('科协与215-工位布局.png','两室工位俯视图'),
+            ('科协与215-实景对照.png','科协和 215 对照'),
+            ('科协工作室-对称工位.png','科协部门分布'),
+            ('科协工作室-四回俯视.jpg','四个回形工位俯视'),
+            ('科协工作室-共同入口.jpg','共用开口与两侧桌面'),
+            ('科协工作室-主席团整回.jpg','右后主席团整回'),
+            ('科协桌牌-印刷.png','七块桌牌展开图'),
+            ('科协桌牌-实拍对照.png','总务部桌牌与实拍'),
+            ('科协-焊台与烙铁架.jpg','焊台与弹簧架'),
+            ('科协工作台-实拍对照.png','工作台与实拍'),
+            ('咖啡屋-清漆木桌.jpg','清漆桌面近景'),
+            ('EC实验室-30位.png','EC 30 位布置图'),
+            ('英才楼二层-窗廊与家具.png','EC 至会议室平面图'),
+            ('英才楼二层-宽度调整前后.png','房间加宽前后'),
+            ('英才楼二层-实拍与新版对照.png','咖啡屋和 EC 实拍对照'),
+            ('咖啡屋-走廊内窗与黄桌.jpg','咖啡屋内窗与清漆木桌'),
+            ('咖啡屋-创梦与空相框.jpg','创梦墙贴'),
+            ('英才楼二层-窗廊俯视.jpg','二层剖切俯视'),
+            ('英才楼二层-平面图.pdf','家具平面图 PDF')]
+    links='　'.join(f'<a href="../Yingcai/{file}" target="_blank" rel="noopener">{label} ↗</a>'
+                   for file,label in sheets if (output.parent/'Yingcai'/file).is_file())
+    template=template.replace('<!--floor-plans-->',links)
+    (output/'yingcai.html').write_text(template.replace('/*view-data*/[]',payload),'utf8')
+
+
 def build(output,library):
     media=library/'河海大学常州校区影像素材'
     roots={'a':media/'2023 校园实拍（第一批）','d':media/'校园实拍（第二批）/照片',
            'p':media/'2023 全景图 101 张','l':output.parent/'refs',
            'y':media/'倾斜摄影/2306 英才楼倾斜摄影'}
     roots['local']=library/'全景图'
+    roots['association']=output.parent/'Yingcai'
     roots['field']=output.parent/'WeixueInside'/'field'
     roots['e']=Path(os.environ.get('HHUC_PANORAMA_ROOT', library/'全景图')).resolve()
     roots['oblique']=media/'倾斜摄影/2507 全校倾斜摄影 1'
@@ -132,8 +308,12 @@ def build(output,library):
     if missing:
         raise FileNotFoundError(missing[0])
     more.extend(k for k in ('night--library-history','evening--weixue-entrance','night--weixue-entrance','evening--houde-glass','evening--yingcai-frame',
-                            'night--weixue-classroom','night--weixue-walk','night--weixue-lobby','night--weixue-hhu','night--houde-glass')
+                            'night--weixue-classroom','night--weixue-walk','night--weixue-lobby','night--weixue-hhu','night--houde-glass',
+                            'evening--yingcai-west','night--yingcai-west','night--yingcai-corridor','night--yingcai-stairs',
+                            'night--yingcai-turn','night--yingcai-south','night--yingcai-kexie')
                 if (output/(k+'.png')).is_file())
+    more.extend('night--'+k for k in keys if k.startswith('yingcai-') and 'night--'+k not in more
+                and (output/('night--'+k+'.png')).is_file())
     thumbs={}
     def figure(link,caption,alt,preview=None):
         return (f'<figure><a href="{escape(link)}" target="_blank" rel="noopener">'
@@ -143,17 +323,25 @@ def build(output,library):
         ''.join(f'<a href="#s{i}">{name}</a>' for i,(name,_) in enumerate(SECTIONS)))]
     for i,(name,group) in enumerate(SECTIONS):
         html.append(f'<section id="s{i}"><h2>{name}</h2>')
+        if name.startswith('英才楼 · '):
+            html.append('<p><a href="yingcai.html">按位置查看内廊、楼梯和日夜对照 ↗</a></p>')
         for k in group.split():
             label=shots[k]
             code,stem=REFS[k].split('/',1)
             folder=roots.get(code,library/'HHUC/RealStudy'/('V'+code)/'refs')
-            ref=folder/(stem if code=='field' and stem.endswith('.png') else stem+'.jpg')
+            ref=folder/(stem if stem.endswith('.png') else stem+'.jpg')
             html.append(f'<article id="{k}"><h3>{label}</h3><div class="cols">')
             if ref.is_file():
                 short='refs/'+k+'.jpg'
                 thumbs[short]=str(ref)
                 preview=short if (output/short).is_file() else ref.as_uri()
                 cap=('实拍全景' if code=='p' else '实拍参考')+'　·　'+stem
+                if code=='association' and stem=='二层示意.png':
+                    cap='校友手绘示意图 · 右侧为北'
+                elif code=='association' and stem=='科协':
+                    cap='物联网工程学院 · 2022 入学攻略 · 科协'+('下图' if k=='yingcai-kexie' else '上图')
+                elif name in ('英才楼 · 北翼通道','英才楼 · 二层天井环廊') and code!='association':
+                    cap='仅供外部定位，未拍到室内　·　'+stem
                 html.append(figure(ref.as_uri(),cap,label+'原片',preview))
             else:
                 html.append('<div class="absent">本机缺少此处的实拍参考</div>')
@@ -183,6 +371,7 @@ def build(output,library):
         html.append(figure(k+'.png',caption,caption))
     html.append('</div></section></main></body></html>')
     (output/'index.html').write_text(''.join(html),'utf8')
+    yingcai_route(output)
     (output/'photo-paths.json').write_text(json.dumps(thumbs,ensure_ascii=False,indent=2),'utf8')
     print(len(keys),'pairs,',len(thumbs),'local reference views,',len(more),'evening/night captures')
 

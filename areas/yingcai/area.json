@@ -1,6 +1,8 @@
 {
   "title": "英才楼与实验楼",
-  "components": ["tower_sign"],
+  "components": [
+    "tower_sign"
+  ],
   "parts": {
     "yingcai": {
       "folder": "structure",
@@ -43,7 +45,28 @@
     "photo_review": {
       "folder": "photo",
       "modules": [
-        "tower_frames"
+        "tower_frames",
+        "entrances",
+        "forecourt",
+        "service_roof",
+        "north_stair",
+        "lift_lobby",
+        "second_floor_shell",
+        "court_loop",
+        "coffee",
+        "studio_detail",
+        "workstations",
+        "association_emblems",
+        "association_entry",
+        "association",
+        "meeting",
+        "ec_lab",
+        "ec_entry",
+        "west_stair",
+        "interior",
+        "passages",
+        "foyer",
+        "memorial"
       ]
     }
   },
@@ -51,6 +74,15 @@
     "facades/inputs/refs/poses.json": "4cba04dcc36c7600b7cec73fe95fa0db042141a5acd396eef510924ee2735b87",
     "monuments/inputs/proof/fit.json": "cffbaabb1df62920bd2de1e8b580e40825a376f6e8a5a33c80a989e8b8f12bff",
     "monuments/inputs/proof/relief.npz": "360f974db0bd4499526c066a64181f3d052aabf8fc9304df410a8ef8b7554354",
+    "photo/inputs/refs/yingcai-association.json": "6658c7c74551135a5a16458fd4243187b8ecc9eb164cc83177a521434bf777b2",
+    "photo/inputs/refs/yingcai-cutter.json": "0913265921d8d54a83ce400f0163075eb3c8812cf28cf7f49d6943c555fe9986",
+    "photo/inputs/refs/yingcai-departments.jpg": "8096a89e25e2f02f0aad002195e9166fc91ca08c69d5bacda221c4388c541219",
+    "photo/inputs/refs/yingcai-dream.png": "801b8ded7b699d57c73e850952b77497ad7f3df0267d9be6eed8c1809b9e867c",
+    "photo/inputs/refs/yingcai-esta.png": "274b9b5fcfefa2a301d9033ff4dde188d6d200fb306ba0094304922ecefe0b37",
+    "photo/inputs/refs/yingcai-globe.png": "8a50cc675c1c5415c69d4164f5cae63a0b7f10724bb2f91b54e340f13ce35ea6",
+    "photo/inputs/refs/yingcai-mechanical.png": "407743f9cee59b4f1f699d32322baf248e7cf14e9ca9ca98e1a15c3bc7064e77",
+    "photo/inputs/refs/yingcai-tree.png": "75b3bdd229969ce9c65bbf267cc6f1460370e0633cad17a90b48557a6e962b41",
+    "photo/inputs/refs/yingcai-welcome.png": "0887cf208c190638a5e22f7f817fd86b8839e1407898e5c5c63e11c0983fae6d",
     "structure/inputs/refs/brass0.npz": "a68c34f80d2302e0e5dd56db288572faef44e1082548119a0b2d4880bbefe9d2",
     "structure/inputs/refs/brass1.npz": "2329f7944ea07378184d23667511b7ce6c15b186cc611094c7a7c016f6d9f94a",
     "structure/inputs/refs/brass2.npz": "34ac472598c0d7223b6b92128823bcc3068172ac31514693835e89e432d7d919",

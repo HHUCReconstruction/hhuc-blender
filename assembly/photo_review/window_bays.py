@@ -34,6 +34,10 @@ def dress_bay(bay, emit):
         wall(w,start,stop,0,h,finish,True)
         shelf(0,w,start,stop,0,finish)
         shelf(0,w,start,stop,h,finish,True)
+    # Full depth rooms and real stairs occupy the north wing of Yingcai.
+    # Keep the seals and jambs. An artificial room would block the windows.
+    if bay.group=='41':
+        return
     if tower:
         vertical(-.008,w+.008,.105,0,min(h,1.153),"窗间背板")
         vertical(0,w,.122,min(h,1.156),min(h,1.202),"压条")

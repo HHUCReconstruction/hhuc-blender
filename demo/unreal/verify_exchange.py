@@ -30,6 +30,109 @@ if campus:
         assert any(materials[k].get('pane') for k in spec['slots']),landmark
         assert any(materials[k]['name']=='窗内 · 顶棚' for k in spec['slots']),landmark
     actual={o['name']:item for item in records.values() for o in item['instances']}
+    for name in ('金色地球仪','迎客松落地木屏'):
+        art=actual['英才大厅 · '+name]
+        assert art['tangents']
+        image,=[materials[k] for k in art['slots'] if materials[k]['kind']=='print']
+        assert image['textures']['D'].endswith('.png') and not image['emission']
+        if name=='金色地球仪':
+            assert image['metal']>.5
+    for name in ('英才环廊 · 机电题字至南楼窗廊','英才电梯厅 · 二层电梯、蓝字墙与东向过道'):
+        paints={materials[k]['name'] for k in actual[name]['slots']}
+        assert '英才内装 · 科协铁门蓝漆' in paints and '英才内装 · 涂装木门' not in paints
+    assert '连廊 · 蓝顶车棚与棚内电动车' in actual
+    assert '绞刀座 · 研究中心原字金刻' in actual
+    assert '心系河海 · 石根麦冬与右侧黄花' in actual
+    stone=actual['心系河海 · 原石及阴刻金字']
+    minerals={materials[k]['name']:materials[k] for k in stone['slots']}
+    granite=minerals['英才内装 · 题名石紫褐花岗岩']
+    assert set(granite['textures'])==set('DNR') and stone['triangles']>200000
+    assert .4<minerals['题名石 · 刻槽贴金']['metal']<.75
+    assert stone['bounds'][1][1]-stone['bounds'][0][1]>1.5
+    west=actual['英才西门 · 固定侧窗、半开玻璃门与防撞条']
+    entrance={materials[k]['name']:materials[k] for k in west['slots']}
+    assert entrance['英才 | 门厅净玻']['pane']=='clear'
+    assert entrance['英才 · 缎面不锈钢']['metal']>.7
+    assert '英才西门 · 河海大学机电工程学院' in actual
+    assert '英才塔楼 · 后门、爬梯、双角天线和馈线架' in actual
+    assert '英才北门 · 车道喇叭口与双弧缘石' in actual
+    for number in range(1,7):
+        floor=actual[f'英才北翼 · {number}F 走廊与门窗']
+        assert floor.get('tangents')
+        slots={materials[k]['name']:materials[k] for k in floor['slots']}
+        assert slots['英才 | 门厅净玻']['pane']=='clear'
+        assert slots['英才内装 · 拉丝铝']['metal']>.7
+        for name in ('英才内装 · 米灰水磨石','英才内装 · 涂装木门'):
+            assert set(slots[name]['textures'])==set('DNR')
+    for core in ('西','北'):
+        for k in range(1,6):
+            assert f'英才{core}梯 · {k}至{k+1}层双跑' in actual
+    for number in range(1,7):
+        landing=actual[f'英才西梯 · {number}F 平台与北门']
+        details={materials[k]['name']:materials[k] for k in landing['slots']}
+        assert landing.get('tangents') and details['英才 | 门厅净玻']['pane']=='clear'
+        assert set(details['英才内装 · 黄褐水磨石']['textures'])==set('DNR')
+        if number==2:
+            assert {'英才内装 · 科协铁门蓝漆','英才内装 · 指纹棱镜','英才内装 · 米黄柜机','英才内装 · 酒红扶手'}<=details.keys()
+    for k in range(1,6):
+        north=actual[f'英才北梯 · {k}至{k+1}层双跑']
+        detail={materials[m]['name']:materials[m] for m in north['slots']}
+        assert north.get('tangents') and detail['英才 | 门厅净玻']['pane']=='clear'
+        assert {'英才内装 · 北梯乳白圆灯','英才内装 · 北梯蓝黑钢栏','英才内装 · 北梯铜压条'}<=detail.keys()
+    for name,expected in (('二层电梯、蓝字墙与东向过道',('电梯细拉丝','层牌赭黄','ESTA 蓝色烤漆','机电深蓝烤漆','机电钴蓝烤漆')),
+                          ('EC蓝门、门禁与内木门',('EC蓝漆','EC深色木门','指纹棱镜'))):
+        mesh=actual['英才电梯厅 · '+name]
+        assert mesh.get('tangents')
+        assert {'英才内装 · '+key for key in expected}<={materials[m]['name'] for m in mesh['slots']}
+    foyer=actual['英才科协 · 学术交流中心、等候椅与两侧木门']
+    enamel,=[materials[k] for k in foyer['slots'] if materials[k]['name']=='英才内装 · 学术交流中心深蓝烤漆']
+    red,green,blue=enamel['base']
+    assert red<green and green*5<blue<.32 and not enamel['emission'],enamel
+    cafe=actual['英才科协 · 咖啡屋四把藤椅、矮圆藤桌与黄桌']
+    finishes={materials[k]['name']:materials[k] for k in cafe['slots']}
+    assert set(finishes['英才内装 · 咖啡屋清漆浅木桌面']['textures'])==set('DNR')
+    assert max(finishes['英才内装 · 咖啡屋黑漆桌腿']['base'])<.04
+    studio=actual['英才科协 · 科技攀登计划工作室与证书墙']
+    fixtures={materials[k]['name']:materials[k] for k in studio['slots']}
+    sign=fixtures['英才内装 · 科协星空部门桌牌']
+    assert sign['kind']=='print' and sign['textures']['D'].endswith('.jpg') and not sign['emission']
+    excluded=set(actual['英才科协 · 215大创基地与蓝色工位']['slots'])
+    for key in ('科协星空部门桌牌','深绿防静电台垫','显微镜象牙白烤漆','焊台黑砂漆','烙铁硅胶线','镀铬立柱与焊锡'):
+        name='英才内装 · '+key
+        assert name in fixtures and all(materials[k]['name']!=name for k in excluded)
+    lounge=actual['英才科协 · 咖啡屋创梦墙、弧背沙发、吧台与灯管']
+    inks=[materials[k] for k in lounge['slots'] if materials[k]['kind']=='wallTransfer']
+    assert len({m['textures']['D'] for m in inks})==2
+    assert all(m['textures']['D'].endswith('.png') and not m['emission'] for m in inks)
+    assert not any('校园影像' in materials[k]['name'] for k in lounge['slots'])
+    circuits=[e for e in data['lights'] if e['name'].startswith('英才室内 · ')]
+    specials=[(n,m) for n,m in actual.items() if n.startswith(('英才EC · ','英才科协 · ','英才电梯厅 · '))]
+    assert len(specials)==14,len(specials)
+    for name,spec in specials:
+        assert not any('校园影像' in materials[k]['name'] for k in spec['slots']),name
+        assert spec.get('tangents') and len(spec['instances'])==1,name
+    for row in (1,2,3):
+        mesh=actual[f'英才EC · 第{row}排工位、隔板和方凳']
+        finishes={materials[m]['name']:materials[m] for m in mesh['slots']}
+        for item in ('EC浅灰隔板','EC灰白台面','EC榉木方凳'):
+            assert set(finishes['英才内装 · '+item]['textures'])==set('DNR'),(row,item)
+        if row<3:
+            assert set(finishes['英才内装 · EC黑网布']['textures'])==set('DNR'),row
+    for name in ('215大创基地与蓝色工位','科技攀登计划工作室与证书墙'):
+        slots=actual['英才科协 · '+name]['slots']
+        assert '英才内装 · 科协钴蓝布屏' in {materials[m]['name'] for m in slots}
+    for k in (1,3,4,5,6):
+        assert '英才内装 · 科协铁门蓝漆' not in {materials[m]['name'] for m in actual[f'英才西梯 · {k}F 平台与北门']['slots']}
+    loop_parts={n for n in actual if n.startswith('英才环廊 · ')}
+    assert len(loop_parts)==4,loop_parts
+    for label,count in (('西窗廊',6),('南楼内廊',7),('连桥顶灯',6)):
+        assert sum(e['name'].startswith('英才室内 · '+label+' ') for e in circuits)==count
+    assert len(circuits)==87 and all(e['watts']['night']>e['watts']['day']>0 for e in circuits)
+    assert all('窗内 · 顶棚'!=materials[k]['name'] for k in actual['广场北门 · 独立挑窗与凹入门洞']['slots'])
+    paving=actual['英才西门 · 灰白格砖与错列红十字']
+    assert len(paving['slots'])==5 and paving['triangles']>22000
+    assert all(set(materials[k]['textures'])==set('DNR') for k in paving['slots'])
+    print('VERIFIED Yingcai: glazed vestibule, nameplate, roof access, paving and curb returns')
     north=actual['西北外廊 · 北立面']
     assert any(materials[k].get('pane') for k in north['slots'])
     assert not any(materials[k]['name']=='窗内 · 顶棚' for k in north['slots'])
@@ -194,6 +297,21 @@ for key,spec in records.items():
                 assert np.allclose(p.props[-3:],[1,1,1]),(key,p.props)
     slots={el.props[1].split(b'\0')[0].decode() for el in children if el.id==b'Material'}
     assert slots==set(spec['slots']) and slots<=materials.keys(),key
+    if spec.get('tangents'):
+        for layer_id,field in ((b'LayerElementTangent',b'Tangents'),(b'LayerElementBinormal',b'Binormals')):
+            layer=next(el for el in geo.elems if el.id==layer_id)
+            basis=np.asarray(next(el for el in layer.elems if el.id==field).props[0]).reshape(-1,3)
+            assert len(basis)==3*spec['triangles'] and np.isfinite(basis).all(),key
+            assert np.linalg.norm(basis,axis=1).min()>.96,key
+    if campus and spec is stone:
+        layer=next(el for el in geo.elems if el.id==b'LayerElementUV')
+        uv=np.asarray(next(el for el in layer.elems if el.id==b'UV').props[0]).reshape(-1,2)
+        assert np.isfinite(uv).all() and np.ptp(uv,axis=0).min()>1.8,key
+        layer=next(el for el in geo.elems if el.id==b'LayerElementMaterial')
+        paint=np.asarray(next(el for el in layer.elems if el.id==b'Materials').props[0])
+        gold=spec['slots'].index(minerals['题名石 · 刻槽贴金']['key'])
+        assert np.count_nonzero(paint==gold)==82274,key
+        print('VERIFIED original carved face assignments, stone UV span',np.ptp(uv,axis=0))
     if any('runoff' in materials[slot] for slot in slots):
         layers=[el for el in geo.elems if el.id==b'LayerElementUV']
         assert len(layers)>=2, (key,'Missing facade data on UV1')
@@ -202,7 +320,7 @@ for key,spec in records.items():
         uv=np.asarray(next(el for el in layer.elems if el.id==b'UV').props[0]).reshape(-1,2)
         assert np.isfinite(uv).all() and uv[:,0].min()>-.01 and uv[:,0].max()>.03,key
         verified_drips+=1
-    if any('A' in materials[slot]['textures'] for slot in slots):
+    if any('A' in materials[slot]['textures'] or materials[slot]['kind']=='wallTransfer' for slot in slots):
         layers=[el for el in geo.elems if el.id==b'LayerElementUV']
         assert layers, (key,'Missing UVs on a masked material')
         uv=np.asarray(next(el for el in layers[0].elems if el.id==b'UV').props[0]).reshape(-1,2)

@@ -5,7 +5,12 @@ ym = 5.872
 zt = 30.287
 zb = N2 + 0.072
 at(xw, ym, -pi / 2)
-rt(-5.18, 5.18, 0.347, 10.439, zb, zt - zb - 0.15, wt)
+# Set the rear wall back at the roof access door (P1045891).
+rt(-5.18, 5.18, 0.347, 10.06, zb, zt - zb - 0.15, wt)
+rt(-5.18, 5.18, 10.06, 10.439, zb, 25.58 - zb, wt)
+rt(-5.18, -.52, 10.06, 10.439, 25.58, 4.557, wt)
+rt(.58, 5.18, 10.06, 10.439, 25.58, 4.557, wt)
+rt(-.52, .58, 10.06, 10.439, 27.88, 2.257, wt)
 rt(-2.067, 2.067, -0.091, 0.47, zb, zt - zb, wt)
 rt(-5.266, 5.266, -0.006, 0.41, 25.371, zt - 25.371, wt)
 for q in [-1, 1]:
@@ -45,21 +50,30 @@ component("yingcai/tower_sign")
 yingcai_sign(T, M[bc])
 box(0, 5.23, zt - 0.15, 10.452, 10.46, 0.151, bm)
 rim(rect(-5.215, 5.215, 0.078, 10.45), zt, 0.235, 0.153, wt)
-# Recessed landing behind the tower, with full side returns and splayed parapets.
+# DJI_0356–0358 and P1046975. A thin diagonal beam spans an open triangle
+# above each return. Below the opening the wall continues down to the roof.
+def cheek(t, side, y0, y1, low0, low1, high0, high1):
+    pts = [(t,y0,low0), (t,y1,low1), (t,y1,high1), (t,y0,high0)]
+    quads = [(0,1,2,3), (7,6,5,4), (0,4,5,1), (1,5,6,2), (2,6,7,3), (3,7,4,0)]
+    build(pts + [(a-side*.241,b,c) for a,b,c in pts],
+          quads if side > 0 else [q[::-1] for q in quads], iv)
+
+
 for i in [-1, 1]:
     t = i * 5.182
-    pts = [(t, 10.395, 22.43), (t, 19.74, 22.43), (t, 19.74, 23.715), (t, 10.395, 30.469)]
-    build(
-        pts + [(a - i * 0.241, b, c) for a, b, c in pts],
-        [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)],
-        iv,
-    )
+    cheek(t, i, 10.395, 14.57, 22.43, 22.43, 26.88, 26.88)
+    cheek(t, i, 10.395, 14.57, 29.897, 26.88, 30.469, 27.452)
+    cheek(t, i, 14.57, 19.74, 22.43, 22.43, 27.452, 23.715)
     rod((t, 10.397, 30.493), (t, 19.79, 23.745), 0.083, co, 8)
+    for yy in (11.64, 14.89, 18.18):
+        T = U @ pose(t, yy, 0, i*pi/2)
+        win(0, 22.77, 1.53, 1.062, 3, False, .035, -.075, dk)
     T = U @ pose(i * 5.25, 7.33, 0, i * pi / 2)
     box(0, 0.146, zb, 6.274, 0.344, zt - zb, iv)
-    for zz in [23.32, 27.642]:
-        for xx in [-1.56, 1.573]:
-            win(xx, zz, 1.223, 1.469, 2, False, 0.035, -0.084, dk)
+    # Three narrow lights over the glazed return, not two pairs over the wall.
+    for xx in [-1.38, 0, 1.38]:
+        T = U @ pose(i * 5.239, 2.136+xx, 0, i*pi/2)
+        win(0, 27.32, .572, 1.582, 1, False, .035, -.122, dk)
     T = U
 rt(-5.073, 5.073, 10.39, 19.73, N6, 0.211, bm)
 for v in [10.56, 16.61, 19.53]:
@@ -85,19 +99,7 @@ for xx in [-4.32, -1.77, 0.91, 3.662]:
     box(xx, 5.31, zt + 0.01, 0.04, 10.19, 0.011, ds)
 for yy in [2.5, 4.15, 7.18, 9.08]:
     box(0, yy, zt + 0.014, 10.16, 0.041, 0.015, ds)
-for j in [-1, 1]:
-    for xx in [-0.274, 0.274]:
-        cyl(5.314 * j, 8.382 + xx, 16.41, 0.028, 14.287, dk)
-    for k in range(45):
-        box(5.316 * j, 8.382, 16.591 + k * 0.312, 0.059, 0.638, 0.031, ir)
-for a, b in [
-    ((5.18, 8.04, 30.31), (5.18, 8.04, 32.77)),
-    ((5.18, 8.04, 30.39), (5.18, 9.87, 28.13)),
-    ((5.18, 8.04, 30.369), (3.41, 9.16, 30.342)),
-]:
-    rod(a, b, 0.043, ir, 8)
-for z in [30.52, 31.04, 31.668]:
-    box(5.34, 8.05, z, 0.251, 0.223, 0.47, rb)
+# Ladder, cable trays and corner antennas are on the rear service face.
 flush("塔楼 · 方形主楼、山墙、退台窗组与侧面检修梯")
 group("46 | 英才楼 · 屋面桁架与检修台")
 T = U @ pose(1.898, 4.372, zt) @ Matrix.Diagonal((1, 1, 1.126, 1))

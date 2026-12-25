@@ -61,7 +61,7 @@ def day_environment(volume,mist,sky):
         _,half=zone.get_actor_bounds(False)
         zone.set_actor_scale3d(V(*(50*(b-a)/d for (a,b),d in zip(axes,(half.x,half.y,half.z)))))
         zone.set_actor_rotation(u.Rotator(yaw=-angle),False)
-        override(zone,daylight.interior(minimum))
+        override(zone,daylight.interior(minimum,name))
 
 
 def refresh_daylight():
@@ -134,6 +134,16 @@ def environment(night,deep=False):
                          local_exposure_shadow_contrast_scale=.91))
 
 
+def workstation_lamp(label, width, height, time):
+    """Reach the outer worktops from the shared bank of ceiling fittings."""
+    if not label.startswith(('英才室内 · 科协工作室','英才室内 · 大创基地')):
+        return None
+    # The centres are up to 5.36 m apart, 2.5 m above desk height.
+    # Allow for the soft cutoff beyond the outermost workstation.
+    reach=sqrt((.5*width+.80)**2 + (.8*height)**2 + 2.5**2)
+    return 140*reach, 68 if time=='day' else 53
+
+
 def lamps(time):
     for entry in src.DATA['lights']:
         label=entry['name']
@@ -184,12 +194,24 @@ def lamps(time):
                 comp.set_editor_property('specular_scale',0.)
             if label.startswith('门厅 · 柔光') and time=='night':
                 efficacy=23
-            if label.startswith('为学室内 · '):
+            if label.startswith(('为学室内 · ','英才室内 · ')):
                 # One area source approximates a bank of ceiling fixtures.
                 # Its reach follows the floor footprint, not the combined
                 # wattage. Otherwise it casts shadows across several wings.
                 radius=min(radius, (min(870,465+48*max(w,h)) if '格栅灯' in label
                                     else 535 if '走廊灯' in label else 465))
+            if label.startswith('英才室内 · 走廊灯'):
+                # Each 8.1 m rectangle stands for a pair of fixtures. Their
+                # centres are 14 m apart and 3.2 m above the floor.
+                radius=978
+                efficacy=49
+            if label.startswith(('英才室内 · 西窗廊','英才室内 · 南楼内廊','英才室内 · 连桥顶灯')):
+                # Each bank covers two to three fluorescent panels on the same run.
+                radius=715
+                efficacy=51 if time=='day' else 46
+            bank=workstation_lamp(label,w,h,time)
+            if bank:
+                radius,efficacy=bank
             if label.startswith(('礼堂 · 台口顶光','报告厅 · 暖光')):
                 # The rear tier is 4 m above the floor and the proscenium
                 # is 8-11 m from the stage bars. Avoid cutting the beam short.
@@ -198,7 +220,7 @@ def lamps(time):
             comp.set_intensity(watts*efficacy)
             comp.set_attenuation_radius(radius)
             comp.set_cast_shadows(watts>2)
-            local=label.startswith('为学室内 · ')
+            local=label.startswith(('为学室内 · ','英才室内 · '))
             comp.set_max_draw_distance(6200 if local else 12000)
             comp.set_max_distance_fade_range(1350 if local else 2400)
             continue

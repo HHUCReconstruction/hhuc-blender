@@ -1,6 +1,6 @@
 # 校园分区图集
 
-[返回项目首页](../README.md) · [图书馆图集](library.md) · [为学楼与商学院图集](weixue.md) · [按地点找代码](../areas/README.md)
+[返回项目首页](../README.md) · [英才楼图集](yingcai.md) · [图书馆图集](library.md) · [为学楼与商学院图集](weixue.md) · [按地点找代码](../areas/README.md)
 
 [东门与教学区](#东门与教学区) · [若水广场与英才楼](#若水广场与英才楼) · [西门与西园](#西门与西园) · [文体馆与运动场](#文体馆与运动场)<br>
 [学生活动中心与水文化长廊](#学生活动中心与水文化长廊) · [北门与宿舍区](#北门与宿舍区) · [食堂与乐水园](#食堂与乐水园)
@@ -57,13 +57,33 @@
 
 ### 英才楼与实验楼
 
-| 英才楼与实验楼全景 | 西立面蓝色楼名 | 塔楼窗框与茶色玻璃 |
+[英才楼完整图集](yingcai.md) · [二层平面](yingcai.md#二层平面与环廊) · [双引擎对照](yingcai.md#双引擎同机位对照) · [复原依据](../areas/yingcai/README.md)
+
+[![英才楼 · 西门实验楼金字](renders/yingcai-west.jpg)](renders/yingcai-west.jpg)
+
+| 北门林荫道 | 心系河海正面 | 绞刀与底座 |
 | --- | --- | --- |
-| [![英才楼与实验楼全景](renders/yingcai.jpg)](renders/yingcai.jpg) | [![西立面蓝色楼名](renders/yingcai-sign.jpg)](renders/yingcai-sign.jpg) | [![塔楼窗框与茶色玻璃](renders/yingcai-frame.jpg)](renders/yingcai-frame.jpg) |
+| [![英才楼 · 北门林荫道](thumbs/yingcai-north.jpg)](renders/yingcai-north.jpg) | [![英才楼 · 心系河海正面](thumbs/yingcai-stone.jpg)](renders/yingcai-stone.jpg) | [![英才楼 · 绞刀与底座](thumbs/yingcai-cutter.jpg)](renders/yingcai-cutter.jpg) |
 
-[英才楼与实验楼](../areas/yingcai/) · [楼名字形](../areas/yingcai/components/tower_sign.py)
+#### 西门大厅与两处题刻
 
-从广场继续看 [图书馆正门与中庭](library.md) 或 [为学楼与商学院](weixue.md)。两栋楼的室内、外墙和夜景分别收在各自的图集里。
+| 从西门望向天井 | 画屏与地球仪 | 天井西端 |
+| --- | --- | --- |
+| [![英才楼 · 从西门望向天井](thumbs/yingcai-foyer.jpg)](renders/yingcai-foyer.jpg) | [![英才楼 · 画屏与地球仪](thumbs/yingcai-pine-context.jpg)](renders/yingcai-pine-context.jpg) | [![英才楼 · 天井西端](thumbs/yingcai-garden.jpg)](renders/yingcai-garden.jpg) |
+
+[大厅陈设](yingcai.md#西门大厅) · [心系河海与东院绞刀](yingcai.md#心系河海与东院绞刀) · [天井与连桥](yingcai.md#天井与连桥)
+
+#### 英才楼北翼通道
+
+| 西梯双跑 | 出西梯正对电梯 | 215 与科协两扇蓝门 |
+| --- | --- | --- |
+| [![英才楼 · 西梯双跑](thumbs/yingcai-flight.jpg)](renders/yingcai-flight.jpg) | [![英才楼 · 出西梯正对电梯](thumbs/yingcai-lift.jpg)](renders/yingcai-lift.jpg) | [![英才楼 · 215 与科协两扇蓝门](thumbs/yingcai-plaza.jpg)](renders/yingcai-plaza.jpg) |
+
+| 工作室蓝隔板 | 长桌与两侧展柜 | EC 实验室 |
+| --- | --- | --- |
+| [![英才楼 · 工作室蓝隔板](thumbs/yingcai-studio.jpg)](renders/yingcai-studio.jpg) | [![英才楼 · 长桌与两侧展柜](thumbs/yingcai-meeting.jpg)](renders/yingcai-meeting.jpg) | [![英才楼 · EC 实验室](thumbs/yingcai-ec-lab.jpg)](renders/yingcai-ec-lab.jpg) |
+
+[北梯与西梯](yingcai.md#北梯与西梯) · [科协工作室与会议室](yingcai.md#科协工作室与会议室) · [EC 实验室与咖啡屋](yingcai.md#ec-实验室与咖啡屋) · [暮色与夜间照明](yingcai.md#暮色与夜间照明)
 
 ## 西门与西园
 
