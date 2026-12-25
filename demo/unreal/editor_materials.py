@@ -94,6 +94,10 @@ def shader(kind,channels,textures,spec):
         m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
         if 'A' in channels:
             m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.255))
+    if kind=='wallTransfer':
+        # The RGBA print uses the wall lighting. Keep the lettering crisp
+        # without treating it as glazing or a two-sided foliage card.
+        m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.34))
     if kind=='print':
         m.set_editor_property('two_sided',True)
     samples={}
@@ -264,7 +268,9 @@ def shader(kind,channels,textures,spec):
         output(mul(back,value('Transmission',.43,-610,1120),-110,1110),'SUBSURFACE_COLOR')
     if 'N' in samples:
         output(samples['N'],'NORMAL')
-    if 'A' in samples:
+    if kind=='wallTransfer':
+        output(samples['D'],'OPACITY_MASK','A')
+    elif 'A' in samples:
         output(samples['A'],'OPACITY_MASK','R')
     if 'R' in samples and kind=='street':
         finish=node('LinearInterpolate',-225,58,const_b=.18)

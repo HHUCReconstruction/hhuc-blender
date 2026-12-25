@@ -70,17 +70,8 @@ for x in [-6.24, -2.077, 2.077, 6.24]:
     box(x, -1.124, 4.546, 0.239, 0.256, 0.103, co)
 for x in [-4.153, 0, 4.153]:
     box(x, -1.033, 4.55, 3.919, 0.377, 0.089, co)
-    for k in [-1, 1]:
-        box(x + k * 1.91, 1.585, 0.541, 0.095, 0.186, 2.694, rb)
-        box(x + k * 1.884, 1.599, 0.668, 0.025, 0.069, 2.366, steel)
-for y in [-1.48, -2.352, -2.963]:
-    box(0, y, 0.5402, 12.916, 0.021, 0.002, ds)
-for x in np.arange(-6, 6.1, 1.007):
-    box(x, -1.117, 0.5402, 0.017, 2.86, 0.002, ds)
-for k in range(3):
-    box(0, -3.75 + k * 0.422, 0.224 + k * 0.157, 13.19, 0.041, 0.018, ze)
 at()
-flush("近景 · 屋面管路、防水收头、门槛和踏步防滑条")
+flush("英才近景 · 屋面管路、防水收头和门额压顶")
 # Add tall edge trees only within the existing Yingcai landscape strip, preserving the plaza collection.
 cedars = [o for o in s.objects if o.name.startswith("英才 · 雪松")]
 print("cedars", len(cedars), flush=True)

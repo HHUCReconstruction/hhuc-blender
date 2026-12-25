@@ -2,6 +2,18 @@
 
 [UE 5.9 全校漫游](unreal/README.md#生成全校地图)和[图书馆专题漫游](unreal/README.md#图书馆专题漫游)均提供日景、暮景和夜景。[图书馆网页漫游](explore/README.md)可以从当前位置调用 Blender 精细出图。下面的[静帧渲染](#单独查看图书馆)与[动画工程](#从已建好的校园生成演示)可独立生成。
 
+## 英才楼二层剖视
+
+[查看剖视图](../docs/yingcai.md#二层平面与环廊) · [镜头与补光](yingcai_sections.py) · [UE 检查路线](unreal/README.md#英才楼北翼通道)
+
+在仓库根目录运行，先按[构建说明](../README.md#在-windows-上构建)生成校园模型。剖视相机从二层内部向下看，临时补光让隔墙和工位更清楚。图片默认写入 `build/yingcai/`，不会保存对模型的改动。
+
+```powershell
+& 'D:\Blender\blender.exe' --factory-startup -b .\build\HHUC.blend --python-exit-code 80 -P .\demo\yingcai_sections.py -- --views court-plan north-plan lab-plan studio-rings ec-plan
+```
+
+五个视角依次展示天井环廊、北翼、科协与 215、科协四回工位和 EC 的三排工位。可在 `--views` 后只保留所需视角。默认使用 CPU 和 32 个采样，支持 `--optix`、`--samples 64` 和 `--output`。
+
 ## 单独查看图书馆
 
 在仓库根目录运行以下命令。默认使用 CPU，使用支持 OptiX 的显卡时可在命令末尾加 `--optix`。程序仅在内存中设置时间、湿度和相机，保存 JPEG 到 `build/library/`，不会写回校园模型。

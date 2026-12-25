@@ -16,11 +16,26 @@ for side in (-1,1):
             for h in (.682,1.172,3.392):
                 box(0,-.103,z+h,w,.036,.032,bronze)
             box(0,-.111,z+.008,w,.076,.026,bronze)
+            # P1045268: the sliding lights alternate between two tracks.
+            # Leave the pane itself single sided. Recessed corners, stops and
+            # glass beads catch highlights independently of the main mullion.
+            for col in range(4):
+                x=(col-1.5)*w/4
+                y=-.127-.031*(col%2)
+                width=w/4-.058
+                frame(x,y,z+1.208,width,2.155,.036,.048,bronze)
+                frame(x,y-.022,z+1.247,width-.074,2.078,.009,.009,seal)
+                for dx in (-1,1):
+                    box(x+dx*(width/2-.054),y-.027,z+1.261,.035,.019,.024,seal)
+                box(x,y-.025,z+1.22,width-.042,.014,.012,bronze)
+            for dx in (-1,1):
+                box(dx*(w/2-.038),-.146,z+.022,.023,.04,3.4,'英才 | 铝合金窗框')
         if w==3.169:
             for x in [-.81,.768]:
-                path=[(x+.12*cos(pi*t/20),-.133,25.30-.43*sin(pi*t/20))for t in range(21)]
-                for a,b in zip(path,path[1:]):
-                    rod(a,b,.009,seal,6)
+                for offset in (0.,.025):
+                    path=[(x+.12*cos(pi*t/20),-.18+offset,25.30-(.43+offset)*sin(pi*t/20)) for t in range(21)]
+                    for a,b in zip(path,path[1:]):
+                        rod(a,b,.009,seal,6)
 T=base@pose(1.898,4.372,30.287)@Matrix.Diagonal((1,1,1.126,1))
 for sign in (-1,1):
     for offset in (-.07,.07):

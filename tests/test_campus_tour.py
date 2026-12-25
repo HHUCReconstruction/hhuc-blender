@@ -63,6 +63,34 @@ class CampusTourTests(unittest.TestCase):
                     return True
             return False
 
+        for key in ("yingcai-entry","yingcai-lobby","yingcai-corridor","yingcai-stairs",
+                    "yingcai-landing","yingcai-turn","yingcai-south","yingcai-flight","yingcai-kexie","yingcai-upper",
+                    "yingcai-215","yingcai-rise","yingcai-lift","yingcai-lift-west",
+                    "yingcai-ec","yingcai-ec-sign","yingcai-ec-lab","yingcai-ec-desk",
+                    "yingcai-center","yingcai-studio","yingcai-meeting","yingcai-plaza",
+                    "yingcai-215-door","yingcai-workbench","yingcai-passage","yingcai-215-n5",
+                    "yingcai-ec-exit","yingcai-window-walk","yingcai-coffee","yingcai-cane"):
+            self.assertTrue(inside(key,zones),key)
+        # Check the actual room for each side of the 2F corner. Overlap with
+        # the long general corridor must not be enough to pass this check.
+        for label,keys in (
+            ("英才二层南向窗廊",("yingcai-loop-turn",)),
+            ("英才二层南楼横廊",("yingcai-loop-south",)),
+            ("英才二层天井连桥",("yingcai-loop-bridge",)),
+            ("英才二层北梯过厅",("yingcai-loop-north",)),
+            ("英才二层大创基地",("yingcai-215","yingcai-215-n5")),
+            ("英才二层科协与215门前",("yingcai-215-door","yingcai-loop-west","yingcai-loop-wall",
+                                     "yingcai-plaza","yingcai-esta","yingcai-kexie")),
+            ("英才二层科协前厅西段",("yingcai-center","yingcai-kexie-out")),
+            ("英才二层科协工作室",("yingcai-studio","yingcai-departments")),
+            ("英才二层工作室北窗",("yingcai-workbench","yingcai-microscope")),
+            ("英才二层电梯厅",("yingcai-lift","yingcai-lift-west","yingcai-ec")),
+        ):
+            room=[z for z in zones if z[0]==label]
+            for key in keys:
+                self.assertTrue(inside(key,room),key)
+        for key in ("yingcai-north","yingcai-west","yingcai-garden"):
+            self.assertFalse(inside(key,zones,True),key)
         for key in ("library-atrium","library-stair","library-desks"):
             self.assertTrue(inside(key,DAYLIGHT["rooms"](False)),key)
         for key in ("hall","dining","dorm-room","corridor","houde-stair","weixue-lobby","weixue-hhu","weixue-southhall","weixue-stairs","weixue-business"):
@@ -71,7 +99,18 @@ class CampusTourTests(unittest.TestCase):
             self.assertFalse(inside(key,zones,True),key)
 
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 83)
+        self.assertEqual(len(VIEWS), 138)
+        yingcai = {key for key in VIEWS if key.startswith("yingcai")}
+        self.assertEqual(len(yingcai), 58)
+        # The front elevation looks along the same axis as the ESTA sign.
+        _,camera_y,_,pitch,yaw,_=VIEWS["yingcai-esta"]["pose"]
+        self.assertEqual((pitch,yaw),(0,180))
+        self.assertAlmostEqual(9.925-camera_y/100,(5.16+8.94)/2)
+        self.assertEqual(GALLERY["REFS"]["yingcai-turn"], "association/科协")
+        self.assertLess(VIEWS["yingcai-kexie"]["pose"][1],VIEWS["yingcai-turn"]["pose"][1])
+        self.assertTrue(yingcai <= GALLERY["NOTES"].keys())
+        self.assertIn("93_英才楼入口1", GALLERY["REFS"]["yingcai-west"])
+        self.assertIn("94_英才楼入口2", GALLERY["REFS"]["yingcai-north"])
         self.assertLess(VIEWS["weixue-glassmark-angle"]["pose"][-1], VIEWS["weixue-glassmark"]["pose"][-1])
         self.assertEqual(VIEWS["yingcai-sign"]["pose"][3:5], [0, 0])
         self.assertEqual(VIEWS["weixue-rocks"]["pose"][:3], VIEWS["weixue-bed"]["pose"][:3])
@@ -108,6 +147,9 @@ class CampusTourTests(unittest.TestCase):
             original = panoramas / "74_为学楼1后门/cube_faces/face_r.jpg"
             original.parent.mkdir(parents=True)
             original.touch()
+            entrance=panoramas/"94_英才楼入口2/cube_faces/face_b.jpg"
+            entrance.parent.mkdir(parents=True)
+            entrance.touch()
             with patch.dict(os.environ, {"HHUC_PANORAMA_ROOT": str(panoramas)}):
                 GALLERY["build"](folder, folder)
             html = (folder / "index.html").read_text("utf8")
@@ -116,6 +158,12 @@ class CampusTourTests(unittest.TestCase):
             self.assertIn(f"共 {len(VIEWS)} 个地点", html)
             self.assertIn('id="weixue-hhu"', html)
             self.assertIn('id="weixue-rocks"', html)
+            self.assertIn('href="yingcai.html"',html)
+            route=(folder/'yingcai.html').read_text('utf8')
+            self.assertNotIn('/*view-data*/',route)
+            self.assertIn('yingcai-stairs',route)
+            self.assertIn('yingcai-corridor',route)
+            self.assertIn('仅供外部定位',html)
 
     def test_launchers(self):
         for name, mode in [("日景","Day"),("暮景","Evening"),("夜景","Night"),("编辑器","Editor")]:

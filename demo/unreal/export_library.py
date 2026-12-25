@@ -188,6 +188,89 @@ def entrance_bevel_uv(mesh):
     mesh.update()
 
 
+def passage_triangles(mesh):
+    """Resolve tiny label edges and folded frame UVs in the export copy.
+
+    UE otherwise derives a zero tangent on some lettering and bevels. Keep
+    one UV frame per triangle, including the sides of the raised floor labels.
+    """
+    import bmesh
+    bm=bmesh.new()
+    bm.from_mesh(mesh)
+    # A 74 m ceiling with a 14 mm return can round the angle at a corner
+    # to zero in single precision. Split both long edges before triangulating.
+    for limit,cuts in ((8000,63),(1200,15),(480,3)):
+        long=set()
+        for face in bm.faces:
+            if len(face.edges)!=4:
+                continue
+            lengths=[edge.calc_length() for edge in face.edges]
+            if min(lengths)*limit<max(lengths):
+                for i in (0,1):
+                    if min(lengths[i],lengths[i+2])>.95*max(lengths):
+                        long.update((face.edges[i],face.edges[i+2]))
+        if long:
+            bmesh.ops.subdivide_edges(bm,edges=list(long),cuts=cuts,use_grid_fill=True)
+    bmesh.ops.triangulate(bm,faces=list(bm.faces))
+    # Imported letter contours have slivers narrower than a float coordinate
+    # at the far end of this 45 m mesh. Their UVs cannot carry a normal map.
+    empty=[face for face in bm.faces if face.calc_area()<max(
+        1.e-9, .000012*max(edge.calc_length() for edge in face.edges))]
+    if empty:
+        bmesh.ops.delete(bm,geom=empty,context='FACES')
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    entrance_bevel_uv(mesh)
+
+
+def passage_tangents(mesh):
+    import bmesh
+    # Check the actual centimetre coordinates written to FBX. Scaling the
+    # float32 positions can collapse a tangent that was valid in metres.
+    mesh.update()
+    mesh.calc_tangents(uvmap=mesh.uv_layers.active.name)
+    vectors=np.empty((len(mesh.loops),3),np.float32)
+    mesh.loops.foreach_get('tangent',vectors.ravel())
+    invalid=np.flatnonzero(~np.isfinite(vectors).all(axis=1)|(np.linalg.norm(vectors,axis=1)<=.96))
+    if len(invalid):
+        # Rebase only affected UV islands onto a local triangle frame.
+        # This also avoids cancellation in metre-scale survey UVs.
+        mesh.free_tangents()
+        uv=mesh.uv_layers.active.data
+        for index in sorted(set(int(i)//3 for i in invalid)):
+            tri=mesh.polygons[index]
+            a,b,c=(mesh.vertices[i].co.copy() for i in tri.vertices)
+            u=(b-a).normalized()
+            v=tri.normal.cross(u).normalized()
+            for i,p in zip(tri.loop_indices,(a,b,c)):
+                uv[i].uv=((p-a).dot(u)*.01,(p-a).dot(v)*.01)
+        mesh.update()
+        mesh.calc_tangents(uvmap=mesh.uv_layers.active.name)
+        mesh.loops.foreach_get('tangent',vectors.ravel())
+    # A few evaluated exterior bevels round to zero at one corner in MikkTSpace.
+    # Cull only sub-millimetre slivers on the disposable FBX copy.
+    for _ in range(3):
+        bad=np.flatnonzero(~np.isfinite(vectors).all(axis=1)|(np.linalg.norm(vectors,axis=1)<=.96))
+        if not len(bad):
+            break
+        idx=np.unique(bad//3)
+        assert sum(mesh.polygons[int(i)].area for i in idx)<100.,(mesh.name,len(idx))
+        mesh.free_tangents()
+        bm=bmesh.new()
+        bm.from_mesh(mesh)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm,geom=[bm.faces[int(i)] for i in idx],context='FACES')
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
+        mesh.calc_tangents(uvmap=mesh.uv_layers.active.name)
+        vectors=np.empty((len(mesh.loops),3),np.float32)
+        mesh.loops.foreach_get('tangent',vectors.ravel())
+    assert np.isfinite(vectors).all() and np.linalg.norm(vectors,axis=1).min()>.96,mesh.name
+    mesh.free_tangents()
+
+
 def export_uv(mesh):
     """Scanned fir needles read a corner vector named UVMap in Blender.
     FBX only exports UV layers. Work on the evaluated copy, leaving the linked
@@ -248,7 +331,9 @@ def main():
     print('LIBRARY EXPORT',len(groups),'unique candidates',flush=True)
     for i,(key,refs) in enumerate(sorted(groups.items())):
         o,g,mat = refs[0]
-        if g=='prototype':
+        # The 1 mm bevel on the thin coffer returns collapses under FBX
+        # centimetre rounding. Preserve the unmodified strips and their UVs.
+        if g=='prototype' or o.name=='英才大厅 · 石柱拼花地坪与藻井灯格':
             mesh=o.data.copy()
         else:
             evaluated = o.evaluated_get(graph)
@@ -282,10 +367,20 @@ def main():
         export_uv(mesh)
         if o.name.startswith(('路网 · 中西天井卵石路','路网 · 花池环路')):
             court_edge_uv(mesh)
-        if o.name in ('正厅 · 落地玻璃与不锈钢拉手','为学正门 · 面砖女儿墙与外挑雨篷'):
+        if o.name in ('正厅 · 落地玻璃与不锈钢拉手','为学正门 · 面砖女儿墙与外挑雨篷',
+                      '英才西门 · 固定侧窗、半开玻璃门与防撞条','英才西门 · 四级灰麻石踏步与红地毡',
+                      '英才北门 · 退入门斗与三块标牌'):
             entrance_bevel_uv(mesh)
+        explicit_tangents=(o.name.startswith(('英才北翼 · ','英才内廊 · ','英才西梯 · ','英才北梯 · ',
+                                              '英才电梯厅 · ','英才EC · ','英才科协 · ','英才大厅 · ','绞刀座 · 研究中心',
+                                              '英才环廊 · ','心系河海 · 石根麦冬')) or
+                           o.name in ('广场北门 · 独立挑窗与凹入门洞','西门 · 内退式门厅与东西向板列、钢架及管墩'))
+        if explicit_tangents:
+            passage_triangles(mesh)
         bounds = snapshot(mesh)
         mesh.transform(Matrix.Scale(100,4))
+        if explicit_tangents:
+            passage_tangents(mesh)
         obj = bpy.data.objects.new(key, mesh)
         scratch.collection.objects.link(obj)
         view.update()
@@ -297,12 +392,14 @@ def main():
             filepath=str(target), use_selection=True, object_types={'MESH'},
             use_mesh_modifiers=False, bake_anim=False, axis_forward='-Y', axis_up='Z',
             apply_unit_scale=True, global_scale=1, mesh_smooth_type='FACE',
-            use_triangles=True, add_leaf_bones=False, use_custom_props=False,
+            use_triangles=True, use_tspace=explicit_tangents, add_leaf_bones=False, use_custom_props=False,
             path_mode='STRIP', use_metadata=False)
         assert 'FINISHED' in status and target.stat().st_size>1000, key
         assets[key]=dict(slots=slots, bounds=bounds,triangles=tri,
                          instances=[dict(name=ob.name,group=group,matrix=[xyz(row) for row in xf])
                                     for ob,group,xf in refs])
+        if explicit_tangents:
+            assets[key]['tangents']=True
         bpy.data.objects.remove(obj,do_unlink=True)
         bpy.data.meshes.remove(mesh)
         if i%15==0:

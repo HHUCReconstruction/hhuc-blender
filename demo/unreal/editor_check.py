@@ -82,7 +82,7 @@ def check_metering(actors,night):
             assert abs((center.x,-center.y,center.z)[i]-50*(a+b))<.1,name
             if not angle or i==2:
                 assert abs((extent.x,extent.y,extent.z)[i]-50*(b-a))<.1,name
-        check_settings(zone,daylight.interior(minimum))
+        check_settings(zone,daylight.interior(minimum,name))
     return len(zones)
 
 
@@ -121,6 +121,9 @@ def verify(name,scatter):
                 lamp=a.get_component_by_class(u.RectLightComponent)
                 if label.startswith('为学后厅 · 格栅灯盘'):
                     assert lamp.get_editor_property('specular_scale')==0.,label
+                if label.startswith(('英才室内 · 科协工作室','英才室内 · 大创基地')):
+                    # Cover the rearmost desktop even midway between two banks.
+                    assert lamp.get_editor_property('attenuation_radius')>100*(entry['size'][1]+1),label
                 assert (lamp.get_editor_property('intensity')>0)==(entry['watts']['night' if night else 'day']>0),label
                 stats['lights']+=1
             continue

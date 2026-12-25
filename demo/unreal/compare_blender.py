@@ -34,6 +34,28 @@ for key in sys.argv[sys.argv.index('--')+1:]:
     camera.location=WORLD@Vector((x*.01,-y*.01,z*.01))
     camera.data.lens=18/tan(radians(fov/2))
     scene.view_settings.exposure={'weixue-glassmark':1.15,'weixue-glassmark-angle':1.15,'weixue-extinguisher':.93,'weixue-desk':.79,'weixue-cloud':1.36,'weixue-iot':1.52,'weixue-league':1.24,'weixue-classroom':.79,'weixue-blue':.82,'weixue-terrazzo':.92,'weixue-landing':.85,
+                                  'yingcai-foyer':2.09,
+                                  'yingcai-faculty':1.83,
+                                  'yingcai-pine':1.6,
+                                  'yingcai-globe':2.23,
+                                  'yingcai-junk':2.12,
+                                  'yingcai-porcelain':1.65,
+                                  'yingcai-stone':2.04,
+                                  'yingcai-cutter':0.92,
+                                  'yingcai-entry':1.18,'yingcai-lobby':1.34,'yingcai-corridor':1.22,
+                                  'yingcai-turn':1.38,'yingcai-south':1.27,'yingcai-flight':1.36,
+                                  'yingcai-rise':2.83,'yingcai-stairs':2.02,'yingcai-landing':2.28,
+                                  'yingcai-upper':1.39,'yingcai-kexie':1.61,'yingcai-kexie-out':1.58,'yingcai-lift':2.09,
+                                  'yingcai-lift-west':2.12,'yingcai-ec':1.92,'yingcai-ec-sign':2.05,
+                                  'yingcai-ec-lab':1.21,'yingcai-ec-desk':1.36,'yingcai-center':1.78,
+                                  'yingcai-studio':1.04,'yingcai-meeting':1.08,'yingcai-plaza':1.52,'yingcai-esta':1.42,
+                                  'yingcai-loop-wall':1.58,'yingcai-loop-west':1.22,'yingcai-loop-turn':1.52,
+                                  'yingcai-loop-south':1.58,'yingcai-loop-bridge':.72,'yingcai-loop-north':1.51,
+                                  'yingcai-215':1.02,'yingcai-215-door':1.62,'yingcai-workbench':1.21,
+                                  'yingcai-departments':1.11,'yingcai-microscope':1.11,
+                                  'yingcai-passage':1.93,'yingcai-215-n5':1.04,
+                                  'yingcai-coffee':1.26,'yingcai-cane':1.21,
+                                  'yingcai-ec-exit':.92,'yingcai-window-walk':.87,
                                   'library-history':1.37,'library-plaque':1.52,'weixue-cross':1.35,'weixue-gallery':.93,'weixue-stairs':1.6,
                                   'weixue-southhall':1.8,'weixue-turn':.33,'weixue-business':1.65,'houde-stair':.9,'dorm-room':2,'corridor':2,'hall':1.4,
                                   'weixue-lobby':1.4,'weixue-rear':1.25,'weixue-hhu':1.15,'weixue-walk':1.18,'dining':1.3,'ruoshui-road':1.35,'shize-pavilion':.85}.get(key,.31)
@@ -41,6 +63,15 @@ for key in sys.argv[sys.argv.index('--')+1:]:
     bpy.ops.render.render(write_still=True)
     print('REVIEW',key,flush=True)
 
+    if key=='yingcai-rise':
+        size=scene.render.resolution_x,scene.render.resolution_y
+        scene.render.resolution_x,scene.render.resolution_y=1050,1400
+        camera.data.sensor_fit='HORIZONTAL'
+        camera.data.lens=18/tan(radians(28))
+        scene.render.filepath=str(folder/'yingcai-rise-portrait.jpg')
+        bpy.ops.render.render(write_still=True)
+        camera.data.sensor_fit='AUTO'
+        scene.render.resolution_x,scene.render.resolution_y=size
     if key=='weixue-vent':
         # Match the original 3:2 framing in addition to the 16:10 UE bookmark.
         size=scene.render.resolution_x,scene.render.resolution_y
