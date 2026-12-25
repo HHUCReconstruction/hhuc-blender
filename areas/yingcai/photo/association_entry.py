@@ -459,7 +459,7 @@ def yingcai_exchange_square(l):
         end=-.353 if y<6.49 else 4.066
         start=-6.14+(YCEntry.projection215 if y<6.49 else 0)
         box((end+start)/2,y,f+h-.308,end-start,.231,.307,a.plaster)
-    for x in (-2.98,-1.015):
+    for x in (-2.98,-1.41):
         a.fixture(x,6.08,f+h-.018)
     for x in (-5.94,-.531):
         if x< -5:

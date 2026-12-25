@@ -7,10 +7,17 @@ still of the bench. Dimensions in metres. No equipment or signs in 215.
 
 
 class YingcaiStudioDetail:
-    # Door-side half, window-side half. The last ring has one department.
-    rings=(('AB','HG'),('CD','FE'))
-    rows=('左前 总务部 / 创新实践部','右前 电子技术部 / 竞赛服务部',
-          '左后 宣传部 / 软件技术部','右后 主席团（整回）')
+    # Each pair faces the same aisle. Leave both rows by the windows unmarked.
+    rings=(('AB','HG'),('CD','FE'),(None,None),(None,None))
+    rows=('第一排左 总务部 / 创新实践部','第一排右 电子技术部 / 竞赛服务部',
+          '第二排左 宣传部 / 软件技术部','第二排右 主席团（整回）',
+          '第三排 无部门牌','第四排 无部门牌')
+    # Keep the door-side screen, rear screen and the structural grid fixed.
+    first_face=-8.29
+    last_face=-17.20
+    gap=.09
+    pitch=(first_face-last_face+gap)/len(rings)
+    width=pitch-gap
     paper='英才内装 · 科协星空部门桌牌'
     edge='英才内装 · 亚克力切边'
     pad='英才内装 · 深绿防静电台垫'

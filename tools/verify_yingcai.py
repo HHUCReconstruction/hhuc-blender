@@ -31,6 +31,11 @@ def verify():
     for x in (-4.45,4.45,.33):
         hit = probe(door,(x,-1,1.735),(0,1,0),2)
         assert hit and hit[1]=='英才 | 门厅净玻',hit
+    # The two stand-alone A plates have been removed. At these points
+    # visitors now see the glazing and stone, without a blank backplate.
+    for x,z,material in ((1.21,2.016,'英才 | 门厅净玻'),(2.074,2.134,'英才 · 红石门套')):
+        hit=probe(door,(x,-.36,z),(0,1,0),1.)
+        assert hit and hit[1]==material,hit
     # Ray through the open leaf should run through the lobby to the east exit.
     hit = probe(door,(-.70,-1,1.87),(0,1,0),21)
     assert hit and hit[1]=='英才 | 门厅净玻' and hit[2].y>17,hit
@@ -67,6 +72,22 @@ def verify():
         art,=[m for m in mesh.materials if m.get('HHUC_lobby_art')]
         image,=[n.image for n in art.node_tree.nodes if n.type=='TEX_IMAGE']
         assert image.packed_file and image.size[0]>=1500 and mesh.uv_layers.active
+    panel=scene.objects['英才大厅 · 机电学院双语展墙与三排蓝匾']
+    assert panel['校徽']=='河海大学 · 官方轮廓'
+    assert list(panel['展牌行列'])==[3,7]
+    # Check the actual geometry in the doorway frame. Both vases must be
+    # inside the hall on opposite sides of the clear opening.
+    vases=scene.objects['英才大厅 · 西门两侧山水瓷瓶']
+    vase_frame=door.inverted()@vases.matrix_world
+    vertices=[vase_frame@v.co for v in vases.data.vertices]
+    for side in (-1,1):
+        pts=[p for p in vertices if side*p.x>0]
+        assert pts and min(side*p.x for p in pts)>1.95
+        assert 1.66<min(p.y for p in pts)<1.85
+        assert abs(min(p.z for p in pts)-.544)<.002 and 2.08<max(p.z for p in pts)<2.17
+        hit=probe(door,(side*2.256,3.1,1.20),(0,-1,0),1.28)
+        assert hit and hit[0]==vases.name,hit
+    print('VERIFIED lobby crest, three plaque rows and both west entrance vases.')
     screen=scene.objects['英才大厅 · 迎客松落地木屏']
     coords=[building.inverted()@screen.matrix_world@v.co for v in screen.data.vertices]
     assert abs(min(q.z for q in coords)-.544)<.001
@@ -271,6 +292,28 @@ def verify_passages(scene,building,graph):
     assert abs(lift.y-10.2875)<.002,lift
     material_at((10.234,8.57,5.41),(0,1,0),.57,'英才内装 · EC蓝漆')
     material_at((10.862,11.03,5.44),(1,0,0),.56,'英才内装 · EC深色木门')
+    ec_door=scene.objects['英才电梯厅 · EC蓝门、门禁与内木门']
+    paper=ec_door.data.materials.find('英才内装 · EC门贴手书福字')
+    assert paper>=0 and ec_door.data.materials.find('英才内装 · 福字墨色')<0
+    tex,=[n for n in ec_door.data.materials[paper].node_tree.nodes if n.type=='TEX_IMAGE']
+    assert tex.image.packed_file and tex.image.size[0]==tex.image.size[1]>=1024
+    # Both leaves use the same upright square, cut diagonally with no rotated type.
+    uv_layer=ec_door.data.uv_layers.active.data
+    sheets=[face for face in ec_door.data.polygons if face.material_index==paper]
+    assert len(sheets)==2*24*24
+    for face in sheets:
+        a,b,c=[uv_layer[i].uv.copy() for i in list(face.loop_indices)[:3]]
+        assert (b-a).cross(c-a)>0
+    # The real red paper bridges both raised arches, including their shoulders.
+    from mathutils.bvhtree import BVHTree
+    blue=ec_door.data.materials.find('英才内装 · EC蓝漆')
+    assert blue>=0
+    coords=[v.co.copy() for v in ec_door.data.vertices]
+    def surface(slot):
+        return BVHTree.FromPolygons(coords,[p.vertices[:] for p in ec_door.data.polygons
+                                            if p.material_index==slot])
+    assert not surface(paper).overlap(surface(blue)), 'EC paper intersects the pressed panel'
+    print('VERIFIED two EC paper prints, upright UVs, packed brush lettering and arch clearance')
     assert scene.objects['英才电梯厅 · EC蓝门、门禁与内木门']['门牌']=='A217-2'
     # Stand in the plaza, facing 215. The ESTA spiral must be on the
     # same west plane as the blue door. The nut is on the south wall.
@@ -515,15 +558,18 @@ def verify_passages(scene,building,graph):
     studio=scene.objects['英才科协 · 科技攀登计划工作室与证书墙']
     other=scene.objects['英才科协 · 215大创基地与蓝色工位']
     assert studio['桌牌牌头']=='信息学部物联网工程学院学生科协'
-    assert studio['部门排布'].split('；')==['左前 总务部 / 创新实践部','右前 电子技术部 / 竞赛服务部',
-                                         '左后 宣传部 / 软件技术部','右后 主席团（整回）']
+    assert studio['工位排数']==4 and abs(studio['单回宽度米']-2.16)<.001
+    assert studio['部门排布'].split('；')==[
+        '第一排左 总务部 / 创新实践部','第一排右 电子技术部 / 竞赛服务部',
+        '第二排左 宣传部 / 软件技术部','第二排右 主席团（整回）',
+        '第三排 无部门牌','第四排 无部门牌']
     paper='英才内装 · 科协星空部门桌牌'
     slot=studio.data.materials.find(paper)
     assert slot>=0 and other.data.materials.find(paper)<0
     tex,=[n for n in studio.data.materials[slot].node_tree.nodes if n.type=='TEX_IMAGE']
     assert tex.image.packed_file and tuple(tex.image.size)==(2048,2048)
     # Each shared ring carries a card at its near end and another by the
-    # aisle opening. The rear right ring has one presidium card in total.
+    # aisle opening. Only the first two pairs carry signs, including one presidium card.
     matrix=local @ studio.matrix_world
     mesh=studio.data
     found=set()
@@ -535,8 +581,8 @@ def verify_passages(scene,building,graph):
         side=int(sum(uv.x for uv in uvs)/2)
         assert uvs[1].x>uvs[0].x and uvs[2].y>uvs[1].y
         x,y,z=matrix @ face.center
-        rear=-12.70-4.5*(row//2)
-        sx=rear+(4.41 if row%2==0 else 1.375)
+        rear=-10.45-2.25*(row//2)
+        sx=rear+(2.16 if row%2==0 else .31)
         sy=14.918+(2*side-1)*(1.401 if row%2==0 else 1.041)
         assert abs(x-sx)<.015 and abs(y-sy)<.015,(row,side,x,y,sx,sy)
         assert 5.78<z<5.81 and (row,side) not in found
@@ -549,19 +595,19 @@ def verify_passages(scene,building,graph):
         material_at((-7.015,19.713-u,5.32),(0,0,-1),.21,'英才内装 · 焊台黑砂漆')
     material_at((-7.332,18.61,5.26),(0,0,-1),.18,'英才内装 · 深绿防静电台垫')
     print('VERIFIED seven department cards, three solder stations and equipment confined to the studio')
-    # 215 retains its own eight smaller groups. The studio has four rings.
+    # The two rooms have different widths, worktops and signs.
     for y,span,room in ((4.68,3.125,'215大创基地与蓝色工位'),
                         (14.918,4.404,'科技攀登计划工作室与证书墙')):
         obj=scene.objects['英才科协 · '+room]
-        assert obj['工位组数']==(8 if y<9 else 4)
+        assert obj['工位组数']==8
         for sign in (-1,1):
             lane=y+sign*.563
             for delta in (-.268,0,.268):
                 for h in (.22,.72,1.05,1.92):
                     clear((-6.96 if y<9 else -7.92,lane+delta,4.34+h),(-15.69,lane+delta,4.34+h))
-            for i in range(4 if y<9 else 2):
-                rear=-8.802-2.375*i if y<9 else -12.70-4.50*i
-                depth=2.12 if y<9 else 4.41
+            for i in range(4):
+                rear=-8.802-2.375*i if y<9 else -10.45-2.25*i
+                depth=2.12 if y<9 else 2.16
                 xc=rear+depth*.5
                 yc=y+sign*(1.041+span*.5)
                 clear((xc,lane,5.278),(xc,yc,5.278))
@@ -572,16 +618,16 @@ def verify_passages(scene,building,graph):
                     material_at((u,yc+.158,5.43),(dx,0,0),.46,'英才内装 · 科协钴蓝布屏')
                 walk(xc,lane,4.34)
                 if y>9:
-                    # The old double screen, desks and stools cut the centre
-                    # in two. Check the open floor and both sides of the mouth.
-                    for delta in (-.40,0,.40):
+                    # Each ring has its own aisle opening and a clear path between the stools.
+                    for delta in (-.28,0,.28):
                         for h in (.2,.73,1.12,1.87):
                             clear((xc+delta,lane,4.34+h),(xc+delta,yc,4.34+h))
                         walk(xc+delta,yc,4.34)
                     for h in (.2,.73,1.12):
-                        clear((xc-1.06,yc,4.34+h),(xc+1.06,yc,4.34+h))
-                    for dx in (-1.172,1.172):
-                        material_at((xc+dx,lane,5.37),(0,sign,0),.56,'英才内装 · 科协钴蓝布屏')
+                        clear((xc-.29,yc,4.34+h),(xc+.29,yc,4.34+h))
+                    for dx in (-.81,.81):
+                        # Probe the return itself, clear of the AC at the window end.
+                        material_at((xc+dx,y+sign*.86,5.37),(0,sign,0),.22,'英才内装 · 科协钴蓝布屏')
                         for offset in (1.32,1.041+span-.31):
                             material_at((xc+dx,y+sign*offset,5.24),(0,0,-1),.25,'英才内装 · EC灰白台面')
     for y in (4.68,14.918):
@@ -589,7 +635,7 @@ def verify_passages(scene,building,graph):
             material_at((u+.51,y,5.93),(-1,0,0),.48,'英才内装 · 暖白粉刷')
     # Look through the open half of the studio door at the first blue partition.
     material_at((-6.17,10.155,5.441),(-1,0,0),2.20,'英才内装 · 科协钴蓝布屏')
-    print('VERIFIED: four open studio rings, eight unchanged 215 bays, four clear aisle lanes.')
+    print('VERIFIED: eight open studio rings, seven cards in the first two rows, eight unchanged 215 bays, four clear aisle lanes.')
     for x in (-11.10,-8.51,-7.91):
         clear((x,16.25,6.52),(x,20.41,6.52))
     special=[o for o in scene.objects if o.name.startswith(('英才科协 · ','英才EC · ','英才电梯厅 · '))]
@@ -658,6 +704,13 @@ def verify_passages(scene,building,graph):
             walk(42.775+delta,7.755+i*.405,.54,.022)
     lamps=[o for o in scene.objects if o.name.startswith('英才室内 · ') and o.type=='LIGHT']
     assert len(lamps)==87,len(lamps)
+    # Rectangles crossing a downstand or the 215 wall produce false light strips.
+    plaza,=[o for o in lamps if '蓝字墙前' in o.name]
+    x,y,z=local @ plaza.matrix_world.translation
+    assert abs(x+2.98)<.01 and abs(y-6.08)<.01 and 7.60<z<7.67
+    assert plaza.data.size<=1.15 and plaza.data.size_y<=.27
+    lab,=[o for o in lamps if '大创基地入口' in o.name]
+    assert (local @ lab.matrix_world.translation).x+lab.data.size/2 < -6.4
     assert all(o.data.animation_data and o.data.energy>0 for o in lamps)
     cedars=[o for o in scene.objects if o.name.startswith(('英才 · 雪松','英才北门 · 雪松'))]
     assert len(cedars)==15 and len({o.data for o in cedars})==1

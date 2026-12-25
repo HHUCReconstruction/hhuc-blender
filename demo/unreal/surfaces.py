@@ -344,13 +344,14 @@ class SurfaceLibrary:
                 if node.type!='TEX_IMAGE' or not node.image:
                     continue
                 path=self.source/Path(node.image.filepath).name
-                if self.campus and (m.get('HHUC_lobby_art') or (
+                png_print=m.get('HHUC_print_png') or m.get('HHUC_lobby_art')
+                if self.campus and (png_print or (
                         path.suffix.lower() in ('.jpg','.jpeg') and '_1k' not in path.name)):
                     packed=node.image.packed_file
                     if not packed:
                         raise RuntimeError('Unpacked print '+name)
                     data=packed.data
-                    target='T_Panel_'+sha1(data).hexdigest()[:16]+'_D'+('.png' if m.get('HHUC_lobby_art') else '.jpg')
+                    target='T_Panel_'+sha1(data).hexdigest()[:16]+'_D'+('.png' if png_print else '.jpg')
                     (self.out/target).write_bytes(data)
                     spec['textures']['D']=target
                     spec.update(kind='print',base=[1,1,1],emission=None)

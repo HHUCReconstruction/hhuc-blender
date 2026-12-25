@@ -12,7 +12,7 @@
 & 'D:\Blender\blender.exe' --factory-startup -b .\build\HHUC.blend --python-exit-code 80 -P .\demo\yingcai_sections.py -- --views court-plan north-plan lab-plan studio-rings ec-plan
 ```
 
-五个视角依次展示天井环廊、北翼、科协与 215、科协四回工位和 EC 的三排工位。可在 `--views` 后只保留所需视角。默认使用 CPU 和 32 个采样，支持 `--optix`、`--samples 64` 和 `--output`。
+五个视角依次展示天井环廊、北翼、科协与 215、科协四排八回工位和 EC 的三排工位。可在 `--views` 后只保留所需视角。默认使用 CPU 和 32 个采样，支持 `--optix`、`--samples 64` 和 `--output`。
 
 ## 单独查看图书馆
 

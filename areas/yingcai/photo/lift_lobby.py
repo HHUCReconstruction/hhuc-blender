@@ -161,7 +161,9 @@ class YingcaiLiftLobby:
             box(u,7.755,f+2.788,.587,.581,.032,a.lid)
             for i in range(6):
                 box(u-.265+i*.106,7.755,f+2.777,.009,.575,.016,a.metal)
-        a.light('蓝字墙前',-3.45,6.81,self.t-.51,4.12,3.63,126,213)
+        # Keep the emitting rectangle under the tubes, clear of the downstand.
+        # A full-bay light intersects the beam and paints a false strip on it.
+        a.light('蓝字墙前',-2.98,6.08,self.t-.34,1.12,.24,38,94)
         a.light('内廊吊顶灯',18.14,7.755,f+2.723,8.08,.54,54,97)
 
     def partitions(self):

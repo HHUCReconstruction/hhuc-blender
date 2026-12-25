@@ -37,7 +37,7 @@
 
 ### [英才楼与实验楼](docs/yingcai.md)
 
-[完整图集 · 136 张](docs/yingcai.md) · [13 组 Blender 与 UE 对照](docs/yingcai.md#双引擎同机位对照) · [二层平面](#二层平面与环廊) · [科协与会议室](#科协工作室与会议室) · [EC 与咖啡屋](#ec-实验室与咖啡屋) · [夜景](#暮色与夜间照明) · [建模依据](areas/yingcai/README.md)
+[完整图集 · 143 张](docs/yingcai.md) · [16 组 Blender 与 UE 对照](docs/yingcai.md#双引擎同机位对照) · [二层平面](#二层平面与环廊) · [科协与会议室](#科协工作室与会议室) · [EC 与咖啡屋](#ec-实验室与咖啡屋) · [夜景](#暮色与夜间照明) · [建模依据](areas/yingcai/README.md)
 
 #### 楼群与入口
 
@@ -81,19 +81,23 @@
 
 #### 西门大厅
 
-面朝天井，金色地球仪在左，红帆船在右。《迎客松》落地靠墙，位于地球仪左后方。画芯、地图和部分标志参考实拍生成。
+入门两侧各有一只山水瓷瓶。左边的蓝色展墙上是白色河海大学校徽，对面是三排银边蓝牌。面朝天井，金色地球仪在左，红帆船在右。《迎客松》落地靠墙，位于地球仪左后方。画芯和地球仪地图参考实拍生成。
 
 | 从西门望向天井 | 靠天井的两根题字柱 |
 | --- | --- |
 | [![英才楼 · 从西门望向天井](docs/thumbs/yingcai-foyer.jpg)](docs/renders/yingcai-foyer.jpg) | [![英才楼 · 靠天井的两根题字柱](docs/thumbs/yingcai-columns.jpg)](docs/renders/yingcai-columns.jpg) |
 
+| 校徽与机电工程学院院名 | 西门玻璃与院牌 |
+| --- | --- |
+| [![英才楼 · 校徽与机电工程学院院名](docs/thumbs/yingcai-faculty-panel.jpg)](docs/renders/yingcai-faculty-panel.jpg) | [![英才楼 · 西门玻璃与院牌](docs/thumbs/yingcai-facade-sign.jpg)](docs/renders/yingcai-facade-sign.jpg) |
+
 | 学院展墙 | 金色地球仪 | 三桅红帆船 |
 | --- | --- | --- |
 | [![英才楼 · 学院展墙](docs/thumbs/yingcai-faculty.jpg)](docs/renders/yingcai-faculty.jpg) | [![英才楼 · 金色地球仪](docs/thumbs/yingcai-globe.jpg)](docs/renders/yingcai-globe.jpg) | [![英才楼 · 三桅红帆船](docs/thumbs/yingcai-junk.jpg)](docs/renders/yingcai-junk.jpg) |
 
-| 迎客松落地画屏 | 画屏与地球仪 | 回望西门的山水瓷瓶 |
+| 迎客松落地画屏 | 画屏与地球仪 | 西门内侧的一对山水瓷瓶 |
 | --- | --- | --- |
-| [![英才楼 · 迎客松落地画屏](docs/thumbs/yingcai-pine.jpg)](docs/renders/yingcai-pine.jpg) | [![英才楼 · 画屏与地球仪](docs/thumbs/yingcai-pine-context.jpg)](docs/renders/yingcai-pine-context.jpg) | [![英才楼 · 回望西门的山水瓷瓶](docs/thumbs/yingcai-porcelain.jpg)](docs/renders/yingcai-porcelain.jpg) |
+| [![英才楼 · 迎客松落地画屏](docs/thumbs/yingcai-pine.jpg)](docs/renders/yingcai-pine.jpg) | [![英才楼 · 画屏与地球仪](docs/thumbs/yingcai-pine-context.jpg)](docs/renders/yingcai-pine-context.jpg) | [![英才楼 · 西门内侧的一对山水瓷瓶](docs/thumbs/yingcai-porcelain.jpg)](docs/renders/yingcai-porcelain.jpg) |
 
 #### 天井与连桥
 
@@ -161,7 +165,7 @@
 
 #### 科协工作室与会议室
 
-进 A217-1 后，前厅尽头的木门通向工作室，侧门进入会议室。工作室有四个回形工位，六个部门各用半回，主席团独占右后整回。215 的工位数量为推定。
+进 A217-1 后，前厅尽头的木门通向工作室，侧门进入会议室。科协共有四排八个回形工位。七块部门牌只放在前两排，第二排右侧整回归主席团，后两排不挂牌。215 的工位数量为推定。
 
 | A217-1 门牌与门禁 | 科协前厅 | 学术交流中心题字 |
 | --- | --- | --- |
@@ -171,9 +175,9 @@
 | --- | --- |
 | [![英才楼 · 长桌与两侧展柜](docs/thumbs/yingcai-meeting.jpg)](docs/renders/yingcai-meeting.jpg) | [![英才楼 · 工作室蓝隔板](docs/thumbs/yingcai-studio.jpg)](docs/renders/yingcai-studio.jpg) |
 
-| 七块部门牌的分布 | 四回工位的模型剖视 |
+| 七块部门牌的分布 | 四排八回的模型剖视 |
 | --- | --- |
-| [![英才楼 · 七块部门牌的分布](docs/thumbs/yingcai-studio-plan.jpg)](docs/renders/yingcai-studio-plan.png) | [![英才楼 · 四回工位的模型剖视](docs/thumbs/yingcai-studio-rings.jpg)](docs/renders/yingcai-studio-rings.jpg) |
+| [![英才楼 · 七块部门牌的分布](docs/thumbs/yingcai-studio-plan.jpg)](docs/renders/yingcai-studio-plan.png) | [![英才楼 · 四排八回的模型剖视](docs/thumbs/yingcai-studio-rings.jpg)](docs/renders/yingcai-studio-rings.jpg) |
 
 | 总务部桌牌 | 中央通道与方柱 | 主席团整回 |
 | --- | --- | --- |
@@ -191,6 +195,10 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | --- | --- | --- |
 | [![英才楼 · A217-2 与内木门](docs/thumbs/yingcai-ec-sign.jpg)](docs/renders/yingcai-ec-sign.jpg) | [![英才楼 · EC 实验室](docs/thumbs/yingcai-ec-lab.jpg)](docs/renders/yingcai-ec-lab.jpg) | [![英才楼 · 长桌与灰隔板](docs/thumbs/yingcai-ec-desk.jpg)](docs/renders/yingcai-ec-desk.jpg) |
 
+| EC 蓝门上的福字 | 两扇蓝门上的斗方 |
+| --- | --- |
+| [![英才楼 · EC 蓝门上的福字](docs/thumbs/yingcai-ec-fu.jpg)](docs/renders/yingcai-ec-fu.jpg) | [![英才楼 · 两扇蓝门上的斗方](docs/thumbs/yingcai-ec-fu-pair.jpg)](docs/renders/yingcai-ec-fu-pair.jpg) |
+
 | 三排共 30 位 | 从窗边回看入口 |
 | --- | --- |
 | [![英才楼 · 三排共 30 位](docs/thumbs/yingcai-ec-plan.jpg)](docs/renders/yingcai-ec-plan.jpg) | [![英才楼 · 从窗边回看入口](docs/thumbs/yingcai-ec-return.jpg)](docs/renders/yingcai-ec-return.jpg) |
@@ -205,7 +213,7 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 
 #### 双引擎同机位对照
 
-[查看全部 13 组日景对照](docs/yingcai.md#双引擎同机位对照) · [在 UE 中定位英才楼](demo/unreal/README.md#英才楼北翼通道)
+[查看全部 16 组日景对照](docs/yingcai.md#双引擎同机位对照) · [在 UE 中定位英才楼](demo/unreal/README.md#英才楼北翼通道)
 
 | 心系河海 · Blender | 心系河海 · UE 5.9 |
 | --- | --- |

@@ -34,9 +34,9 @@
 | --- | --- | --- |
 | [![英才楼 · 西门实验楼金字](thumbs/yingcai-west.jpg)](renders/yingcai-west.jpg) | [![英才楼 · 机电工程学院竖匾](thumbs/yingcai-detail.jpg)](renders/yingcai-detail.jpg) | [![英才楼 · 花砖步道与行道树](thumbs/yingcai-path.jpg)](renders/yingcai-path.jpg) |
 
-| 北门林荫道 | 北门内侧 | 西门玻璃与楼栋牌 |
+| 北门林荫道 | 北门内侧 | 西门玻璃与院牌 |
 | --- | --- | --- |
-| [![英才楼 · 北门林荫道](thumbs/yingcai-north.jpg)](renders/yingcai-north.jpg) | [![英才楼 · 北门内侧](thumbs/yingcai-entry.jpg)](renders/yingcai-entry.jpg) | [![英才楼 · 西门玻璃与楼栋牌](thumbs/yingcai-facade-sign.jpg)](renders/yingcai-facade-sign.jpg) |
+| [![英才楼 · 北门林荫道](thumbs/yingcai-north.jpg)](renders/yingcai-north.jpg) | [![英才楼 · 北门内侧](thumbs/yingcai-entry.jpg)](renders/yingcai-entry.jpg) | [![英才楼 · 西门玻璃与院牌](thumbs/yingcai-facade-sign.jpg)](renders/yingcai-facade-sign.jpg) |
 
 ## 心系河海与东院绞刀
 
@@ -66,13 +66,19 @@
 | --- | --- |
 | [![英才楼 · 从西门望向天井](thumbs/yingcai-foyer.jpg)](renders/yingcai-foyer.jpg) | [![英才楼 · 靠天井的两根题字柱](thumbs/yingcai-columns.jpg)](renders/yingcai-columns.jpg) |
 
-| 回归本分 | 回归常识 | 机电工程学院院名 |
+| 回归本分 | 回归常识 | 校徽与机电工程学院院名 |
 | --- | --- | --- |
-| [![英才楼 · 回归本分](thumbs/yingcai-motto-left.jpg)](renders/yingcai-motto-left.jpg) | [![英才楼 · 回归常识](thumbs/yingcai-motto-right.jpg)](renders/yingcai-motto-right.jpg) | [![英才楼 · 机电工程学院院名](thumbs/yingcai-faculty-panel.jpg)](renders/yingcai-faculty-panel.jpg) |
+| [![英才楼 · 回归本分](thumbs/yingcai-motto-left.jpg)](renders/yingcai-motto-left.jpg) | [![英才楼 · 回归常识](thumbs/yingcai-motto-right.jpg)](renders/yingcai-motto-right.jpg) | [![英才楼 · 校徽与机电工程学院院名](thumbs/yingcai-faculty-panel.jpg)](renders/yingcai-faculty-panel.jpg) |
 
-| 学院展墙 | 通往天井的玻璃门 | 回望西门的山水瓷瓶 |
+| 学院展墙 | 通往天井的玻璃门 | 西门内侧的一对山水瓷瓶 |
 | --- | --- | --- |
-| [![英才楼 · 学院展墙](thumbs/yingcai-faculty.jpg)](renders/yingcai-faculty.jpg) | [![英才楼 · 通往天井的玻璃门](thumbs/yingcai-court-door.jpg)](renders/yingcai-court-door.jpg) | [![英才楼 · 回望西门的山水瓷瓶](thumbs/yingcai-porcelain.jpg)](renders/yingcai-porcelain.jpg) |
+| [![英才楼 · 学院展墙](thumbs/yingcai-faculty.jpg)](renders/yingcai-faculty.jpg) | [![英才楼 · 通往天井的玻璃门](thumbs/yingcai-court-door.jpg)](renders/yingcai-court-door.jpg) | [![英才楼 · 西门内侧的一对山水瓷瓶](thumbs/yingcai-porcelain.jpg)](renders/yingcai-porcelain.jpg) |
+
+西门的两只瓷瓶分列玻璃门内侧。展墙和对面蓝牌使用河海大学校徽。照片未拍清的蓝牌内文和每排数量为推定，二层训练基地墙另有螺母图案。
+
+| 门柱内侧的瓷瓶 | 大厅对面的三排蓝牌 |
+| --- | --- |
+| [![英才楼 · 门柱内侧的瓷瓶](thumbs/yingcai-porcelain-detail.jpg)](renders/yingcai-porcelain-detail.jpg) | [![英才楼 · 大厅对面的三排蓝牌](thumbs/yingcai-plaques.jpg)](renders/yingcai-plaques.jpg) |
 
 | 金色地球仪 | 迎客松落地画屏 | 三桅红帆船 |
 | --- | --- | --- |
@@ -168,9 +174,9 @@ ESTA 和机电标志参考实拍生成，按轮廓制作成有厚度的构件。
 
 ## 科协工作室与会议室
 
-进入 A217-1，前厅尽头的木门通往科协工作室，会议室入口开在侧墙。从工作室木门往里看，左右各有两个回形工位。右后方整回留给主席团，其余三回各分给两个部门。
+进入 A217-1，前厅尽头的木门通往科协工作室，会议室入口开在侧墙。从木门往里看，每排左右各一回，共四排八回。第一排左侧是总务部和创新实践部，右侧是电子技术部和竞赛服务部。第二排左侧是宣传部和软件技术部，右侧整回归主席团。靠窗的第三、四排不挂部门牌。
 
-下方工作室剖视按从木门往里看的方向排布。总务部与创新实践部共用左前一回，电子技术部与竞赛服务部共用右前一回，宣传部与软件技术部共用左后一回。
+下方剖视从木门看向长窗，北在右侧。工位区进深保持约 8.91 米，每排宽约 2.16 米。两侧工位都向中央通道开口。
 
 | A217-1 门牌与门禁 | 科协前厅 | 学术交流中心题字 |
 | --- | --- | --- |
@@ -184,9 +190,9 @@ ESTA 和机电标志参考实拍生成，按轮廓制作成有厚度的构件。
 | --- | --- |
 | [![英才楼 · 工作室蓝隔板](thumbs/yingcai-studio.jpg)](renders/yingcai-studio.jpg) | [![英才楼 · 中央通道与方柱](thumbs/yingcai-studio-aisle.jpg)](renders/yingcai-studio-aisle.jpg) |
 
-| 七块部门牌的分布 | 四回工位的模型剖视 |
+| 七块部门牌的分布 | 四排八回的模型剖视 |
 | --- | --- |
-| [![英才楼 · 七块部门牌的分布](thumbs/yingcai-studio-plan.jpg)](renders/yingcai-studio-plan.png) | [![英才楼 · 四回工位的模型剖视](thumbs/yingcai-studio-rings.jpg)](renders/yingcai-studio-rings.jpg) |
+| [![英才楼 · 七块部门牌的分布](thumbs/yingcai-studio-plan.jpg)](renders/yingcai-studio-plan.png) | [![英才楼 · 四排八回的模型剖视](thumbs/yingcai-studio-rings.jpg)](renders/yingcai-studio-rings.jpg) |
 
 | 两个部门共用入口 | 主席团整回 | 科协与 215 对照 |
 | --- | --- | --- |
@@ -210,6 +216,12 @@ ESTA 和机电标志参考实拍生成，按轮廓制作成有厚度的构件。
 | --- | --- | --- |
 | [![英才楼 · A217-2 与内木门](thumbs/yingcai-ec-sign.jpg)](renders/yingcai-ec-sign.jpg) | [![英才楼 · EC 实验室](thumbs/yingcai-ec-lab.jpg)](renders/yingcai-ec-lab.jpg) | [![英才楼 · 长桌与灰隔板](thumbs/yingcai-ec-desk.jpg)](renders/yingcai-ec-desk.jpg) |
 
+两扇蓝门上的福字参照 A217-2 近照生成。菱形红纸贴合门板压花，纸上两侧的年画和上下小标为近似复原。
+
+| 手书福字与门板压花 | 两扇蓝门上的斗方 |
+| --- | --- |
+| [![英才楼 · 手书福字与门板压花](thumbs/yingcai-ec-fu.jpg)](renders/yingcai-ec-fu.jpg) | [![英才楼 · 两扇蓝门上的斗方](thumbs/yingcai-ec-fu-pair.jpg)](renders/yingcai-ec-fu-pair.jpg) |
+
 | 三排共 30 位 | 从窗边回看入口 |
 | --- | --- |
 | [![英才楼 · 三排共 30 位](thumbs/yingcai-ec-plan.jpg)](renders/yingcai-ec-plan.jpg) | [![英才楼 · 从窗边回看入口](thumbs/yingcai-ec-return.jpg)](renders/yingcai-ec-return.jpg) |
@@ -231,6 +243,14 @@ ESTA 和机电标志参考实拍生成，按轮廓制作成有厚度的构件。
 ## 双引擎同机位对照
 
 左右两列分别是 Blender Cycles 和 UE 5.9 日景。两者共用镜头位置、朝向和水平视角，树影、金属高光和室内曝光会有差异。
+
+| 一对瓷瓶 · Blender | 一对瓷瓶 · UE 5.9 |
+| --- | --- |
+| [![英才楼 · 一对瓷瓶 · Blender](thumbs/yingcai-porcelain.jpg)](renders/yingcai-porcelain.jpg) | [![英才楼 · 一对瓷瓶 · UE 5.9](thumbs/yingcai-porcelain-day-ue.jpg)](renders/yingcai-porcelain-day-ue.jpg) |
+
+| 机电学院展墙 · Blender | 机电学院展墙 · UE 5.9 |
+| --- | --- |
+| [![英才楼 · 机电学院展墙 · Blender](thumbs/yingcai-faculty.jpg)](renders/yingcai-faculty.jpg) | [![英才楼 · 机电学院展墙 · UE 5.9](thumbs/yingcai-faculty-day-ue.jpg)](renders/yingcai-faculty-day-ue.jpg) |
 
 | 西门 · Blender | 西门 · UE 5.9 |
 | --- | --- |
@@ -275,6 +295,10 @@ ESTA 和机电标志参考实拍生成，按轮廓制作成有厚度的构件。
 | 会议室 · Blender | 会议室 · UE 5.9 |
 | --- | --- |
 | [![英才楼 · 会议室 · Blender](thumbs/yingcai-meeting.jpg)](renders/yingcai-meeting.jpg) | [![英才楼 · 会议室 · UE 5.9](thumbs/yingcai-meeting-day-ue.jpg)](renders/yingcai-meeting-day-ue.jpg) |
+
+| A217-2 蓝门 · Blender | A217-2 蓝门 · UE 5.9 |
+| --- | --- |
+| [![英才楼 · A217-2 蓝门 · Blender](thumbs/yingcai-ec-sign.jpg)](renders/yingcai-ec-sign.jpg) | [![英才楼 · A217-2 蓝门 · UE 5.9](thumbs/yingcai-ec-sign-day-ue.jpg)](renders/yingcai-ec-sign-day-ue.jpg) |
 
 | EC 实验室 · Blender | EC 实验室 · UE 5.9 |
 | --- | --- |

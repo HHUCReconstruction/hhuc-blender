@@ -134,26 +134,40 @@ class YingcaiFoyer:
             for z in (1.27,1.88,2.49,3.1):
                 box(0,-.07,z,10.785,.004,.003,a.dado)
             if theta:
-                for z in (1.548,2.183):
+                # The blue plaques opposite the college panel have silver
+                # borders, corner fasteners and a blue university seal at left.
+                # Only the names legible in the entrance photographs are set.
+                for row,z in enumerate((2.39,1.866,1.342)):
                     for j in range(7):
-                        x=(j-3)*1.273
-                        box(x,-.099,z-.248,1.014,.05,.496,YCEntry.stripe)
-                        frame(x,-.129,z-.238,.99,.476,.012,.016,self.brass)
-                        yingcai_mount_relief(a,YCEntry.profiles,'mechanical',x,-.13,z+.05,.162,.162,.003,a.white)
-                        a.caption('机电工程学院',x,-.13,z-.107,.478,.067,a.white)
+                        x=(j-3)*1.176
+                        box(x,-.094,z-.217,1.033,.043,.434,YCEntry.zinc)
+                        box(x+.044,-.117,z-.164,.839,.005,.328,YCEntry.cyan)
+                        box(x-.449,-.117,z-.216,.014,.006,.432,self.red)
+                        for dx in (-.49,.49):
+                            for dz in (-.193,.193):
+                                rod((x+dx,-.115,z+dz),(x+dx,-.134,z+dz),.012,a.metal,10)
+                        a.caption('',x-.408,-.121,z,.081,.081,a.blue,
+                                  contours=self.crest,depth=.0012)
+                        if row==2 and j==4:
+                            a.caption('常州校区',x+.042,-.12,z+.055,.296,.061,a.white,depth=.001)
+                            a.caption('工程训练中心',x+.042,-.12,z-.055,.464,.058,self.brass,depth=.001)
+                        else:
+                            a.caption('机电工程学院',x+.042,-.12,z,.453,.063,a.white,depth=.001)
                 continue
+            # 2022 lobby photos, blue panel beside the west entrance. The
+            # official crest already contains both outlines of the blossom.
             box(-4.108,-.103,.651,2.201,.054,2.648,a.blue)
-            a.caption('',-4.108,-.135,2.539,.377,.377,a.white,contours=self.crest)
-            for i in range(48):
-                def rim(k):
-                    t=tau*k/48
-                    r=.243 if k%6 in (0,1,2) else .214
-                    return (-4.108+r*cos(t),-.139,2.539+r*sin(t))
-                rod(rim(i),rim(i+1),.004,a.white,6)
-            a.caption('机电工程学院',-4.108,-.136,2.135,1.041,.139,a.white)
+            a.caption('',-4.108,-.131,2.618,.492,.492,a.white,
+                      contours=self.crest,depth=.0018)
+            a.caption('机电工程学院',-4.108,-.131,2.266,.798,.111,a.white,depth=.0018)
             for j,line in enumerate(('COLLEGE OF MECHANICAL AND','ELECTRICAL ENGINEERING')):
-                a.caption(line,-4.108,-.136,1.957-j*.086,1.077-.063*j,.062,a.white)
-            a.caption('',-4.108,-.136,1.264,.902,.305,a.white,contours=self.school)
+                a.caption(line,-4.108,-.131,2.143-j*.073,.842-.014*j,.045,a.white,depth=.0015)
+            for j,(cn,en) in enumerate((('学生中心','Student-Centered'),
+                                        ('产出导向','Outcome-Based Education'),
+                                        ('持续改进','Continuous Improvement'))):
+                x=-4.108+(j-1)*.667
+                a.caption(cn,x,-.131,1.779,.472,.094,a.white,depth=.0015)
+                a.caption(en,x,-.131,1.701,.424,.023,a.white,depth=.0013)
             topics=('学院概况','学科建设','师资队伍','本科教学','科学研究','人才培养','国际交流','学生工作')
             for j,title in enumerate(topics):
                 x=-2.408+j*.987
@@ -189,22 +203,22 @@ class YingcaiFoyer:
             box(0,-.041,z-.096,.899,.014,.174,a.dado)
             a.caption(str(i+1)+'F',-.313,-.05,z,.117,.088,YCEntry.stripe)
             box(.099,-.054,z-.028,.501,.005,.063,YCEntry.cyan if i%2 else self.brass)
-        ob=flush('英才大厅 · 机电学院双语展墙与两排蓝匾')
-        ob['图文']='展板版式据影像，标题及图表为示意，未辨清的获奖文字不作考据。'
+        ob=flush('英才大厅 · 机电学院双语展墙与三排蓝匾')
+        ob['校徽']='河海大学 · 官方轮廓'
+        ob['展牌行列']=[3,7]
+        ob['图文']='校徽及三组理念按西门厅照片复原。展板内文、各排数量和未拍清的蓝匾内容为示意。'
         T=a.origin@pose(-18.75,-1.72,0,-pi/2)
         for x in (-5.038,-3.21,.455,1.361,3.21,5.038):
             y=.352 if abs(x)>2 else .299
             a.caption('',x-.279,y,1.516,.086,.086,a.white,contours=self.crest,depth=.0013)
             a.caption('',x-.103,y,1.516,.208,.068,a.white,contours=self.school,depth=.0013)
             a.caption('机电工程学院',x+.174,y,1.515,.279,.043,a.white,depth=.0013)
-        a.caption('A',2.074,.064,2.134,.118,.141,a.white)
         a.caption('视频监控区域',2.074,.064,1.838,.221,.034,a.white)
         box(2.067,.063,1.883,.107,.007,.046,a.white)
         rod((2.124,.064,1.907),(2.152,.064,1.907),.017,a.white,8,.026)
         rod((2.05,.063,1.897),(2.015,.063,1.865),.005,a.white)
         a.caption('',.404,.277,2.033,.111,.111,a.white,contours=self.crest)
         a.caption('机电工程学院',.404,.277,1.901,.364,.052,a.white)
-        a.caption('A',1.21,.277,2.016,.088,.122,a.white)
         box(0,1.101,3.015,.377,.08,.154,a.green)
         a.caption('安全出口',0,1.145,3.09,.292,.077,a.white,side=-1)
         flush('英才大厅 · 门贴校徽、院名与入口标识')
@@ -358,6 +372,8 @@ class YingcaiFoyer:
         obj=flush('英才大厅 · 迎客松落地木屏',.0014)
         obj['依据']='按校友确认，地球仪左后方靠正面墙落地，画面朝西门，墙面与天井固定玻璃齐平。横档据实拍，木脚与具体尺寸推定。'
         obj['屏风净高']=1.932
+        # The pair flanks the inner faces of the two doorway piers. Keep
+        # both on the terrazzo, inside the entrance and clear of the glass.
         for y in (.536,-3.976):
             T=a.origin@pose(-16.799,y,.544)
             body=[(.143,0),(.163,.027),(.161,.113),(.183,.364),(.21,.593),(.233,.802),
@@ -371,6 +387,8 @@ class YingcaiFoyer:
             for r,z in ((.163,.037),(.161,.113),(.231,.952),(.131,1.114),(.156,1.56)):
                 cyl(0,0,z,r+.002,.01,self.brass,48)
         obj=flush('英才大厅 · 西门两侧山水瓷瓶')
+        obj['数量']=2
+        obj['位置']='西门玻璃内侧，两根门柱各一只，瓶底齐水磨石地面。'
         for p in obj.data.polygons:
             if len(p.vertices)==4:p.use_smooth=True
 

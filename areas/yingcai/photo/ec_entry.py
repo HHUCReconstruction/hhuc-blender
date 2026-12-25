@@ -3,6 +3,40 @@ The cross-corridor fire doors are independent of this entrance.
 """
 
 
+EC_FU='英才内装 · EC门贴手书福字'
+
+
+def ec_fu_paper(u,sign):
+    """A thin taped print draped across the two pressed beads of the door."""
+    # The square is cut on its diagonals in UV space. The printed face must
+    # stay upright when the second leaf swings open, without mirroring the ink.
+    centre=u+(-.019 if sign>0 else .008)
+    height=1.772 if sign>0 else 1.758
+    angle=-.021 if sign>0 else .017
+    half=.186
+    n=24
+    points=[]
+    uv=[]
+    for j in range(n+1):
+        for i in range(n+1):
+            x=(i-j)/n
+            y=(i+j)/n-1
+            dx=half*(x*cos(angle)-y*sin(angle))
+            z=height+half*(x*sin(angle)+y*cos(angle))
+            # Paper bridges the arch but is in contact with the painted
+            # steel at the taped ends. Preserve the tension across its centre.
+            t=z+1.08*(dx+centre-u)**2
+            bend=max(0,min(1,(t-1.741)/.039,(1.959-t)/.033))
+            ripple=(1-x*x-y*y)*(.00055*sin(14*x+4*y)+.00027*cos(23*y-7*x+sign))
+            points.append((centre+dx,-.0286-.0118*bend-ripple,z))
+            uv.append((.5+.498*x,.5+.498*y))
+    for j in range(n):
+        for i in range(n):
+            k=j*(n+1)+i
+            ids=(k,k+1,k+n+2,k+n+1)
+            build([points[v] for v in ids],[(0,1,2,3)],EC_FU,[uv[v] for v in ids])
+
+
 def ec_outer_leaf(a,w,lobby,hinge,angle,sign):
     global T
     T=a.origin @ pose(hinge,9.017,lobby.f,angle)
@@ -12,7 +46,7 @@ def ec_outer_leaf(a,w,lobby,hinge,angle,sign):
     box(u,0,.022,.637,.055,2.083,blue)
     for inset in (0,.028):
         half=.247-inset
-        base=1.675-inset
+        base=1.822-inset
         arch=[(u-half,.982+inset),(u-half,base-.038),(u-half+.028,base)]
         arch.extend((u+(half-.055)*cos(v),base+.083*sin(v)) for v in np.linspace(pi,0,19))
         arch.extend(((u+half-.028,base),(u+half,base-.038),(u+half,.982+inset),arch[0]))
@@ -26,15 +60,15 @@ def ec_outer_leaf(a,w,lobby,hinge,angle,sign):
         box(.558*sign,side*.034,.853,.058,.024,.239,w.brass)
         rod((.558*sign,side*.04,.989),(.558*sign,side*.106,.989),.017,w.brass)
         rod((.558*sign,side*.106,.989),(.449*sign,side*.106,.989),.016,w.brass)
-    rod((u,-.028,1.233),(u,-.046,1.233),.024,w.brass,20)
-    rod((u,-.046,1.233),(u,-.049,1.233),.013,a.dark,16)
-    # Both leaves have red paper on their corridor side.
-    build([(u+v,-.044,z) for v,z in ((-.191,1.534),(0,1.343),(.191,1.534),(0,1.725))],
-          [(0,1,2,3)],'英才内装 · 春联朱红')
-    a.caption('福',u,-.045,1.54,.194,.207,'英才内装 · 福字墨色')
-    for v in (-.143,.143):
-        for j in range(3):
-            rod((u+v+j*.006,-.044,1.533),(u+v+j*.006,-.047,1.533),.005,w.cream,8)
+    # Bronze escutcheon and the recessed glass eye below the paper.
+    for depth,radius,finish in ((.034,.024,w.brass),(.036,.019,a.dark),
+                                (.039,.016,w.brass),(.042,.012,a.dark)):
+        rod((u,-.028,1.517),(u,-depth,1.517),radius,finish,32)
+    for side in (-1,1):
+        for k in range(3):
+            dx=side*(.012+.004*k)
+            rod((u+dx,-.033,1.511),(u+dx*.54,-.033,1.482+.004*k),.0013,w.brass,8)
+    ec_fu_paper(u,sign)
     T=a.origin
 
 
@@ -42,8 +76,16 @@ def yingcai_ec_entry(lobby):
     global T
     a,w,f,h=lobby.a,lobby.w,lobby.f,lobby.h
     x,y=lobby.ec_x,9.02
-    mat('英才内装 · 春联朱红','d41b30',.73)
-    mat('英才内装 · 福字墨色','3b1c18',.83)
+    from pathlib import Path
+    paper=mat(EC_FU,'d41b30',.77)
+    tex=node('TexImage',-410,164)
+    tex.image=bpy.data.images.load(str(Path(__file__).parent/'refs'/'yingcai-ec-fu.png'),
+                                  check_existing=True)
+    if not tex.image.packed_file:
+        tex.image.pack()
+    tex.extension='EXTEND'
+    link(tex.outputs['Color'],paper.inputs['Base Color'])
+    M[EC_FU]['HHUC_print_png']=True
     for side in (-1,1):
         box(x+side*.679,y,f,.079,.198,2.654,lobby.blue)
     box(x,y,f+2.105,1.41,.185,.078,lobby.blue)
@@ -101,5 +143,6 @@ def yingcai_ec_entry(lobby):
     obj=flush('英才电梯厅 · EC蓝门、门禁与内木门')
     obj['侧牌']='大学生创新实践2室'
     obj['门牌']='A217-2'
+    obj['门贴']='参照 A217-2 近照生成手书福字、两侧年画与上下小标。两扇门的红纸分别贴合压花。'
     obj['依据']='蓝门左扇关闭，右扇打开。进入后另有木门。门间净距和内门开启角推定。'
     YingcaiECLab(lobby).build()

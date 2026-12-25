@@ -106,14 +106,14 @@ class YingcaiWorkrooms:
         global T
         old=T
         base=self.a.origin @ pose(rear,y,self.area.f,pi/2)
-        depth=4.41
-        lip=(depth-1.16)/2
-        near,far=halves
+        depth=self.detail.width
+        lip=.56
+        near,far=halves or ("","")
         ids=(9,8,7,6) if right else (6,7,8,9)
         T=base
-        self.side(span,tuple(far+str(j) for j in ids))
+        self.side(span,tuple(far+str(j) if far else "" for j in ids))
         T=base @ pose(span,-depth,0,pi)
-        self.side(span,tuple(near+str(j) for j in reversed(ids)))
+        self.side(span,tuple(near+str(j) if near else "" for j in reversed(ids)))
 
         def return_top(start,stop,count):
             # Return desks meet the edges of the two long tops, so there is
@@ -133,29 +133,25 @@ class YingcaiWorkrooms:
                 box(u,-.507,.604,width/count-.052,.022,.102,self.a.paint)
                 box(u,-.522,.675,.148,.009,.012,self.w.jamb)
 
-        # Continuous outer side, then the two short returns flanking the
-        # common entrance. Keep all sockets and drawers on the occupied side.
+        # The outside desktop closes the U. The short aisle screens cap
+        # the existing long tops and leave a clear 1.04 m entrance.
         T=base @ (pose(span,0,0,-pi/2) if right else pose(0,-depth,0,pi/2))
-        self.panel(depth,4)
-        return_top(.565,depth-.565,3)
+        self.panel(depth,2)
+        return_top(.565,depth-.565,1)
         for start in (0,depth-lip):
             T=base @ (pose(0,-start-lip,0,pi/2) if right else pose(span,-start,0,-pi/2))
-            self.panel(lip,2)
-            if (start==0)==right:
-                return_top(.021,lip-.565,1)
-            else:
-                return_top(.565,lip-.021,1)
+            self.panel(lip,1)
         T=base
-        for i,u in enumerate((1.13,span/2,span-1.13)):
-            for j,v in enumerate((-.85,.85-depth)):
-                self.stool(u+.032*sin(i+j),v+.026*cos(2*i+j),i+2*j)
-        for j,v in enumerate((-1.52,1.52-depth)):
-            self.stool(span-.846 if right else .846,v,5+j)
-        # The door-side card faces the approach. The far card faces the aisle.
-        # F/E share one ring and one presidium sign.
-        self.detail.nameplate(near,.36 if right else span-.36,-depth)
-        if halves!='FE':
-            self.detail.nameplate(far,0 if right else span,-lip+.25,-pi/2 if right else pi/2)
+        # Stools tuck under the drawer edges, away from the pedestal sides.
+        for i,offset in enumerate((1.55,2.71,3.78)):
+            u=span-offset if right else offset
+            for j,v in enumerate((-.58,.58-depth)):
+                self.stool(u+.023*sin(i+j),v+.011*cos(2*i+j),i+2*j)
+        # F/E share one presidium sign. No cards or invented seat IDs at the rear.
+        if halves:
+            self.detail.nameplate(near,.36 if right else span-.36,-depth)
+            if halves!='FE':
+                self.detail.nameplate(far,0 if right else span,-lip+.25,-pi/2 if right else pi/2)
         T=old
 
     def drapes(self,span,draw,base=.907,top=2.844):
@@ -203,7 +199,8 @@ class YingcaiWorkrooms:
         if not south:
             for i,pair in enumerate(self.detail.rings):
                 for right,halves in enumerate(pair):
-                    self.studio_ring(-12.70-4.50*i,middle+(1.041 if right else -1.041-span),
+                    rear=self.detail.first_face-self.detail.pitch*i-self.detail.width
+                    self.studio_ring(rear,middle+(1.041 if right else -1.041-span),
                                      span,right,halves)
         # Ceiling fixtures follow the original beam grid in both rooms.
         for i in range(4):
@@ -258,8 +255,10 @@ class YingcaiWorkrooms:
             a.fixture(-7.77,10.53,area.h-.028)
             a.fixture(-7.654,17.98,area.h-.028)
         # Large area lights represent the banks of linear fittings.
-        for i,x in enumerate(((-7.943,-11.28,-14.195) if south else (-8.45,-12.11,-15.79))):
+        for i,x in enumerate(((-8.22,-11.28,-14.195) if south else (-8.45,-12.11,-15.79))):
             name=('大创基地' if south else '科协工作室')+('入口','中部','窗前')[i]
-            a.light(name,x,middle,area.l.t-.739,3.846,span*1.64,
+            # No part of the 215 light should reach through the plaza wall.
+            width=3.24 if south and i==0 else 3.846
+            a.light(name,x,middle,area.l.t-.739,width,span*1.64,
                     172 if south else 206,246 if south else 302).data.color=(.889,.949,1.)
         T=a.origin

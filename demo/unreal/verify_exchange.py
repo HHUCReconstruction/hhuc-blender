@@ -49,6 +49,12 @@ if campus:
     assert set(granite['textures'])==set('DNR') and stone['triangles']>200000
     assert .4<minerals['题名石 · 刻槽贴金']['metal']<.75
     assert stone['bounds'][1][1]-stone['bounds'][0][1]>1.5
+    lobby=actual['英才大厅 · 机电学院双语展墙与三排蓝匾']
+    lobby_paints={materials[k]['name'] for k in lobby['slots']}
+    assert {'英才内装 · 导视蓝','英才内装 · 白色印字','英才内装 · 铭牌银底'}<=lobby_paints
+    assert '英才内装 · 机电深蓝烤漆' not in lobby_paints
+    pair=actual['英才大厅 · 西门两侧山水瓷瓶']
+    assert {'英才内装 · 山水瓷釉','英才内装 · 瓷瓶白釉'}<={materials[k]['name'] for k in pair['slots']}
     west=actual['英才西门 · 固定侧窗、半开玻璃门与防撞条']
     entrance={materials[k]['name']:materials[k] for k in west['slots']}
     assert entrance['英才 | 门厅净玻']['pane']=='clear'
@@ -84,6 +90,10 @@ if campus:
         mesh=actual['英才电梯厅 · '+name]
         assert mesh.get('tangents')
         assert {'英才内装 · '+key for key in expected}<={materials[m]['name'] for m in mesh['slots']}
+    ec_door=actual['英才电梯厅 · EC蓝门、门禁与内木门']
+    fu,=[materials[k] for k in ec_door['slots'] if materials[k]['kind']=='print']
+    assert fu['name']=='英才内装 · EC门贴手书福字' and not fu['emission']
+    assert fu['textures']['D'].endswith('.png')
     foyer=actual['英才科协 · 学术交流中心、等候椅与两侧木门']
     enamel,=[materials[k] for k in foyer['slots'] if materials[k]['name']=='英才内装 · 学术交流中心深蓝烤漆']
     red,green,blue=enamel['base']
@@ -128,6 +138,10 @@ if campus:
     for label,count in (('西窗廊',6),('南楼内廊',7),('连桥顶灯',6)):
         assert sum(e['name'].startswith('英才室内 · '+label+' ') for e in circuits)==count
     assert len(circuits)==87 and all(e['watts']['night']>e['watts']['day']>0 for e in circuits)
+    plaza,=[e for e in circuits if '蓝字墙前' in e['name']]
+    assert plaza['size'][0]<=1.15 and plaza['size'][1]<=.27
+    lab,=[e for e in circuits if '大创基地入口' in e['name']]
+    assert lab['position'][0]+lab['size'][0]/2 < 95.85-6.4
     assert all('窗内 · 顶棚'!=materials[k]['name'] for k in actual['广场北门 · 独立挑窗与凹入门洞']['slots'])
     paving=actual['英才西门 · 灰白格砖与错列红十字']
     assert len(paving['slots'])==5 and paving['triangles']>22000

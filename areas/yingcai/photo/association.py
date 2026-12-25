@@ -196,13 +196,15 @@ class YingcaiAssociation:
             self.entrance215()
         YingcaiWorkrooms(self).build(south)
         ob=flush('英才科协 · '+('215大创基地与蓝色工位' if south else '科技攀登计划工作室与证书墙'))
-        ob['工位组数']=8 if south else 4
+        ob['工位组数']=8 if south else sum(map(len,YingcaiStudioDetail.rings))
         if not south:
+            ob['工位排数']=len(YingcaiStudioDetail.rings)
+            ob['单回宽度米']=YingcaiStudioDetail.width
             ob['桌牌牌头']='信息学部物联网工程学院学生科协'
             ob['部门排布']='；'.join(YingcaiStudioDetail.rows)
             ob['电子工作台']='证书墙下，绿色防静电台垫、双目显微镜、焊台与烙铁架。设备型号、数量、走线和桌牌英文推定。'
         ob['说明']=('参照科协推定 215 两列各四组，只标近照中的 N5、N6。'
-                  if south else '对照入门左侧实拍和 P1010707。从木门向里，左右各两个回形工位。前三个回各由两个部门共用，右后为主席团整回，四个开口朝中央通道。')
+                  if south else '对照入门左侧实拍和 P1010707。从木门向里，左右各四个回形工位，开口朝中央通道。前两排共七块部门牌，第二排右侧为主席团整回，第三、四排不挂牌。')
         ob['推定']='尺寸、柱距、未拍全的编号、凳数和工位开口。'
         if south:
             ob['门牌']='215'

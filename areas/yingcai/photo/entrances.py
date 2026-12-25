@@ -94,11 +94,16 @@ def yingcai_entrances():
         box(x,-.522,3.211,.51,.31,.025,rail)
         for i in range(-3,4):
             box(x+.065*i,-.522,3.203,.047,.264,.011,diffuser)
-    # No lettering invented for the low-resolution blue notices.
-    for x,y,z,w,h in [(2.074,.081,2.01,.401,.245),(2.074,.081,1.796,.288,.176),
-                      (.404,.293,1.791,.51,.359),(1.21,.293,1.874,.181,.274)]:
+    # The monitoring notice and the college plaque remain. Each one
+    # has a separate backing, independent of the glass safety strip.
+    for x,y,z,w,h in [(2.074,.081,1.796,.288,.176),(.404,.293,1.791,.51,.359)]:
         box(x,y,z,w,.02,h,blue)
         frame(x,y-.012,z+.012,w-.024,h-.024,.006,.005,pale)
+    # Seen from the lobby, the inside of each reveal and the face
+    # behind each vase are light stone. Red trim stays on the street side.
+    for side in (-1,1):
+        box(side*2.074,1.673,.544,.370,.018,2.691,'窗内 · 灰白粉刷')
+        box(side*1.884,1.049,.544,.014,1.244,2.691,'窗内 · 灰白粉刷')
     doors = flush('英才西门 · 固定侧窗、半开玻璃门与防撞条',.0023)
     doors['净开口'] = 1.806
     doors['参考'] = '英才楼入口1，左开口通天井，两侧固定大玻璃各一道中缝。'
