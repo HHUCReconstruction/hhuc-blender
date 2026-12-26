@@ -324,11 +324,10 @@ savepart("东门 · 池边石缝里的草叶", srcE, 0)
 random.setstate(seed_o)
 # Street plaque, projecting police lightbox and the weathered patch at the old plaque location.
 for x, z, w, h, m in [
-    (6.181, 2.084, 0.631, 0.341, "street18"),
     (5.373, 1.348, 0.595, 0.846, "notice18"),
 ]:
-    box(x, -0.139, z - 0.022, w + 0.026, 0.056, h + 0.036, gm if m == "street18" else metal)
-    plane(x, -0.17, z, w, h, "东门 · " + m)
+    box(x, -.1146, z - .018, w + .026, .0044, h + .036, metal)
+    plane(x, -.1173, z, w, h, "东门 · " + m)
 trace0 = gr("东门 · 原牌边缘的砂浆与浅色遗迹", "574840", "c7ba9e", 11.21, 0.796, 0.0027)
 nodes(M[trace0])
 surf = N.get("Principled BSDF")

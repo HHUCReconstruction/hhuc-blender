@@ -135,10 +135,17 @@ def profile_segments(scene):
 def placements(scene):
     groups = defaultdict(list)
     for o in sorted(scene.objects, key=lambda x:x.name):
-        if o.type not in ('CURVE','MESH','FONT') or o.hide_render or o.get('HHUC_cycles_volume'):
+        # The night level needs the hidden daytime jets. Emit the cloth's
+        # neutral basis once, then let the real-time shader travel along it.
+        active_spray = CAMPUS and o.get('HHUC_spray')
+        if o.type not in ('CURVE','MESH','FONT') or (o.hide_render and not active_spray) or o.get('HHUC_cycles_volume'):
             continue
         group = o.users_collection[0].name.split(' ')[0]
-        mat = LOCAL @ o.matrix_world
+        # Hidden daytime objects are skipped by Blender's view-layer
+        # evaluation. Their world matrix may still be identity after load.
+        if active_spray:
+            assert not o.parent and not o.constraints
+        mat = LOCAL @ (o.matrix_basis if active_spray else o.matrix_world)
         if not CAMPUS and not site_scope(o,group,mat):
             continue
         mats = tuple(s.material.name if s.material else "" for s in o.material_slots)
@@ -333,7 +340,7 @@ def main():
         o,g,mat = refs[0]
         # The 1 mm bevel on the thin coffer returns collapses under FBX
         # centimetre rounding. Preserve the unmodified strips and their UVs.
-        if g=='prototype' or o.name=='英才大厅 · 石柱拼花地坪与藻井灯格':
+        if g=='prototype' or o.get('HHUC_spray') or o.get('HHUC_cloth') or o.name=='英才大厅 · 石柱拼花地坪与藻井灯格':
             mesh=o.data.copy()
         else:
             evaluated = o.evaluated_get(graph)
@@ -365,16 +372,27 @@ def main():
         # FBX contains local centimetres, with identity model transform. The
         # assembly manifest stays in right-handed Z-up metres for other engines.
         export_uv(mesh)
-        if o.name.startswith(('路网 · 中西天井卵石路','路网 · 花池环路')):
+        if o.name.startswith(('路网 · 中西天井卵石路','路网 · 花池环路','若水旱喷 · 椭圆砂浆基层',
+                              '椭圆广场 · 周圈','红砖园路 ·','卵石园路 ·')):
             court_edge_uv(mesh)
         if o.name in ('正厅 · 落地玻璃与不锈钢拉手','为学正门 · 面砖女儿墙与外挑雨篷',
                       '英才西门 · 固定侧窗、半开玻璃门与防撞条','英才西门 · 四级灰麻石踏步与红地毡',
                       '英才北门 · 退入门斗与三块标牌'):
             entrance_bevel_uv(mesh)
-        explicit_tangents=(o.name.startswith(('英才北翼 · ','英才内廊 · ','英才西梯 · ','英才北梯 · ',
+        # Water beads have very narrow faces. Export the tangent frame
+        # explicitly so UE need not recover it from their short UV edges.
+        explicit_tangents=(o.name.startswith(('若水水花 · ','若水旱喷 · 三道箅板','英才北翼 · ','英才内廊 · ','英才西梯 · ','英才北梯 · ',
                                               '英才电梯厅 · ','英才EC · ','英才科协 · ','英才大厅 · ','绞刀座 · 研究中心',
                                               '英才环廊 · ','心系河海 · 石根麦冬')) or
                            o.name in ('广场北门 · 独立挑窗与凹入门洞','西门 · 内退式门厅与东西向板列、钢架及管墩'))
+        # The narrow tile returns and chair bevels cannot reliably derive
+        # their tangent basis from the metre-scale UVs after the FBX import.
+        architectural_frames=(g in ('81','82','91','92','93','239','240','241','243','244','246','247','248','249','250') or
+                (g=='86' and o.name.startswith('卓越楼 · 九排标准层')) or
+                (g=='87' and o.name.startswith('广场 · 锥笼投光灯')) or o.name.startswith((
+                '北翼 · 首层内凹平台','厚德 · 北翼双向梯','厚德 · 北翼梯前石坪','厚德 · 南入口与校园道路接缝',
+                '东门 · 校门外沥青、铸铁井盖和导轨','厚德 · 二楼校园剪影','厚德 · 二楼三幅校园照','厚德 · 四层井边护栏')) or (
+                g=='242' and o.name.startswith(('厚德 · 椭圆厅','厚德 · M112','厚德 · 二层报告厅'))))
         if explicit_tangents:
             passage_triangles(mesh)
         bounds = snapshot(mesh)
@@ -382,6 +400,11 @@ def main():
         if explicit_tangents:
             passage_tangents(mesh)
         obj = bpy.data.objects.new(key, mesh)
+        if mesh.shape_keys:
+            # Keep exactly one mesh per FBX. Vertex motion is reconstructed
+            # from time in UE, not imported as separate morph geometries.
+            assert mesh != o.data and mesh.shape_keys != o.data.shape_keys
+            obj.shape_key_clear()
         scratch.collection.objects.link(obj)
         view.update()
         obj.select_set(True,view_layer=view)
@@ -398,7 +421,10 @@ def main():
         assets[key]=dict(slots=slots, bounds=bounds,triangles=tri,
                          instances=[dict(name=ob.name,group=group,matrix=[xyz(row) for row in xf])
                                     for ob,group,xf in refs])
-        if explicit_tangents:
+        if architectural_frames:
+            from houde_frames import supply_frames
+            supply_frames(target)
+        if explicit_tangents or architectural_frames:
             assets[key]['tangents']=True
         bpy.data.objects.remove(obj,do_unlink=True)
         bpy.data.meshes.remove(mesh)

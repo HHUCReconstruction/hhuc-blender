@@ -40,6 +40,25 @@ class CampusTourTests(unittest.TestCase):
             self.assertTrue(all(0 < a < b <= 1 for a, b in
                                 zip(FILTER["linear"](low), FILTER["linear"](high))))
 
+    def test_exterior_bonds(self):
+        family=FILTER['exterior_kind']
+        shift=FILTER['bond_shift']
+        brick={'name':'若水园路 · 红灰双砖编织'}
+        self.assertEqual(family(brick),'basketWeave')
+        self.assertTrue(all((10*d)%2==0 for d in shift(brick)))
+        for w,h,nx,ny in ((.049,.098,32,18),(.218,.075,8,23),(.64,.32,3,5)):
+            wall={'name':'英才 | 米白竖条面砖 · V6','tile':[w,h],
+                  'textures':{'W':'wear'},'repeat':[1/(w*nx),1/(h*ny)]}
+            self.assertEqual(family(wall),'facadeTile')
+            for offset,count in zip(shift(wall),(nx,ny)):
+                self.assertAlmostEqual(offset*count,round(offset*count))
+                self.assertTrue(0<offset<1)
+            for name in ('泳池 · 旧蓝面砖','英才内装 · 暖白粉刷','馆 | 老屋面砖','外墙玻璃'):
+                self.assertIsNone(family(dict(wall,name=name)))
+        self.assertEqual(family({'name':'广场西路 · 补面沥青'}),'asphalt')
+        self.assertEqual(family({'name':'若水路 · 风化混凝土'}),'pavingStone')
+        self.assertEqual(family({'name':'若水旱喷 · 浅灰火烧麻石'}),'sprayDeck')
+
     def test_daylight_zones(self):
         sunlight=DAYLIGHT["OUTDOOR"]
         self.assertLess(sunlight["auto_exposure_min_brightness"],sunlight["auto_exposure_max_brightness"])
@@ -84,6 +103,12 @@ class CampusTourTests(unittest.TestCase):
             ("英才二层科协前厅西段",("yingcai-center","yingcai-kexie-out")),
             ("英才二层科协工作室",("yingcai-studio","yingcai-departments")),
             ("英才二层工作室北窗",("yingcai-workbench","yingcai-microscope")),
+            ("卓越楼天井底部",("zhuoyue-up",)),
+            ("卓越楼门厅及内廊",("zhuoyue-lobby","zhuoyue-court","zhuoyue-return","zhuoyue-close","zhuoyue-ding","zhuoyue-name")),
+            ("卓越楼天井回廊",("zhuoyue-ring","zhuoyue-down","zhuoyue-stair","zhuoyue-wing")),
+            ("厚德楼主楼",("houde-well","houde-skylight","houde-lecture","houde-lectern","houde-whiteboard","houde-classroom")),
+            ("厚德楼椭圆附楼",("houde-stage","houde-m112","houde-window-m112","houde-meeting")),
+            ("厚德楼门厅",("houde-lobby","houde-lobby-stair","houde-bridge","houde-crest")),
             ("英才二层电梯厅",("yingcai-lift","yingcai-lift-west","yingcai-ec")),
         ):
             room=[z for z in zones if z[0]==label]
@@ -93,13 +118,42 @@ class CampusTourTests(unittest.TestCase):
             self.assertFalse(inside(key,zones,True),key)
         for key in ("library-atrium","library-stair","library-desks"):
             self.assertTrue(inside(key,DAYLIGHT["rooms"](False)),key)
-        for key in ("hall","dining","dorm-room","corridor","houde-stair","weixue-lobby","weixue-hhu","weixue-southhall","weixue-stairs","weixue-business"):
+        for key in ("engineering-hall","engineering-stairs","engineering-upstairs","hall","dining","he-one","he-entry","he-minzu-room","he-bench","he-booth","he-fish","hai-arc","hai-mural","hai-wood","hai-stair-east","hai-stair-west","dorm-room","corridor","houde-stair","weixue-lobby","weixue-hhu","weixue-southhall","weixue-stairs","weixue-business"):
             self.assertTrue(inside(key,zones),key)
-        for key in ("ruoshui-road","ruoshui-square","west-avenue","east-gate","library","library-gallery","houde-glass","weixue-rear","weixue-bridge","weixue-walk"):
+        for key in ("houde-north-steps","houde-forecourt","ruoshui-road","ruoshui-square","west-avenue","east-gate","library","library-gallery","houde-glass","weixue-rear","weixue-bridge","weixue-walk"):
             self.assertFalse(inside(key,zones,True),key)
 
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 138)
+        self.assertEqual(len(VIEWS), 245)
+        groups=dict(GALLERY["SECTIONS"])
+        meals=set((groups["河苑餐厅"]+" "+groups["海苑餐厅"]).split())
+        self.assertEqual(len(meals),28)
+        self.assertTrue({"he-minzu","he-south-arches","he-minzu-room","he-yellow","he-bench","hai-mint","hai-round","hai-wood",
+                         "hai-stair-east","hai-stair-west","he-fish","he-booth","hai-arc","hai-mural"} <= meals)
+        self.assertEqual(GALLERY["REFS"]["he-south-arches"],"e/90_一食堂入口/cube_faces/face_r")
+        self.assertTrue(meals <= GALLERY["NOTES"].keys())
+        zhuoyue={k for k in VIEWS if k.startswith("zhuoyue")}
+        self.assertEqual(len(zhuoyue),19)
+        self.assertEqual(set(dict(GALLERY["SECTIONS"])["卓越楼"].split()),zhuoyue)
+        self.assertTrue(zhuoyue <= GALLERY["NOTES"].keys())
+        houde = {key for key in VIEWS if key.startswith('houde')}
+        self.assertEqual(len(houde),30)
+        self.assertEqual(set(dict(GALLERY['SECTIONS'])['厚德楼'].split()),houde)
+        self.assertTrue(houde <= GALLERY['NOTES'].keys())
+        perimeter = set(dict(GALLERY["SECTIONS"])["外围与北二门"].split())
+        self.assertEqual(len(perimeter), 10)
+        self.assertTrue({"north-two", "perimeter-stand", "perimeter-yard"} <= perimeter)
+        engineering = {key for key in VIEWS if key.startswith("engineering-")}
+        self.assertEqual(len(engineering), 16)
+        self.assertTrue(engineering <= GALLERY['NOTES'].keys())
+        self.assertEqual(set(dict(GALLERY['SECTIONS'])['工程训练中心'].split()),
+                         engineering | {'engineering', 'sakura'})
+        plaza = {'ruoshui-' + k for k in ('plaza','square','axes','bird','drain','flag','brick','ground','look',
+                                            'stone','garden','fountain','curtain')}
+        self.assertEqual(set(dict(GALLERY['SECTIONS'])['若水广场'].split()), plaza)
+        self.assertTrue((plaza - {'ruoshui-plaza'}) <= GALLERY['NOTES'].keys())
+        self.assertLess(VIEWS['ruoshui-drain']['pose'][2], 100)
+        self.assertGreater(VIEWS['ruoshui-flag']['pose'][2], 1500)
         yingcai = {key for key in VIEWS if key.startswith("yingcai")}
         self.assertEqual(len(yingcai), 58)
         # The front elevation looks along the same axis as the ESTA sign.

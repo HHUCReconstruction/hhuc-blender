@@ -8,10 +8,10 @@
 
 ## 分区效果图
 
-[东门与教学区](#东门与教学区) · [若水广场](#若水广场) · [英才楼与实验楼](#英才楼与实验楼) · [图书馆](#图书馆) · [为学楼与商学院](#为学楼与商学院) · [西门与西园](#西门与西园)<br>
-[文体馆与运动场](#文体馆与运动场) · [学生活动中心与水文化长廊](#学生活动中心与水文化长廊) · [北门与宿舍区](#北门与宿舍区) · [食堂与乐水园](#食堂与乐水园)
+[东门与教学区](#东门与教学区) · [厚德楼](#厚德楼) · [卓越楼](#卓越楼) · [工程训练中心](#工程训练中心) · [若水广场](#若水广场) · [英才楼与实验楼](#英才楼与实验楼) · [图书馆](#图书馆) · [为学楼与商学院](#为学楼与商学院) · [西门与西园](#西门与西园)<br>
+[文体馆与运动场](#文体馆与运动场) · [学生活动中心与水文化长廊](#学生活动中心与水文化长廊) · [北门与宿舍区](#北门与宿舍区) · [校园围墙与北二门](#校园围墙与北二门) · [食堂与乐水园](#食堂与乐水园)
 
-点击图片查看原图，点击区域标题进入详细图集。未标注引擎的效果图由 Blender 渲染。
+点击图片查看高清渲染图，点击区域标题进入详细图集。未标注引擎的效果图由 Blender 渲染。
 
 ### [东门与教学区](docs/campus.md#东门与教学区)
 
@@ -19,13 +19,77 @@
 | --- | --- | --- |
 | [![东门入口](docs/thumbs/east-gate-day.jpg)](docs/renders/east-gate-day.jpg) | [![晋陵北路 200 号](docs/thumbs/address.jpg)](docs/renders/address.jpg) | [![东门暮景 · UE 5.9](docs/thumbs/east-gate-dusk-ue.jpg)](docs/renders/east-gate-dusk-ue.png) |
 
+### [厚德楼](docs/campus.md#厚德楼)
+
 | 厚德楼正门 | 东侧弧窗 | 楼梯平台 |
 | --- | --- | --- |
 | [![厚德楼正门](docs/thumbs/houde-day.jpg)](docs/renders/houde-day.jpg) | [![东侧弧窗](docs/thumbs/houde-glass.jpg)](docs/renders/houde-glass.jpg) | [![楼梯平台](docs/thumbs/houde-stair.jpg)](docs/renders/houde-stair.jpg) |
 
-| 卓越楼 | 工程训练中心与实训场 | 醉花樱 |
+| 二楼桥廊 | 多媒体讲桌与双扇木门 | 升降白板教室 |
 | --- | --- | --- |
-| [![卓越楼](docs/thumbs/zhuoyue.jpg)](docs/renders/zhuoyue.jpg) | [![工程训练中心与实训场](docs/thumbs/engineering.jpg)](docs/renders/engineering.jpg) | [![醉花樱](docs/thumbs/sakura.jpg)](docs/renders/sakura.jpg) |
+| [![二楼桥廊](docs/thumbs/houde-bridge.jpg)](docs/renders/houde-bridge.jpg) | [![多媒体讲桌与双扇木门](docs/thumbs/houde-lectern.jpg)](docs/renders/houde-lectern.jpg) | [![升降白板教室](docs/thumbs/houde-whiteboard.jpg)](docs/renders/houde-whiteboard.jpg) |
+
+| 普通教室 | 从讲台看阶梯座区 | M112 报告厅 |
+| --- | --- | --- |
+| [![普通教室](docs/thumbs/houde-classroom.jpg)](docs/renders/houde-classroom.jpg) | [![从讲台看阶梯座区](docs/thumbs/houde-seating.jpg)](docs/renders/houde-seating.jpg) | [![M112 报告厅](docs/thumbs/houde-m112.jpg)](docs/renders/houde-m112.jpg) |
+
+| 落地窗和校名椅套 | 舞台回望 | 二楼报告厅 · 参照一楼 |
+| --- | --- | --- |
+| [![落地窗和校名椅套](docs/thumbs/houde-window-m112.jpg)](docs/renders/houde-window-m112.jpg) | [![舞台回望](docs/thumbs/houde-stage.jpg)](docs/renders/houde-stage.jpg) | [![二楼报告厅 · 参照一楼](docs/thumbs/houde-meeting.jpg)](docs/renders/houde-meeting.jpg) |
+
+[桥廊、教室与报告厅完整图集](docs/campus.md#厚德楼) · [复原依据与推定范围](areas/houde/README.md)
+
+### [卓越楼](docs/campus.md#卓越楼)
+
+| 北立面与前坪 | 北门近景 |
+| --- | --- |
+| [![北立面与前坪](docs/thumbs/zhuoyue.jpg)](docs/renders/zhuoyue.jpg) | [![北门近景](docs/thumbs/zhuoyue-entry.jpg)](docs/renders/zhuoyue-entry.jpg) |
+
+| 北门双语院牌 | 商学院 | 河海大学物联网工程学院 |
+| --- | --- | --- |
+| [![北门双语院牌](docs/thumbs/zhuoyue-schools.jpg)](docs/renders/zhuoyue-schools.jpg) | [![商学院](docs/thumbs/zhuoyue-business.jpg)](docs/renders/zhuoyue-business.jpg) | [![河海大学物联网工程学院](docs/thumbs/zhuoyue-iot.jpg)](docs/renders/zhuoyue-iot.jpg) |
+
+[从侧面看银色院牌的折边与背板](docs/renders/zhuoyue-plate-edge.jpg)
+
+| 一楼门厅 | 中柱与陈列柜 | HHUC 字母座凳 |
+| --- | --- | --- |
+| [![一楼门厅](docs/thumbs/zhuoyue-lobby.jpg)](docs/renders/zhuoyue-lobby.jpg) | [![中柱与陈列柜](docs/thumbs/zhuoyue-court.jpg)](docs/renders/zhuoyue-court.jpg) | [![HHUC 字母座凳](docs/thumbs/zhuoyue-seats.jpg)](docs/renders/zhuoyue-seats.jpg) |
+
+| 先師孔子题座 | 四足方鼎 | 软包座凳与落地木柜 |
+| --- | --- | --- |
+| [![先師孔子题座](docs/thumbs/zhuoyue-name.jpg)](docs/renders/zhuoyue-name.jpg) | [![四足方鼎](docs/thumbs/zhuoyue-ding.jpg)](docs/renders/zhuoyue-ding.jpg) | [![软包座凳与落地木柜](docs/thumbs/zhuoyue-close.jpg)](docs/renders/zhuoyue-close.jpg) |
+
+| 从一楼看玻璃顶 | 从十一层俯看天井 |
+| --- | --- |
+| [![从一楼看玻璃顶](docs/thumbs/zhuoyue-up.jpg)](docs/renders/zhuoyue-up.jpg) | [![从十一层俯看天井](docs/thumbs/zhuoyue-down.jpg)](docs/renders/zhuoyue-down.jpg) |
+
+| 环廊转角 | 西侧横廊 | 折返梯 · 位置推定 |
+| --- | --- | --- |
+| [![环廊转角](docs/thumbs/zhuoyue-ring.jpg)](docs/renders/zhuoyue-ring.jpg) | [![西侧横廊](docs/thumbs/zhuoyue-wing.jpg)](docs/renders/zhuoyue-wing.jpg) | [![折返梯 · 位置推定](docs/thumbs/zhuoyue-stair.jpg)](docs/renders/zhuoyue-stair.jpg) |
+
+### [工程训练中心](docs/campus.md#工程训练中心与醉花樱)
+
+| 工程训练中心与南侧场地 | 醉花樱与林间小径 |
+| --- | --- |
+| [![工程训练中心与南侧场地](docs/thumbs/engineering.jpg)](docs/renders/engineering.jpg) | [![醉花樱与林间小径](docs/thumbs/sakura.jpg)](docs/renders/sakura.jpg) |
+
+| 西门正立面 | 门廊与双竖牌 | 树下看门廊 |
+| --- | --- | --- |
+| [![西门正立面](docs/thumbs/engineering-west.jpg)](docs/renders/engineering-west.jpg) | [![门廊与双竖牌](docs/thumbs/engineering-plates.jpg)](docs/renders/engineering-plates.jpg) | [![树下看门廊](docs/thumbs/engineering-entrance.jpg)](docs/renders/engineering-entrance.jpg) |
+
+| 门厅与楼层图 | 楼梯后方证书柜 | 一层楼梯入口 |
+| --- | --- | --- |
+| [![门厅与楼层图](docs/thumbs/engineering-hall.jpg)](docs/renders/engineering-hall.jpg) | [![楼梯后方证书柜](docs/thumbs/engineering-cabinet.jpg)](docs/renders/engineering-cabinet.jpg) | [![一层楼梯入口](docs/thumbs/engineering-stairs.jpg)](docs/renders/engineering-stairs.jpg) |
+
+| 工场内院 | 南通道菱格铁门 | 南侧实训场 |
+| --- | --- | --- |
+| [![工场内院](docs/thumbs/engineering-court.jpg)](docs/renders/engineering-court.jpg) | [![南通道菱格铁门](docs/thumbs/engineering-gate.jpg)](docs/renders/engineering-gate.jpg) | [![南侧实训场](docs/thumbs/engineering-yard.jpg)](docs/renders/engineering-yard.jpg) |
+
+| 门厅展板与楼层示意图 | 玻璃门与中柱 |
+| --- | --- |
+| [![门厅展板与楼层示意图](docs/thumbs/engineering-boards.jpg)](docs/renders/engineering-boards.jpg) | [![玻璃门与中柱](docs/thumbs/engineering-clear.jpg)](docs/renders/engineering-clear.jpg) |
+
+[全部视角与复原依据](docs/campus.md#工程训练中心与醉花樱) · [楼层图与推定范围](areas/engineering/README.md)
 
 <a id="若水广场与英才楼"></a>
 
@@ -34,6 +98,16 @@
 | 广场与周边楼群 | 旗台与草坪 | 若水题名石 |
 | --- | --- | --- |
 | [![广场与周边楼群](docs/thumbs/ruoshui-square.jpg)](docs/renders/ruoshui-square.jpg) | [![旗台与草坪](docs/thumbs/ruoshui-plaza.jpg)](docs/renders/ruoshui-plaza.jpg) | [![若水题名石](docs/thumbs/ruoshui-stone.jpg)](docs/renders/ruoshui-stone.jpg) |
+
+| 风中的国旗 | 旱喷正面与五束主喷 | 从林下望向旗台 |
+| --- | --- | --- |
+| [![风中的国旗](docs/thumbs/ruoshui-flag.jpg)](docs/renders/ruoshui-flag.jpg) | [![旱喷正面与五束主喷](docs/thumbs/ruoshui-curtain.jpg)](docs/renders/ruoshui-curtain.jpg) | [![从林下望向旗台](docs/thumbs/ruoshui-fountain.jpg)](docs/renders/ruoshui-fountain.jpg) |
+
+| 椭圆铺地与三道格栅 | 红灰编织砖 | 题名石后的卵石小径 |
+| --- | --- | --- |
+| [![椭圆铺地与三道格栅](docs/thumbs/ruoshui-bird.jpg)](docs/renders/ruoshui-bird.jpg) | [![红灰编织砖](docs/thumbs/ruoshui-brick.jpg)](docs/renders/ruoshui-brick.jpg) | [![题名石后的卵石小径](docs/thumbs/ruoshui-garden.jpg)](docs/renders/ruoshui-garden.jpg) |
+
+[国旗动态与喷泉开关](docs/ruoshui.md) · [复原依据与推定范围](docs/ruoshui.md#影像与推定范围)
 
 ### [英才楼与实验楼](docs/yingcai.md)
 
@@ -413,11 +487,77 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | --- | --- |
 | [![四人寝室样板](docs/thumbs/dorm-room.jpg)](docs/renders/dorm-room.jpg) | [![走道样板](docs/thumbs/corridor.jpg)](docs/renders/corridor.jpg) |
 
+### [校园围墙与北二门](docs/campus.md#校园围墙与北二门)
+
+| 从校外看北二门 | 从校内看北二门 | 海苑车棚与门柱 |
+| --- | --- | --- |
+| [![从校外看北二门](docs/thumbs/north-two-road.jpg)](docs/renders/north-two-road.jpg) | [![从校内看北二门](docs/thumbs/north-two.jpg)](docs/renders/north-two.jpg) | [![海苑车棚与门柱](docs/thumbs/perimeter-haiyuan.jpg)](docs/renders/perimeter-haiyuan.jpg) |
+
+| 西看台下的临街门面 | 花田东侧铁栏 | 驾校弧棚外侧的围墙 |
+| --- | --- | --- |
+| [![西看台下的临街门面](docs/thumbs/perimeter-stand.jpg)](docs/renders/perimeter-stand.jpg) | [![花田东侧铁栏](docs/thumbs/perimeter-east.jpg)](docs/renders/perimeter-east.jpg) | [![驾校弧棚外侧的围墙](docs/thumbs/perimeter-yard.jpg)](docs/renders/perimeter-yard.jpg) |
+
+[沿校界查看全部十处](docs/campus.md#校园围墙与北二门) · [围墙分段与门区说明](areas/boundary/README.md)
+
 ### [食堂与乐水园](docs/campus.md#食堂与乐水园)
 
-| 河苑餐厅 | 海苑餐厅 | 海苑一层餐区 |
+[河苑与民族餐厅](#河苑餐厅) · [海苑三个楼层](#海苑餐厅) · [水岸与乐水园](#海苑水岸与乐水园)
+
+[两座食堂的照片依据与推定范围](areas/canteens/README.md) · 招牌以搬迁前本地影像为准，中文店名看不清的两处保留空白。
+
+#### 河苑餐厅
+
+| 东南角门厅 | 回望双梯 |
+| --- | --- |
+| [![东南角门厅](docs/thumbs/heyuan.jpg)](docs/renders/heyuan.jpg) | [![回望双梯](docs/thumbs/he-entry.jpg)](docs/renders/he-entry.jpg) |
+
+| 一楼就餐区 | 黄色连桌 |
+| --- | --- |
+| [![一楼就餐区](docs/thumbs/he-one.jpg)](docs/renders/he-one.jpg) | [![黄色连桌](docs/thumbs/he-yellow.jpg)](docs/renders/he-yellow.jpg) |
+
+| 超市与侧梯 | 售餐转角 |
+| --- | --- |
+| [![超市与侧梯](docs/thumbs/he-market.jpg)](docs/renders/he-market.jpg) | [![售餐转角](docs/thumbs/he-window.jpg)](docs/renders/he-window.jpg) |
+
+| 西侧双拱门 · 民族餐厅 | 南面双拱雨篷 | 民族餐厅 · 白桌蓝凳（推定布局） |
 | --- | --- | --- |
-| [![河苑餐厅](docs/thumbs/heyuan-day.jpg)](docs/renders/heyuan-day.jpg) | [![海苑餐厅](docs/thumbs/haiyuan-day.jpg)](docs/renders/haiyuan-day.jpg) | [![海苑一层餐区](docs/thumbs/dining.jpg)](docs/renders/dining.jpg) |
+| [![西侧双拱门](docs/thumbs/he-minzu.jpg)](docs/renders/he-minzu.jpg) | [![南面双拱雨篷](docs/thumbs/he-south-arches.jpg)](docs/renders/he-south-arches.jpg) | [![民族餐厅内景](docs/thumbs/he-minzu-room.jpg)](docs/renders/he-minzu-room.jpg) |
+
+| 二楼长窗 | 二楼连凳桌 |
+| --- | --- |
+| [![二楼长窗](docs/thumbs/he-two.jpg)](docs/renders/he-two.jpg) | [![二楼连凳桌](docs/thumbs/he-bench.jpg)](docs/renders/he-bench.jpg) |
+
+| 称菜区彩绘与红椅 | 画墙后的小餐厅 |
+| --- | --- |
+| [![称菜区彩绘与红椅](docs/thumbs/he-fish.jpg)](docs/renders/he-fish.jpg) | [![画墙后的小餐厅](docs/thumbs/he-booth.jpg)](docs/renders/he-booth.jpg) |
+
+#### 海苑餐厅
+
+| 楼体与前坪 | 扬子餐厅正门 |
+| --- | --- |
+| [![楼体与前坪](docs/thumbs/haiyuan.jpg)](docs/renders/haiyuan.jpg) | [![扬子餐厅正门](docs/thumbs/hai-front.jpg)](docs/renders/hai-front.jpg) |
+
+| 西楼梯入口 | 东侧架空入口 |
+| --- | --- |
+| [![西楼梯入口](docs/thumbs/hai-west.jpg)](docs/renders/hai-west.jpg) | [![东侧架空入口](docs/thumbs/hai-east.jpg)](docs/renders/hai-east.jpg) |
+
+| 一楼弧窗餐区 | 弯管靠背餐桌 | 一楼窗边 |
+| --- | --- | --- |
+| [![一楼弧窗餐区](docs/thumbs/dining.jpg)](docs/renders/dining.jpg) | [![弯管靠背餐桌](docs/thumbs/hai-mint.jpg)](docs/renders/hai-mint.jpg) | [![一楼窗边](docs/thumbs/hai-glass.jpg)](docs/renders/hai-glass.jpg) |
+
+| 二楼售餐区 | 二楼圆凳桌 | 弧窗旁的橙椅 |
+| --- | --- | --- |
+| [![二楼售餐区](docs/thumbs/hai-two.jpg)](docs/renders/hai-two.jpg) | [![二楼圆凳桌](docs/thumbs/hai-round.jpg)](docs/renders/hai-round.jpg) | [![弧窗旁的橙椅](docs/thumbs/hai-arc.jpg)](docs/renders/hai-arc.jpg) |
+
+| 三楼餐区 | 三楼木桌椅 |
+| --- | --- |
+| [![三楼餐区](docs/thumbs/hai-three.jpg)](docs/renders/hai-three.jpg) | [![三楼木桌椅](docs/thumbs/hai-wood.jpg)](docs/renders/hai-wood.jpg) |
+
+| 西侧梯厅 | 一至二楼楼梯墙绘 | 东侧楼梯 |
+| --- | --- | --- |
+| [![西侧梯厅](docs/thumbs/hai-stair-west.jpg)](docs/renders/hai-stair-west.jpg) | [![一至二楼楼梯墙绘](docs/thumbs/hai-mural.jpg)](docs/renders/hai-mural.jpg) | [![东侧楼梯](docs/thumbs/hai-stair-east.jpg)](docs/renders/hai-stair-east.jpg) |
+
+#### 海苑水岸与乐水园
 
 | 海苑花田 | 乐水园水岸 | 乐水园长廊 |
 | --- | --- | --- |
@@ -439,7 +579,7 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
 | Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
 
-**全校漫游**中按 `F8` 选择 138 个地点之一，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
+**全校漫游**中按 `F8` 选择 245 个地点之一，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
 
 **Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 
@@ -463,7 +603,7 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 & $py -X utf8 .\tools\verify.py
 ```
 
-完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 17,864 个对象，其中 17,143 个为网格。
+完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,416 个对象，其中 17,326 个为网格。
 
 <details>
 <summary>指定输出目录、中断续建与检查范围</summary>
@@ -480,10 +620,10 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 2. 运行 `& $py .\build.py --check --area weixue` 检查为学楼及公共依赖。其他区域的标识可用 `& $py .\build.py --list-areas` 查看。
 3. 按[协作指南](CONTRIBUTING.md)完成检查，附同机位前后对照和影像依据。共用几何与材质在 [shared/core](shared/core/)，[装配顺序](assembly/order.json)与[演示脚本](demo/README.md)分别维护。
 
-更新效果图时，将原图放在 `docs/renders/`，按所属区域添加图片链接。在仓库根目录运行 `& .\tools\readme_thumbnails.ps1` 即可根据首页表格重新生成 [缩略图](docs/thumbs/)。
+更新效果图时，只将模型渲染图放在 `docs/renders/`，按所属区域添加图片链接。在仓库根目录运行 `& .\tools\readme_thumbnails.ps1` 即可根据首页表格重新生成 [缩略图](docs/thumbs/)。
 
 ## 复原范围
 
-建筑以外观为主。图书馆、为学楼和英才楼北翼有部分可进入的室内空间，普通宿舍等建筑主要补齐临窗陈设。尺寸、遮挡处和部分房间布局依据影像推定，不能作为测绘成果。2025 年搬迁后的照片只用于核对建筑，绿化参考搬迁前的影像。
+图书馆、为学楼、英才楼北翼、厚德楼、卓越楼、工程训练中心、河苑和海苑均有部分可进入的室内空间。普通宿舍以外立面和临窗陈设为主。尺寸、遮挡处和部分房间布局依据影像推定，不能作为测绘成果。2025 年搬迁后的照片只用于核对建筑，绿化参考搬迁前的影像。
 
 仓库提供建模代码、必要的网格和纹理、演示脚本及效果图。校园模型、UE 工程和动画在本地生成。原始相册、字体和成片不随仓库分发，构建无需原始相册。

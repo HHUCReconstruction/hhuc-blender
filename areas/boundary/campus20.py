@@ -19,7 +19,7 @@ def put(name, info):
     (proof / (name + ".json")).write_text(json.dumps(info, ensure_ascii=False, indent=2), "utf8")
 
 
-def group(ob):
+def zone_id(ob):
     return ob.users_collection[0].name.split(" |")[0] if ob.users_collection else ""
 
 
@@ -48,7 +48,7 @@ def finger(exclude=()):
                 o.parent.name if o.parent else "",
                 o.hide_render,
                 o.hide_viewport,
-                group(o),
+                zone_id(o),
             )
         )
     return hashlib.sha256(json.dumps(sorted(rows), ensure_ascii=False).encode()).hexdigest()
@@ -91,7 +91,57 @@ def geometry(o):
 
 
 def expected_size(changes):
-    return changes["original_count"] - len(changes["removed"]) + len(changes["roads"])
+    return changes["original_count"] - len(changes["removed"]) + len(changes["roads"]) + len(changes.get("perimeter", []))
+
+
+run_part("route")
+route = campus_route()
+lengths = check_route(route)
+
+# Four trunks intersected existing south walls. Two street trees obstructed
+# the newly identified north driveway. Retain their
+# species, scale and side of the wall. Offsets are in campus coordinates.
+root_offsets = {
+    "工训 · 林带树冠.231": (274.895, -79.57, 0, .84),
+    "为学 · tree_small.196": (21.763, -66.661, 0, -.54),
+    "为学 · tree_small.199": (-87.098, -66.551, 0, -.51),
+    "为学 · tree_small.069": (-94.928, -66.318, 0, -.75),
+    "北区 · 行道树.518": (308.143, 248.537, 5.66, 1.58),
+    "北区 · 行道树.357": (308.421, 252.242, -5.98, 3.04),
+}
+
+
+def check_roots(moved):
+    for name, (x, y, dx, dy) in root_offsets.items():
+        tree = s.objects[name]
+        assert tree.parent is None
+        pos = inv @ tree.location
+        assert dist((pos.x, pos.y), (x + dx * moved, y + dy * moved)) < .012, name
+
+
+def build_perimeter():
+    check_roots(False)
+    for name, (_, _, dx, dy) in root_offsets.items():
+        s.objects[name].location += W.to_3x3() @ Vector((dx, dy, 0))
+    check_roots(True)
+    run_part("perimeter")
+    bpy.context.view_layer.update()
+    return built
+
+
+def check_perimeter(names):
+    check_roots(True)
+    assert {o.name for o in s.objects if zone_id(o) in {"236", "237", "238"}} == set(names)
+    assert len(names) == len(set(names)) == 36
+    labels = {s.objects[n].get("校界分段") for n in names}
+    assert {r["label"] for r in route if r["bays"]} <= labels
+    for name in names:
+        ob = s.objects[name]
+        assert not ob.hide_render and ob.data.uv_layers.active and all(ob.data.materials)
+        assert len(ob.data.polygons) and np.isfinite(geometry(ob)).all()
+    return dict(lengths=lengths, route=route, roots=root_offsets,
+                bays=sum(s.objects[n].get("分跨数", 0) for n in names),
+                pickets=sum(s.objects[n].get("竖杆数", 0) for n in names))
 
 
 if mode == "make":
@@ -99,19 +149,19 @@ if mode == "make":
     assert len(old) == 27 and all(
         o.type == "MESH" and len(o.users_collection) == 1 and not o.children for o in old
     )
-    assert [sum(group(o) == g for o in old) for g in ["90", "102", "148"]] == [2, 21, 4]
+    assert [sum(zone_id(o) == g for o in old) for g in ["90", "102", "148"]] == [2, 21, 4]
     extents = json.loads((D / "bounds.json").read_text("utf8"))
     manifest = dict(
         source=orig.name,
         original_count=len(s.objects),
-        untouched=finger({o.name for o in old}),
+        untouched=finger({o.name for o in old} | set(root_offsets)),
         images=packed(),
         removed=[],
         roads=[],
     )
     for o in old:
         n = o.name
-        g = group(o)
+        g = zone_id(o)
         me = o.data
         v = geometry(o)
         limits = np.r_[v.min(0), v.max(0)]
@@ -155,8 +205,10 @@ if mode == "make":
         co = next(c for c in bpy.data.collections if c.name.startswith(num + " | "))
         co.name = num + " | " + txt
     assert not targets() and len(s.objects) == expected_size(manifest) and len(manifest["roads"]) == 2
-    assert manifest["untouched"] == finger({r["name"] for r in manifest["roads"]})
+    assert manifest["untouched"] == finger({r["name"] for r in manifest["roads"]} | set(root_offsets))
     manifest["buildings"] = sum(r["building_count"] for r in manifest["removed"])
+    manifest["perimeter"] = build_perimeter()
+    put("perimeter", check_perimeter(manifest["perimeter"]))
     put("changes", manifest)
     s.name = "河海大学常州校区（新北）"
     for block in list(bpy.data.texts):
@@ -199,10 +251,11 @@ if mode == "check":
         file=dest.name,
         bytes=dest.stat().st_size,
         objects=len(s.objects),
-        untouched=finger(roads),
+        untouched=finger(roads | set(m["perimeter"]) | set(root_offsets)),
         removed_remaining=[o.name for o in targets()],
         **packed(),
     )
+    check_perimeter(m["perimeter"])
     put("verified", report)
     print(report, flush=True)
     assert (

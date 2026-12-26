@@ -10,6 +10,9 @@ flush("工训 · 保留北侧校道、南通道、边墙和路灯")
 T = G13
 bed13 = "醉花樱 · 草地微地形"
 pathbase = "醉花樱 · 灰缝"
+# The entry paths are the first users. Blender drops unused materials at a checkpoint.
+if tr not in M:
+    shade(tr, "776b5b", "beb09d", 0.32, 49, 0.0004, 0)
 bricks = []
 A = D.parent / "assets"
 pbr(bed13, "leafy_grass", "596135", 2.089, "a6cb8a", 0.834)

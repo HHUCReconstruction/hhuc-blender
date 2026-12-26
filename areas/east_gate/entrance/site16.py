@@ -21,24 +21,7 @@ def curb16(x0, x1, y, w, h=0.203):
         box(x0 + d * (k + 0.5), y, 0.051, abs(d) - 0.006, w, h - 0.051, choice([bstr, curb, bstr]))
 
 
-def fence16(a, b, y, h=1.87):
-    n = round((b - a) / 3.01)
-    d = (b - a) / n
-    for j in range(n + 1):
-        x = a + d * j
-        box(x, y, 0.071, 0.305, 0.351, h + 0.08, slate)
-        box(x, y, h + 0.14, 0.344, 0.381, 0.058, bstr)
-        if j == n:
-            break
-        box(x + d * 0.5, y, 0.06, d, 0.231, 0.342, bstr)
-        for z in [0.466, h - 0.24, h - 0.083]:
-            box(x + d / 2, y, z, d, 0.048, 0.034, burn)
-        for i in range(19):
-            xx = x + d * (i + 0.5) / 19
-            box(xx, y, 0.413, 0.018, 0.022, h - 0.405, burn)
-            rod((xx, y, h), (xx, y, h + 0.08), 0.022, burn, 5, 0.002)
-
-
+# The continuous outer railing, including the gate returns, is built in boundary.
 def boll16(x, y, z=0.119):
     cyl(x, y, z, 0.084, 0.115, slate)
     cyl(x, y, z + 0.114, 0.055, 0.688, gm)
@@ -100,8 +83,6 @@ for k in [-1, 1]:
         box(k * 5.49, j * 2.3 + 1.06, 0.096, 0.108, 1.74, 0.003, paint)
     for j in range(5):
         boll16(5.812 * k, 2.4 + j * 1.991, 0.087)
-fence16(-48.2, -15.27, 0.55)
-fence16(15.45, 52.6, 0.53)
 flush("东门 · 晋陵北路入口与网格禁停区", 0.0022)
 T = WW
 pad16(-77, 189, -29.31, -19.26, 0.092, asph)
@@ -124,8 +105,6 @@ for a in np.arange(46.527, 187, 6.133):
     box(a, -24.91, 0.093, 2.85, 0.104, 0.003, paint)
 for i in range(4):
     pole16(5.907, 6.131 + i * 12.3, 0.071, 6.44)
-fence16(18.4, 46.16, 1.93)
-fence16(-42.4, -12.2, 0.55)
 flush("西门 · 体育场南侧接道与人行过街", 0.002)
 T = NN
 pad16(-48.5, 51.5, -33.62, -15.51, 0.101, asph)

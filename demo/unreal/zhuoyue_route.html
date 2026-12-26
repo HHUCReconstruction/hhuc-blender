@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卓越楼 · 实拍与模型对照</title>
+<style>
+:root{color-scheme:light;--ink:#182a36;--muted:#536871;--paper:#f5f4ed;--accent:#185c63;--rule:#c4cfca}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header,main,nav>div,footer{max-width:1880px;margin:auto;padding-inline:clamp(18px,4vw,88px)}
+header{padding-block:48px 30px;display:flex;align-items:end;gap:26px;justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3,p,figure{margin:0}h1{font:600 clamp(32px,4vw,55px)/1.18 "Songti SC",SimSun,serif;letter-spacing:.045em}
+header p{margin-top:14px;max-width:55em;color:var(--muted)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.14em;margin-bottom:12px;color:var(--accent)}
+nav{position:sticky;top:0;background:#17323b;color:white;z-index:2}nav>div{display:flex;gap:24px;overflow:auto;white-space:nowrap}
+nav a{color:#d0dfdf;padding:14px 0;font-size:15px;border-bottom:3px solid transparent}
+nav a.current{color:white;border-color:#e5bc82}section,article{scroll-margin-top:72px}
+h2{padding:42px 0 16px;font-size:27px;font-weight:620}h2 small{color:#747e78;font-weight:400;margin-left:14px;font-size:14px}
+article{padding:20px 0 34px;border-top:1px solid var(--rule)}
+h3{font-size:20px;font-weight:590}h3 span,figcaption b{font:500 13px ui-monospace,monospace;color:var(--accent);margin-right:12px}
+article p{color:var(--muted);margin:6px 0 16px;font-size:15px}
+.details{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:15px}
+.details strong{color:var(--muted);font-size:14px;font-weight:500}
+.details a{border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}figure{min-width:0}
+figure a{display:block;position:relative;background:#182328;aspect-ratio:1.6;cursor:zoom-in;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:contain}
+#zhuoyue-down figure a,#zhuoyue-up figure a{aspect-ratio:3/4;background:#d7dfdb}
+#zhuoyue-down figure:last-child img,#zhuoyue-up figure:last-child img{object-fit:cover}
+#zhuoyue-ding figure:first-child img{background:#22282c}
+#zhuoyue-name figure:first-child img{background:#271a16}
+#zhuoyue-lobby figure:first-child img,#zhuoyue-return figure:first-child img{object-fit:cover}
+figcaption{color:var(--muted);font-size:14px;margin-top:7px}figcaption a{display:inline;background:none;cursor:pointer}
+dialog{padding:0;border:0;background:#101d22;color:#fff;width:97vw;max-width:1850px;height:94vh;max-height:96vh}
+dialog::backdrop{background:#0a1820d9}dialog img{height:calc(100% - 62px)}
+.bar{display:flex;gap:14px;align-items:center;justify-content:center;height:62px;font-size:15px}
+.bar a,.bar button{border:0;color:white;background:transparent;font:inherit;cursor:pointer;padding:8px}
+.bar button:hover,.bar a:hover{background:#34535a}.bar span{max-width:43%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+footer{border-top:1px solid var(--rule);padding-block:22px 52px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}header{padding-block:28px}nav>div{gap:18px}h2 small{display:block;margin:4px 0}article{padding-bottom:26px}.bar{gap:3px;font-size:13px}}
+</style>
+<header><div><div class="eyebrow">河海大学常州校区　/　新北　·　教学区</div><h1>卓越楼</h1>
+<p>每组从左到右依次为实拍、Blender 渲染和 UE 日景。点击任一张图放大，用左右键切换。</p>
+<div class="details"><strong>细节对照</strong><a href="#zhuoyue-name">先師孔子题座</a><a href="#zhuoyue-ding">四足方鼎</a><a href="#zhuoyue-close">软包座凳与陈列柜</a><a href="#zhuoyue-entry">北立面</a><a href="#zhuoyue-schools">双语院牌</a><a href="#zhuoyue-plate-edge">金属折边</a></div></div>
+<a href="../Campus/index.html#zhuoyue-seats">返回全校图集 ↗</a></header>
+<nav><div></div></nav><main></main>
+<footer>点击图片放大，按左右键切换画面，按 Esc 退出。标注为推定的房间和通道仍需要平面图或补充照片核实。</footer>
+<dialog><img alt=""><div class="bar"><button id="back" aria-label="上一张">←</button><span></span><button id="next" aria-label="下一张">→</button><a target="_blank" rel="noopener">原图 ↗</a><button id="close">关闭</button></div></dialog>
+<script>
+const items=/*view-data*/[],groups=[
+ ['天井','软包座凳、陈列柜与玻璃顶',5],
+ ['一楼大厅','孔子像、方鼎与入口',4],
+ ['各层通道','环廊、两翼与折返梯',3],
+ ['楼外与屋面','北门双院牌、前坪与玻璃顶',7]];
+const $=q=>document.querySelector(q),slides=[];
+let index=0,pos=0;
+function tag(parent,name,text){const n=document.createElement(name);if(text)n.textContent=text;parent.append(n);return n}
+function show(i){index=(i+slides.length)%slides.length;const [path,caption]=slides[index];$('dialog img').src=path;$('dialog img').alt=caption;$('.bar span').textContent=caption;$('.bar a').href=path;if(!$('dialog').open)$('dialog').showModal()}
+function shot(row,src,caption,title,idx){
+ const fig=tag(row,'figure'),a=tag(fig,'a'),im=tag(a,'img'),cap=tag(fig,'figcaption');
+ a.href=src;im.alt=title+' · '+caption;im.loading=pos<3?'eager':'lazy';im.src=src;tag(cap,'b',idx);cap.append(caption);
+ const i=slides.push([src,im.alt])-1;a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(i)}};return cap
+}
+groups.forEach(([heading,sub,n],i)=>{
+ const s=tag($('main'),'section');s.id='part-'+i;const h=tag(s,'h2',heading);tag(h,'small',sub);
+ const nav=tag($('nav div'),'a',heading);nav.href='#'+s.id;
+ for(let j=0;j<n;j++){
+ const {key,title,note,reference,source,night,corner}=items[pos++],article=tag(s,'article');article.id=key;
+ const titleNode=tag(article,'h3');tag(titleNode,'span',String(pos).padStart(2,'0'));titleNode.append(title);
+ tag(article,'p',note);const row=tag(article,'div');row.className='grid';
+ if(reference)shot(row,reference,source,title,'01');else tag(row,'p','本机未找到参考影像');
+ shot(row,'../Campus/Blender/'+key+'.jpg','Blender · Cycles',title,'02');
+ const cap=shot(row,'../Campus/'+key+'.png','UE 5.9 · 实时日景',title,'03');
+ if(corner){
+   const links=tag(article,'div');links.className='details';
+   const a=tag(links,'a','商学院院牌下沿与背板近景 · Blender ↗');
+   a.href='zhuoyue-corner.jpg';
+   const idx=slides.push([a.href,'商学院院牌下沿与背板近景 · Blender'])-1;
+   a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(idx)}};
+ }
+ if(night){const a=tag(cap,'a','　查看夜景 ↗');a.href='../Campus/night--'+key+'.png';a.target='_blank'}
+ }});
+function mark(){const nodes=Array.from(document.querySelectorAll('section'));let i=nodes.findLastIndex(s=>s.getBoundingClientRect().top<145);document.querySelectorAll('nav a').forEach((a,k)=>a.classList.toggle('current',k===Math.max(0,i)))}
+addEventListener('scroll',mark,{passive:true});mark();
+$('#close').onclick=()=>$('dialog').close();$('#back').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
+addEventListener('keydown',e=>{if($('dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}});
+if(location.hash)document.getElementById(location.hash.substring(1))?.scrollIntoView();
+</script></html>

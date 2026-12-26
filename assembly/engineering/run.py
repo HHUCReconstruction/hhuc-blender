@@ -53,7 +53,7 @@ print("encroaching plants", len(changed), flush=True)
 component("facade_tools")
 center_sign = True
 keep_fine_strokes = True
-sign_source = "工程训练中心门厅原字轮廓"
+sign_source = "按实拍核读，使用新生成的完整黑体字稿制作烤漆立体字"
 component("lettering")
 component("site_furniture")
 component("site_tools")

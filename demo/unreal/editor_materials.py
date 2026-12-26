@@ -7,7 +7,7 @@ import surface_filter
 ME=u.MaterialEditingLibrary
 MP=u.MaterialProperty
 TARGET=BASE+('/Campus/Materials' if DATA.get('campus') else '/Materials')
-EXPOSED={'馆外 | 方砖步道','馆 | 广场拼方','馆 | 灰色踏面','路面 | 沥青',
+EXPOSED={'若水旱喷 · 浅灰火烧麻石','若水旱喷 · 暗褐石嵌带','馆外 | 方砖步道','馆 | 广场拼方','馆 | 灰色踏面','路面 | 沥青',
          '广场西路 · 补面沥青','西门 · 旧沥青'}
 
 
@@ -43,6 +43,65 @@ def shader(kind,channels,textures,spec):
         link(a,f,'A')
         link(b,f,'B')
         return f
+    if kind in ('flagCloth','spray'):
+        # Offset in campus centimetres. FBX is the neutral basis, not the
+        # evaluated first frame. The red field and print use one set of UVs.
+        clock=node('Time',-1770,960)
+        if kind=='flagCloth':
+            coord=node('TextureCoordinate',-1770,790)
+            source='''
+float u = saturate(Coord.x), v = saturate(Coord.y);
+float4 phase=float4(7.1*u-1.27*v+.54*sin(4*v),13.6*u+2.65*v,
+                    22.1*u-4.1*v,2.2*u+.36*v)-Seconds*float4(4.2,6.7,10.4,1.58);
+float q=dot(sin(phase),float4(.19,.057,.022,.165)*pow(max(.000001,u),float4(.78,1.32,2.,1.35)));
+float r=dot(cos(phase),float4(.043,.022,.009,.034))*u*u;
+float z=dot(sin(phase+1.18),float4(.064,.026,.018,.074))*pow(u,1.4);
+return 100*float3(.5*r-.8660254*q,-.5*q-.8660254*r,z);
+'''
+        else:
+            coord=node('WorldPosition',-1770,790)
+            source='''
+float h = Coord.z*.01;
+float a = 5.7*h + .018*Coord.x - .013*Coord.y - Seconds*9.36;
+return saturate((h-.06)*.33)*float3(2.4*cos(a),2.1*sin(a),3.4*sin(a+.7));
+'''
+        pins=[]
+        for key in ('Coord','Seconds'):
+            pin=u.CustomInput()
+            pin.set_editor_property('input_name',key)
+            pins.append(pin)
+        wave=node('Custom',-1290,850,inputs=pins,code=source,description='Ruoshui displacement',
+                  output_type=u.CustomMaterialOutputType.CMOT_FLOAT3)
+        link(coord,wave,'Coord')
+        link(clock,wave,'Seconds')
+        output(wave,'WORLD_POSITION_OFFSET')
+        if kind=='flagCloth':
+            # WPO changes the silhouette but leaves the rest-frame normals
+            # in place. Differentiate the lateral travel in cloth UVs to let
+            # the light follow the folds, including the smaller fly ripples.
+            slopes='''
+float u=clamp(Coord.x,.006,1.), v=saturate(Coord.y);
+float4 freq=float4(7.1,13.6,22.1,2.2);
+float4 vertical=float4(-1.27,2.65,-4.1,.36);
+float4 ph=freq*u+vertical*v-Seconds*float4(4.2,6.7,10.4,1.58);
+ph.x+=.54*sin(4*v);
+vertical.x+=2.16*cos(4*v);
+float4 power=float4(.78,1.32,2.,1.35);
+float4 amp=float4(.19,.057,.022,.165)*pow(u,power);
+float du=dot(amp,cos(ph)*freq+sin(ph)*power/u);
+float dv=dot(amp,cos(ph)*vertical);
+return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
+'''
+            normal=node('Custom',-1250,1200,inputs=pins,code=slopes,description='Ruoshui moving folds',
+                        output_type=u.CustomMaterialOutputType.CMOT_FLOAT3)
+            link(coord,normal,'Coord')
+            link(clock,normal,'Seconds')
+            output(normal,'NORMAL')
+            output(value('FabricSpecular',.18,-330,460),'SPECULAR')
+        if kind=='spray':
+            m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_TRANSLUCENT,two_sided=True,
+                translucency_lighting_mode=u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING))
+            output(value('Density',.27,-430,510),'OPACITY')
     if kind=='led':
         # Lumen skips these tiny camera-visible emitters. Lighting of the
         # adjacent wall is supplied separately from the source centrelines.
@@ -100,7 +159,31 @@ def shader(kind,channels,textures,spec):
         m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.34))
     if kind=='print':
         m.set_editor_property('two_sided',True)
+    def field_node(source,pins,label,size,x,y):
+        inputs=[]
+        for key in pins:
+            pin=u.CustomInput()
+            pin.set_editor_property('input_name',key)
+            inputs.append(pin)
+        q=node('Custom',x,y,description=label,code=source,inputs=inputs,
+               output_type=getattr(u.CustomMaterialOutputType,'CMOT_FLOAT'+str(size)))
+        for key,p in pins.items():
+            link(p,q,key)
+        return q
+    def components(src,keys,x,y):
+        q=node('ComponentMask',x,y,**{k:k in keys for k in 'rgba'})
+        link(src,q,'')
+        return q
     samples={}
+    outside=kind in ('asphalt','basketWeave','pavingStone','sprayDeck','facadeTile','facadePaint','weixueWall')
+    wall=kind in ('facadeTile','facadePaint','weixueWall')
+    if outside:
+        site=node('WorldPosition',-3110,-1450)
+        flags={'SitePos':site,'IsWall':node('Constant',-3100,-1200,r=float(wall))}
+        use=field_node(surface_filter.EXTERIOR_FIELD,flags,'Site wear',3,-2800,-1340)
+        fraction=components(use,'r',-2430,-1330)
+        pigment=components(use,'g',-2420,-1160)
+        polish=components(use,'b',-2420,-1010)
     if channels:
         if kind=='bark':
             # The linked plane trees have no UV seam. Project the mottled
@@ -128,12 +211,30 @@ def shader(kind,channels,textures,spec):
         mask=node('ComponentMask',-1300,-310,r=True,g=True,b=False,a=False)
         link(multiplier,mask,'')
         repeat=mul(uv,mask,-1090,-490)
+        alternate=None
+        if kind=='asphalt':
+            coords=field_node(surface_filter.ASPHALT_COORDS,{'SitePos':site,'InvSize':mask},'Road projections',4,-2370,-480)
+            repeat=components(coords,'rg',-1960,-470)
+            alternate=components(coords,'ba',-1960,-650)
+            intact=node('SmoothStep',-1950,-940,const_min=.04,const_max=.66)
+            link(fraction,intact,'Value')
+            fraction=node('LinearInterpolate',-1710,-950,const_a=.23,const_b=1.)
+            link(intact,fraction,'Alpha')
+        elif kind in ('basketWeave','facadeTile','weixueWall','pavingStone','sprayDeck') and 'D' in channels:
+            delta=components(rgb('BondShift',-1840,-910,(0,0,0)),'rg',-1490,-910)
+            alternate=node('Add',-1140,-820)
+            link(repeat,alternate,'A')
+            link(delta,alternate,'B')
         for idx,ch in enumerate(channels):
-            sampler={'N':'NORMAL','R':'MASKS','A':'MASKS','D':'COLOR','W':'MASKS'}[ch]
+            sampler={'N':'NORMAL','R':'MASKS','A':'MASKS','D':'COLOR','W':'MASKS','G':'MASKS'}[ch]
             tex=node('TextureSampleParameter2D',-805,-780+idx*320,parameter_name='Map_'+ch,
                      texture=textures[spec['textures'][ch]],
                      sampler_type=getattr(u.MaterialSamplerType,'SAMPLERTYPE_'+sampler))
-            if ch=='W':
+            if ch=='G':
+                # Site-wide grass pigment at 1:1 UVs, independent of the
+                # small repeating blade tile. Keep the original FBX V flip.
+                link(uv,tex,'UVs')
+            elif ch=='W':
                 # A long, skewed projection avoids a visible reset every 1.75 m
                 # and projects onto roofs and both campus facade directions.
                 wp=node('WorldPosition',-2470,-1900)
@@ -147,10 +248,26 @@ def shader(kind,channels,textures,spec):
                 link(coords,tex,'UVs')
             else:
                 link(repeat,tex,'UVs')
+            if alternate is not None and ch in 'DNR':
+                second=node('TextureSampleParameter2D',-1140,680+idx*300,parameter_name='Map_'+ch,
+                            texture=textures[spec['textures'][ch]],
+                            sampler_type=getattr(u.MaterialSamplerType,'SAMPLERTYPE_'+sampler))
+                link(alternate,second,'UVs')
+                mix=node('LinearInterpolate',-530,700+idx*300)
+                link(tex,mix,'A')
+                link(second,mix,'B')
+                link(fraction,mix,'Alpha')
+                tex=mix
+                if ch=='N':
+                    tex=node('Normalize',-310,730+idx*300)
+                    link(mix,tex,'')
             samples[ch]=tex
     color=rgb('Tint',-770,-1050,(1,1,1))
     if 'D' in samples:
         color=mul(color,samples['D'],-400,-690)
+    if kind=='summerTurf':
+        color=mul(color,samples['G'],-220,-810)
+        output(value('GrassSpecular',.19,-370,1030),'SPECULAR')
     if kind=='bark':
         h=node('Subtract',-910,1210)
         link(value('LimeHeight',130,-1140,1250),h,'A')
@@ -259,6 +376,22 @@ def shader(kind,channels,textures,spec):
                    output_type=u.CustomMaterialOutputType.CMOT_FLOAT3,description='Weixue runoff')
         for label,source in pins.items():
             link(source,color,label)
+    if outside:
+        color=mul(color,pigment,740,-1000)
+        if not weather:
+            output(value('MineralSpecular',.25,-170,420),'SPECULAR')
+    if kind=='sprayDeck':
+        wet=field_node(surface_filter.SPRAY_FOOTPRINT,{'SitePos':site,'Mottle':fraction},'Splash zone',1,-1130,2450)
+        dye=node('LinearInterpolate',-450,2420,const_a=1.)
+        link(rgb('WetStone',-880,2450,(.34,.36,.4)),dye,'B')
+        link(wet,dye,'Alpha')
+        color=mul(color,dye,915,-810)
+        smooth=node('LinearInterpolate',-250,2620)
+        link(samples['N'],smooth,'A')
+        link(rgb('SmoothNormal',-785,2660,(0,0,1)),smooth,'B')
+        link(wet,smooth,'Alpha')
+        samples['N']=node('Normalize',-70,2620)
+        link(smooth,samples['N'],'')
     output(color,'BASE_COLOR')
     if kind=='foliage':
         back=node('LinearInterpolate',-404,1240)
@@ -272,10 +405,19 @@ def shader(kind,channels,textures,spec):
         output(samples['D'],'OPACITY_MASK','A')
     elif 'A' in samples:
         output(samples['A'],'OPACITY_MASK','R')
-    if 'R' in samples and kind=='street':
+    if 'R' in samples:
+        rough_map=components(samples['R'],'r',-430,345)
+        if outside:
+            rough_map=mul(rough_map,polish,-250,345)
+    if 'R' in samples and kind in ('street','asphalt','pavingStone','sprayDeck'):
         finish=node('LinearInterpolate',-225,58,const_b=.18)
-        link(samples['R'],finish,'A','R')
+        link(rough_map,finish,'A')
         link(value('Film',0,-530,152),finish,'Alpha')
+        if kind=='sprayDeck':
+            splash=node('LinearInterpolate',160,220,const_b=.094)
+            link(finish,splash,'A')
+            link(wet,splash,'Alpha')
+            finish=splash
         output(finish,'ROUGHNESS')
     elif weather:
         variation=node('LinearInterpolate',-440,1750)
@@ -284,20 +426,32 @@ def shader(kind,channels,textures,spec):
         link(aggregate,variation,'Alpha')
         if 'R' in samples:
             combined=node('LinearInterpolate',-150,1710,const_alpha=.46)
-            link(samples['R'],combined,'A','R')
+            link(rough_map,combined,'A')
             link(variation,combined,'B')
             variation=combined
+        if outside and 'R' not in samples:
+            variation=mul(variation,polish,140,1710)
         output(variation,'ROUGHNESS')
     elif 'R' in samples:
-        output(samples['R'],'ROUGHNESS','R')
+        output(rough_map,'ROUGHNESS')
     else:
         output(value('Roughness',.56,-340,100),'ROUGHNESS')
     output(value('Metallic',0,-340,-35),'METALLIC')
-    output(rgb('Glow',-340,255,(0,0,0)),'EMISSIVE_COLOR')
+    emission=rgb('Glow',-340,255,(0,0,0))
+    if kind=='spray':
+        # The recessed fittings light the foot of each stream most strongly.
+        height=node('ComponentMask',-1110,2030,r=False,g=False,b=True,a=False)
+        link(coord,height,'')
+        falloff=node('SmoothStep',-860,2030,const_min=10.,const_max=530.)
+        link(height,falloff,'Value')
+        light=node('LinearInterpolate',-615,2010,const_a=1.5,const_b=.74)
+        link(falloff,light,'Alpha')
+        emission=mul(emission,light,-160,540)
+    output(emission,'EMISSIVE_COLOR')
     # NullRHI assembles the graph. The DX12 client compiles for its actual
     # shader model when the level is opened.
-    m.set_editor_property('two_sided',kind in ('glass','foliage','print'))
-    if kind!='glass':
+    m.set_editor_property('two_sided',kind in ('glass','foliage','print','flagCloth','spray'))
+    if kind not in ('glass','flagCloth','spray'):
         m.set_editor_property('used_with_nanite',True)
     m.set_editor_property('used_with_instanced_static_meshes',True)
     m.modify()
@@ -318,6 +472,9 @@ def instance(name,master,spec,textures,time,petal_tint=None):
     tint=spec['base'] if 'D' not in maps else (1,1,1)
     if spec['name'] in ('路面 | 沥青','广场西路 · 补面沥青'):
         tint=(.48,.53,.59)
+    if spec['kind']=='spray':
+        scalar('Density',spec['opacity'])
+        tint=(.53,.64,.68) if time=='day' else (.13,.17,.19)
     if spec['name']=='西门 · 旧沥青':
         tint=(.155,.196,.242)
     if spec['name']=='馆内 | 烟灰窗玻璃':
@@ -350,8 +507,6 @@ def instance(name,master,spec,textures,time,petal_tint=None):
     if DATA.get('campus'):
         if spec['kind']=='glass' and not spec.get('pane') and not spec['name'].startswith(('馆内','馆外')):
             tint=[.09*v for v in spec['base']]
-        if spec['name']=='若水广场 · 夏草':
-            tint=(.32,.67,.29)
         if spec['name']=='泳池 · 低风速绿水':
             tint=(.019,.064,.062)
         if spec['name']=='师生 · 老白石与原照凿痕':
@@ -364,6 +519,9 @@ def instance(name,master,spec,textures,time,petal_tint=None):
             if leaf and leaf['back']:
                 vector('LeafBack',leaf['back'])
                 scalar('LeafBackWeight',.47)
+        exterior=surface_filter.exterior_kind(spec)
+        if spec.get('tile') or exterior in ('basketWeave','pavingStone','sprayDeck'):
+            vector('BondShift',surface_filter.bond_shift(spec))
         if 'W' in maps:
             profile=spec.get('finish',{})
             rough=max(.60 if spec.get('leaf') else .42,spec['roughness'])
@@ -371,9 +529,12 @@ def instance(name,master,spec,textures,time,petal_tint=None):
                 scalar('FacadeAge',spec['runoff'])
                 rough=min(.93,rough+.125*spec['runoff'])
             delta=profile.get('scatter',.085)
-            scalar('RoughLow',max(.23,rough-delta))
+            facade=exterior in ('facadeTile','facadePaint') or 'runoff' in spec
+            if facade:
+                rough=max(.65,rough)
+            scalar('RoughLow',max(.56 if facade else .23,rough-delta))
             scalar('RoughHigh',min(.98,rough+delta))
-            scalar('Reflectance',profile.get('specular',.19))
+            scalar('Reflectance',min(.24 if facade else 1.,profile.get('specular',.19)))
             scalar('MinTint',1-profile.get('variation',.17))
         if spec['name'].startswith(('水园 · 斧凿','西园 · 踏步','西园 · 花岗岩')):
             tint=(.64,.62,.59)
@@ -384,6 +545,8 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         scalar('Film',wet*1.78)
     if spec.get('pane'):
         wash={'etched':.35,'bronze':.039,'green':.094,'clear':.036}[spec['pane']]
+        if spec['name']=='卓越外墙 · 蓝灰镀膜玻璃':
+            wash=.148
         if 'frost_cone' in spec:
             wash=.11
             scalar('FrostCone',spec['frost_cone'])
@@ -401,13 +564,18 @@ def instance(name,master,spec,textures,time,petal_tint=None):
     if spec['kind']=='glass':
         opacity=.104 if spec['name']=='馆内 | 烟灰窗玻璃' else spec['opacity']
         if spec.get('pane'):
-            scalar('GlassSpecular',.32 if 'frost_cone' in spec else .72 if spec['pane']=='bronze' else .53)
+            specular=.32 if 'frost_cone' in spec else .72 if spec['pane']=='bronze' else .53
+            scalar('GlassSpecular',.78 if spec['name']=='卓越外墙 · 蓝灰镀膜玻璃' else specular)
         elif DATA.get('campus') and not spec['name'].startswith(('馆内','馆外')):
             opacity=min(opacity,.18 if '蓝绿' in spec['name'] else .105)
         scalar('BodyOpacity',opacity)
     glow=spec.get('emission')
     if glow:
         gain=26 if '夜间发光边缘' in spec['name'] else 16
+        if spec['kind']=='spray':
+            # Thin, moving translucent ribbons only cover a fraction of a
+            # pixel in a wide shot. Calibrate against the lit dusk reference.
+            gain=137 if spec['name'].endswith('水帘') else 181
         if time=='day' and spec['name']=='馆内 | 阅览灯管':
             gain=144
         if spec['name']=='馆外 | 檐口蓝白灯带':
@@ -451,6 +619,7 @@ def build_materials(textures):
             kind=surface_filter.FAMILIES.get(spec['name'],kind)
             if spec['name'] in surface_filter.TOWER:
                 kind='towerGrain'
+            kind=surface_filter.exterior_kind(spec) or kind
             if 'runoff' in spec:
                 kind='weixueWall'
         group=(kind,''.join(sorted(spec['textures'])))

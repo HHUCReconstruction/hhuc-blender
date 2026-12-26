@@ -99,5 +99,6 @@
   "shared/amenities/inputs/refs/notice.jpg": "cfd7f637b3c807881ea5fde6ffe904bf9cd77bc32ab2d28b996b2fe99d5a7fb8",
   "shared/gates/inputs/official/crest.json": "d1534427137d6f37e0464c759732aa0256304962c79a1bfc42e2dddc3f696852",
   "shared/gates/inputs/official/hhu.svg": "2f68a99aa0d7be9686fd645047b0d413c1519daef76ba724c7c39df319cd95e9",
-  "shared/gates/inputs/official/paths.json": "4d97d895d1ebc6a4b18d54ec2d26b7dbfceed13b5a610a72d3e29edbf007851a"
+  "shared/gates/inputs/official/paths.json": "4d97d895d1ebc6a4b18d54ec2d26b7dbfceed13b5a610a72d3e29edbf007851a",
+  "shared/photo_review/inputs/campus_renders.jpg": "3b92ab0dc376679bb31a3d8fd3a0ee3661f2af31ca35f64e4feaffa56a2de62e"
 }

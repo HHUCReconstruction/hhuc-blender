@@ -11,6 +11,24 @@
         "sea",
         "site"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "dn_plan",
+        "dn_finishes",
+        "dn_tables",
+        "dn_prints",
+        "dn_fixtures",
+        "dn_market",
+        "dn_river",
+        "dn_river_hall",
+        "dn_minzu",
+        "dn_sea",
+        "dn_sea_hall",
+        "dn_corners",
+        "dn_clearance"
+      ]
     }
   },
   "inputs": {
@@ -22,6 +40,12 @@
     "inputs/refs/menu2.jpg": "1ef6dd0dd528a78dc8a6b2594823583d120fe4d09928e1bcb53ecd31d8e7a464",
     "inputs/refs/menu3.jpg": "cd963b31fdabd39aea9fe34e40372fd1c948596001e8cca690751d325a728acd",
     "inputs/refs/menu4.jpg": "a0f2ff81156d2317fe9c43225de5d1f3dc41643dce708cc56a3ea395e32de0a5",
-    "inputs/refs/menu5.jpg": "e29f0641583af66682349c6718d974d7b72a12cc5d63b29a297a249f34426023"
+    "inputs/refs/menu5.jpg": "e29f0641583af66682349c6718d974d7b72a12cc5d63b29a297a249f34426023",
+    "photo/inputs/dn_feature.png": "582964480ab48d26d848f77ef3e1379b23473026df33c7ce65925f7673446ac4",
+    "photo/inputs/dn_haiyuan.png": "7790cf70db9b8409030b023dbc6e70e35a47b7459d77505df34dba3e42494fee",
+    "photo/inputs/dn_heyuan.png": "9b645253743acfbe23d17ad7da56a82e0348c12bf72e32ff1142b6689dfb2fa6",
+    "photo/inputs/dn_identity.png": "8fa1ea3e3201a452d6af8b2f800c1d8bca396d16b49aa72ce66ea6b1d0aaa990",
+    "photo/inputs/dn_minzu.png": "6ab6ce33dec1a311eb38dcc2d4ef438647df28e76a610d77afc4fb3d774e90f4",
+    "photo/inputs/dn_murals.png": "7263e13752e93087a7aaa2985c5b1d54c8cc2f30877a301a4135848233741f85"
   }
 }

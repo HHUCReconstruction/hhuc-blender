@@ -121,3 +121,91 @@ if (abs(q.y) > 4047 && q.y < 4602 && q.y > -4946) {
 return lerp(Original, lerp(Ground, Stripe, coverage), smoothstep(5,13,width));
 """
 CODE = {'serviceRoof': COMMON + ROOF, 'trackLanes': COMMON + TRACK}
+
+
+# Blend scans in site space. The three outputs are a whole-tile blend mask,
+# an albedo multiplier and a roughness multiplier. None depends on the camera.
+EXTERIOR_FIELD = """
+struct HHUCField {
+    float hash2(float2 c) {
+        float3 h = frac(c.xyx * float3(.1031,.1030,.0973));
+        h += dot(h,h.yzx + 33.33);
+        return frac((h.x+h.y)*h.z);
+    }
+    float band(float2 x) {
+        float2 i = floor(x), t = frac(x);
+        t = t*t*(3.-2.*t);
+        return lerp(lerp(hash2(i),hash2(i+float2(1,0)),t.x),
+                    lerp(hash2(i+float2(0,1)),hash2(i+1.),t.x),t.y);
+    }
+};
+HHUCField src;
+float3 p = SitePos.xyz * .01;
+float2 u = lerp(float2(.31*p.x-.15*p.y,.15*p.x+.31*p.y),
+                float2(.72*p.x+.59*p.y,.21*p.z+.043*p.y),IsWall);
+float2 v = float2(.83*u.x+.55*u.y,.83*u.y-.55*u.x);
+float broad = .69*src.band(u)+.31*src.band(2.54*v+4.11);
+float mid = src.band(v*5.41+23.7);
+float blend = smoothstep(.23,.72,broad+.21*(mid-.5));
+float tone = lerp(lerp(.831,1.105,blend),lerp(.947,1.043,blend),IsWall);
+tone *= 1.-IsWall*.097*(1.-smoothstep(.045,.52,p.z));
+float fine = src.band(11.81*u+3.63);
+float rough = .91+.177*(.72*fine+.28*mid);
+return float3(blend,tone,rough);
+"""
+
+# As in shared/core/asphalt.py, keep the second projection between the
+# parallel cracks on the scan. UE uses centimetres and a flipped V.
+ASPHALT_COORDS = """
+float2 p = float2(SitePos.x,-SitePos.y)*.01;
+float2 delta = .118*sin(p.yx*1.16+p.xy*.43)+.079*sin(p.xy*2.31-p.yx*.63);
+p += delta;
+float2 a = float2(.932327*p.x-.361615*p.y,.361615*p.x+.932327*p.y)*InvSize.x;
+float2 b = float2(.573520*p.x+.819192*p.y,-.819192*p.x+.573520*p.y)*(InvSize.y*.821705)+float2(.34,.61);
+b.x = .228+.399*(1.-abs(frac(b.x/.798)*2.-1.));
+return float4(a.x,-a.y,b.x,-b.y);
+"""
+
+
+# Same physical footprint as rs_fountain. At the grate centre UE coordinates
+# are (12014,-6300) cm. This mask also excludes the steps sharing this stone.
+SPRAY_FOOTPRINT = """
+float2 d = abs(SitePos.xy * .01 - float2(120.14,-63.0));
+float2 w = 1.-smoothstep(float2(2.58,8.),float2(3.79,9.21),d+.39*(Mottle-.5));
+return .92*w.x*w.y;
+"""
+
+
+def exterior_kind(spec):
+    """Only matched exterior finishes receive a second projection."""
+    name=spec['name']
+    if name in ('路面 | 沥青','广场西路 · 补面沥青','西门 · 旧沥青','现场 · 文体馆 路面 | 沥青'):
+        return 'asphalt'
+    if name=='若水园路 · 红灰双砖编织':
+        return 'basketWeave'
+    if name in ('若水旱喷 · 浅灰火烧麻石','若水旱喷 · 暗褐石嵌带'):
+        return 'sprayDeck'
+    if name.startswith(('工训 · 旧场地','工训 · 旧混凝土','工训 · 坡道挡墙','工训 · 灰麻石踏步')):
+        return 'pavingStone'
+    if name in ('工训 · 青灰墙裙','工训 · 象牙抹灰','工训 · 浅砂面柱'):
+        return 'facadePaint'
+    if name in ('若水园路 · 立嵌深色河卵石',
+                '馆外 | 方砖步道','馆 | 广场拼方','馆 | 灰色踏面','铺地 | 刷面','若水路 · 风化混凝土'):
+        return 'pavingStone'
+    if 'W' not in spec['textures'] or any(k in name for k in
+            ('内装','室内','馆内','窗内','屋面','门牌','水池','泳池','地砖','玻璃','字','油画','贴图')):
+        return None
+    if any(k in name for k in ('外墙','面砖','护墙砖','墙砖','白粉刷','驼粉刷','黄粉刷','瓷砖 |','白釉条砖')):
+        return 'facadeTile' if spec.get('tile') else 'facadePaint'
+    return None
+
+
+def bond_shift(spec):
+    # The generator bakes a whole number of tiles. Offset by whole tiles,
+    # keeping alternating basket-weave pairs and mortar exactly registered.
+    if spec['name']=='若水园路 · 红灰双砖编织':
+        return (.4,.2,0.)
+    if not spec.get('tile'):
+        return (.379,.614,0.) if '卵石' not in spec['name'] else (0.,0.,0.)
+    counts=[max(2,round(1./(a*b))) for a,b in zip(spec['repeat'],spec['tile'][:2])]
+    return (*[max(1,round(n*f))/n for n,f in zip(counts,(.39,.31))],0.)

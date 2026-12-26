@@ -6,7 +6,28 @@
       "modules": [
         "tower"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "zy_plan",
+        "zy_surfaces",
+        "zy_shell",
+        "zy_envelope",
+        "zy_atrium",
+        "zy_seating",
+        "zy_exhibits",
+        "zy_bronze",
+        "zy_lobby",
+        "zy_plaques",
+        "zy_passages",
+        "zy_stairs"
+      ]
     }
   },
-  "inputs": {}
+  "inputs": {
+    "photo/inputs/zy_foyer.png": "000a9727afda543904576d7c9a2c0861f581ee189658411f5110e73cdf634636",
+    "photo/inputs/zy_title.png": "f402855f478064cb70ad2df50cd9002a2413f95f6c2d1abf5d9d06ae11d3ec00",
+    "photo/inputs/zy_bronze.png": "23c532c6adea58fe349f9c907f76cfffa7778ffc7c188c30ae3ee5f06feba4c8"
+  }
 }

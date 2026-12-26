@@ -14,7 +14,22 @@
     "photo_review": {
       "folder": "photo",
       "modules": [
-        "east_stair"
+        "east_stair",
+        "hd_plan",
+        "hd_envelope",
+        "hd_circulation",
+        "hd_teaching",
+        "hd_podium",
+        "hd_rooms",
+        "hd_lecture",
+        "hd_oval",
+        "hd_auditorium",
+        "hd_site",
+        "hd_atrium",
+        "hd_clearance",
+        "hd_lobby_stair",
+        "hd_forecourt",
+        "hd_finishes"
       ]
     }
   },

@@ -7,7 +7,6 @@ for na, lo, hi, ro, frq, bu, mt in [
     (steelblue, "0375b6", "3196c9", 0.47, 2.04, 0.0008, 0.27),
     (oldblue, "3e81a3", "80bbcf", 0.63, 1.8, 0.0012, 0.21),
     (joint, "363434", "4b4944", 0.68, 0.88, 0.0007, 0.07),
-    (tr, "776b5b", "beb09d", 0.32, 49, 0.0004, 0),
     (pav, "827c72", "bab3a5", 0.87, 0.49, 0.003, 0),
     (warm, "c2beb6", "f4efe8", 0.83, 1.54, 0.0008, 0),
     (zinc, "7e7e79", "dedcd2", 0.31, 7, 0.0004, 0.62),
@@ -39,7 +38,6 @@ for nm in [
     "drip12",
     "drip13",
     "post12",
-    "blue12",
     "blinds12",
     "intro12",
     "plan12",
@@ -48,7 +46,6 @@ for nm in [
     "badge12",
     "medals12",
     "bin12",
-    "sticker",
 ]:
     photo(
         "工训实拍 · " + nm,
@@ -70,8 +67,40 @@ for nm in [
         link(hsc.outputs[0], pm.inputs[0])
 
 
+run_part("teaching")
+glazing(pane12, "f3f7fa", .028, .057)
+mat(cloth12, "d1cec0", .88)
+mat(tread12, "b0aba1", .75)
+mat(floor12, "b3ab9c", .44)
+
+
 def pic(x, y, z, w, h, n):
     plane(x, y, z, w, h, "工训实拍 · " + n)
+
+
+def pier_plaque12(x, wall, artwork):
+    """A single printed face with narrow folded metal returns against the pier."""
+    front = wall - .012
+    half_width, bottom, top = .185, 1.037, 3.776
+    fold = .0015
+
+    def rim(y, inset):
+        w = half_width - inset
+        return [(x-w, y, bottom+inset), (x+w, y, bottom+inset),
+                (x+w, y, top-inset), (x-w, y, top-inset)]
+
+    # Leave the middle open behind the lettering. No second face to shimmer at a distance.
+    rings = rim(front, fold) + rim(front + fold, 0) + rim(wall, 0)
+    quads = []
+    for start in (0, 4):
+        for i in range(4):
+            a, b = start + i, start + (i + 1) % 4
+            quads.append((a, a+4, b+4, b))
+    build(rings, quads, zinc)
+    pic(x, front, bottom+fold, 2*(half_width-fold), top-bottom-2*fold, artwork)
+    for dx in (-.148, .148):
+        for z in (bottom+.038, top-.038):
+            rod((x+dx, front, z), (x+dx, front-.002, z), .006, zinc, 12, .0045)
 
 
 def surface12(x, y, z, w, h, n, rim=0.017, depth=0.036):
@@ -117,7 +146,7 @@ def glassleaf(x, y, z, w, h, angle, hinge, nominal=True):
     T = tm @ pose(x, y, z, angle)
     u = hinge * w * 0.5
     plane(u, 0, 0, w, h, clear9)
-    box(u, 0, 0.984, w, 0.017, 0.101, "海苑 · 湖蓝字")
+    box(u, 0, 0.984, w, 0.017, 0.084, "海苑 · 湖蓝字")
     for v in [-1, 1]:
         for k in [0.753, 1.479]:
             rod((hinge * (w - 0.112), 0, k), (hinge * (w - 0.112), v * 0.097, k), 0.013, steel)
@@ -125,9 +154,11 @@ def glassleaf(x, y, z, w, h, angle, hinge, nominal=True):
     T = tm
 
 
-def entry12(x, y, z, w, h, opened=True):
+def entry12(x, y, z, w, h, opened=True, sidelight_band_z=None):
     global T
     a = w * 0.5
+    if sidelight_band_z is None:
+        sidelight_band_z = z + .984
     for u in [-a, a]:
         box(x + u, y, z, 0.069, 0.155, h, zinc)
     for v in [0, h - 0.067, 2.181]:
@@ -137,8 +168,8 @@ def entry12(x, y, z, w, h, opened=True):
         width = a - 0.882
         xx = x + k * (0.882 + width * 0.5)
         box(xx, y, z + 0.07, width, 0.019, 2.111, clear9)
-        box(xx, y, z + 0.984, width, 0.029, 0.101, "海苑 · 湖蓝字")
-        glassleaf(x + k * 0.882, y, z + 0.039, 0.876, 2.138, k * 1.269 if opened else 0, -k)
+        box(xx, y, sidelight_band_z, width, 0.029, 0.084, "海苑 · 湖蓝字")
+        glassleaf(x + k * 0.882, y, z + 0.039, 0.876, 2.138, -k * 1.445 if opened else 0, -k)
 
 
 def patch(x, y, z, w, h, m, axis=0):

@@ -51,38 +51,66 @@ showboard(-4.141, -0.418, 0.953, "notice")
 showboard(4.048, -0.463, 0.953, "board")
 showboard(4.842, -0.481, 0.953, "notice")
 T = RIV @ pose(0, 4.138, 0, pi / 2)
-sign9("河苑餐厅", 0, -0.089, 4.598, 1.09, 1.013, 1.917, signblue, 0.107, True)
+# The generated letters extrude on both sides of their origin. Back -2 mm, face +36 mm.
+sign9("河苑餐厅", 0, -0.017, 4.598, 1.09, 1.013, 1.917, signblue, 0.038, True)
 for x in [5.86]:
     box(x, -0.168, 1.48, 0.442, 0.068, 7.079, jade)
 flush("河苑 · 斜入口、转角柱、双侧通窗和门前台阶", 0.004)
 
 
+def river_vault(x, y):
+    """One closed double vault, shared by the south and west entrances."""
+    # Estimated from the west portal and panorama 90. Keep the old crowns,
+    # centre spacing and spring line. The yellow edge wraps onto both skins.
+    offset, outer, inner = 1.156, 1.214, 1.024
+    spring, depth, fold = 3.12, 1.693, 0.089
+    steps = 48
+    section, caps, edges = [], [], []
+    ends = {}
+    # The two outside arcs meet at a single valley, above the two inner feet.
+    section.append((0, sqrt(outer**2 - offset**2)))
+    for side in (-1, 1):
+        top, lining = [], []
+        for j in range(steps + 1):
+            t = pi * j / steps
+            u = t if j <= steps // 2 else pi / 2 + (2 * j / steps - 1) * asin(offset / outer)
+            if j == steps:
+                top.append(0)
+            else:
+                top.append(len(section))
+                section.append((side * (offset + outer * cos(u)), outer * sin(u)))
+            lining.append(len(section))
+            section.append((side * (offset + inner * cos(t)), inner * sin(t)))
+        ends[side] = lining[-1]
+        for j in range(steps):
+            face = (top[j], top[j + 1], lining[j + 1], lining[j])
+            if side < 0:
+                face = face[::-1]
+            caps.append(face)
+            # Low yellow apron along the two outside spring lines.
+            pair = top[j], top[j + 1]
+            soffit = lining[j + 1], lining[j]
+            edges.append((pair[::side], yellow if j < 3 else roofc))
+            edges.append((soffit[::side], frost))
+        edges.append(((lining[0], top[0])[::side], metal))
+    caps.append((0, ends[-1], ends[1]))
+    edges.append(((ends[-1], ends[1]), metal))
+
+    n = len(section)
+    points = [(x + u, y + v, spring + h)
+              for v in (-depth, -depth + fold, 0.008) for u, h in section]
+    panels = caps + [tuple(i + 2 * n for i in reversed(face)) for face in caps]
+    finishes = [yellow] * len(panels)
+    for (i, j), finish in edges:
+        panels.extend(((i, i + n, j + n, j), (i + n, i + 2 * n, j + 2 * n, j + n)))
+        finishes.extend((yellow, finish))
+    # Share vertices across the fascia, soffit and sheeting, including the valley.
+    build(points, panels, yellow)
+    ids[-len(panels):] = finishes
+
+
 def double(x, y):
-    T0 = globals()["T"]
-    for k in [-1, 1]:
-        xc = x + k * 1.156
-        for j in range(26):
-            a = j * pi / 26
-            b = (j + 1) * pi / 26
-            for r, m in [(1.139, frost), (1.205, roofc)]:
-                build(
-                    [
-                        (xc + r * cos(t), yy, 3.12 + r * sin(t))
-                        for t, yy in [(a, y), (a, y - 1.687), (b, y - 1.687), (b, y)]
-                    ],
-                    [(0, 1, 2, 3)],
-                    m,
-                )
-            for yy in [y - 0.03, y - 1.693]:
-                build(
-                    [
-                        (xc + r * cos(t), yy, 3.12 + r * sin(t))
-                        for t, r in [(a, 1.13), (a, 1.214), (b, 1.214), (b, 1.13)]
-                    ],
-                    [(0, 1, 2, 3)],
-                    yellow,
-                )
-        rod((xc - 1.16, y, 3.117), (xc - 1.16, y - 1.65, 3.117), 0.044, dark)
+    river_vault(x, y)
     box(x, y - 0.043, 0.526, 4.781, 0.11, 2.73, shadow)
     doors(x, y - 0.135, 0.54, 4.712, 2.592, 6, curtain9)
     box(x, y - 0.123, 0.47, 0.254, 0.147, 2.707, yellow)

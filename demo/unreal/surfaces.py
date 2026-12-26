@@ -1,6 +1,7 @@
 """Translate HHUC materials to portable surface maps and physical parameters."""
 from hashlib import sha1
 from pathlib import Path
+import os
 import re
 import shutil
 import struct
@@ -257,6 +258,8 @@ def campus_detail(out,spec,m,p):
         if spec.get('finish',{}).get('kind') in ('walkway','bitumen'):
             # The export writes its own pigment wear into the diffuse map.
             root=next(n for n in nodes if n.label=='日晒与局部积灰')
+        if root.label=='连续使用痕迹' and root.inputs[1].is_linked:
+            root=root.inputs[1].links[0].from_node
         if root.label=='日晒与局部积灰' and root.inputs[1].is_linked:
             root=root.inputs[1].links[0].from_node
         if root.type=='MIX_RGB' and root.blend_type=='MULTIPLY' and root.inputs[1].is_linked:
@@ -278,7 +281,8 @@ def principled(mat):
 
 class SurfaceLibrary:
     def __init__(self,root,out):
-        self.campus=out.name=='Campus'
+        # A partial export can use a temporary path unrelated to the map name.
+        self.campus=os.environ.get("HHUC_CAMPUS", "1" if out.name=="Campus" else "0")=='1'
         self.source=root/'assets/materials'
         self.prints=root/'areas/library/rooms/inputs/prints'
         self.out=out/'Textures'
@@ -309,6 +313,34 @@ class SurfaceLibrary:
                   textures={},kind='solid',emission=self.glow.get(name))
         self.specs[key]=spec
         if not m:
+            return key
+        metric_span = m.get('HHUC_metric_span') or m.get('HHUC_ruoshui_span')
+        if metric_span:
+            spec['repeat']=[1/float(metric_span)]*2
+            for node in m.node_tree.nodes:
+                if node.type!='TEX_IMAGE' or not node.label.startswith(('RS_', 'HHUC_')):
+                    continue
+                ch=node.label[-1]
+                img=node.image
+                target='T_'+img.name
+                if ch=='N':
+                    w,h=img.size
+                    buf=np.empty(w*h*4,'f')
+                    img.pixels.foreach_get(buf)
+                    a=buf.reshape(h,w,4)[::-1,:,:3]
+                    a[:,:,1]=1-a[:,:,1]
+                    png(self.out/target,a)
+                else:
+                    (self.out/target).write_bytes(img.packed_file.data)
+                spec['textures'][ch]=target
+            spec['kind']='flagCloth' if name.startswith('若水国旗') else 'paving'
+            if name=='若水广场 · 夏草':
+                spec['kind']='summerTurf'
+            expected={'summerTurf':'DNRG','flagCloth':'D'}.get(spec['kind'],'DNR')
+            assert set(spec['textures'])==set(expected)
+            return key
+        if m.get('HHUC_spray_opacity'):
+            spec.update(kind='spray',opacity=float(m['HHUC_spray_opacity']))
             return key
         if self.campus and m.get('HHUC_wall_transfer'):
             image,=[n.image for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]
@@ -365,8 +397,6 @@ class SurfaceLibrary:
                 '草地 | 冷季草':('leafy_grass',3.7)}
         if self.campus and name in ('校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮'):
             spec['kind']='bark'
-        if name=='若水广场 · 夏草':
-            paving[name]=paving['草地 | 冷季草']
         if name in paving:
             family,scale=paving[name]
             for ch,tag in [('D','diff'),('N','nor_gl'),('R','rough')]:

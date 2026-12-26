@@ -4,7 +4,11 @@
     "boundary": {
       "folder": ".",
       "modules": [
-        "campus20"
+        "campus20",
+        "route",
+        "perimeter",
+        "north_two",
+        "west_front"
       ]
     }
   },

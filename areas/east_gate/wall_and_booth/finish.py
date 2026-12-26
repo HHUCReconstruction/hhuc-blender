@@ -64,11 +64,9 @@ for side, xf in [
         "东门 · " + side + "灯箱英文", xf @ pose(0, -0.01, 0.109), white, font18, "POLICE", 0.446, 0.094
     )
 T = EE
-# Letter faces reproduce the two large lines which can be read on both address photos. The fine bottom imprint stays photographic.
-blueAddr = gr("东门 · 门牌蓝色搪瓷", "15477c", "235793", 17, 0.31, 0.00028, 0.24)
-box(6.181, -0.172, 2.166, 0.585, 0.009, 0.235, blueAddr)
-embossed18("东门 · 晋陵北路", EE @ pose(6.181, -0.181, 2.342), white, font18, "晋陵北路", 0.338, 0.08)
-embossed18("东门 · 200 号", EE @ pose(6.181, -0.181, 2.234), white, font18, "200", 0.161, 0.075)
+# P1032047 shows one enamel sheet on the stone face, clear of the police lightbox.
+embossed18("东门 · 晋陵北路", EE @ pose(6.181, -.1171, 2.532), white, font18, "晋陵北路", .375, .079)
+embossed18("东门 · 200 号", EE @ pose(6.181, -.1171, 2.410), white, font18, "200", .163, .066)
 back18 = gr("东门 · 警校联动标牌", "14203b", "1f3965", 2.735, 0.413, 0.00037, 0.161)
 T = EE @ pose(6.086, 4.928, 0, pi)
 box(0, -0.003, 1.145, 0.916, 0.009, 1.181, back18)

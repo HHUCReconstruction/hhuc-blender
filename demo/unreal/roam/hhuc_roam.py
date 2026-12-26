@@ -173,9 +173,15 @@ class Tour:
             cell.set_height_override(37)
             cell.set_content(button)
             row.add_child_to_horizontal_box(cell).set_padding(u.Margin(2,2,2,2))
-        menu = self.panel(table)
+        scroll = self.make(u.ScrollBox)
+        scroll.add_child(table)
+        frame = self.make(u.SizeBox)
+        frame.set_width_override(858)
+        frame.set_height_override(492)
+        frame.set_content(scroll)
+        menu = self.panel(frame)
         menu.set_visibility(u.SlateVisibility.COLLAPSED)
-        self.attach(menu,862,20+41*((len(self.shortcuts)+5)//6),100)
+        self.attach(menu,880,512,100)
         return menu
 
     def toggle_places(self):

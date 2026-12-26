@@ -46,6 +46,11 @@ def load_or_import(file, folder, cls, options=None, flags=""):
             if explicit:
                 source=asset.get_editor_property('asset_import_data')
                 method=u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS_AND_TANGENTS
+                # Atomic reimport reads the persisted build flag first. Avoid
+                # a reduced fallback on a mesh now using its exact FBX basis.
+                if not options.static_mesh_import_data.get_editor_property('build_nanite') and source.get_editor_property('build_nanite'):
+                    source.set_editor_property('build_nanite',False)
+                    cached=False
                 if source.get_editor_property('normal_import_method')!=method:
                     source.set_editor_property('normal_import_method',method)
                     cached=False
@@ -67,6 +72,7 @@ def load_or_import(file, folder, cls, options=None, flags=""):
         compression={'N':u.TextureCompressionSettings.TC_NORMALMAP,
                      'R':u.TextureCompressionSettings.TC_MASKS,
                      'A':u.TextureCompressionSettings.TC_MASKS,
+                     'G':u.TextureCompressionSettings.TC_MASKS,
                      'W':u.TextureCompressionSettings.TC_MASKS}.get(ch,u.TextureCompressionSettings.TC_DEFAULT)
         obj.set_editor_properties(dict(compression_settings=compression,srgb=ch=='D'))
     save(obj)
@@ -75,18 +81,50 @@ def load_or_import(file, folder, cls, options=None, flags=""):
     return obj
 
 
+# Resolve the inscription maps from the manifest, including regenerated artwork.
+ENGINEERING_PRINTS = {
+    spec["textures"]["D"] for spec in DATA["materials"].values()
+    if spec["name"] in {"工训实拍 · "+s for s in
+                       ("left12","right12","plan12","intro12","show12","work12","badge12","bin12")}
+    and "D" in spec["textures"]
+}
+
+
+def texture(name):
+    tex=load_or_import(ROOT/'Textures'/name,PREFIX+'Textures',u.Texture2D,flags='-dx1')
+    # The tightly packed glyphs skew the estimated UV density on the rock.
+    # The apron spans 12.41 m per tile. Streaming can leave only a blurred
+    # mip visible at the north steps. Keep these small sets resident while
+    # retaining normal mip filtering (especially for roof seams at distance).
+    resident = name.startswith(('T_RS_rust_', 'T_HD_apron_', 'T_HD_roof_', 'T_ZY_', 'T_DN_')) or name in ENGINEERING_PRINTS
+    if resident and not tex.get_editor_property('never_stream'):
+        tex.set_editor_property('never_stream',True)
+        save(tex)
+        u.log('HHUC resident texture '+name)
+    return tex
+
+
 def textures():
     names={n for s in DATA['materials'].values() for n in s['textures'].values()}
-    return {n:load_or_import(ROOT/'Textures'/n,PREFIX+'Textures',u.Texture2D,flags='-dx1') for n in sorted(names)}
+    return {n:texture(n) for n in sorted(names)}
 
 
 def geometry_detail(mesh,spec,nanite,foliage):
     """Keep thin, long edges exact. Preserve projected leaf area at distance."""
     label=spec['instances'][0]['name']
-    exact=any(token in label for token in ('停车线、树池','排水井','路面与缩缝','路缘','台阶','低窗墙','题词墙','展廊 · 瓷砖','坡道','楼梯','梯井','采光顶 · 上下弦'))
+    # Keep the narrow perimeter bars and gate hinges continuous at distance.
+    perimeter=spec['instances'][0]['group'] in ('236','237','238')
+    # Preserve balcony bars, slender frames and letter counters in both teaching buildings.
+    detailed_interior=spec['instances'][0]['group'] in ('80','81','82','91','92','93','239','240','241','242','243','244','245','246','247','248','249','250')
+    exact=perimeter or detailed_interior or any(token in label for token in ('若水旱喷 · 三道','若水旱喷 · 火烧石','停车线、树池','排水井','路面与缩缝','路缘','台阶','低窗墙','题词墙','展廊 · 瓷砖','坡道','楼梯','梯井','采光顶 · 上下弦'))
     # Absolute metre UVs on long road meshes exceed half-float precision.
     # Around a cut-out this collapses adjacent texels and kinks tile seams.
-    if any(token in label for token in ('停车线、树池','排水井','路面与缩缝','转角圆弧路缘')):
+    tiled_floor = any(DATA['materials'][k]['name'] in (
+        '为学 | 天然石地坪','馆内 | 磨光水磨石','内厅 | 磨光花岗岩','公寓 · 旧地板',
+        '步廊 | 防滑面层','步廊 | 窄条陶砖','泳池 · 防滑池砖','泳池 · 旧蓝面砖',
+        '馆 | 灰色踏面','馆 | 广场拼方','门厅 · 亮面','广场 · 烧面石') for k in spec['slots'])
+    if perimeter or detailed_interior or tiled_floor or any(token in label for token in ('停车线、树池','排水井','路面与缩缝','转角圆弧路缘',
+                                        '红砖园路 ·','卵石园路 ·','若水旱喷 · 火烧石')):
         # Commandlets do not initialise the interactive mesh editor. These
         # two stateless calls only read/write the supplied asset's source LOD.
         subsystem=u.get_default_object(u.StaticMeshEditorSubsystem)
@@ -118,8 +156,22 @@ def geometry_detail(mesh,spec,nanite,foliage):
 
 
 def nanite_for(spec):
+    # Thin ribs on the Zhuoyue bronze and the entrance light cage collapse
+    # in the reduced import fallback. Keep their original tangent frames.
+    item=spec['instances'][0]
+    # The initial reduced mesh can also close the counters in the long
+    # college name and merge very short edges of the east gate tracks.
+    # Keep dining chair struts, open entries and stair railings at their source widths.
+    if item['group'] in ('91','92','93'):
+        return False
+    if (item['name'].startswith('卓越 · 北门院牌 · ') or
+            item['name']=='东门 · 校门外沥青、铸铁井盖和导轨' or
+            (item['group']=='248' and item['name'].startswith('卓越 · 方鼎 · ')) or
+            (item['group']=='87' and item['name'].startswith('广场 · 锥笼投光灯'))):
+        return False
     budget=90 if spec['instances'][0]['group']=='prototype' else 4500
-    return spec['triangles']>=budget and all(DATA['materials'][n]['kind']!='glass' for n in spec['slots'])
+    return spec['triangles']>=budget and all(DATA['materials'][n]['kind'] not in ('glass','spray','flagCloth')
+                                              for n in spec['slots'])
 
 
 def shared_folder(key,spec):
@@ -224,6 +276,10 @@ LOCAL_SIGN=None
 def prime():
     # Cold imports retain FBX scratch data until the commandlet exits.
     # Bound each process by both triangle count and number of packages.
+    for spec in DATA['materials'].values():
+        if spec['name']=='若水题石 · 赭红粗粒岩':
+            for name in spec['textures'].values():
+                texture(name)
     pending=[]
     for key,spec in DATA['meshes'].items():
         if shared_folder(key,spec):

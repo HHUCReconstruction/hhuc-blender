@@ -33,7 +33,13 @@
     "photo_review": {
       "folder": "photo",
       "modules": [
-        "summer_lawn"
+        "summer_lawn",
+        "plaza_review",
+        "materials_square",
+        "court_stone",
+        "dry_fountain",
+        "wind_flag",
+        "grove_edge"
       ]
     }
   },

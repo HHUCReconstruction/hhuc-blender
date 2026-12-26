@@ -132,6 +132,8 @@ def verify(name,scatter):
         kind,key=tags[1:3]
         if kind=='HHUC_Single':
             c=a.static_mesh_component
+            if label.startswith('若水水花 · '):
+                assert c.is_visible() and not a.get_editor_property('hidden'),label
             check_frame(a.get_actor_transform(),ordinary.pop((key,label))['matrix'],label)
             stats['single']+=1
         else:

@@ -209,6 +209,13 @@ def lamps(time):
                 # Each bank covers two to three fluorescent panels on the same run.
                 radius=715
                 efficacy=51 if time=='day' else 46
+            if label.startswith(('厚德室内 · ','卓越室内 · ','食堂室内 · ')):
+                # A bank spans several luminaires. Limit the highlight on
+                # the lobby glass and keep spill inside the floor it serves.
+                long_run=any(t in label for t in ('走廊灯','采光廊','教室','报告厅','椭圆厅'))
+                radius=min(radius,810 if long_run else 615)
+                efficacy=51 if time=='day' else 43
+                comp.set_editor_property('specular_scale',.1)
             bank=workstation_lamp(label,w,h,time)
             if bank:
                 radius,efficacy=bank
@@ -217,10 +224,14 @@ def lamps(time):
                 # is 8-11 m from the stage bars. Avoid cutting the beam short.
                 efficacy=86 if '台口' in label else 97
                 radius=1560
+            if label.startswith('若水旱喷 · '):
+                radius,efficacy=405,39
             comp.set_intensity(watts*efficacy)
             comp.set_attenuation_radius(radius)
-            comp.set_cast_shadows(watts>2)
-            local=label.startswith(('为学室内 · ','英才室内 · '))
+            # The 23 tiny uplights are flush with their housings. Avoid
+            # allocating 23 overlapping virtual shadow maps on the same deck.
+            comp.set_cast_shadows(watts>2 and not label.startswith('若水旱喷 · '))
+            local=label.startswith(('为学室内 · ','英才室内 · ','厚德室内 · ','卓越室内 · ','食堂室内 · '))
             comp.set_max_draw_distance(6200 if local else 12000)
             comp.set_max_distance_fade_range(1350 if local else 2400)
             continue
@@ -396,6 +407,15 @@ def level(name,time,mesh_bank,palette,dry):
             c=actor.static_mesh_component
             c.set_editor_property('static_mesh',mesh)
             c.set_editor_property('override_materials',overrides)
+            if item['name'].startswith('若水水花 · '):
+                # Spray in daylight, too. Only the recessed lights switch at dusk.
+                actor.set_actor_hidden_in_game(False)
+                c.set_visibility(True)
+                c.set_cast_shadow(False)
+                c.set_affect_distance_field_lighting(False)
+                c.set_affect_dynamic_indirect_lighting(False)
+            if item['name']=='若水旗台 · 五星红旗':
+                c.set_editor_property('bounds_scale',1.55)
             if '连续线灯' in item['name']:
                 c.set_editor_property('disallow_nanite',True)
                 c.set_affect_dynamic_indirect_lighting(False)

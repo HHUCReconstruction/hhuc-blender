@@ -10,27 +10,33 @@
         "lot",
         "main",
         "site",
+        "teaching",
+        "circulation",
         "works"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": ["engineering_finish", "engineering_street"]
     }
   },
   "inputs": {
     "inputs/proof/airs.json": "aa344aa57e0416e71bd09cda046c4bf14baf7a4af01f58c5caf239747ff762e8",
-    "inputs/proof/glyphs.json": "752e5850ff1e34bb1a32eafc8b523fd402c82bf9b25e5ee5724240c96c84cfd6",
-    "inputs/refs/badge12.jpg": "7939c1fdec61dfb985356825a1665811dd3954512f46bc32c67b5f8105960987",
-    "inputs/refs/bin12.jpg": "1fbcf2ff29feac31a8db730a6b7c2d5ed3cbec86423571ff4e6a0fddb2bc17d9",
+    "inputs/proof/glyphs.json": "cc4f1877dbca9e9c11249eac311c24541a5fc4450e4e2c948a487ea2fb2362cb",
+    "inputs/refs/badge12.jpg": "b2c4adf24177c9b224ac64723a1f86f8b8b39dfd41c75a885c8a8f147015804a",
+    "inputs/refs/bin12.jpg": "d129935ea342cf4699646def2049573810dcacceffd651811fa95db34b6f1652",
     "inputs/refs/blinds12.jpg": "d7b0e3a22b886b9cb6d8890dfae49cf7d40ffed57d777266a64878170e258f9f",
     "inputs/refs/blue12.jpg": "ac2397bc83c1a018baaba410e0dba1dd9fcdb128732dad3f0ef20ac4469ead8e",
     "inputs/refs/drip12.jpg": "b72e9e85a6d8872f7a6d86d43b39b79fda64befcae1e1564600db2999f9acfc2",
     "inputs/refs/drip13.jpg": "a693eedd053898ac54ba263a65c001113f2e9098b9f60d10f5ca274d2a5bb9bc",
-    "inputs/refs/intro12.jpg": "dbf790f348c9284eb34b257bb7215a0d15dcfe14c80bd50254d896cf481d5b88",
-    "inputs/refs/left12.jpg": "1401cbf80c48dd11af89eda8cd82be65aafbf38187920ae8c65ea0c8e6f65a74",
+    "inputs/refs/intro12.jpg": "08f6f23b982c7dfef3d7fb9472788eb7e122c5a3e575880c2ce6ae88bc37ea5e",
+    "inputs/refs/left12.jpg": "f6c34516bd7c09cbd90e8d1f6fb7fc10a5d6afd83b6413da005824f22f22126d",
     "inputs/refs/medals12.jpg": "93ca66f6f38378e75c5c31d95faa851d43a332852e35e120fb51d03551c02c70",
-    "inputs/refs/plan12.jpg": "8e648d550c810f52507973226b3f9b78328efa563952f78e5c10965bd88ba779",
+    "inputs/refs/plan12.jpg": "600a71af80b8da20f85c57e9c00f75e99be4b624c2193195ccc89f22dcfea3ba",
     "inputs/refs/post12.jpg": "992698856063ab263e181b41f224201c98e67542d1ceab3eb10d423387279c05",
-    "inputs/refs/right12.jpg": "eace54f751b122ca75db72daeb4e0cab0b33971b6d0c28bc54cbb0480ef3b1aa",
-    "inputs/refs/show12.jpg": "ed47c05d71269f55011c5f9954f438864251c12e8145bbdf437128a17e79f07e",
+    "inputs/refs/right12.jpg": "30c43d19c85ebf20a41d06804bf181b6844ba52f6f4c235a79b95334591b85e8",
+    "inputs/refs/show12.jpg": "6ac17e848645046d81997eb6b0315c06a0b59cd711f91973b457b2f9b66bb856",
     "inputs/refs/sticker.jpg": "83ea6d7ec49870c9c26eec5ce4270e1f7db115155c3c313dc31e2500911cd53c",
-    "inputs/refs/work12.jpg": "f3e915765fe134268b7fbb30812d39ec28bf972185877a6c170829d00ce23cb1"
+    "inputs/refs/work12.jpg": "c88c7ca9dc117b9fbad82ba1ca51244847feb5e52441c1ea66bc3618fd840a49"
   }
 }

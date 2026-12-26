@@ -177,9 +177,12 @@
       "west_garden",
       "student_center",
       "ruoshui",
-      "library"
+      "engineering",
+      "library",
+      "zhuoyue",
+      "canteens"
     ],
-    "object_delta": 802
+    "object_delta": 1318
   },
   {
     "name": "boundary",
@@ -187,6 +190,6 @@
     "areas": [
       "boundary"
     ],
-    "object_delta": -25
+    "object_delta": 11
   }
 ]

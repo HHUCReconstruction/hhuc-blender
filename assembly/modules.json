@@ -99,6 +99,7 @@
     "lettering",
     "linework",
     "materials",
+    "metric_image",
     "official_letters",
     "open_site",
     "palm",
@@ -132,10 +133,15 @@
     "type16"
   ],
   "assembly/photo_review": [
+    "render_prints",
     "air",
     "finishes",
+    "exterior_use",
+    "floor_courses",
+    "wall_fittings",
     "window_optics",
     "window_bays",
+    "window_depth",
     "windows",
     "run"
   ]
