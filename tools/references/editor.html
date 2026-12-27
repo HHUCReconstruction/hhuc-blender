@@ -41,32 +41,154 @@ const catalog=/*CATALOG*/null;
 const $=id=>document.getElementById(id),media=catalog.rows,canvas=$('canvas'),ctx=canvas.getContext('2d'),bg=new Image();
 const schema='hhuc-reference-review-1',sha=catalog.digest,storage=schema+'-labels-'+catalog.version;
 const presets={'全校':[.5,.5,1]};
+const roadLabels=[];
+const southeastLab=catalog.features.find(f=>f.id==='yc.se');
+const labAlias=southeastLab?.aliases?.find(a=>a.endsWith('工程中心'));
+if(labAlias){
+ catalog.names[southeastLab.id]=southeastLab.name+'（'+labAlias+'）';
+}
+const localTerms=new Map();
 for(const f of catalog.features){
+ for(const word of [f.name,...(f.aliases||[])]){
+  const token=word.normalize('NFKC').toLowerCase().replace(/[\s·]+/g,'');
+  if(!localTerms.has(token))localTerms.set(token,[]);
+  localTerms.get(token).push(f.id);
+ }
+}
+for(const [token,ids] of localTerms){
+ if(!Object.hasOwn(catalog.lookup,token))catalog.lookup[token]=[...new Set(ids)];
+}
+for(const seg of catalog.segments||[]){
+ const alias=seg.aliases?.find(a=>a.endsWith('路'));
+ const road=catalog.features.find(f=>f.id===seg.parent);
+ if(!alias||!road)continue;
+ const [i,j]=seg.vertices;
+ const name=alias+'（'+seg.name+'）';
+ catalog.names[seg.id]=name;
+ for(const key of [seg.name,...seg.aliases]){
+  const token=key.normalize('NFKC').toLowerCase().replace(/[\s·]+/g,'');
+  catalog.lookup[token]=[...new Set([...(catalog.lookup[token]||[]),seg.id])];
+ }
+ roadLabels.push({id:seg.id,name,alias,xy:road.xy.slice(i,j+1)});
+}
+const presetFeatures=[...catalog.features,...roadLabels];
+// Repeat the full road name west of the square, around it and east of it.
+const avenue=catalog.features.find(f=>f.id==='ruoshui');
+if(avenue){
+ const cuts=[0,...(catalog.segments||[]).filter(f=>f.parent===avenue.id).flatMap(f=>f.vertices),avenue.xy.length-1];
+ const bounds=[...new Set(cuts)].sort((a,b)=>a-b);
+ for(let i=1;i<bounds.length;i++){
+  roadLabels.push({alias:avenue.name,xy:avenue.xy.slice(bounds[i-1],bounds[i]+1)});
+ }
+ catalog.lookup[avenue.name]=[avenue.id];
+}
+for(const f of presetFeatures){
  const xs=f.xy.map(p=>p[0]/1600),ys=f.xy.map(p=>p[1]/1000);
  const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
- presets[f.name+' · '+f.id]=[(l+r)/2,(t+b)/2,clampZoom(.72/Math.max(r-l,b-t))];
+ presets[(f===southeastLab?catalog.names[f.id]:f.name)+' · '+f.id]=[(l+r)/2,(t+b)/2,clampZoom(.72/Math.max(r-l,b-t))];
 }
 function clampZoom(v){return Math.min(16,Math.max(1,v))}
 $('layer').onchange=()=>draw();
 function outlines(){
  ctx.save();
  ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.lineJoin='round';
- const labels=[];
- for(const f of catalog.features){
-  if(f.parent && zoom<3)continue;
-  const pts=f.xy.map(([x,y])=>xy({x:x/1600,y:y/1000}));
+ const labels=[],detailed=zoom>=3;
+ const features=catalog.features.filter(f=>detailed||!f.parent);
+ const byId=new Map(features.map(f=>[f.id,f]));
+ const wxShort={'wx.maple':'鸡爪枫','wx.bridge1':'西直蓝廊','wx.bridge2':'东折蓝廊','weixue.southlink':'CD 灰顶短廊','weixue.westdeck':'木平台','wx.rock':'草地假山','wx.bed':'白砖花池','wx.stones':'路边双石','wx.trellis':'紫藤架','wx.yard.w':'西院','wx.yard.m':'中院','wx.yard.e':'东院'};
+ const offset={'wx.maple':[0,15],'wx.rock':[-8,17],'wx.bed':[5,-13],'wx.stones':[-27,-9],'wx.trellis':[0,18],'weixue.westdeck':[0,-10],'weixue.southlink':[0,13]};
+ const wxMarks=[];
+ const parks=new Set(['garden','sakura']);
+ // Area extents never stand for walls. For multipart complexes use wings at close range.
+ const omit=f=>detailed&&f.kind==='complex'&&features.some(g=>g.parent===f.id&&g.kind==='wing');
+ const project=([x,y])=>xy({x:x/1600,y:y/1000});
+ const edges=new Set();
+ const side=(a,b)=>[a.join(','),b.join(',')].sort().join(':');
+ function line(a,b){
+  const key=side(a,b);if(edges.has(key))return;
+  edges.add(key);ctx.moveTo(...project(a));ctx.lineTo(...project(b))
+ }
+ function onEdge(p,a,b){
+  const u=b[0]-a[0],v=b[1]-a[1],t=clamp(((p[0]-a[0])*u+(p[1]-a[1])*v)/(u*u+v*v||1),0,1);
+  return Math.hypot(p[0]-a[0]-t*u,p[1]-a[1]-t*v)<2.7
+ }
+ const loop=(p,fn)=>p.forEach((a,i)=>fn(a,p[(i+1)%p.length]));
+ for(const f of features){
+  const parent=byId.get(f.id==='yc.tower'?'yc.n':f.parent),inferred=f.confidence==='inferred';
+  const area=f.id==='engineering.side'||['grounds','courtyard','platform','lawn','water','sport'].includes(f.kind);
+  const road=f.kind==='road',partition=f.id==='yc.tower'||(parent?.kind==='building'&&f.kind==='wing');
+  const pts=f.xy.map(project);
+  ctx.save();ctx.beginPath();
+  const short=wxShort[f.id],blue=f.id==='wx.bridge1'||f.id==='wx.bridge2';
+  const focus=short&&f.kind!=='courtyard';
+  if(area||inferred||partition||focus){
+   for(const p of pts)ctx.lineTo(...p);
+   if(!road){
+    ctx.closePath();
+    ctx.fillStyle=blue?'#2489ce':f.id==='wx.maple'?'#e47e54':focus?(f.id==='weixue.southlink'?'#8f9a9f':'#e5b765') :f.kind==='water'?'rgba(70,177,255,.37)':parks.has(f.id)||f.kind==='lawn'?'rgba(126,209,127,.19)':partition?'rgba(101,221,210,.09)':'rgba(177,200,203,.14)';
+    ctx.fill()
+   }
+  }
   ctx.beginPath();
-  for(const [x,y] of pts)ctx.lineTo(x,y);
-  if(f.kind!=='road')ctx.closePath();
-  ctx.strokeStyle=f.kind==='road'?'#ffcf67':'#71ffe6';ctx.lineWidth=1.4;ctx.stroke();
-  if(f.kind==='road'||f.kind==='boundary')continue;
+  if(road){for(const p of pts)ctx.lineTo(...p)}
+  else if(inferred){loop(f.xy,line)}
+  else if(partition){
+   loop(f.xy,(a,b)=>{
+    if(!parent.xy.some((p,i)=>onEdge(a,p,parent.xy[(i+1)%parent.xy.length])&&onEdge(b,p,parent.xy[(i+1)%parent.xy.length])))line(a,b)
+   })
+  }else if(!area&&!omit(f))loop(f.xy,line);
+  if(inferred||partition)ctx.setLineDash(inferred?[5,5]:[3,4]);
+  ctx.strokeStyle=inferred?'#ffbc85':road?'#ffcf67':partition?'#90bbb8':'#71ffe6';
+  ctx.lineWidth=inferred?1.6:partition?1:1.4;ctx.stroke();ctx.restore();
+  if((road&&!inferred)||f.kind==='boundary')continue;
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
-  if(Math.max(...xs)-Math.min(...xs)<ctx.measureText(f.name).width+6)continue;
-  const pos=f.label?xy({x:f.label[0]/1600,y:f.label[1]/1000}):[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
-  if(!labels.some(([,x,y])=>Math.abs(x-pos[0])<95&&Math.abs(y-pos[1])<17))labels.push([f.name,...pos]);
+  if(short&&zoom>=4.5){
+   const x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
+   if(blue||focus){
+    if((f.id!=='wx.stones'||zoom>=13)&&(f.id!=='wx.maple'||zoom>=7))wxMarks.push([short,x,y,blue,f.id]);
+   }else if(zoom>=6){
+    const q=project({'wx.yard.w':[481,593],'wx.yard.m':[574,598],'wx.yard.e':[634,587]}[f.id]);labels.push([short,...q])
+   }
+   continue
+  }
+  if(zoom>=4.5&&(f.name.includes('南侧窄院')||['weixue','weixue.fork','weixue.eastpath'].includes(f.id)))continue;
+  const detail=f.parent&&(inferred||f.confidence==='approximate')&&f.kind!=='wing';
+  const caption=f===southeastLab&&labAlias?labAlias:(detail?f.name.split('·').pop():f.name)+(inferred?' ?':'');
+  const width=ctx.measureText(caption).width;
+  if(!inferred&&Math.max(...xs)-Math.min(...xs)<width+6)continue;
+  const pos=f.label?project(f.label):[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+  if(!labels.some(([t,x,y])=>Math.abs(x-pos[0])<(width+ctx.measureText(t).width)/2+6&&Math.abs(y-pos[1])<17))labels.push([caption,...pos]);
+ }
+ if(detailed&&features.some(f=>f.confidence==='inferred'&&f.xy.some(p=>{let [x,y]=project(p);return x>=0&&x<W&&y>=0&&y<H}))){
+  ctx.save();ctx.fillStyle='#10282c';ctx.fillRect(64,H-38,165,25);ctx.fillStyle='#ffbc85';ctx.fillText('橙色虚线 · 推测范围与走向',146,H-21);ctx.restore()
  }
  ctx.lineWidth=4;ctx.strokeStyle='#10282c';ctx.fillStyle='white';
+ for(const [t,x,y,blue,id] of wxMarks){
+  ctx.save();ctx.translate(x,y);if(blue)ctx.rotate(-1.42);
+  const [u,v]=offset[id]||[0,0];ctx.fillStyle=blue?'#d8f5ff':id==='weixue.southlink'?'#eef1f2':'#ffdc96';
+  ctx.strokeText(t,u,v);ctx.fillText(t,u,v);ctx.restore()
+ }
  for(const args of labels){ctx.strokeText(...args);ctx.fillText(...args)}
+ ctx.fillStyle='#ffcf67';ctx.textBaseline='middle';
+ for(const road of roadLabels){
+  const pts=road.xy.map(([x,y])=>xy({x:x/1600,y:y/1000}));
+  const lengths=pts.slice(1).map(([x,y],i)=>Math.hypot(x-pts[i][0],y-pts[i][1]));
+  const total=lengths.reduce((a,b)=>a+b,0);
+  if(total<ctx.measureText(road.alias).width+8)continue;
+  let d=total/2;
+  for(const [i,len] of lengths.entries()){
+   if(d>len||!len){d-=len;continue}
+   const [x,y]=pts[i],[u,v]=pts[i+1];
+   ctx.save();ctx.translate(x+(u-x)*d/len,y+(v-y)*d/len);
+   if(Math.abs(v-y)>Math.abs(u-x)){
+    [...road.alias].forEach((c,k)=>{
+     const dy=(k-(road.alias.length-1)/2)*13;
+     ctx.strokeText(c,0,dy);ctx.fillText(c,0,dy);
+    });
+   }else{ctx.strokeText(road.alias,0,0);ctx.fillText(road.alias,0,0)}
+   ctx.restore();break;
+  }
+ }
  ctx.restore();
 }
 let group=$('group'),list=[],index=0,cur=null,db={},hist={},mode='pos',over=false,cx=.5,cy=.5,zoom=1,W=1,H=1,scale=1,down=null,hover=null,showAll=false,toastTimer,ready=false,last='',locked=false;
@@ -138,8 +260,17 @@ function filter(preferred){
  const norm=v=>v.normalize('NFKC').toLowerCase().replace(/[\s·]+/g,'');
  const s=norm($('q').value), ids=Object.hasOwn(catalog.lookup,s)?catalog.lookup[s]:null;
  if(ids&&!ids.length)toast("名称有歧义，请输入完整楼名和分区");
- list=media.filter(m=>(!group.value||m.group===group.value)&&
-   (!s||(ids?[db[m.id].camera_ref,...db[m.id].subject_refs].some(k=>ids.includes(k)):norm(m.name+' '+db[m.id].details.join(' ')+' '+(db[m.id]?.note||'')).includes(s))));
+ const matches=new Set(ids||[]);
+ if(matches.size){
+  for(const f of catalog.features)if(matches.has(f.parent))matches.add(f.id);
+ }
+ list=media.filter(m=>{
+  if(group.value&&m.group!==group.value)return false;
+  if(!s)return true;
+  const v=db[m.id];
+  return [v.camera_ref,...v.subject_refs].some(k=>matches.has(k))||
+   norm(m.name+' '+v.details.join(' ')+' '+(v.note||'')).includes(s);
+ });
  $('roll').replaceChildren();list.forEach((m,i)=>{let b=document.createElement('button');b.className='thumb';b.title=m.name;b.innerHTML='<img loading="lazy" alt=""><span></span><i></i>';if(m.src)b.querySelector('img').src=m.src;else b.querySelector('img').alt='视频';b.querySelector('span').textContent=(m.video?'▶ ':'')+m.name.replace(/\.[^.]+$/,'').slice(-5);b.onclick=()=>choose(i);status(b,db[m.id]);$('roll').append(b)});
  choose(Math.max(0,list.findIndex(m=>m.id===preferred)))
 }
