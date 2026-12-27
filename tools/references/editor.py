@@ -79,6 +79,7 @@ def generate(root, output, catalog=None):
         lookup=lookup,
         names={k: f["name"] for k, f in features.items()},
         features=data["features"],
+        segments=[f for f in data["places"] if f["kind"] == "segment"],
         rows=rows,
         seed=seed,
         base=base.as_uri() if base else None,
