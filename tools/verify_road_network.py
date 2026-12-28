@@ -115,6 +115,21 @@ def profile(labels, points):
     return np.asarray(heights)
 
 
+def check_raised_beds():
+    # The trees precede the boundary geometry in the assembly order. Compare
+    # their roots against the finished beds, not the lower grass beneath.
+    for bed, grade, ids in (
+        ("西看台临街 · 树池、盲道及人行铺装", .144, (159, 161, 162, 163, 164, 165, 170, 171)),
+        ("北二门 · 接坡、过街白线与监控杆", .139, (86,)),
+    ):
+        for i in ids:
+            tree = scene.objects["北区 · 行道树.%03d" % i]
+            x, y, z = (inv @ tree.matrix_world).translation
+            surface = profile([bed], [(x, y)])[0]
+            assert abs(surface - grade) < .002, (tree.name, surface)
+            assert 0 < surface - z < .065, (tree.name, z, surface)
+
+
 def check_returns():
     gate = ["活动中心 · 林荫路沥青、黄网格与嵌平检修井","河苑 · 入口道路、公告栏、落叶与单车"]
     turn = ["北区 · 窄路、泳池周界、后勤院车位和排水","活动中心 · 林荫路、门前网格线与长廊下的排水井"]
@@ -155,6 +170,7 @@ def check_returns():
     print("VERGE PROFILES",samples,flush=True)
 
 
+check_raised_beds()
 check_returns()
 scores = [check(*cfg) for cfg in routes]
 print("NETWORK PROBES",np.sum(scores,axis=0).tolist(),flush=True)

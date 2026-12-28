@@ -45,10 +45,10 @@ for i in range(2):
     radius = 1.84 if i else 2.147
     def gym_coping(t):
         return (t*radius, y+sign*(1.013+.314*(1-t*t)))
-    arc = [gym_coping(t/16) for t in range(-16, 17)]
-    poly([(-radius, y), *arc, (radius, y)], z-.031, .104, GY_STONE)
-    poly([(-radius+.089, y), *[(x*.943, v-sign*.108) for x,v in arc], (radius-.089, y)], z+.073, .018, "池岸 · 风掠暗水 1")
-    for a, b in zip(arc, arc[1:]):
+    gym_rim = [gym_coping(t/16) for t in range(-16, 17)]
+    poly([(-radius, y), *gym_rim, (radius, y)], z-.031, .104, GY_STONE)
+    poly([(-radius+.089, y), *[(x*.943, v-sign*.108) for x,v in gym_rim], (radius-.089, y)], z+.073, .018, "池岸 · 风掠暗水 1")
+    for a, b in zip(gym_rim, gym_rim[1:]):
         poly([a, b, (b[0], b[1]-.097*sign), (a[0], a[1]-.097*sign)], z+.069, .253, GY_STONE)
     for k in (-1, 1):
         box(k*(radius-.067), y+sign*.52, z+.057, .136, 1.06, .266, GY_STONE)

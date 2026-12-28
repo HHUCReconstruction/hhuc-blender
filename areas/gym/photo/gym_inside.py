@@ -395,9 +395,9 @@ for side in (-1,1):
     offset = pi if side>0 else 0
     gi_arc(side*8.2,0,1.8,offset-pi/2,offset+pi/2)
     gi_arc(side*12.425,0,1.25,offset-pi/2,offset+pi/2)
-    arc = asin(6.6/6.75)
-    gi_arc(side*12.425,0,6.75,offset-arc,offset+arc)
-    reach = 1.575+6.75*cos(arc)
+    gi_angle = asin(6.6/6.75)
+    gi_arc(side*12.425,0,6.75,offset-gi_angle,offset+gi_angle)
+    reach = 1.575+6.75*cos(gi_angle)
     for k in (-1,1):
         box(side*(14-reach/2),6.6*k,.001,reach,.05,.001,GI_CHALK)
     for j in range(24):
@@ -632,8 +632,8 @@ for k in (-1,1):
     for j in range(22):
         y = 9.19+j*1.869
         box(k*17.786,y,GI_Z,.108,1.864,2.536,GI_CLAD)
-        for e in (-.927,-.46,0,.46):
-            box(k*17.728,y+e,GI_Z,.013,.006,2.535,GI_SEAM)
+        for gi_offset in (-.927,-.46,0,.46):
+            box(k*17.728,y+gi_offset,GI_Z,.013,.006,2.535,GI_SEAM)
         box(k*17.706,y,GI_Z,.052,1.866,.111,GI_DARK)
         box(k*17.71,y,8.842,.087,1.869,.058,GI_TRIM)
     for j in range(3):
@@ -816,9 +816,9 @@ gi_night_surface(GI_BRUSH,"文体馆复核 · 弧面钛金","ffd38b",.59)
 for label in GI_LETTERS:
     ob = s.objects[label]
     ob.data.materials.append(M[GI_BRUSH])
-    for poly in ob.data.polygons:
-        if poly.use_smooth:
-            poly.material_index = len(ob.data.materials)-1
+    for gi_face in ob.data.polygons:
+        if gi_face.use_smooth:
+            gi_face.material_index = len(ob.data.materials)-1
     ob["夜景"] = "按夜拍调亮曲面字，保留金属暗边及背面"
 
 

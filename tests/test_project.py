@@ -3,6 +3,8 @@
 import contextlib
 import io
 import json
+import math
+import symtable
 import sys
 import tempfile
 import unittest
@@ -38,6 +40,22 @@ class ProjectTests(unittest.TestCase):
             self.assertIn(Path(stage, name + ".py"), index)
         for zone in sorted(AREAS):
             self.assertTrue(read_json(f"areas/{zone}/area.json")["parts"])
+
+    def test_photo_review_shared_names(self):
+        # All run_part calls share a namespace. A module-level loop variable
+        # can replace a helper that a completely different area needs later.
+        index = layout()
+        helpers = {name for name in dir(math) if not name.startswith("_")}
+        geometry = index[Path("core/geometry.py")]
+        symbols = symtable.symtable(geometry.read_text("utf8"), str(geometry), "exec")
+        helpers.update(s.get_name() for s in symbols.get_symbols() if s.is_namespace())
+        for dest, src in index.items():
+            if dest.parts[0] != "photo_review" or dest.suffix != ".py":
+                continue
+            with self.subTest(module=src.name):
+                symbols = symtable.symtable(src.read_text("utf8"), str(src), "exec")
+                bound = {s.get_name() for s in symbols.get_symbols() if s.is_assigned()}
+                self.assertEqual(helpers & bound, set())
 
     def test_illegal_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:

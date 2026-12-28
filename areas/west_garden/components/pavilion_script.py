@@ -31,7 +31,13 @@ def pavilion_inscription():
                 sides.append((a,a+n,b+n,b))
             start += count
         build(pts,front+[tuple(k+n for k in f[::-1]) for f in front]+sides,"师泽亭 · 匾额描金")
-    ob = flush("师泽亭 · 師澤亭原笔描摹",.00046)
+    # Replacing the early pavilion removes the object but can leave its
+    # unused mesh in memory until the next save. Keep the final name stable.
+    label = "师泽亭 · 師澤亭原笔描摹"
+    old = bpy.data.meshes.get(label)
+    if old is not None and old.users == 0:
+        bpy.data.meshes.remove(old)
+    ob = flush(label,.00046)
     ob["题字"] = "師澤亭"
     ob["字序"] = "从右至左，依春日视频 3694 帧校对，遮挡笔画为书法复原"
     ob["出面毫米"] = 5.3

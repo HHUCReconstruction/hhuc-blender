@@ -26,7 +26,11 @@ def verify_student_center():
         if obj.type != "MESH" or obj.hide_render or not obj.users_collection:
             continue
         zone = obj.users_collection[0].name.split()[0]
-        if zone not in {"94", "95", "96", "97", "182"} and not obj.name.startswith("活动中心 · 林荫路"):
+        # The final 57.431 m joint hands the east approach to the paved
+        # canteen frontage. Include both meshes in the same clearance test.
+        if zone not in {"94", "95", "96", "97", "182"} and not obj.name.startswith(
+            ("活动中心 · 林荫路", "河苑 · 入口道路、公告栏、落叶与单车")
+        ):
             continue
         assert obj.data.polygons, obj.name
         surfaces.append((obj.name, obj.matrix_world.inverted(), BVHTree.FromObject(obj, deps)))

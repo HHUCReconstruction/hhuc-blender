@@ -301,6 +301,9 @@ def sh_trees(curves):
     """The winter panoramas show open lawn between the parallel rows.
     Retain the linked trees, thinning the oversized understorey to low groups.
     """
+    # The earlier sign pass has already moved plants out of the junction.
+    # Read their new world transforms before computing a second displacement.
+    bpy.context.view_layer.update()
     inv = W.inverted()
     rng = Random(37039)
     lines = np.vstack([a for a,n,d in curves]+[np.asarray(SH_SPUR)])

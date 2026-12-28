@@ -92,10 +92,10 @@ T = W
 for k in (-1,1):
     for i in range(390 if k == 1 else 154):
         x = ac_rng.uniform(22.92,56.76)
-        dist = ac_rng.uniform(3.28,5.43)
-        if dist < 4.02 and any(abs(x-u) < 1 for u in ((26.66,38.43,48.17,54.63) if k == 1 else (24.1,34.68,43.34,52.13))):
+        ac_offset = ac_rng.uniform(3.28,5.43)
+        if ac_offset < 4.02 and any(abs(x-u) < 1 for u in ((26.66,38.43,48.17,54.63) if k == 1 else (24.1,34.68,43.34,52.13))):
             continue
-        y = 138.61+k*dist
+        y = 138.61+k*ac_offset
         for j in range(17):
             a = j*2.397+ac_rng.random()*.38
             r = ac_rng.uniform(.094,.269)

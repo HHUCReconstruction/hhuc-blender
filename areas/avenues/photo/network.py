@@ -689,12 +689,22 @@ def net_ground():
         if base>.26 or ob.dimensions.z<1.90 or mat[2][2]<=0:
             continue
         hit = surface.ray_cast(Vector((x,y,.70)),Vector((0,0,-1)),1.16)[0]
-        if not hit or not .003 < base-hit.z < .27:
+        ground = hit.z if hit else -1.
+        # The boundary pass builds these raised beds *after* the road pass.
+        # Account for the final soil surface before lowering a street tree
+        # to the older lawn underneath the west pavement or the north gate.
+        if ob.name.startswith("北区 · 行道树"):
+            tx, ty = y-100.61, -249.63-x
+            if 0 < tx < 130.22 and 2.9 < ty < 5.05 and ty-min(ty,4.19) <= .5565:
+                ground = max(ground, .144)
+            if abs(x-304.603) < .572 and abs(y-237.585) < .478:
+                ground = max(ground, .139)
+        if not .003 < base-ground < .27:
             continue
         depth = .042
-        dz = hit.z-base-depth
+        dz = ground-base-depth
         if mesh=="NurbsPath.005":
-            dz = min(dz,hit.z-.0125*ob.dimensions.z-z)
+            dz = min(dz,ground-.0125*ob.dimensions.z-z)
         moved[ob.name] = dz
     for ob in s.objects:
         dz = moved.get(ob.name,moved.get(ob.get("对应主干")))
