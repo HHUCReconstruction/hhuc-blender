@@ -2,22 +2,28 @@
 
 [返回项目首页](../README.md) · [英才楼图集](yingcai.md) · [图书馆图集](library.md) · [为学楼与商学院图集](weixue.md) · [按地点找代码](../areas/README.md)
 
-[东门与教学区](#东门与教学区) · [厚德楼](#厚德楼) · [卓越楼](#卓越楼) · [工程训练中心](#工程训练中心与醉花樱) · [若水广场与英才楼](#若水广场与英才楼) · [西门与西园](#西门与西园) · [文体馆与运动场](#文体馆与运动场)<br>
+[四条校道与校门导览台](campus-roads.md) · [东门与教学区](#东门与教学区) · [厚德楼](#厚德楼) · [卓越楼](#卓越楼) · [工程训练中心](#工程训练中心与醉花樱) · [若水广场与英才楼](#若水广场与英才楼) · [西门与西园](#西门与西园) · [文体馆与运动场](#文体馆与运动场)<br>
 [学生活动中心与水文化长廊](#学生活动中心与水文化长廊) · [北门与宿舍区](#北门与宿舍区) · [校园围墙与北二门](#校园围墙与北二门) · [河苑](#河苑餐厅) · [海苑](#海苑餐厅) · [乐水园](#海苑水岸与乐水园)
 
 ## 全校俯瞰
 
-[![河海大学常州校区新北校址全景](renders/campus.jpg)](renders/campus.jpg)
+[![新北校区全景 · UE 5.9](renders/tour-campus.jpg)](renders/tour-campus.jpg)
 
-图中保留了[校园周边道路](../areas/boundary/)，省略校外住宅。点击图片查看大图，点击每组下方的地点进入对应的建模目录。
+图书馆与若水广场位于校园中部，操场和文体馆在西侧。图中保留[校园周边道路](../areas/boundary/)，省略校外住宅。点击缩略图可查看大图。
 
 ## 东门与教学区
 
+[校门导览台与校道 · UE 5.9](campus-roads.md)
+
+| 西门导览台 | 北门导览台 | 东门导览台 |
+| --- | --- | --- |
+| [![西门导览台](thumbs/tour-guide-west.jpg)](renders/tour-guide-west.jpg) | [![北门导览台](thumbs/tour-guide-north.jpg)](renders/tour-guide-north.jpg) | [![东门导览台](thumbs/tour-guide-east.jpg)](renders/tour-guide-east.jpg) |
+
 ### 从东门进入若水路
 
-| 东门入口 | 晋陵北路 200 号门牌 | 若水路梧桐林荫 |
+| 东门入口 | 晋陵北路 200 号门牌 | 若水路 · UE 5.9 |
 | --- | --- | --- |
-| [![东门入口](renders/east-gate.jpg)](renders/east-gate.jpg) | [![晋陵北路 200 号门牌](renders/address.jpg)](renders/address.jpg) | [![若水路梧桐林荫](renders/ruoshui-road.jpg)](renders/ruoshui-road.jpg) |
+| [![东门入口](renders/east-gate.jpg)](renders/east-gate.jpg) | [![晋陵北路 200 号门牌](renders/address.jpg)](renders/address.jpg) | [![若水路 · UE 5.9](thumbs/tour-ruoshui-road.jpg)](renders/tour-ruoshui-road.jpg) |
 
 [![晋陵北路门牌的白色包边与侧面](thumbs/address-edge.jpg)](renders/address-edge.jpg)
 
@@ -71,6 +77,10 @@
 | --- | --- |
 | [![西侧附楼的 M112 入口](thumbs/houde-westlink.jpg)](renders/houde-westlink.jpg) | [![从前排看讲桌](thumbs/houde-front-row.jpg)](renders/houde-front-row.jpg) |
 
+| 厚德楼正门 · UE | 海纳百川 · UE | 楼西的学海路 · UE |
+| --- | --- | --- |
+| [![厚德楼正门 · UE](thumbs/tour-houde.jpg)](renders/tour-houde.jpg) | [![海纳百川 · UE](thumbs/tour-stone-houde-inscription.jpg)](renders/tour-stone-houde-inscription.jpg) | [![楼西的学海路 · UE](thumbs/tour-east-houde.jpg)](renders/tour-east-houde.jpg) |
+
 [厚德楼复原依据与待核实项](../areas/houde/README.md)
 
 ### 卓越楼
@@ -117,6 +127,10 @@
 | --- | --- |
 | [![环廊转角](thumbs/zhuoyue-ring.jpg)](renders/zhuoyue-ring.jpg) | [![玻璃顶与两侧机房](thumbs/zhuoyue-roof.jpg)](renders/zhuoyue-roof.jpg) |
 
+| 停车场东口 · UE | 穿林小径 · UE | 卓越楼前场 · UE |
+| --- | --- | --- |
+| [![停车场东口 · UE](thumbs/tour-street-lot.jpg)](renders/tour-street-lot.jpg) | [![穿林小径 · UE](thumbs/tour-street-grove.jpg)](renders/tour-street-grove.jpg) | [![卓越楼前场 · UE](thumbs/tour-road-steps.jpg)](renders/tour-road-steps.jpg) |
+
 [卓越楼复原依据与待核实项](../areas/zhuoyue/README.md)
 
 ### 工程训练中心与醉花樱
@@ -137,13 +151,13 @@
 | --- | --- | --- |
 | [![一层楼梯入口](thumbs/engineering-stairs.jpg)](renders/engineering-stairs.jpg) | [![楼梯半层平台](thumbs/engineering-landing.jpg)](renders/engineering-landing.jpg) | [![三楼窗廊](thumbs/engineering-upstairs.jpg)](renders/engineering-upstairs.jpg) |
 
-| 门前林荫校道 | 南通道菱格铁门 | 工场内院 |
+| 工场之间的校道 · UE | 南通道菱格铁门 · UE | 工场内院 · UE |
 | --- | --- | --- |
-| [![门前林荫校道](thumbs/engineering-road.jpg)](renders/engineering-road.jpg) | [![南通道菱格铁门](thumbs/engineering-gate.jpg)](renders/engineering-gate.jpg) | [![工场内院](thumbs/engineering-court.jpg)](renders/engineering-court.jpg) |
+| [![工场之间的校道 · UE](thumbs/tour-engineering-road.jpg)](renders/tour-engineering-road.jpg) | [![南通道菱格铁门 · UE](thumbs/tour-engineering-gate.jpg)](renders/tour-engineering-gate.jpg) | [![工场内院 · UE](thumbs/tour-engineering-court.jpg)](renders/tour-engineering-court.jpg) |
 
-| 工场高侧窗与卷帘门 | 南侧实训场 | 训练坡道与挡墙 |
+| 工场卷帘门 · UE | 南侧实训场 · UE | 训练坡道与挡墙 |
 | --- | --- | --- |
-| [![工场高侧窗与卷帘门](thumbs/engineering-workshop.jpg)](renders/engineering-workshop.jpg) | [![南侧实训场](thumbs/engineering-yard.jpg)](renders/engineering-yard.jpg) | [![训练坡道与挡墙](thumbs/engineering-ramp.jpg)](renders/engineering-ramp.jpg) |
+| [![工场卷帘门 · UE](thumbs/tour-engineering-workshop.jpg)](renders/tour-engineering-workshop.jpg) | [![南侧实训场 · UE](thumbs/tour-engineering-yard.jpg)](renders/tour-engineering-yard.jpg) | [![训练坡道与挡墙](thumbs/engineering-ramp.jpg)](renders/engineering-ramp.jpg) |
 
 | 双拱工场与南侧附房 | 夜间门廊 |
 | --- | --- |
@@ -155,23 +169,40 @@
 
 入口与题字参照实拍复原。楼层图按可辨认的分区重新排版，简介与认证展板使用示意文字及工场渲染图。楼梯尺寸、上层隔间和夜间亮度为推定。详见[工程训练中心复原说明](../areas/engineering/README.md)。
 
+| 若水路一侧的工场 · UE | 卷帘门与侧轨 · UE | 疏浚工程中心 · UE |
+| --- | --- | --- |
+| [![若水路一侧的工场 · UE](thumbs/tour-road-avenue.jpg)](renders/tour-road-avenue.jpg) | [![卷帘门与侧轨 · UE](thumbs/tour-road-shop.jpg)](renders/tour-road-shop.jpg) | [![疏浚工程中心 · UE](thumbs/tour-road-door.jpg)](renders/tour-road-door.jpg) |
+
 [工程训练中心](../areas/engineering/) · [醉花樱](../areas/sakura/)
 
 ## 若水广场与英才楼
 
 ### 若水广场
 
-| 广场与周边楼群 | 旗台与草坪 | 若水题名石 |
-| --- | --- | --- |
-| [![广场与周边楼群](renders/ruoshui-square.jpg)](renders/ruoshui-square.jpg) | [![旗台与草坪](renders/ruoshui-plaza.jpg)](renders/ruoshui-plaza.jpg) | [![若水题名石](renders/ruoshui-stone.jpg)](renders/ruoshui-stone.jpg) |
 
-| 风中的国旗 | 旱喷正面与五束主喷 | 从林下望向旗台 |
-| --- | --- | --- |
-| [![风中的国旗](thumbs/ruoshui-flag.jpg)](renders/ruoshui-flag.jpg) | [![旱喷正面与五束主喷](thumbs/ruoshui-curtain.jpg)](renders/ruoshui-curtain.jpg) | [![从林下望向旗台](thumbs/ruoshui-fountain.jpg)](renders/ruoshui-fountain.jpg) |
+[![从广场望向图书馆 · UE 5.9](renders/tour-ruoshui-square.jpg)](renders/tour-ruoshui-square.jpg)
 
-| 椭圆铺地与三道格栅 | 红灰编织砖 | 题名石后的卵石小径 |
+以下均为 UE 5.9 渲染。最后两组展示同一喷泉在日间和夜间的水型。
+
+| 图书馆与广场 | 风中的国旗 | 若水题名石 |
 | --- | --- | --- |
-| [![椭圆铺地与三道格栅](thumbs/ruoshui-bird.jpg)](renders/ruoshui-bird.jpg) | [![红灰编织砖](thumbs/ruoshui-brick.jpg)](renders/ruoshui-brick.jpg) | [![题名石后的卵石小径](thumbs/ruoshui-garden.jpg)](renders/ruoshui-garden.jpg) |
+| [![图书馆与广场](thumbs/tour-ruoshui-plaza.jpg)](renders/tour-ruoshui-plaza.jpg) | [![风中的国旗](thumbs/tour-ruoshui-flag.jpg)](renders/tour-ruoshui-flag.jpg) | [![若水题名石](thumbs/tour-ruoshui-stone.jpg)](renders/tour-ruoshui-stone.jpg) |
+
+| 五束主喷和两侧水帘 | 草坪侧望旱喷 | 椭圆铺地与三道格栅 |
+| --- | --- | --- |
+| [![五束主喷和两侧水帘](thumbs/tour-ruoshui-curtain.jpg)](renders/tour-ruoshui-curtain.jpg) | [![草坪侧望旱喷](thumbs/tour-ruoshui-look.jpg)](renders/tour-ruoshui-look.jpg) | [![椭圆铺地与三道格栅](thumbs/tour-ruoshui-bird.jpg)](renders/tour-ruoshui-bird.jpg) |
+
+| 红灰编织砖 | 林下卵石步道 | 沿街树池与石缘 |
+| --- | --- | --- |
+| [![红灰编织砖](thumbs/tour-ruoshui-brick.jpg)](renders/tour-ruoshui-brick.jpg) | [![林下卵石步道](thumbs/tour-ruoshui-garden.jpg)](renders/tour-ruoshui-garden.jpg) | [![沿街树池与石缘](thumbs/tour-road-base.jpg)](renders/tour-road-base.jpg) |
+
+| 12 秒 · 高喷 | 25 秒 · 扇形水帘 | 31 秒 · 贴地水雾 |
+| --- | --- | --- |
+| [![12 秒 · 高喷](thumbs/tour-pond-timed12.jpg)](renders/tour-pond-timed12.jpg) | [![25 秒 · 扇形水帘](thumbs/tour-pond-timed25.jpg)](renders/tour-pond-timed25.jpg) | [![31 秒 · 贴地水雾](thumbs/tour-pond-timed31.jpg)](renders/tour-pond-timed31.jpg) |
+
+| 12 秒 · 夜间高喷 | 25 秒 · 两侧水帘 | 40 秒 · 主喷回升 |
+| --- | --- | --- |
+| [![12 秒 · 夜间高喷](thumbs/tour-pond-night--timed12.jpg)](renders/tour-pond-night--timed12.jpg) | [![25 秒 · 两侧水帘](thumbs/tour-pond-night--timed25.jpg)](renders/tour-pond-night--timed25.jpg) | [![40 秒 · 主喷回升](thumbs/tour-pond-night--timed40.jpg)](renders/tour-pond-night--timed40.jpg) |
 
 [若水广场与人文河海](../areas/ruoshui/) · [查看国旗动态与喷泉开关说明](ruoshui.md)
 
@@ -184,6 +215,10 @@
 | 北门林荫道 | 心系河海正面 | 绞刀与底座 |
 | --- | --- | --- |
 | [![英才楼 · 北门林荫道](thumbs/yingcai-north.jpg)](renders/yingcai-north.jpg) | [![英才楼 · 心系河海正面](thumbs/yingcai-stone.jpg)](renders/yingcai-stone.jpg) | [![英才楼 · 绞刀与底座](thumbs/yingcai-cutter.jpg)](renders/yingcai-cutter.jpg) |
+
+| 英才楼西门 · UE | 西门树池与暖灯 · UE | 门前校道夜景 · UE |
+| --- | --- | --- |
+| [![英才楼西门 · UE](thumbs/tour-yingcai-west.jpg)](renders/tour-yingcai-west.jpg) | [![西门树池与暖灯 · UE](thumbs/tour-gym-night--yingstreet.jpg)](renders/tour-gym-night--yingstreet.jpg) | [![门前校道夜景 · UE](thumbs/tour-gym-night--ycroad.jpg)](renders/tour-gym-night--ycroad.jpg) |
 
 #### 西门大厅与两处题刻
 
@@ -209,13 +244,27 @@
 
 从[西园](../areas/west_garden/photo/)池腰的步雲橋沿池岸走，可看到双鹤、睡莲和师泽亭。岔路旁的蓝顶小屋和[为学楼南侧沿校界的灰顶平房](../areas/annex/photo/)分属两处。后者沿小路设蔷薇花墙、院门和温室。桥心题名可在航拍 DJI_0153 约 17.6 秒、DJI_0154 约 19.7 秒看到。字形、刻深、双鹤背面和杜鹃的株数为推定。花圃内的白色尖桩、透空花窗和红花树据补照布置，陶缸龙纹按生成参考做成曲面浮雕。
 
+从西门到西园 · UE 5.9
+
 | 西门入口 | 斜置校名石 | 西门林荫道 |
 | --- | --- | --- |
-| [![西门入口](renders/west-gate.jpg)](renders/west-gate.jpg) | [![斜置校名石](renders/west-inscription.jpg)](renders/west-inscription.jpg) | [![西门林荫道](renders/west-avenue.jpg)](renders/west-avenue.jpg) |
+| [![西门入口](thumbs/tour-west-gate.jpg)](renders/tour-west-gate.jpg) | [![斜置校名石](thumbs/tour-west-inscription.jpg)](renders/tour-west-inscription.jpg) | [![西门林荫道](thumbs/tour-west-avenue.jpg)](renders/tour-west-avenue.jpg) |
 
-| 西园石桥 | 池畔的师泽亭 | 师生与飞鸟 |
+| 师泽亭 | 匾额与描金字 | 步雲橋题名 |
 | --- | --- | --- |
-| [![西园石桥](renders/west-bridge.jpg)](renders/west-bridge.jpg) | [![池畔的师泽亭](renders/shize-pavilion.jpg)](renders/shize-pavilion.jpg) | [![师生与飞鸟](renders/sculpture.jpg)](renders/sculpture.jpg) |
+| [![师泽亭](thumbs/tour-shize-pavilion.jpg)](renders/tour-shize-pavilion.jpg) | [![匾额与描金字](thumbs/tour-shize-script.jpg)](renders/tour-shize-script.jpg) | [![步雲橋题名](thumbs/tour-detail-west-buyun.jpg)](renders/tour-detail-west-buyun.jpg) |
+
+| 师生与飞鸟 | 师生像近景 | 捧书坐像 |
+| --- | --- | --- |
+| [![师生与飞鸟](thumbs/tour-sculpture.jpg)](renders/tour-sculpture.jpg) | [![师生像近景](thumbs/tour-west-portraits.jpg)](renders/tour-west-portraits.jpg) | [![捧书坐像](thumbs/garden-tour-west-reader.jpg)](renders/garden-tour-west-reader.jpg) |
+
+| 双鹤与睡莲 | 睡莲近景 | 池岸杜鹃 |
+| --- | --- | --- |
+| [![双鹤与睡莲](thumbs/garden-tour-west-cranes.jpg)](renders/garden-tour-west-cranes.jpg) | [![睡莲近景](thumbs/tour-west-lilies.jpg)](renders/tour-west-lilies.jpg) | [![池岸杜鹃](thumbs/tour-detail-west-azalea.jpg)](renders/tour-detail-west-azalea.jpg) |
+
+| 池边双鹤 | 花圃陶缸与藤架 | 南巷围网水池 |
+| --- | --- | --- |
+| [![池边双鹤](thumbs/tour-detail-west-birds.jpg)](renders/tour-detail-west-birds.jpg) | [![花圃陶缸与藤架](thumbs/tour-detail-rose-pot.jpg)](renders/tour-detail-rose-pot.jpg) | [![南巷围网水池](thumbs/garden-tour-water.jpg)](renders/garden-tour-water.jpg) |
 
 [西园与花廊图集 · 29 张 UE 渲染](west-garden.md)
 
@@ -235,13 +284,55 @@
 
 ## 文体馆与运动场
 
-| 文体馆入口 | 文体馆与南侧附楼 |
-| --- | --- |
-| [![文体馆入口](renders/gym.jpg)](renders/gym.jpg) | [![文体馆与南侧附楼](renders/gym-south.jpg)](renders/gym-south.jpg) |
+### 入口与一楼多功能厅
 
-| 田径场与球场 | 露天泳池与北排长楼 |
-| --- | --- |
-| [![田径场与球场](renders/track.jpg)](renders/track.jpg) | [![露天泳池与北排长楼](renders/pool.jpg)](renders/pool.jpg) |
+以下为 UE 5.9 渲染。穿过大台阶下的横廊可见一楼门厅。多功能厅的圆形灯架、旋纹地砖和舞台参考活动照片，房间在楼内的具体位置为推定。
+
+| 文体馆正门 | 「文體館」金字 | 台阶与门厅夜景 |
+| --- | --- | --- |
+| [![文体馆正门](thumbs/tour-gym.jpg)](renders/tour-gym.jpg) | [![「文體館」金字](thumbs/tour-gym-detail.jpg)](renders/tour-gym-detail.jpg) | [![台阶与门厅夜景](thumbs/tour-gym-night--nightfront.jpg)](renders/tour-gym-night--nightfront.jpg) |
+
+| 台阶与碎石槽 | 玻璃门与防撞带 | 傍晚的入口广场 |
+| --- | --- | --- |
+| [![台阶与碎石槽](thumbs/tour-gym-steps.jpg)](renders/tour-gym-steps.jpg) | [![玻璃门与防撞带](thumbs/tour-gym-lobby.jpg)](renders/tour-gym-lobby.jpg) | [![傍晚的入口广场](thumbs/tour-gym-evening--main.jpg)](renders/tour-gym-evening--main.jpg) |
+
+| 一楼多功能厅 | 圆形灯架 | 架空层入口 |
+| --- | --- | --- |
+| [![一楼多功能厅](thumbs/tour-gym-multipurpose.jpg)](renders/tour-gym-multipurpose.jpg) | [![圆形灯架](thumbs/tour-gym-rig.jpg)](renders/tour-gym-rig.jpg) | [![架空层入口](thumbs/tour-gym-under.jpg)](renders/tour-gym-under.jpg) |
+
+| 一层横廊 | 多功能厅入口 | 旋纹地砖与舞台 |
+| --- | --- | --- |
+| [![一层横廊](thumbs/tour-gym-walk.jpg)](renders/tour-gym-walk.jpg) | [![多功能厅入口](thumbs/tour-gym-hallentrance.jpg)](renders/tour-gym-hallentrance.jpg) | [![旋纹地砖与舞台](thumbs/tour-gym-circle.jpg)](renders/tour-gym-circle.jpg) |
+
+### 二楼主场与看台
+
+北侧看台中央设主席台，南侧为连续座席。横通道下方七排、上方五排，排数与高差依据现场活动画面估算。端窗前的大屏按日常状态保留黑屏。
+
+| 从看台望向球场 | 看台横通道 | 南侧看台 |
+| --- | --- | --- |
+| [![从看台望向球场](thumbs/tour-gym-arena.jpg)](renders/tour-gym-arena.jpg) | [![看台横通道](thumbs/tour-gym-terrace.jpg)](renders/tour-gym-terrace.jpg) | [![南侧看台](thumbs/tour-gym-rows.jpg)](renders/tour-gym-rows.jpg) |
+
+| 二楼篮球场 | 北看台主席台 | 夜间主场 |
+| --- | --- | --- |
+| [![二楼篮球场](thumbs/tour-gym-game.jpg)](renders/tour-gym-game.jpg) | [![北看台主席台](thumbs/tour-gym-rostrum.jpg)](renders/tour-gym-rostrum.jpg) | [![夜间主场](thumbs/tour-gym-night--arena.jpg)](renders/tour-gym-night--arena.jpg) |
+
+| 主席台红色踏步 | 篮架后方大屏 | 黑屏与吊装构件 |
+| --- | --- | --- |
+| [![主席台红色踏步](thumbs/tour-gym-platform.jpg)](renders/tour-gym-platform.jpg) | [![篮架后方大屏](thumbs/tour-gym-basket.jpg)](renders/tour-gym-basket.jpg) | [![黑屏与吊装构件](thumbs/tour-gym-screenclose.jpg)](renders/tour-gym-screenclose.jpg) |
+
+### 南附楼与室外场地
+
+| 文体馆与南侧附楼 | 附楼入口 | 三层附楼转角 |
+| --- | --- | --- |
+| [![文体馆与南侧附楼](thumbs/tour-gym-south.jpg)](renders/tour-gym-south.jpg) | [![附楼入口](thumbs/tour-dorm-annexe.jpg)](renders/tour-dorm-annexe.jpg) | [![三层附楼转角](thumbs/tour-dorm-corner.jpg)](renders/tour-dorm-corner.jpg) |
+
+| 附楼折角与屋面 | 附楼旁通道 | 连排集热板 |
+| --- | --- | --- |
+| [![附楼折角与屋面](thumbs/tour-home-annex.jpg)](renders/tour-home-annex.jpg) | [![附楼旁通道](thumbs/tour-dorm-annexlane.jpg)](renders/tour-dorm-annexlane.jpg) | [![连排集热板](thumbs/tour-dorm-collector.jpg)](renders/tour-dorm-collector.jpg) |
+
+| 田径场和球场 | 露天泳池与水塔 | 球场间的围网通道 |
+| --- | --- | --- |
+| [![田径场和球场](thumbs/tour-track.jpg)](renders/tour-track.jpg) | [![露天泳池与水塔](thumbs/tour-pool.jpg)](renders/tour-pool.jpg) | [![球场间的围网通道](thumbs/tour-path-court.jpg)](renders/tour-path-court.jpg) |
 
 [球场东侧的浴室和洗衣房 · UE 渲染](west-garden.md#球场东侧的浴室和洗衣房)
 
@@ -257,9 +348,9 @@
 
 全景 32 中，黄网格延伸到礼堂门前，石椅和斜臂灯沿路缘布置。北侧绿地保留棕榈与麦冬，树位、灯距按画面估计。
 
-| 活动中心与双排膜顶 | 林荫路看东门 |
+| 活动中心与双排膜顶 · UE | 林荫路看东门 · UE |
 | --- | --- |
-| [![活动中心与双排膜顶](thumbs/student-center.jpg)](renders/student-center.jpg) | [![林荫路看东门](thumbs/student-lane.jpg)](renders/student-lane.jpg) |
+| [![活动中心与双排膜顶 · UE](thumbs/tour-student-center.jpg)](renders/tour-student-center.jpg) | [![林荫路看东门 · UE](thumbs/tour-student-lane.jpg)](renders/tour-student-lane.jpg) |
 
 | 从东门回望宿舍区 | 十级台阶与玻璃雨篷 |
 | --- | --- |
@@ -285,13 +376,13 @@
 
 长廊采用双排五跨膜顶。沿诗墙可见三道贯通的水纹、四块诗牌和四面花格，其中一面透空，另三面夹画。膜面透光，石灰抹面、黛瓦、黑铁花格和浅灰桁架分别使用带有法线和粗糙度的材质。黄锥、牵绳与地面色标取自全景 48 拍摄时的布置。
 
-| 水文化长廊向西 | 回望东口与礼堂北侧 |
+| 水文化长廊向西 · UE | 回望东口与礼堂北侧 · UE |
 | --- | --- |
-| [![水文化长廊向西](thumbs/water-gallery.jpg)](renders/water-gallery.jpg) | [![回望东口与礼堂北侧](thumbs/gallery-east.jpg)](renders/gallery-east.jpg) |
+| [![水文化长廊向西 · UE](thumbs/tour-water-gallery.jpg)](renders/tour-water-gallery.jpg) | [![回望东口与礼堂北侧 · UE](thumbs/tour-gallery-east.jpg)](renders/tour-gallery-east.jpg) |
 
-| 镂空水字与诗牌 | 冰裂纹花格与山水画 |
+| 镂空水字与诗牌 | 冰裂纹花格与山水画 · UE |
 | --- | --- |
-| [![镂空水字与诗牌](thumbs/gallery-poems.jpg)](renders/gallery-poems.jpg) | [![冰裂纹花格与山水画](thumbs/gallery-lattice.jpg)](renders/gallery-lattice.jpg) |
+| [![镂空水字与诗牌](thumbs/gallery-poems.jpg)](renders/gallery-poems.jpg) | [![冰裂纹花格与山水画 · UE](thumbs/tour-gallery-lattice.jpg)](renders/tour-gallery-lattice.jpg) |
 
 | 张拉膜与桁架吊灯 | 长廊夜景 |
 | --- | --- |
@@ -305,13 +396,59 @@
 
 ## 北门与宿舍区
 
-| 北门过街楼 | 至正楼 | 水塔与校名 |
-| --- | --- | --- |
-| [![北门过街楼](renders/north-gate.jpg)](renders/north-gate.jpg) | [![至正楼](renders/zhizheng.jpg)](renders/zhizheng.jpg) | [![水塔与校名](renders/water-tower.jpg)](renders/water-tower.jpg) |
+### 北门两翼
 
-| 宿舍区俯瞰 | 宿舍 3 号楼 |
-| --- | --- |
-| [![宿舍区俯瞰](renders/housing.jpg)](renders/housing.jpg) | [![宿舍 3 号楼](renders/dorm-three.jpg)](renders/dorm-three.jpg) |
+以下为 UE 5.9 渲染。站在校内望向北门，西侧低楼入口可辨「至正楼」。东翼楼名按位置推定，未在模型里补写。
+
+| 北门过街楼 | 两翼俯瞰 | 北侧楼群与屋面 |
+| --- | --- | --- |
+| [![北门过街楼](thumbs/tour-north-gate.jpg)](renders/tour-north-gate.jpg) | [![两翼俯瞰](thumbs/tour-gym-airgate.jpg)](renders/tour-gym-airgate.jpg) | [![北侧楼群与屋面](thumbs/tour-zhizheng.jpg)](renders/tour-zhizheng.jpg) |
+
+| 北门与两翼 | 至正楼入口 | 东翼 · 推定为至善楼 |
+| --- | --- | --- |
+| [![北门与两翼](thumbs/tour-gym-street.jpg)](renders/tour-gym-street.jpg) | [![至正楼入口](thumbs/tour-gym-blue.jpg)](renders/tour-gym-blue.jpg) | [![东翼 · 推定为至善楼](thumbs/tour-sport-zheng.jpg)](renders/tour-sport-zheng.jpg) |
+
+| 入口灯光 | 空调机架 | 东侧入口与雨篷 |
+| --- | --- | --- |
+| [![入口灯光](thumbs/tour-gym-evening--blue.jpg)](renders/tour-gym-evening--blue.jpg) | [![空调机架](thumbs/tour-gym-racks.jpg)](renders/tour-gym-racks.jpg) | [![东侧入口与雨篷](thumbs/tour-gym-porch.jpg)](renders/tour-gym-porch.jpg) |
+
+### 宿舍外立面与院门
+
+从 2 号楼到 4 号楼，西山墙同一处分别是敞开的挑台、三面封窗的挑台和平窗。楼间通道保留两院门禁和临街围栏。
+
+| 宿舍区全景 | 研究生宿舍 | 水塔和球场 |
+| --- | --- | --- |
+| [![宿舍区全景](thumbs/tour-home-overview.jpg)](renders/tour-home-overview.jpg) | [![研究生宿舍](thumbs/tour-home-grad.jpg)](renders/tour-home-grad.jpg) | [![水塔和球场](thumbs/tour-water-tower.jpg)](renders/tour-water-tower.jpg) |
+
+| 2 号楼车棚 | 3 号楼西端 | 4 号楼阳台 |
+| --- | --- | --- |
+| [![2 号楼车棚](thumbs/tour-wing-d02.jpg)](renders/tour-wing-d02.jpg) | [![3 号楼西端](thumbs/tour-home-d03.jpg)](renders/tour-home-d03.jpg) | [![4 号楼阳台](thumbs/tour-home-d04.jpg)](renders/tour-home-d04.jpg) |
+
+| 2 号楼露天挑台 | 3 号楼三面封窗 | 4 号楼平窗 |
+| --- | --- | --- |
+| [![2 号楼露天挑台](thumbs/tour-wing-open2.jpg)](renders/tour-wing-open2.jpg) | [![3 号楼三面封窗](thumbs/tour-wing-glass3.jpg)](renders/tour-wing-glass3.jpg) | [![4 号楼平窗](thumbs/tour-wing-end4.jpg)](renders/tour-wing-end4.jpg) |
+
+| 2 号楼挑台向外看 | 3 号楼窗内看水塔 | 两院之间的校道 |
+| --- | --- | --- |
+| [![2 号楼挑台向外看](thumbs/tour-wing-out2.jpg)](renders/tour-wing-out2.jpg) | [![3 号楼窗内看水塔](thumbs/tour-wing-out3.jpg)](renders/tour-wing-out3.jpg) | [![两院之间的校道](thumbs/tour-wing-gatewalk.jpg)](renders/tour-wing-gatewalk.jpg) |
+
+| 6 号楼弧形阳台 | 9 号楼窗带 | 16 号楼折线阳台 |
+| --- | --- | --- |
+| [![6 号楼弧形阳台](thumbs/tour-dorm-d06.jpg)](renders/tour-dorm-d06.jpg) | [![9 号楼窗带](thumbs/tour-dorm-d09.jpg)](renders/tour-dorm-d09.jpg) | [![16 号楼折线阳台](thumbs/tour-wing-d16long.jpg)](renders/tour-wing-d16long.jpg) |
+
+| 7 号楼 | 8 号楼 | 10 号楼 |
+| --- | --- | --- |
+| [![7 号楼](thumbs/tour-dorm-d07.jpg)](renders/tour-dorm-d07.jpg) | [![8 号楼](thumbs/tour-dorm-d08front.jpg)](renders/tour-dorm-d08front.jpg) | [![10 号楼](thumbs/tour-dorm-d10.jpg)](renders/tour-dorm-d10.jpg) |
+
+| 11 号楼 | 12 号楼 | 14 号楼 |
+| --- | --- | --- |
+| [![11 号楼](thumbs/tour-dorm-d11.jpg)](renders/tour-dorm-d11.jpg) | [![12 号楼](thumbs/tour-dorm-d12.jpg)](renders/tour-dorm-d12.jpg) | [![14 号楼](thumbs/tour-dorm-d14.jpg)](renders/tour-dorm-d14.jpg) |
+
+| 15 号楼 | 南院入口 | 北院临街围栏 |
+| --- | --- | --- |
+| [![15 号楼](thumbs/tour-dorm-d15.jpg)](renders/tour-dorm-d15.jpg) | [![南院入口](thumbs/tour-wing-southgate.jpg)](renders/tour-wing-southgate.jpg) | [![北院临街围栏](thumbs/tour-wing-northfence.jpg)](renders/tour-wing-northfence.jpg) |
+
+### 宿舍室内样板 · Blender
 
 | 走道样板 | 四人寝室样板 |
 | --- | --- |
@@ -319,15 +456,15 @@
 
 走道和寝室是独立的室内样板，普通宿舍楼以外立面和临窗空间为主。
 
-[北门与至正楼](../areas/north_gate/) · [水塔](../areas/water_tower/) · [宿舍区](../areas/housing/)
+[北门两翼与楼名核对](../areas/north_gate/README.md) · [水塔](../areas/water_tower/) · [宿舍区](../areas/housing/)
 
 ## 校园围墙与北二门
 
 北二门在研究生楼和海苑之间。从这里沿校界顺时针走，东侧是低墙铁栏，南侧驾校后方是连续的实墙，西侧看台下则是一排临街门面。
 
-| 从校外看北二门 | 从校内看北二门 |
+| 从校外看北二门 · UE | 从校内看北二门 · UE |
 | --- | --- |
-| [![从校外看北二门](thumbs/north-two-road.jpg)](renders/north-two-road.jpg) | [![从校内看北二门](thumbs/north-two.jpg)](renders/north-two.jpg) |
+| [![从校外看北二门 · UE 5.9](thumbs/tour-north-two-road.jpg)](renders/tour-north-two-road.jpg) | [![从校内看北二门 · UE 5.9](thumbs/tour-north-two.jpg)](renders/tour-north-two.jpg) |
 
 | 研究生楼北墙 | 海苑车棚与门柱 |
 | --- | --- |
@@ -353,9 +490,9 @@
 
 ### 河苑餐厅
 
-| 东南角门厅 | 回望双梯 |
+| 东南角门厅 · UE | 回望双梯 |
 | --- | --- |
-| [![东南角门厅](thumbs/heyuan.jpg)](renders/heyuan.jpg) | [![回望双梯](thumbs/he-entry.jpg)](renders/he-entry.jpg) |
+| [![东南角门厅 · UE](thumbs/tour-heyuan.jpg)](renders/tour-heyuan.jpg) | [![回望双梯](thumbs/he-entry.jpg)](renders/he-entry.jpg) |
 
 | 一楼就餐区 | 黄色连桌 |
 | --- | --- |
@@ -379,9 +516,9 @@
 
 ### 海苑餐厅
 
-| 楼体与前坪 | 扬子餐厅正门 |
+| 楼体与前坪 · UE | 扬子餐厅正门 |
 | --- | --- |
-| [![楼体与前坪](thumbs/haiyuan.jpg)](renders/haiyuan.jpg) | [![扬子餐厅正门](thumbs/hai-front.jpg)](renders/hai-front.jpg) |
+| [![楼体与前坪 · UE](thumbs/tour-haiyuan.jpg)](renders/tour-haiyuan.jpg) | [![扬子餐厅正门](thumbs/hai-front.jpg)](renders/hai-front.jpg) |
 
 | 西楼梯入口 | 东侧架空入口 |
 | --- | --- |
@@ -405,11 +542,19 @@
 
 ### 海苑水岸与乐水园
 
-[乐水园](../areas/leshui/photo/)沿水岸补入十一跨花架、柱边壁灯、梁顶白蔷薇、卵石拼花和红砖小桥。花量和局部植株位置按影像估计。可在 UE 中按 F8 搜索「乐水园」切换步道、花架和桥边视角。
+沿海苑前的花田走到水边，岸旁是「岸芷汀兰」。乐水园题名石在若水路与学海路交会处的树下。下图均为 UE 5.9 渲染。
 
-| 海苑前的花田 | 乐水园水岸 | 乐水园长廊 |
+| 海苑前的花田 | 岸芷汀兰 | 乐水园水岸 |
 | --- | --- | --- |
-| [![海苑前的花田](renders/haiyuan-flowers.jpg)](renders/haiyuan-flowers.jpg) | [![乐水园水岸](renders/leshui.jpg)](renders/leshui.jpg) | [![乐水园长廊](renders/leshui-gallery.jpg)](renders/leshui-gallery.jpg) |
+| [![海苑前的花田](thumbs/tour-haiyuan-flowers.jpg)](renders/tour-haiyuan-flowers.jpg) | [![岸芷汀兰](thumbs/tour-stone-haiyuan-orchid.jpg)](renders/tour-stone-haiyuan-orchid.jpg) | [![乐水园水岸](thumbs/tour-leshui.jpg)](renders/tour-leshui.jpg) |
+
+| 乐水园题名石 | 跨水木桥 | 藤架下的长廊 |
+| --- | --- | --- |
+| [![乐水园题名石](thumbs/tour-street-rock.jpg)](renders/tour-street-rock.jpg) | [![跨水木桥](thumbs/tour-leshui-bridge.jpg)](renders/tour-leshui-bridge.jpg) | [![藤架下的长廊](thumbs/tour-leshui-gallery.jpg)](renders/tour-leshui-gallery.jpg) |
+
+| 题名石刻字 | 花架与岸边座椅 | 乐水园东侧的学海路 |
+| --- | --- | --- |
+| [![题名石刻字](thumbs/tour-stone-leshui-tablet.jpg)](renders/tour-stone-leshui-tablet.jpg) | [![花架与岸边座椅](thumbs/tour-leshui-flowers.jpg)](renders/tour-leshui-flowers.jpg) | [![乐水园东侧的学海路](thumbs/tour-east-garden.jpg)](renders/tour-east-garden.jpg) |
 
 [两座食堂](../areas/canteens/) · [乐水园与海苑水岸](../areas/leshui/)
 

@@ -24,4 +24,6 @@
 - [乐水园、岸芷汀兰和海纳百川](areas/leshui/photo/inputs/inscribed.npz)使用生成的石材色样及刻字起伏数据，背面形状与刻深为推定。
 - [西园、花廊与为学楼南巷](docs/west-garden.md)的高清展示图和缩略图来自项目的 UE 5.9 校园模型。
 
+- 首页、[分区图集](docs/campus.md)、[校道路牌](docs/campus-roads.md)和[喷泉水型](docs/ruoshui.md)中以 `tour-` 开头的图像及缩略图来自本项目 UE 5.9 日景、暮景与夜景。
+
 本次图集展示三维场景渲染。现场照片、视频帧、航拍、全景及其同屏对照页只在本地核对。

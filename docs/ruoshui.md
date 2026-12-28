@@ -18,6 +18,16 @@
 
 ### 一轮水型
 
+同一机位下的日间与夜间水型，取自 UE 5.9 漫游。
+
+| 12 秒 · 高喷 | 25 秒 · 扇形水帘 | 31 秒 · 贴地水雾 |
+| --- | --- | --- |
+| [![12 秒 · 高喷](thumbs/tour-pond-timed12.jpg)](renders/tour-pond-timed12.jpg) | [![25 秒 · 扇形水帘](thumbs/tour-pond-timed25.jpg)](renders/tour-pond-timed25.jpg) | [![31 秒 · 贴地水雾](thumbs/tour-pond-timed31.jpg)](renders/tour-pond-timed31.jpg) |
+
+| 12 秒 · 夜间高喷 | 25 秒 · 两侧水帘 | 40 秒 · 主喷回升 |
+| --- | --- | --- |
+| [![12 秒 · 夜间高喷](thumbs/tour-pond-night--timed12.jpg)](renders/tour-pond-night--timed12.jpg) | [![25 秒 · 两侧水帘](thumbs/tour-pond-night--timed25.jpg)](renders/tour-pond-night--timed25.jpg) | [![40 秒 · 主喷回升](thumbs/tour-pond-night--timed40.jpg)](renders/tour-pond-night--timed40.jpg) |
+
 在 Blender 从第 1 帧播放到第 1008 帧（24 帧/秒）。五个主喷口和两侧各 65 个喷口固定在格栅上。水柱的细微变化沿弧线传播，散滴按各自的飞行时间落下。低雾在地面附近最浓，向上和向两侧逐渐消散。Blender 使用体积散射，UE 沿视线估算雾的透光率。
 
 | 播放时间 | 可检查的变化 |
