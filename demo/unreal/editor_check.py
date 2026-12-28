@@ -43,7 +43,7 @@ def check_materials(c,key,night):
         want='MI_'+slot_key(species,name,spec)[2:]+('_Evening' if night and variant else '')
         m=c.get_material(i)
         assert m and m.get_name()==want,(key,i,m,want)
-        if spec.get('pane'):
+        if spec.get('pane') or spec.get('shade')=='roller':
             parent=m.get_editor_property('parent')
             assert parent.get_editor_property('blend_mode')==u.BlendMode.BLEND_TRANSLUCENT,(key,i)
             assert parent.get_editor_property('two_sided'),(key,i)

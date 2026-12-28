@@ -390,11 +390,45 @@ def main():
         architectural_frames=(g in ('81','82','91','92','93','239','240','241','243','244','246','247','248','249','250') or
                 (g=='86' and o.name.startswith('卓越楼 · 九排标准层')) or
                 (g=='87' and o.name.startswith('广场 · 锥笼投光灯')) or o.name.startswith((
+                '校门导览台 · ', '校门铺地 · ',
+                '校道路牌 ', '学海路口 · ', '为学楼东 · 路牌旁', '北门内 · 求是路牌', '书山路 · 宿舍岔口',
+                '书山路 · 旗台岔口', '求是路 · 人文河海',
+                '活动中心 · 北侧小附房、内嵌高窗和对开门',
+                '活动中心 · 十级踏步、玻璃雨篷、竖向百叶及东门',
+                '活动中心 · 林荫路、门前网格线与长廊下的排水井',
+                '活动中心 · 林荫路沥青、黄网格与嵌平检修井',
+                '活动中心 · 点支夹胶雨篷、拉杆与檐槽',
+                '长廊 · 后楼内退高窗、窗台和内侧遮墙',
+                '乐水园 · 校友题名石','海苑 · 岸芷汀兰','厚德楼 · 草坪题名石与原照金字',
+                '乐水园 · 梁顶白蔷薇','乐水园 · 柳岸睡莲','乐水园 · 花架南侧红花',
+                '西园 · 双湾岛状睡莲','师泽亭 · 師澤亭原笔描摹',
+                '南沿矮房 · 西端灰屋面',
+                '南花廊 · 开口铁格与外挑藤架',
+                '南花廊 · 粉白蔷薇',
+                '师泽亭 · 两段台阶、六根朱柱和四围石凳',
+                '西园 · 搀扶的师生与臂弯外套','师生 · 展翅长羽与扇尾',
+                '西园 · 捧书坐像','西园 · 坐像手中摊开的书页','为学楼西 · 白砖两级台座',
+                '师生 · 凿毛整石座',
+                '师生 · 镜框、镜腿与手杖',
+                '西园 · 步雲橋','西园 · 展翼和俯首双鹤','西园 · 竹后与桥堍杜鹃',
+                '南花廊 · 白尖桩','南花廊 · 叠放陶盆','南花廊 · 缸栽红花山茶','为学正门 · 物联之心',
+                '西园 · 拱桥两岸竹丛',
+                '西园 · 池腰石桥与两端踏步','两侧路缘 · 入口处留空',
+                '西园 · 草坪南侧蓝顶小屋与邻屋',
                 '北翼 · 首层内凹平台','厚德 · 北翼双向梯','厚德 · 北翼梯前石坪','厚德 · 南入口与校园道路接缝',
                 '东门 · 校门外沥青、铸铁井盖和导轨','厚德 · 二楼校园剪影','厚德 · 二楼三幅校园照','厚德 · 四层井边护栏')) or (
                 g=='242' and o.name.startswith(('厚德 · 椭圆厅','厚德 · M112','厚德 · 二层报告厅'))))
         if explicit_tangents:
             passage_triangles(mesh)
+        if architectural_frames and not mesh.uv_layers:
+            # The wire glasses and cane are untextured. Supply a local
+            # projection on the disposable FBX copy for their tangent basis.
+            uv = mesh.uv_layers.new(name="Fitting")
+            for face in mesh.polygons:
+                axis = max(range(3), key=lambda i: abs(face.normal[i]))
+                for loop, vert in zip(face.loop_indices,face.vertices):
+                    point = mesh.vertices[vert].co
+                    uv.data[loop].uv = (point[(axis+1)%3],point[(axis+2)%3])
         bounds = snapshot(mesh)
         mesh.transform(Matrix.Scale(100,4))
         if explicit_tangents:

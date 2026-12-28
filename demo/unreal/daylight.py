@@ -20,6 +20,37 @@ OUTDOOR = dict(
 
 
 def interior(min_ev,name=''):
+    # The covered walkway is open at both ends. Protect the exterior highlights
+    # while allowing the shaded panels and lettering to lift above the toe.
+    if name=='水文化长廊膜下':
+        return dict(auto_exposure_min_brightness=min_ev,auto_exposure_low_percent=16.,
+                    auto_exposure_high_percent=85.,auto_exposure_bias=.13,film_toe=.45,
+                    local_exposure_highlight_contrast_scale=.54,
+                    local_exposure_shadow_contrast_scale=.54)
+    # Meter the covered ground floor separately from the upper glass lobby.
+    # Exclude the small sunlit exits when exposing for the doors and tile.
+    if name in ('文体馆架空横廊','文体馆一层门厅','文体馆西廊口','文体馆东廊口',
+                '文体馆一楼西侧廊','文体馆一楼东侧廊'):
+        return dict(auto_exposure_min_brightness=min_ev,auto_exposure_low_percent=12.,
+                    auto_exposure_high_percent=80.,auto_exposure_bias=.32,film_toe=.43,
+                    local_exposure_highlight_contrast_scale=.52,
+                    local_exposure_shadow_contrast_scale=.48)
+    # The undercroft hall has no direct daylight. Keep the projection
+    # surface white without losing the green stage panels and dark ceiling.
+    if name=='文体馆一楼多功能厅':
+        return dict(auto_exposure_min_brightness=min_ev,auto_exposure_max_brightness=9.45,
+                    auto_exposure_low_percent=16.,auto_exposure_high_percent=84.,
+                    auto_exposure_bias=.12,film_toe=.43,
+                    local_exposure_highlight_contrast_scale=.65,
+                    local_exposure_shadow_contrast_scale=.57)
+    # The double-height court has end glazing and deep, shaded stands.
+    # Meter the seating and maple floor independently of the glass lobby.
+    if name=='文体馆二层球场':
+        return dict(auto_exposure_min_brightness=min_ev,auto_exposure_max_brightness=11.65,
+                    auto_exposure_low_percent=15.,auto_exposure_high_percent=84.,
+                    auto_exposure_bias=.16,film_toe=.43,
+                    local_exposure_highlight_contrast_scale=.59,
+                    local_exposure_shadow_contrast_scale=.53)
     # Meter the bottom of the ten-storey light well independently of the
     # entrance doors. A small patch of visible sky otherwise hides the soffits.
     if name=='卓越楼天井底部':
@@ -52,7 +83,9 @@ LIBRARY = (
     ('中庭东回廊', (34.,43.4,98.3,105.7,.7,6.3), 2.1, 9.6, 0),
 )
 CAMPUS = (
-    ('学生活动中心礼堂', (-34.7,2.1,128.4,148.8,1.4,10.), 1.55, 4.2, 0),
+    ('水文化长廊膜下', (-37.35,1.93,153.28,162.75,.38,7.12), 1.68, 9.45, 0),
+    ('学生活动中心礼堂', (-34.7,2.32,128.4,148.8,1.4,10.), 1.55, 4.2, 0),
+    ('学生活动中心门厅', (2.32,9.31,128.4,148.8,1.43,5.82), .77, 5.65, 0),
     ('河苑南厅', (8.96,45.53,183.48,196.5,.66,8.73), 1.1, 5.48, 0),
     ('河苑东厅', (41.4,54.31,192.55,217.46,.66,8.73), 1.1, 5.48, 0),
     ('河苑二楼卡座', (41.4,54.31,217.45,222.53,5.12,8.73), .95, 5.48, 0),
@@ -113,7 +146,19 @@ CAMPUS = (
     ('工训中央楼梯与上层教室', (180.99,189.1,-7.22,41.46,4.27,11.95), .85, 6.65, 0),
     ('工训西窗挑廊', (176.96,180.98,14.02,28.08,4.43,8.06), .63, 7.25, 0),
     ('工训三层转角窗', (178.29,180.98,14.81,27.29,8.31,11.65), .68, 7.65, 0),
+    # Side approaches are under the broad upper truss only. Let the eye
+    # adapt progressively before entering the shorter, lower ceiling.
+    ('文体馆西廊口', (-200.49,-194.46,10.23,15.77,.38,3.91), 1.65, 8.40, 0),
+    ('文体馆东廊口', (-171.64,-165.61,10.23,15.77,.38,3.91), 1.65, 8.40, 0),
+    ('文体馆架空横廊', (-194.46,-171.64,9.74,16.04,.35,3.96), 1.85, 6.80, 0),
+    ('文体馆一层门厅', (-189.16,-176.94,1.79,9.74,.68,3.94), 1.12, 6.13, 0),
     ('文体馆门厅', (-193.,-173.,1.3,8.9,6.35,13.), 1.6, 7., 0),
+    # Return from the lobby down both enclosed side passages. Stop at
+    # the rear door line, where the hall takes over from the west passage.
+    ('文体馆一楼西侧廊', (-199.79,-189.16,1.61,4.98,.67,3.91), .82, 6.10, 0),
+    ('文体馆一楼东侧廊', (-176.94,-166.31,1.61,4.98,.67,3.91), .82, 6.10, 0),
+    ('文体馆一楼多功能厅', (-199.90,-184.04,-14.66,1.61,.69,4.63), .87, 5.76, 0),
+    ('文体馆二层球场', (-200.68,-165.42,-38.67,.11,6.69,16.18), 1.08, 8.85, 0),
 )
 
 

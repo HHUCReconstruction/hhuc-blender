@@ -39,7 +39,7 @@ def verify_canteens():
     # Check the actual cross sections at the lip and near the wall, plus the
     # shared valley and winding. A front-only ribbon must not pass this check.
     for suffix,base in (("南面双拱雨篷",river@pose(-35.2,0)),
-                        ("西侧双拱入口",river@pose(-46,9.779,-pi/2))):
+                        ("东面双拱与侧窗",river@pose(0,35.672,pi/2))):
         ob=scene.objects["河苑 · "+suffix]
         mesh=ob.data
         xf=base.inverted()@ob.matrix_world
@@ -118,7 +118,7 @@ def verify_canteens():
     for xf,start,end,name,z in (
         (river@pose(-4.5,4.5,pi/4),(0,-3),(0,6.3),'河苑正门',.674),
         (river,(-35.76,-1.5),(-35.76,3.4),'河苑南门',.674),
-        (river,(-51.4,10.923),(-43.81,10.923),'河苑民族餐厅西门',.674),
+        (river,(3.11,34.528),(-7.29,34.528),'河苑民族餐厅东门',.674),
         (sea,(0,-17),(0,2.71),'海苑正门',.596),
         (sea,(-24.88,-12.6),(-24.88,-2.37),'海苑西门',.596),
         (sea,(19.7,-2.07),(24.31,-2.07),'海苑东门',.596),
@@ -150,12 +150,23 @@ def verify_canteens():
             test('河苑彩绘墙东侧过道',river,(*a,5.129+h),(*b,5.129+h))
         test('河苑超市入口',river,(-7.37,14.229,.674+h),(-2.58,14.229,.674+h))
         test('海苑弧窗过道',sea,(0,-4.11,4.977+h),(0,-13.21,4.977+h))
-    for y in (10.39,11.46):
+    for y in (33.995,35.065):
         for h in (.96,1.82):
-            test("民族餐厅双扇门净宽",river,(-49.5,y,.674+h),(-42.8,y,.674+h))
-    # The previous bicycle shelter passed right in front of both arches.
-    for y in (8.58,10.923):
-        test("西侧双拱净空",river,(-51.3,y,2.47),(-47.75,y,3.37))
+            test("民族餐厅双扇门净宽",river,(2.5,y,.674+h),(-6.8,y,.674+h))
+    for y in (34.528,36.87):
+        test("东面双拱净空",river,(3.1,y,2.47),(1.77,y,3.37))
+    assert "河苑 · 西侧双拱入口" not in scene.objects
+    assert "河苑 · 民族餐厅西拱门与内隔墙" not in scene.objects
+    # The old opening by the pool must have real masonry below the sill.
+    for y in (8.58,9.779,10.923):
+        name,inv,acc=next(row for row in bvhs if row[0]=="河苑 · 真窗墙裙与双梯洞口")
+        a,b=[inv@river@Vector((x,y,1.12)) for x in (-46.3,-45.6)]
+        assert acc.ray_cast(a,(b-a).normalized(),(b-a).length)[0] is not None
+    tables_ne=scene.objects["河苑 · 民族餐厅白桌与蓝色连凳"]
+    to_local=river.inverted()@tables_ne.matrix_world
+    assert tables_ne["餐桌组数"]==12
+    assert all(-7.65<p.x<-.24 and 28.24<p.y<37.8 for p in
+               (to_local@v.co for v in tables_ne.data.vertices))
     blocked=[]
     for name,a,b in checks:
         for ob,inv,acc in bvhs:

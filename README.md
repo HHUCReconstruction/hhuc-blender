@@ -453,6 +453,16 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | --- | --- | --- |
 | [![西园石桥](docs/thumbs/west-bridge.jpg)](docs/renders/west-bridge.jpg) | [![水边的师泽亭](docs/thumbs/shize-pavilion-day.jpg)](docs/renders/shize-pavilion-day.jpg) | [![师生与飞鸟](docs/thumbs/sculpture.jpg)](docs/renders/sculpture.jpg) |
 
+[西园、花廊与为学楼南巷 · 29 张 UE 渲染](docs/west-garden.md) · [浴室与洗衣房](docs/west-garden.md#球场东侧的浴室和洗衣房) · [校道与路牌](areas/avenues/README.md)
+
+| 步雲橋与拱券 | 双鹤与睡莲 | 捧书坐像 |
+| --- | --- | --- |
+| [![步雲橋与拱券](docs/thumbs/garden-tour-west-arch.jpg)](docs/renders/garden-tour-west-arch.jpg) | [![双鹤与睡莲](docs/thumbs/garden-tour-west-cranes.jpg)](docs/renders/garden-tour-west-cranes.jpg) | [![捧书坐像](docs/thumbs/garden-tour-west-reader.jpg)](docs/renders/garden-tour-west-reader.jpg) |
+
+| 沿花廊向东 | 池沿与镀锌弯管 | 柱廊下的蓝门和栏窗 |
+| --- | --- | --- |
+| [![沿花廊向东](docs/thumbs/garden-tour-rose.jpg)](docs/renders/garden-tour-rose.jpg) | [![池沿与镀锌弯管](docs/thumbs/garden-tour-water.jpg)](docs/renders/garden-tour-water.jpg) | [![柱廊下的蓝门和栏窗](docs/thumbs/garden-tour-blue.jpg)](docs/renders/garden-tour-blue.jpg) |
+
 ### [文体馆与运动场](docs/campus.md#文体馆与运动场)
 
 | 文体馆入口 | 文体馆与南侧附楼 |
@@ -465,13 +475,25 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 
 ### [学生活动中心与水文化长廊](docs/campus.md#学生活动中心与水文化长廊)
 
-| 活动中心俯瞰 | 东门与台阶 | 水文化长廊 |
-| --- | --- | --- |
-| [![活动中心俯瞰](docs/thumbs/student-center.jpg)](docs/renders/student-center.jpg) | [![东门与台阶](docs/thumbs/student-entrance.jpg)](docs/renders/student-entrance.jpg) | [![水文化长廊](docs/thumbs/water-gallery.jpg)](docs/renders/water-gallery.jpg) |
+从东门上十级石阶，穿过玻璃门后，向左或向右都能平进观众厅。礼堂北侧的室外台阶通向水文化长廊。
 
-| 礼堂与舞台 · Blender | 礼堂夜景 · UE 5.9 |
-| --- | --- |
-| [![礼堂与舞台 · Blender](docs/thumbs/hall.jpg)](docs/renders/hall.jpg) | [![礼堂夜景 · UE 5.9](docs/thumbs/hall-night-ue.jpg)](docs/renders/hall-night-ue.png) |
+| 活动中心与双排膜顶 | 林荫路看东门 | 十级台阶与玻璃雨篷 |
+| --- | --- | --- |
+| [![活动中心与双排膜顶](docs/thumbs/student-center.jpg)](docs/renders/student-center.jpg) | [![林荫路看东门](docs/thumbs/student-lane.jpg)](docs/renders/student-lane.jpg) | [![十级台阶与玻璃雨篷](docs/thumbs/student-entrance.jpg)](docs/renders/student-entrance.jpg) |
+
+| 门厅与一侧入场口 | 侧通道与疏散门 | 后排看舞台 |
+| --- | --- | --- |
+| [![门厅与一侧入场口](docs/thumbs/student-foyer.jpg)](docs/renders/student-foyer.jpg) | [![侧通道与疏散门](docs/thumbs/hall-aisle.jpg)](docs/renders/hall-aisle.jpg) | [![后排看舞台](docs/thumbs/hall.jpg)](docs/renders/hall.jpg) |
+
+| 水文化长廊向西 | 镂空水字与诗牌 | 冰裂纹花格与山水画 |
+| --- | --- | --- |
+| [![水文化长廊向西](docs/thumbs/water-gallery.jpg)](docs/renders/water-gallery.jpg) | [![镂空水字与诗牌](docs/thumbs/gallery-poems.jpg)](docs/renders/gallery-poems.jpg) | [![冰裂纹花格与山水画](docs/thumbs/gallery-lattice.jpg)](docs/renders/gallery-lattice.jpg) |
+
+| 礼堂北侧出口 | 张拉膜与桁架吊灯 | 长廊夜景 |
+| --- | --- | --- |
+| [![礼堂北侧出口](docs/thumbs/hall-exit.jpg)](docs/renders/hall-exit.jpg) | [![张拉膜与桁架吊灯](docs/thumbs/gallery-roof.jpg)](docs/renders/gallery-roof.jpg) | [![长廊夜景](docs/thumbs/gallery-night.jpg)](docs/renders/gallery-night.jpg) |
+
+[看全部角度和复原依据](docs/campus.md#学生活动中心与水文化长廊)
 
 ### [北门与宿舍区](docs/campus.md#北门与宿舍区)
 
@@ -519,9 +541,9 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | --- | --- |
 | [![超市与侧梯](docs/thumbs/he-market.jpg)](docs/renders/he-market.jpg) | [![售餐转角](docs/thumbs/he-window.jpg)](docs/renders/he-window.jpg) |
 
-| 西侧双拱门 · 民族餐厅 | 南面双拱雨篷 | 民族餐厅 · 白桌蓝凳（推定布局） |
+| 北门旁东侧双拱 · 民族餐厅 | 南面双拱雨篷 | 民族餐厅 · 白桌蓝凳（推定布局） |
 | --- | --- | --- |
-| [![西侧双拱门](docs/thumbs/he-minzu.jpg)](docs/renders/he-minzu.jpg) | [![南面双拱雨篷](docs/thumbs/he-south-arches.jpg)](docs/renders/he-south-arches.jpg) | [![民族餐厅内景](docs/thumbs/he-minzu-room.jpg)](docs/renders/he-minzu-room.jpg) |
+| [![河苑东侧民族餐厅双拱门](docs/thumbs/he-minzu.jpg)](docs/renders/he-minzu.jpg) | [![南面双拱雨篷](docs/thumbs/he-south-arches.jpg)](docs/renders/he-south-arches.jpg) | [![民族餐厅内景](docs/thumbs/he-minzu-room.jpg)](docs/renders/he-minzu-room.jpg) |
 
 | 二楼长窗 | 二楼连凳桌 |
 | --- | --- |
@@ -579,7 +601,7 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
 | Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
 
-**全校漫游**中按 `F8` 选择 245 个地点之一，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
+**全校漫游**中按 `F8` 从 [289 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
 
 **Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 
@@ -603,7 +625,7 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 & $py -X utf8 .\tools\verify.py
 ```
 
-完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,416 个对象，其中 17,326 个为网格。
+完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,648 个对象，其中 17,470 个为网格。
 
 <details>
 <summary>指定输出目录、中断续建与检查范围</summary>

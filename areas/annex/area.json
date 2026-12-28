@@ -8,7 +8,21 @@
         "service",
         "south"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "rose_yard",
+        "rose_walk",
+        "nursery",
+        "south_return",
+        "washrooms",
+        "rose_pool",
+        "lane_houses"
+      ]
     }
   },
-  "inputs": {}
+  "inputs": {
+    "photo/inputs/long.npz": "c5f33618c6c5714930d661a69780962597625cac7485db1c2e9d6cca52cc9003"
+  }
 }

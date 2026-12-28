@@ -180,9 +180,15 @@
       "engineering",
       "library",
       "zhuoyue",
-      "canteens"
+      "canteens",
+      "water_gallery",
+      "annex",
+      "leshui",
+      "gym",
+      "north_gate",
+      "housing"
     ],
-    "object_delta": 1318
+    "object_delta": 1550
   },
   {
     "name": "boundary",

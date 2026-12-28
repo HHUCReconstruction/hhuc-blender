@@ -29,11 +29,110 @@ if campus:
         assert any(materials[k].get('pane') for k in spec['slots']),landmark
         assert any(materials[k]['name']=='窗内 · 顶棚' for k in spec['slots']),landmark
     actual={o['name']:item for item in records.values() for o in item['instances']}
+    if '文体馆一楼多功能厅 · 地面旋纹、吸声墙、格栅与双门' in actual:
+        assert sum(k.startswith('文体馆一楼多功能厅 · ') for k in actual)==4
+        hall=[item['watts'] for item in data['lights'] if item['name'].startswith('多功能厅 · 场灯 ')]
+        assert len(hall)==12 and all(min(it.values())>0 for it in hall)
+        panels={materials[k]['name']:materials[k] for label,obj in actual.items()
+                if label.startswith('文体馆一楼多功能厅 · ') for k in obj['slots']}
+        for finish in ('地面深咖花岗石','象牙白抛光砖','香槟金护柱','暖砂吸声面','蜜色竖木条',
+                       '拉丝舞台围边','靛蓝高桌','石榴红高桌','黑褐木椅','绛红椅面'):
+            assert set(panels['多功能厅 · '+finish]['textures'])==set('DNR'),finish
+        assert panels['多功能厅 · 象牙白抛光砖']['roughness'] < panels['多功能厅 · 暖砂吸声面']['roughness']
+        assert panels['多功能厅 · 拉丝舞台围边']['metal'] > .6
+        screen=actual['文体馆内 · 端墙木饰面、立柱和吊屏']
+        led,=[materials[k] for k in screen['slots'] if materials[k]['name']=='文体馆内 · 熄屏LED模组']
+        assert led['metal']==0 and not led['emission'] and max(led['base'])<.015
+        print('VERIFIED dark LED screen and ground floor hall')
+    if '文体馆内 · 北侧主席台与两排桌椅' in actual:
+        screens=actual['文体馆内 · 两翼入口及端窗洞口']
+        fabric,=[materials[k] for k in screens['slots'] if materials[k].get('shade')=='roller']
+        assert fabric['kind']=='glass' and 'pane' not in fabric and .5<fabric['opacity']<.6
+        assert fabric['roughness']>.75 and fabric['metal']==0
+        for name,count in (('文体馆广场 · 锥笼灯 ',4),('英才西门 · 树间路灯 ',2)):
+            rows=[l['watts'] for l in data['lights'] if l['name'].startswith(name)]
+            assert len(rows)==count and all(l['day']==0 and l['night']>0 for l in rows),rows
+        for c in '文体馆':
+            sign=actual['文体馆 · 立体字 '+c]
+            face,=[materials[k] for k in sign['slots'] if materials[k]['name']=='文体馆 · 夜照钛金正面']
+            glow=face['emission']
+            assert glow and glow['day']==0 and glow['night']>.5,glow
+        print('VERIFIED gym blinds, illuminated lettering and six exterior lights')
+    if any(name.startswith('校道路牌 ') for name in actual):
+        roads = ['若水路']*5 + ['书山路']*3 + ['学海路'] + ['求是路']*3
+        labels = {f"校道路牌 {n:02d} · {road}" for n, road in enumerate(roads, 1)}
+        assert {name for name in actual if name.startswith('校道路牌 ')} == labels
+        assert not {'若水路 · 蓝杆、立体底座与原图牌面', '花坛南端 · 蓝杆路牌与实拍牌面'} & actual.keys()
+        for label in labels:
+            plate = actual[label]
+            assert plate.get('tangents') and len(plate['instances']) == 1, label
+            face, = [materials[k] for k in plate['slots'] if materials[k]['name'] == '校道路名 · 双面丝印']
+            assert face['kind'] == 'print' and face['textures']['D'].endswith('.png'), label
+    if "西园 · 步雲橋阴刻题名栏板" in actual:
+        for label in ("乐水园 · 校友题名石","海苑 · 岸芷汀兰","厚德楼 · 草坪题名石与原照金字"):
+            tablet = actual[label]
+            assert tablet["tangents"] and tablet["triangles"]>240000,label
+            stone, = [materials[k] for k in tablet["slots"]]
+            assert stone["kind"]=="paving" and set(stone["textures"])==set("DNR")
+            assert all(v.startswith("T_GW_tablet_") for v in stone["textures"].values())
+        assert actual["海苑 · 狭长河塘"]["slots"]==actual["乐水园 · 东西相连的池塘"]["slots"]
+        if "乐水园 · 题石左前的小树" in actual:
+            assert actual["两侧路缘 · 入口处留空"].get("tangents")
+            def centre(label):
+                item, = [o for o in actual[label]["instances"] if o["name"]==label]
+                return [row[3] for row in item["matrix"][:3]]
+            x,y,z = centre("乐水园 · 校友题名石")
+            tx,ty,_ = centre("乐水园 · 题石左前的小树")
+            assert 295<tx<297<x<298.4 and 67.4<ty<y<70.28 and abs(z-.175)<.01
+        cranes=actual["西园 · 展翼和俯首双鹤"]
+        assert cranes['tangents'] and cranes['triangles']>20000
+        assert all(materials[k]['garden']=='enamel' and set(materials[k]['textures'])==set('DNR') for k in cranes['slots'])
+        for label in ("为学楼西 · 镜水双湾","乐水园 · 东西相连的池塘"):
+            water,=[materials[k] for k in actual[label]['slots']]
+            assert water['kind']=='water' and water['metal']==0 and 'N' in water['textures']
+        sign=actual["为学正门 · 物联之心与悬挂校徽"]
+        lit={materials[k]['name'].split(' · ')[-1]:materials[k]['emission']
+             for k in sign['slots'] if materials[k].get('emission')}
+        assert set(lit)=={'湖蓝灯面','红心灯面','透白灯面','校徽蓝'}
+        assert all(m['night']>m['day']==0 for m in lit.values())
+        assert lit['校徽蓝']['night'] < lit['透白灯面']['night']
+    if "西园 · 捧书坐像" in actual:
+        assert "西园 · 林间坐像轮廓推定" not in actual
+        for label in ("西园 · 搀扶的师生与臂弯外套","师生 · 展翅长羽与扇尾",
+                      "师生 · 镜框、镜腿与手杖","西园 · 捧书坐像","西园 · 坐像手中摊开的书页"):
+            item = actual[label]
+            assert item["tangents"] and len(item["slots"])==1,label
+            mat = materials[item["slots"][0]]
+            assert mat["kind"]=="solid" and mat["name"]=="西园 · 白石分区精雕",label
+            assert mat["repeat"]==[1,1] and mat["metal"]==0 and set(mat["textures"])==set("DNR")
+        assert "为学楼西 · 白砖两级台座" in actual
+    if '活动中心 · 同层门厅与双侧入场口' in actual:
+        for label,finish in (
+                ('礼堂 · 观众席至第 04 排', '礼堂 · 靛蓝织物'),
+                ('礼堂 · 观众席至第 22 排', '礼堂 · 石墨背壳'),
+                ('礼堂 · 平进侧通道、浅木吸声带与疏散阶梯', '礼堂 · 淡桦吸声饰面'),
+                ('长廊 · 膜下索夹、交叉撑、灯罩及檐沟', '园景实材 · 浅灰烤漆桁架')):
+            slot,=[materials[k] for k in set(actual[label]['slots']) if materials[k]['name']==finish]
+            assert set(slot['textures'])==set('DNR'),label
+        peaks=[v for key,v in actual.items() if key.startswith('长廊 · 独立张拉膜峰')]
+        assert len(peaks)==10
+        for peak in peaks:
+            membrane,=[materials[k] for k in peak['slots']]
+            # UE uses its two-sided scattering model here without leaf dye or alpha cutouts.
+            assert membrane['name']=='园景实材 · 张拉织膜' and membrane['kind']=='foliage'
+            assert not membrane.get('leaf') and membrane['garden']=='canvas' and set(membrane['textures'])==set('DNR')
+        for label,daylit in (('长廊天光 · 织膜漫射',True),('长廊檐下 · 桁架吊灯',False)):
+            levels=[l['watts'] for l in data['lights'] if l['name'].startswith(label)]
+            assert len(levels)==5 and all(w['day' if daylit else 'night']>0 and
+                                          w['night' if daylit else 'day']==0 for w in levels)
+        print('VERIFIED auditorium seats, acoustic panels, 10 membranes and day/night gallery lights')
     if '河苑 · 真窗墙裙与双梯洞口' in actual:
+        assert '河苑 · 西侧双拱入口' not in actual and '河苑 · 民族餐厅西拱门与内隔墙' not in actual
+        assert {'河苑 · 东面双拱与侧窗','河苑 · 西侧成组侧窗'} <= set(actual)
         # These are separate portals. An atlas loaded on an unrelated mesh does
         # not prove that the sign or the glass made it to the correct entrance.
         for label,required in (
-            ('河苑 · 民族餐厅西拱门与内隔墙',{'餐厅印刷 · 民族餐厅绿底门额','门厅 · 无色夹胶'}),
+            ('河苑 · 民族餐厅东拱门与内隔墙',{'餐厅印刷 · 民族餐厅绿底门额','门厅 · 无色夹胶'}),
             ('河苑 · 民族餐厅白桌与蓝色连凳',{'河苑 · 雾蓝连凳','食堂实材 · 奶油色耐火板'}),
             ('河苑 · 收餐处、蓝筐与梯旁超市',{'餐厅印刷 · 九斗粮、超市和收餐处','食堂 · 收餐筐'}),
             ('海苑 · 东侧架空廊与西门竖窗',{'餐厅印刷 · 九斗粮、超市和收餐处','门厅 · 无色夹胶'}),
@@ -426,7 +525,37 @@ for key,spec in records.items():
     bounds=np.array([verts.min(axis=0),verts.max(axis=0)])*.01
     assert np.allclose(bounds,spec['bounds'],atol=.0001),key
     item=spec['instances'][0]
+    if campus and item['name'].startswith('校道路牌 '):
+        # Compare the two printed UV strips with the actual world-space
+        # coordinates surviving triangulation, including the oblique junction.
+        def array(layer, name):
+            return np.asarray(next(e for e in layer.elems if e.id == name).props[0])
+        mat = next(e for e in geo.elems if e.id == b'LayerElementMaterial')
+        uv = next(e for e in geo.elems if e.id == b'LayerElementUV')
+        ink, = [i for i, k in enumerate(spec['slots']) if materials[k]['name'] == '校道路名 · 双面丝印']
+        painted = array(mat, b'Materials') == ink
+        indices = array(geo, b'PolygonVertexIndex').reshape(-1, 3).copy()
+        indices[:, 2] = ~indices[:, 2]
+        corners = array(uv, b'UV').reshape(-1, 2)[array(uv, b'UVIndex')].reshape(-1, 3, 2)[painted]
+        xf = np.asarray(item['matrix'])
+        points = verts[indices[painted]] * .01 @ xf[:3, :3].T + xf[:3, 3]
+        bands = np.floor((1 - corners[:, :, 1]) * 8).astype(int)
+        first = 2 * ('若水路', '书山路', '学海路', '求是路').index(item['name'].split(' · ')[-1])
+        assert set(bands.flat) == {first, first + 1} and (bands == bands[:, :1]).all(), key
+        for row in (first, first + 1):
+            x, y, z = points[bands == row].T
+            u, v = corners[bands == row].T
+            along = x if first == 0 else y
+            assert np.ptp(along) > .90 and np.ptp(z) > .32, key
+            assert np.corrcoef(u, along)[0, 1] * (-1 if row % 2 else 1) > .999, key
+            assert np.corrcoef(v, z)[0, 1] > .999, key
     if campus and item['name'].startswith('若水水花 · '):
+        layers=[el for el in geo.elems if el.id==b'LayerElementUV']
+        assert len(layers)>=2,item['name']
+        ids=np.asarray(next(el for el in layers[1].elems if el.id==b'UV').props[0])[::2]
+        begin,end=(135,136) if '低雾' in item['name'] else (5,135) if '水帘' in item['name'] else (0,5)
+        assert np.array_equal(np.unique(ids),np.arange(begin,end)),item['name']
+    if campus and item['name'].startswith('若水水花 · ') and '低雾' not in item['name']:
         # The bounding-box centre is offset by wind and is NOT a nozzle.
         # Transform actual FBX vertices to site metres, and require a ring
         # of vertices at every nozzle on the three grate centre lines.

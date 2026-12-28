@@ -25,17 +25,32 @@
     "photo_review": {
       "folder": "photo",
       "modules": [
-        "pond_light"
+        "pond_light",
+        "west_arch",
+        "west_pool",
+        "west_lawn",
+        "stone_study",
+        "stone_finish",
+        "stone_pair",
+        "reader",
+        "west_cranes",
+        "buyun",
+        "azalea",
+        "garden_finish",
+        "pond_finish"
       ]
     }
   },
   "components": [
     "pavilion_brackets",
     "pavilion_finial",
-    "pavilion_frame"
+    "pavilion_frame",
+    "pavilion_script"
   ],
   "inputs": {
     "pavilion_and_sculpture/inputs/refs/gift.jpg": "6e665fab5cf2329d0413a3b0dec0f7a17df116ffc411e8d3322465070fe313ac",
-    "pavilion_and_sculpture/inputs/refs/marble.jpg": "9676592e1c42468d3ce8856746e9a0ee5c1bf5a5524f8b1a475ec0443de2ed75"
+    "pavilion_and_sculpture/inputs/refs/marble.jpg": "9676592e1c42468d3ce8856746e9a0ee5c1bf5a5524f8b1a475ec0443de2ed75",
+    "photo/inputs/stone-forms.npz": "eb30ef0507a74289d614a8b8d079a923bb315ab82e4f2000c3770a467dce929a",
+    "photo/inputs/buyun.json": "1086e40c7b1d5748fd93d08a252fd72e4da5c6a2940a619a312142a0f93587a2"
   }
 }

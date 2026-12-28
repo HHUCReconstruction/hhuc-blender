@@ -207,6 +207,8 @@
 
 ## 西门与西园
 
+从[西园](../areas/west_garden/photo/)池腰的步雲橋沿池岸走，可看到双鹤、睡莲和师泽亭。岔路旁的蓝顶小屋和[为学楼南侧沿校界的灰顶平房](../areas/annex/photo/)分属两处。后者沿小路设蔷薇花墙、院门和温室。桥心题名可在航拍 DJI_0153 约 17.6 秒、DJI_0154 约 19.7 秒看到。字形、刻深、双鹤背面和杜鹃的株数为推定。花圃内的白色尖桩、透空花窗和红花树据补照布置，陶缸龙纹按生成参考做成曲面浮雕。
+
 | 西门入口 | 斜置校名石 | 西门林荫道 |
 | --- | --- | --- |
 | [![西门入口](renders/west-gate.jpg)](renders/west-gate.jpg) | [![斜置校名石](renders/west-inscription.jpg)](renders/west-inscription.jpg) | [![西门林荫道](renders/west-avenue.jpg)](renders/west-avenue.jpg) |
@@ -214,6 +216,20 @@
 | 西园石桥 | 池畔的师泽亭 | 师生与飞鸟 |
 | --- | --- | --- |
 | [![西园石桥](renders/west-bridge.jpg)](renders/west-bridge.jpg) | [![池畔的师泽亭](renders/shize-pavilion.jpg)](renders/shize-pavilion.jpg) | [![师生与飞鸟](renders/sculpture.jpg)](renders/sculpture.jpg) |
+
+[西园与花廊图集 · 29 张 UE 渲染](west-garden.md)
+
+| 步雲橋与拱券 | 从南巷回看西园 | 窄径尽头的花廊 |
+| --- | --- | --- |
+| [![步雲橋与拱券](thumbs/garden-tour-west-arch.jpg)](renders/garden-tour-west-arch.jpg) | [![从南巷回看西园](thumbs/garden-tour-return.jpg)](renders/garden-tour-return.jpg) | [![窄径尽头的花廊](thumbs/garden-tour-junction.jpg)](renders/garden-tour-junction.jpg) |
+
+| 铁架与蔷薇 | 沿花廊向东 | 为学楼西南角 |
+| --- | --- | --- |
+| [![铁架与蔷薇](thumbs/garden-tour-flower.jpg)](renders/garden-tour-flower.jpg) | [![沿花廊向东](thumbs/garden-tour-rose.jpg)](renders/garden-tour-rose.jpg) | [![为学楼西南角](thumbs/garden-tour-arc.jpg)](renders/garden-tour-arc.jpg) |
+
+| 池沿与镀锌弯管 | 卷帘门与雨棚 | 双扇钢门和高窗 |
+| --- | --- | --- |
+| [![池沿与镀锌弯管](thumbs/garden-tour-water.jpg)](renders/garden-tour-water.jpg) | [![卷帘门与雨棚](thumbs/garden-tour-shed.jpg)](renders/garden-tour-shed.jpg) | [![双扇钢门和高窗](thumbs/garden-tour-doorway.jpg)](renders/garden-tour-doorway.jpg) |
 
 [西门](../areas/west_gate/) · [林荫道](../areas/avenues/) · [西园、师泽亭与雕塑](../areas/west_garden/)
 
@@ -227,19 +243,65 @@
 | --- | --- |
 | [![田径场与球场](renders/track.jpg)](renders/track.jpg) | [![露天泳池与北排长楼](renders/pool.jpg)](renders/pool.jpg) |
 
+[球场东侧的浴室和洗衣房 · UE 渲染](west-garden.md#球场东侧的浴室和洗衣房)
+
+| 从球场向河苑看 | 台阶与楼梯窗 | 洗衣房双入口 |
+| --- | --- | --- |
+| [![从球场向河苑看](thumbs/garden-tour-turn.jpg)](renders/garden-tour-turn.jpg) | [![台阶与楼梯窗](thumbs/garden-tour-door.jpg)](renders/garden-tour-door.jpg) | [![洗衣房双入口](thumbs/garden-tour-laundry.jpg)](renders/garden-tour-laundry.jpg) |
+
 [文体馆](../areas/gym/) · [田径场与泳池](../areas/sports/)
 
 ## 学生活动中心与水文化长廊
 
-| 活动中心俯瞰 | 东门与台阶 |
-| --- | --- |
-| [![活动中心俯瞰](renders/student-center.jpg)](renders/student-center.jpg) | [![东门与台阶](renders/student-entrance.jpg)](renders/student-entrance.jpg) |
+### 东门与林荫路
 
-| 礼堂与舞台 | 水文化长廊与膜顶 |
-| --- | --- |
-| [![礼堂与舞台](renders/hall.jpg)](renders/hall.jpg) | [![水文化长廊与膜顶](renders/water-gallery.jpg)](renders/water-gallery.jpg) |
+全景 32 中，黄网格延伸到礼堂门前，石椅和斜臂灯沿路缘布置。北侧绿地保留棕榈与麦冬，树位、灯距按画面估计。
 
-[礼堂夜景 · UE 5.9](renders/hall-night-ue.png) · [学生活动中心](../areas/student_center/) · [水文化长廊](../areas/water_gallery/) · [北侧排水井近景](renders/library-northdrain.jpg)
+| 活动中心与双排膜顶 | 林荫路看东门 |
+| --- | --- |
+| [![活动中心与双排膜顶](thumbs/student-center.jpg)](renders/student-center.jpg) | [![林荫路看东门](thumbs/student-lane.jpg)](renders/student-lane.jpg) |
+
+| 从东门回望宿舍区 | 十级台阶与玻璃雨篷 |
+| --- | --- |
+| [![从东门回望宿舍区](thumbs/student-trees.jpg)](renders/student-trees.jpg) | [![十级台阶与玻璃雨篷](thumbs/student-entrance.jpg)](renders/student-entrance.jpg) |
+
+### 门厅与礼堂
+
+玻璃门内地面与左右入场口齐平。观众席两侧可通到前排，中间有横向过道。双屏、灯笼、舞台灯架、吸声饰带和深蓝软座参照内景。门厅装饰和舞台纵深仍为推定，座椅暂按每排 8＋12＋8 席、共 22 排布置，实际排数和座号待核。
+
+| 门厅与一侧入场口 | 侧通道与疏散门 |
+| --- | --- |
+| [![门厅与一侧入场口](thumbs/student-foyer.jpg)](renders/student-foyer.jpg) | [![侧通道与疏散门](thumbs/hall-aisle.jpg)](renders/hall-aisle.jpg) |
+
+| 后排看舞台 | 双屏与灯架 |
+| --- | --- |
+| [![后排看舞台](thumbs/hall.jpg)](renders/hall.jpg) | [![双屏与灯架](thumbs/hall-mid.jpg)](renders/hall-mid.jpg) |
+
+| 前排回望蓝色软座 | 礼堂北侧出口 |
+| --- | --- |
+| [![前排回望蓝色软座](thumbs/hall-seats.jpg)](renders/hall-seats.jpg) | [![礼堂北侧出口](thumbs/hall-exit.jpg)](renders/hall-exit.jpg) |
+
+### 水文化长廊
+
+长廊采用双排五跨膜顶。沿诗墙可见三道贯通的水纹、四块诗牌和四面花格，其中一面透空，另三面夹画。膜面透光，石灰抹面、黛瓦、黑铁花格和浅灰桁架分别使用带有法线和粗糙度的材质。黄锥、牵绳与地面色标取自全景 48 拍摄时的布置。
+
+| 水文化长廊向西 | 回望东口与礼堂北侧 |
+| --- | --- |
+| [![水文化长廊向西](thumbs/water-gallery.jpg)](renders/water-gallery.jpg) | [![回望东口与礼堂北侧](thumbs/gallery-east.jpg)](renders/gallery-east.jpg) |
+
+| 镂空水字与诗牌 | 冰裂纹花格与山水画 |
+| --- | --- |
+| [![镂空水字与诗牌](thumbs/gallery-poems.jpg)](renders/gallery-poems.jpg) | [![冰裂纹花格与山水画](thumbs/gallery-lattice.jpg)](renders/gallery-lattice.jpg) |
+
+| 张拉膜与桁架吊灯 | 长廊夜景 |
+| --- | --- |
+| [![张拉膜与桁架吊灯](thumbs/gallery-roof.jpg)](renders/gallery-roof.jpg) | [![长廊夜景](thumbs/gallery-night.jpg)](renders/gallery-night.jpg) |
+
+| 礼堂夜景 · UE 5.9 | 长廊夜景 · UE 5.9 |
+| --- | --- |
+| [![礼堂夜景](thumbs/hall-night-ue.jpg)](renders/hall-night-ue.png) | [![长廊夜景](thumbs/gallery-night-ue.jpg)](renders/gallery-night-ue.png) |
+
+[学生活动中心建模](../areas/student_center/) · [水文化长廊建模](../areas/water_gallery/) · [北侧排水井近景](renders/library-northdrain.jpg)
 
 ## 北门与宿舍区
 
@@ -303,9 +365,9 @@
 | --- | --- |
 | [![超市与侧梯](thumbs/he-market.jpg)](renders/he-market.jpg) | [![售餐转角](thumbs/he-window.jpg)](renders/he-window.jpg) |
 
-| 西侧双拱门 · 民族餐厅 | 南面双拱雨篷 | 民族餐厅 · 白桌蓝凳（推定布局） |
+| 北门旁东侧双拱 · 民族餐厅 | 南面双拱雨篷 | 民族餐厅 · 白桌蓝凳（推定布局） |
 | --- | --- | --- |
-| [![西侧双拱门](thumbs/he-minzu.jpg)](renders/he-minzu.jpg) | [![南面双拱雨篷](thumbs/he-south-arches.jpg)](renders/he-south-arches.jpg) | [![民族餐厅内景](thumbs/he-minzu-room.jpg)](renders/he-minzu-room.jpg) |
+| [![河苑东侧民族餐厅双拱门](thumbs/he-minzu.jpg)](renders/he-minzu.jpg) | [![南面双拱雨篷](thumbs/he-south-arches.jpg)](renders/he-south-arches.jpg) | [![民族餐厅内景](thumbs/he-minzu-room.jpg)](renders/he-minzu-room.jpg) |
 
 | 二楼长窗 | 二楼连凳桌 |
 | --- | --- |
@@ -342,6 +404,8 @@
 | [![西侧梯厅](thumbs/hai-stair-west.jpg)](renders/hai-stair-west.jpg) | [![一至二楼楼梯墙绘](thumbs/hai-mural.jpg)](renders/hai-mural.jpg) | [![东侧楼梯](thumbs/hai-stair-east.jpg)](renders/hai-stair-east.jpg) |
 
 ### 海苑水岸与乐水园
+
+[乐水园](../areas/leshui/photo/)沿水岸补入十一跨花架、柱边壁灯、梁顶白蔷薇、卵石拼花和红砖小桥。花量和局部植株位置按影像估计。可在 UE 中按 F8 搜索「乐水园」切换步道、花架和桥边视角。
 
 | 海苑前的花田 | 乐水园水岸 | 乐水园长廊 |
 | --- | --- | --- |

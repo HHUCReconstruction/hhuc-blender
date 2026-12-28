@@ -45,12 +45,41 @@ YC_FINISH={'英才内装 · EC黑网布','英才内装 · EC浅灰隔板','英�
            '英才内装 · 科协钴蓝布屏','英才内装 · 驼色绒面'}
 YC_ENTRY={f'英才内装 · {key}' for key in ('科协铁门蓝漆','门板磨边蓝漆','拉丝铝框','铭牌银底','科协墙粉','黑色软包','等候椅弯管')}
 MINERAL=YC_FINISH | YC_ENTRY | {'英才内装 · 题名石紫褐花岗岩','英才内装 · 门槛深麻石','英才内装 · 前厅灰水磨石','英才内装 · 门厅灰麻水磨石','商院米白花岗岩','商院浅灰花岗岩','若水路 · 风化混凝土','西园 · 润湿的桥侧石','西园 · 花岗岩桥柱','水园 · 斧凿灰麻',
-         '西园 · 踏步磨边','厚德东梯 · 水磨石','工训 · 水磨石','走道 · 水磨石','后厅 · 旧红水磨石','后厅 · 绿灰水磨石','校门 · 紫红花岗岩','礼堂 · 吸音板',
+         '西园 · 踏步磨边','师生 · 凿毛灰麻','师生 · 米白细粒石','花廊 · 院内方板','花廊 · 湿墙脚','花廊 · 旧白灰',
+         '乐水园 · 断面浅灰条石','西园小屋 · 灰白墙',*('西园 · 桥身条石 '+str(i) for i in range(1,5)),
+         '厚德东梯 · 水磨石','工训 · 水磨石','走道 · 水磨石','后厅 · 旧红水磨石','后厅 · 绿灰水磨石','校门 · 紫红花岗岩','礼堂 · 吸音板',
          '校道 · 梧桐 · 青灰剥落皮','校道 · 深色纵裂皮',
          '英才 · 灰麻踏步','英才 · 旧花岗岩边石','英才 · 红石门套','英才 · 雨篷混凝土',
          '英才内装 · 米灰水磨石','英才内装 · 灰黑磨边','英才内装 · 黄褐水磨石',
          '英才内装 · 北梯红褐水磨石','英才内装 · 北梯浅灰砂浆','英才内装 · 北梯粉刷',
          '英才 · 赭红十字砖', *('英才 · 广场方砖'+str(i) for i in range(4))}
+
+
+# The gym canopy and the two flanks of the north gate share the same
+# metre-scale mineral and powder-coat workflows as the other facades.
+NORTH_GYM_MASONRY = {
+    '文体馆复核 · 暖白石面', '文体馆复核 · 斑灰角砾', '文体馆复核 · 浅色角砾',
+    '文体馆复核 · 粉灰踏步', '文体馆复核 · 踏步立面', '文体馆复核 · 石槽花岗岩',
+    '北门双楼 · 米白薄批面', '北门双楼 · 浅灰勒脚',
+}
+MINERAL |= NORTH_GYM_MASONRY
+MINERAL |= {'宿舍区 · 檐下旧砂浆', '宿舍区 · 泛水卷材', '文体馆南 · 银灰色水刷石'}
+
+AUDITORIUM_FINISH={
+    '多功能厅 · 象牙白抛光砖':'glaze', '多功能厅 · 地面深咖花岗石':'inlay',
+    '多功能厅 · 暖砂吸声面':'acoustic', '多功能厅 · 香槟金护柱':'bronze',
+    '多功能厅 · 拉丝舞台围边':'brushed', '多功能厅 · 蜜色竖木条':'slat',
+    '多功能厅 · 黑褐木椅':'slat', '多功能厅 · 绛红椅面':'weave',
+    '多功能厅 · 石榴红高桌':'enamel', '多功能厅 · 靛蓝高桌':'enamel',
+    '宿舍区 · 浅灰落水管':'panel',
+    '北门双楼 · 浅银灰干挂板':'panel', '北门双楼 · 铝合金本色':'satin',
+    '文体馆复核 · 氟碳灰管':'satin', '文体馆复核 · 浅银肋板':'panel',
+    '文体馆复核 · 弧面钛金':'satin',
+    '礼堂 · 靛蓝织物':'weave', '礼堂 · 石墨背壳':'shell',
+    '礼堂 · 淡桦吸声饰面':'birch', '礼堂 · 蜜色吸声饰带':'birch',
+    '礼堂 · 朱棕防火门':'satin', '活动中心 · 冷灰分缝板':'panel',
+    '活动中心 · 铝灰细砂烤漆':'satin', '长廊 · 亚光浅灰桁架':'satin',
+}
 
 
 def generated(spec,out):
@@ -161,6 +190,53 @@ def generated(spec,out):
         color+=np.array([.096,.067,.041])*(pale*(1+.92*runoff))[:,:,None]
         relief=.00198*feldspar+.00097*fine+.00068*chips+.00019*grit-.00036*mica
         rough=np.clip(.79+.09*feldspar+.034*grit+.057*mica-.104*quartz,.48,.965)
+    elif spec['name'] in AUDITORIUM_FINISH:
+        # UVs run in metres. Limit the weave to the cloth so the back shell
+        # and timber retain distinct highlights at a grazing view.
+        finish=AUDITORIUM_FINISH[spec['name']]
+        if finish in ('glaze','inlay','enamel'):
+            # Seams are mesh gaps. Keep the polished inlay and floor on
+            # one wear scale, with a much finer coat on the trumpet tables.
+            enamel=finish=='enamel'
+            sx=sy=.63 if enamel else 2.97
+            wipe=noise(rng,n,17,83)+.33*noise(rng,n,47,169)
+            pigment=(.036 if enamel else .099 if finish=='glaze' else .28)*broad+.018*fine
+            rough=np.clip(spec['roughness']+.116*broad+.084*wipe+.009*grit,.092,.43)
+            relief=.000011*fine+.000007*wipe+.000003*grit
+        elif finish in ('bronze','brushed','slat'):
+            sx,sy=1.28,1.04
+            grain=(noise(rng,n,144,5)+.37*noise(rng,n,317,11) if finish=='slat'
+                   else noise(rng,n,7,213)+.51*noise(rng,n,21,457))
+            pigment=(.45 if finish=='slat' else .19)*grain+.112*broad+.017*grit
+            rough=np.clip(spec['roughness']+.11*grain+.145*broad+.013*grit,.131,.63)
+            relief=(.000091 if finish=='slat' else .00003)*grain+.000006*grit
+        elif finish=='acoustic':
+            sx=sy=2.42
+            felt=noise(rng,n,376,376)
+            pigment=.063*broad+.033*fine+.037*felt+.016*grit
+            rough=np.clip(spec['roughness']+.063*broad+.032*felt,.68,.97)
+            relief=.000144*felt+.000029*grit
+        elif finish=='weave':
+            sx=sy=.46
+            warp=np.sin(2*np.pi*276*x)
+            weft=np.sin(2*np.pi*224*y)
+            w=.5*(warp+weft)+.27*warp*weft
+            pigment=.055*broad+.053*fine+.034*grit+.073*w
+            rough=spec['roughness']+.022*fine+.018*grit-.024*w
+            relief=.000041*w+.000014*grit
+        elif finish=='birch':
+            sx,sy=2.18,.91
+            grain=noise(rng,n,6,132)+.45*noise(rng,n,18,358)
+            pigment=.11*grain+.071*broad+.014*grit
+            rough=spec['roughness']+.041*grain+.036*broad+.01*grit
+            relief=.000039*grain+.000009*grit
+        else:
+            sx=sy={'panel':2.1,'satin':.64,'shell':.37}[finish]
+            peel=noise(rng,n,303,303)
+            pigment=(.123 if finish=='panel' else .043)*broad+.032*peel+.015*grit
+            rough=spec['roughness']+.064*broad+.066*peel+.01*grit
+            relief={'panel':.000093,'satin':.000013,'shell':.000024}[finish]*(peel+.2*grit)
+        color=tint*(1+pigment)[:,:,None]
     elif spec['name'] in MINERAL:
         # Match aggregate without baking a second tile grid across road joints.
         road='风化混凝土' in spec['name']
@@ -182,6 +258,16 @@ def generated(spec,out):
         relief=(.00006 if terrazzo else .00035 if road else .00016)*(.67*grit+chips+.9*fine)
         if spec['name'] in YC_FINISH:
             relief*=.23 if textile else .047
+        if spec['name'] in NORTH_GYM_MASONRY:
+            painted = spec['name'].startswith('北门双楼')
+            fine_stone = spec['name'].endswith(('暖白石面', '石槽花岗岩'))
+            rock = spec['name'].endswith('角砾')
+            sx = sy = 2.6 if painted else 1.58 if fine_stone else .71 if rock else 1.91
+            value = .125*broad+.068*fine+.064*chips+.022*grit
+            factor = .54 if painted else .77 if fine_stone else 1.85 if rock else 1.15
+            color = tint*np.clip(.97+factor*value,.54,1.28)[:,:,None]
+            rough = spec['roughness'] + .078*broad + factor*(.029*fine+.013*grit)
+            relief = (.000042 if painted else .000072 if fine_stone else .00031 if rock else .00014)*(.46*grit+chips+fine)
         if spec['name'] in YC_ENTRY:
             # Distinguish rolled wall paint, vinyl grain and brushed metal.
             wall=spec['name'].endswith('墙粉')
@@ -226,9 +312,103 @@ def relief(out,spec,height,span):
     spec['repeat']=[1/span]*2
 
 
+def garden_maps(spec,out):
+    """Bake only local-scale material signals. Lighting and reflections remain dynamic."""
+    style=spec['garden']
+    uid=spec['key'][2:]
+    rng=np.random.default_rng(int(uid[:8],16))
+    n=512 if style in ('leaf','pad','petal','gilt') else 1024
+    y,x=np.mgrid[:n,:n].astype('f')/n
+    tint=np.asarray(spec['base'],dtype='f')
+    if style=='water':
+        h=.0028*noise(rng,n,12,37)+.00067*noise(rng,n,29,82)+.00013*noise(rng,n,90,163)
+        relief(out,spec,h,5.8)
+        return
+    soft=noise(rng,n,6,5)+.34*noise(rng,n,18,17)
+    grit=noise(rng,n,n//3,n//3)
+    rough=spec['roughness']+.091*soft+.08*grit
+    if style=='enamel':
+        span=.62
+        wear=np.clip((.19-soft-grit*.38)*3.5,0.,1.)
+        if '象牙漆' in spec['name']:wear*=.41
+        rgb=tint+(np.asarray(spec['primer'])-tint)*wear[:,:,None]
+        rough+=.106*wear
+        height=.000086*grit-.00017*wear
+    elif style in ('petal','pad','leaf'):
+        span=1.
+        u=abs(x-.5)
+        if style=='pad':
+            veins=np.exp(-((x*16+.5)%1-.5)**2*840)*(1-.67*y)
+            flecks=np.clip((soft+.38*grit-.39)*4.1,0,1)
+            pigment=.84+.24*soft+.18*veins+.053*grit
+            rgb=tint*pigment[:,:,None]+np.array([.074,.019,.003])*flecks[:,:,None]
+            margin=np.clip((y-.926)*16,0,1)
+            rgb*=1-margin[:,:,None]*np.array([.091,.26,.48])
+            rough-=.062*veins+.055*soft
+        elif style=='leaf':
+            veins=.48*np.exp(-u*u*3100)+.14*np.exp(-np.square((y*7-u*3.15+.5)%1-.5)*390)
+            rgb=tint*(.79+.21*soft+.061*grit+veins+.136*y)[:,:,None]
+        else:
+            ribs=noise(rng,n,56,3)
+            rgb=tint*(.95+.145*soft+.091*ribs+.045*grit)[:,:,None]
+            rgb*=np.array([1.,.55,.52])+(np.array([1.,1.,1.])-np.array([1.,.55,.52]))*y[:,:,None]**.71
+        height=None
+    elif style in ('gilt','wood'):
+        span=1.22
+        line=noise(rng,n,9,118)+.48*noise(rng,n,17,330)
+        rgb=tint*(1+.155*soft+.043*grit+(.36 if style=='wood' else .043)*line)[:,:,None]
+        height=line*(.00018 if style=='wood' else .000013)+.000009*grit
+    else:
+        span=.91 if style=='marble' else 1.43
+        stone=noise(rng,n,48,53)+.47*noise(rng,n,99,117)
+        grain=rng.normal(0,.38,(n,n)).astype('f')
+        contrast=.37 if style=='marble' else 1.
+        pores=np.clip((-stone-.47)*6,0,1)
+        variation=.36*soft+.27*stone+.27*grit+.081*grain-.29*pores
+        rgb=tint*np.clip(.91+contrast*variation,.25,1.84)[:,:,None]
+        rough+=.083*pores
+        height=contrast*(.00116*stone+.00044*grit+.00011*grain-.00059*pores)
+    spec['repeat']=[1/span]*2
+    if height is not None:
+        relief(out,spec,height,span)
+    for ch,signal in [('D',encode_color(rgb)),('R',np.repeat(rough[:,:,None],3,axis=2))]:
+        name='T_Garden_'+uid+'_'+ch+'.png'
+        png(out/name,signal[::-1])
+        spec['textures'][ch]=name
+
+
+
+def garden_finish(spec):
+    name=spec['name']
+    if name.startswith(('蔷薇 · ','西园 · 浮叶 ')) and name not in ('蔷薇 · 老枝','蔷薇 · 新梢'):
+        spec['kind']='foliage'
+    if name in ('花廊 · 雾面玻璃','西园小屋 · 窗玻璃'):
+        spec.update(kind='glass',opacity=.39 if '雾面' in name else .17,metal=0)
+
+
 def campus_detail(out,spec,m,p):
     """The colour of a linked socket is often just a dark preview swatch."""
     nodes=m.node_tree.nodes
+    if '园林表面' in m:
+        spec.update(garden=m['园林表面'],base=list(m['中间色']))
+        if '底漆' in m:spec['primer']=list(m['底漆'])
+        garden_maps(spec,out)
+        return
+    if m.get('园池水'):
+        spec.update(garden='water',kind='water',metal=0.,roughness=.05,base=[.0106,.0187,.0144])
+        rng=np.random.default_rng(1534)
+        height=.00245*noise(rng,1024,31,11)+.00049*noise(rng,1024,87,36)+.00009*noise(rng,1024,162,93)
+        relief(out,spec,height,5.8)
+        return
+    if '薄片' in m:
+        tone=next(n for n in nodes if n.type=='VALTORGB' and n.location.x==-470)
+        spec.update(garden=m['薄片'],kind='foliage',base=list(tone.color_ramp.evaluate(.51))[:3])
+        garden_maps(spec,out)
+        return
+    if spec['name'] in ('乐水园 · 柳岸镜水','西园 · 林荫镜水'):
+        spec.update(garden='water',kind='water',metal=0.,base=[.0069,.0117,.0085])
+        garden_maps(spec,out)
+        return
     if spec['name'] in ('西园 · 近岸细波与倒影','滨水 · 天光倒影与双向细波','镜水 · 树荫与微波','泳池 · 低风速绿水'):
         # Blend the two length scales from the campus water shader.
         rng=np.random.default_rng(int(spec['key'][2:10],16))
@@ -314,6 +494,28 @@ class SurfaceLibrary:
         self.specs[key]=spec
         if not m:
             return key
+        if m.get('HHUC_carved'):
+            # A single non-repeating atlas. Keep the tangent frame in sync with
+            # Blender, including the inverted DirectX green channel on export.
+            for node in m.node_tree.nodes:
+                if node.type!='TEX_IMAGE' or not node.label.startswith('Carving_'):
+                    continue
+                ch=node.label[-1]
+                img=node.image
+                w,h=img.size
+                data=np.empty((h,w,4),'f')
+                img.pixels.foreach_get(data.ravel())
+                a=data[::-1,:,:3]
+                if ch=='N':
+                    a[:,:,1]=1-a[:,:,1]
+                if ch=='D':
+                    a=encode_color(a)
+                target='T_WestCarving_'+sha1(img.packed_file.data).hexdigest()[:12]+'_'+ch+'.png'
+                png(self.out/target,a)
+                spec['textures'][ch]=target
+            assert set(spec['textures'])==set('DNR')
+            spec.update(base=[1,1,1],emission=None,metal=0,repeat=[1,1])
+            return key
         metric_span = m.get('HHUC_metric_span') or m.get('HHUC_ruoshui_span')
         if metric_span:
             spec['repeat']=[1/float(metric_span)]*2
@@ -336,6 +538,8 @@ class SurfaceLibrary:
             spec['kind']='flagCloth' if name.startswith('若水国旗') else 'paving'
             if name=='若水广场 · 夏草':
                 spec['kind']='summerTurf'
+            if m.get('材质工艺')=='canvas':
+                spec.update(kind='foliage',garden='canvas')
             expected={'summerTurf':'DNRG','flagCloth':'D'}.get(spec['kind'],'DNR')
             assert set(spec['textures'])==set(expected)
             return key
@@ -350,6 +554,13 @@ class SurfaceLibrary:
             target='T_Transfer_'+sha1(data).hexdigest()[:16]+'_D.png'
             (self.out/target).write_bytes(data)
             spec.update(kind='wallTransfer',base=[1,1,1],textures={'D':target},emission=None)
+            return key
+        if m.get('HHUC_window') == 'roller':
+            # The fabric shares the two-sided transmission shader, but has no
+            # facade wash. Keep its own opacity and diffuse roughness.
+            spec.update(kind='glass',shade='roller',metal=0,emission=None,
+                        base=list(m['HHUC_tint']),opacity=float(m['HHUC_opacity']),
+                        roughness=float(m['HHUC_roughness']))
             return key
         if m.get('HHUC_window'):
             # Thin facade sheets are authored separately from the two-sided
@@ -377,8 +588,9 @@ class SurfaceLibrary:
                     continue
                 path=self.source/Path(node.image.filepath).name
                 png_print=m.get('HHUC_print_png') or m.get('HHUC_lobby_art')
-                if self.campus and (png_print or (
-                        path.suffix.lower() in ('.jpg','.jpeg') and '_1k' not in path.name)):
+                # The short library tour also includes the two junctions at its south edge.
+                photo_print = path.suffix.lower() in ('.jpg', '.jpeg') and '_1k' not in path.name
+                if name == '校道路名 · 双面丝印' or (self.campus and (png_print or photo_print)):
                     packed=node.image.packed_file
                     if not packed:
                         raise RuntimeError('Unpacked print '+name)
@@ -409,6 +621,7 @@ class SurfaceLibrary:
             spec['kind']='foliage'
         if self.campus and m.node_tree:
             campus_detail(self.out,spec,m,p)
+            garden_finish(spec)
             if spec['kind']=='solid' and (any(n.type=='BSDF_TRANSPARENT' for n in m.node_tree.nodes)
                     or p and p.inputs['Transmission Weight'].default_value>.8):
                 spec.update(kind='glass',metal=0,opacity=.105 if '厚德东梯' in name else .12 if '门厅' in name or '大厅' in name else .31)
@@ -454,7 +667,8 @@ class SurfaceLibrary:
                     item['textures']['W']=mask
         for item in self.specs.values():
             if (item.get('finish',{}).get('kind') in ('walkway','bitumen') or
-                    (self.campus and (item['name'] in MINERAL or item['name'].startswith('为学景石 · ')
+                    (self.campus and (item['name'] in MINERAL or item['name'] in AUDITORIUM_FINISH
+                                      or item['name'].startswith('为学景石 · ')
                                       or item['name']=='为学中庭 · 嵌卵石')) or item.get('tile')
                     or item['name'] in WEIXUE_TIMBER or '蜂蜜色木皮' in item['name'] or '实木封板' in item['name']):
                 generated(item,self.out)

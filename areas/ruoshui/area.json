@@ -39,7 +39,10 @@
         "court_stone",
         "dry_fountain",
         "wind_flag",
-        "grove_edge"
+        "grove_edge",
+        "jet_cycle",
+        "jet_mist",
+        "jet_flow"
       ]
     }
   },

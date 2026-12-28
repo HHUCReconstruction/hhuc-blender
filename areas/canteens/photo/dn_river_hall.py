@@ -10,7 +10,7 @@ for level,z9 in enumerate(DN_RZ):
     T=DN_R
     dn_rect(-13.47,-13.25,11.48,39.36 if level else 34.4,z9,3.59,dn_paint)
     if not level:
-        dn_rect(-13.36,-.24,34.27,34.48,z9,3.59,dn_paint)
+        dn_rect(-13.36,-7.80,34.27,34.48,z9,3.59,dn_paint)
     if not level:
         box(-13.206,12.522,z9+2.355,.096,2.101,.702,dn_red)
         dn_print(DN_R@pose(-13.151,12.522,z9,pi/2),0,0,2.366,2.083,.678,"heyuan",1)
@@ -110,10 +110,10 @@ for level,z9 in enumerate(DN_RZ):
         T=DN_R
     dn_batch(label9+"档口、柱网与方格吊顶",.0018,"全景及 P1045028、P1045042。灯箱版式取自项目餐厅素材，档口文字和数量未逐一确认。")
     seats9=[(x,y,z9,0) for x in [-44,-41.76,-39.52,-37.28,-33.15,-30.91,-28.67,-26.43,-22.77,-20.53,-18.29,-16.05,-14.19]
-            for y in [1.32,3.55,5.77] if not (y>5 and level and abs(x+39)<1.3) and (level or x>-38.7)]
+            for y in [1.32,3.55,5.77] if not (y>5 and level and abs(x+39)<1.3)]
     seats9.extend((x,y,z9,pi/2) for x in (-2.03,-4.36,-6.66,-10.32)
                   for y in (14.63,16.97,19.31,21.65,24.64,26.98,29.32,31.66)
-                  if not (not level and (y<16.9 or y<24.42 and x>-8 or y<27 and x>-6.5)) and not (level and y>15))
+                  if not (not level and (y<16.9 or y<24.42 and x>-8 or y<27 and x>-6.5 or y>28 and x>-7.8)) and not (level and y>15))
     if not level:
         seats9.extend((x,14.556,z9,pi/2) for x in (-12.006,-9.822))
     dn_seats(DN_R,seats9,"bench" if level else "yellow",label9+("蓝色连体长凳桌" if level else "黄色弯板连桌"))

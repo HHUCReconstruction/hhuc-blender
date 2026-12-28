@@ -37,7 +37,8 @@
         "rear_glass",
         "wayfinding",
         "entry_beds",
-        "evening"
+        "evening",
+        "iot_entry"
       ]
     }
   },

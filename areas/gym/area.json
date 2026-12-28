@@ -6,9 +6,20 @@
       "modules": [
         "gym"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "gym_upper",
+        "gym_entry",
+        "gym_steps",
+        "gym_inside",
+        "gym_multi"
+      ]
     }
   },
   "inputs": {
-    "inputs/refs/relief.jpg": "4ade2e8be54bbc6aaa84263543c9835c0bdf5fc5ce04c285e6946bfcd59aa6c3"
+    "inputs/refs/relief.jpg": "4ade2e8be54bbc6aaa84263543c9835c0bdf5fc5ce04c285e6946bfcd59aa6c3",
+    "photo/inputs/gym_script.json": "62629bf61462fffd148801503117c27dbd906b70583fe064912a9b1d10cd046c"
   }
 }

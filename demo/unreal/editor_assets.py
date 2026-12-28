@@ -90,13 +90,21 @@ ENGINEERING_PRINTS = {
 }
 
 
+# The same atlas serves all 24 faces. Keep the direction characters and
+# fine rule available immediately when jumping between distant junctions.
+ROAD_PRINTS = {
+    spec["textures"]["D"] for spec in DATA["materials"].values()
+    if spec["name"] == "校道路名 · 双面丝印" and "D" in spec["textures"]
+}
+
+
 def texture(name):
     tex=load_or_import(ROOT/'Textures'/name,PREFIX+'Textures',u.Texture2D,flags='-dx1')
     # The tightly packed glyphs skew the estimated UV density on the rock.
     # The apron spans 12.41 m per tile. Streaming can leave only a blurred
     # mip visible at the north steps. Keep these small sets resident while
     # retaining normal mip filtering (especially for roof seams at distance).
-    resident = name.startswith(('T_RS_rust_', 'T_HD_apron_', 'T_HD_roof_', 'T_ZY_', 'T_DN_')) or name in ENGINEERING_PRINTS
+    resident = name.startswith(('T_RS_rust_', 'T_HD_apron_', 'T_HD_roof_', 'T_ZY_', 'T_DN_')) or name in ENGINEERING_PRINTS or name in ROAD_PRINTS
     if resident and not tex.get_editor_property('never_stream'):
         tex.set_editor_property('never_stream',True)
         save(tex)
@@ -109,6 +117,21 @@ def textures():
     return {n:texture(n) for n in sorted(names)}
 
 
+def exact_garden_frames(spec):
+    # The reduced fallback merges the two sides of narrow petal tips,
+    # bamboo leaves, tooled stone and the lattice. Keep the FBX frames
+    # through the initial import before enabling Nanite with a full fallback.
+    return spec.get('tangents',False) and spec['instances'][0]['name'].startswith((
+        '乐水园 · 校友题名石','海苑 · 岸芷汀兰','厚德楼 · 草坪题名石与原照金字',
+        '南花廊 · 缸栽红花山茶','南花廊 · 叠放陶盆与盘龙花缸','西园 · 竹后与桥堍杜鹃',
+        '西园 · 展翼和俯首双鹤','西园 · 步雲橋阴刻题名栏板','为学正门 · 物联之心与悬挂校徽',
+        '乐水园 · 梁顶白蔷薇','南花廊 · 粉白蔷薇','南花廊 · 开口铁格与外挑藤架',
+        '西园 · 拱桥两岸竹丛','西园 · 池腰石桥与两端踏步','师生 · 凿毛整石座',
+        '西园 · 搀扶的师生与臂弯外套','师生 · 展翅长羽与扇尾','师生 · 镜框、镜腿与手杖',
+        '西园 · 捧书坐像','西园 · 坐像手中摊开的书页','为学楼西 · 白砖两级台座',
+        '西园 · 双湾岛状睡莲','乐水园 · 柳岸睡莲','乐水园 · 花架南侧红花','师泽亭 · 師澤亭原笔描摹'))
+
+
 def geometry_detail(mesh,spec,nanite,foliage):
     """Keep thin, long edges exact. Preserve projected leaf area at distance."""
     label=spec['instances'][0]['name']
@@ -116,34 +139,50 @@ def geometry_detail(mesh,spec,nanite,foliage):
     perimeter=spec['instances'][0]['group'] in ('236','237','238')
     # Preserve balcony bars, slender frames and letter counters in both teaching buildings.
     detailed_interior=spec['instances'][0]['group'] in ('80','81','82','91','92','93','239','240','241','242','243','244','245','246','247','248','249','250')
-    exact=perimeter or detailed_interior or any(token in label for token in ('若水旱喷 · 三道','若水旱喷 · 火烧石','停车线、树池','排水井','路面与缩缝','路缘','台阶','低窗墙','题词墙','展廊 · 瓷砖','坡道','楼梯','梯井','采光顶 · 上下弦'))
+    residence = ' 号楼 · ' in label or label.startswith(('北排 · 树后折线', '研究生楼 · 分段塔身', '文体馆南 · '))
+    surveyed_facade=residence or label.startswith(('文体馆 · ', '北门东侧 · 四列机架', '北门西侧 · 屋面格架', '北门 · 两侧临街店铺'))
+    exact=perimeter or detailed_interior or surveyed_facade or any(token in label for token in ('若水旱喷 · 三道','若水旱喷 · 火烧石','停车线、树池','排水井','路面与缩缝','路缘','台阶','低窗墙','题词墙','展廊 · 瓷砖','坡道','楼梯','梯井','采光顶 · 上下弦'))
     # Absolute metre UVs on long road meshes exceed half-float precision.
     # Around a cut-out this collapses adjacent texels and kinks tile seams.
     tiled_floor = any(DATA['materials'][k]['name'] in (
         '为学 | 天然石地坪','馆内 | 磨光水磨石','内厅 | 磨光花岗岩','公寓 · 旧地板',
         '步廊 | 防滑面层','步廊 | 窄条陶砖','泳池 · 防滑池砖','泳池 · 旧蓝面砖',
         '馆 | 灰色踏面','馆 | 广场拼方','门厅 · 亮面','广场 · 烧面石') for k in spec['slots'])
-    if perimeter or detailed_interior or tiled_floor or any(token in label for token in ('停车线、树池','排水井','路面与缩缝','转角圆弧路缘',
+    # Fine carving islands can be a fraction of a texel across. Preserve
+    # the imported basis at the silhouette, including on the rounded tile edges.
+    carving = label.startswith(('西园 · 搀扶的师生与臂弯外套','师生 · 展翅长羽与扇尾',
+        '师生 · 镜框、镜腿与手杖','西园 · 捧书坐像','西园 · 坐像手中摊开的书页',
+        '为学楼西 · 白砖两级台座','师生 · 凿毛整石座'))
+    # Metre UVs near the west fence are about 200 units from zero.
+    # Half-floats would collapse the sub-centimetre aggregate and glaze.
+    garden_uv = any(DATA["materials"][k]["textures"].get("D","").startswith("T_GW_")
+                    for k in spec["slots"]) or exact_garden_frames(spec)
+    if perimeter or residence or detailed_interior or tiled_floor or carving or garden_uv or any(token in label for token in ('林荫路沥青','停车线、树池','排水井','路面与缩缝','转角圆弧路缘',
                                         '红砖园路 ·','卵石园路 ·','若水旱喷 · 火烧石')):
         # Commandlets do not initialise the interactive mesh editor. These
         # two stateless calls only read/write the supplied asset's source LOD.
         subsystem=u.get_default_object(u.StaticMeshEditorSubsystem)
         settings=subsystem.get_lod_build_settings(mesh,0)
         field='use_full_precision_u_vs' if hasattr(settings,'use_full_precision_u_vs') else 'use_full_precision_uvs'
-        if not settings.get_editor_property(field):
-            settings.set_editor_property(field,True)
+        wanted={field:True}
+        if carving:
+            wanted.update(use_high_precision_tangent_basis=True,
+                          recompute_normals=False,recompute_tangents=False)
+        if any(settings.get_editor_property(k)!=v for k,v in wanted.items()):
+            settings.set_editor_properties(wanted)
             subsystem.set_lod_build_settings(mesh,0,settings)
-            assert subsystem.get_lod_build_settings(mesh,0).get_editor_property(field)
+            saved=subsystem.get_lod_build_settings(mesh,0)
+            assert all(saved.get_editor_property(k)==v for k,v in wanted.items())
             save(mesh)
-        u.log(f'HHUC full precision pavement UVs {label}')
+        u.log(f'HHUC full precision UVs {label}')
     use=nanite and not exact
     mode=u.NaniteShapePreservation
     keep=mode.PRESERVE_AREA if use and foliage else mode.NONE
     opts=mesh.get_editor_property('nanite_settings').copy()
     settings=dict(enabled=use,shape_preservation=keep)
-    if use and label.startswith('英才EC · '):
+    if use and (label.startswith('英才EC · ') or exact_garden_frames(spec)):
         # The reduced fallback for the S-shaped desk returns and exposed
-        # conduits merged tangent frames. Keep these four small assets exact.
+        # conduits also merged tangent frames. Keep those assets exact.
         settings.update(explicit_tangents=True,fallback_relative_error=0.,
                         fallback_target=u.NaniteFallbackTarget.PERCENT_TRIANGLES,
                         fallback_percent_triangles=1.)
@@ -162,7 +201,14 @@ def nanite_for(spec):
     # The initial reduced mesh can also close the counters in the long
     # college name and merge very short edges of the east gate tracks.
     # Keep dining chair struts, open entries and stair railings at their source widths.
+    # This mixed planting bed shares one mesh with its masonry. Foliage
+    # area preservation distorts the shallow joints and their shadow edges.
+    if item['name'].startswith(('校门导览台 · ', '校门铺地 · ', '北门内 · 求是路牌', '求是路 · 人文河海树干刷白')):
+        return False
     if item['group'] in ('91','92','93'):
+        return False
+    # Avoid merging the raised paint and cast-iron rings into the road surface.
+    if item['name']=='活动中心 · 林荫路沥青、黄网格与嵌平检修井':
         return False
     if (item['name'].startswith('卓越 · 北门院牌 · ') or
             item['name']=='东门 · 校门外沥青、铸铁井盖和导轨' or
@@ -193,7 +239,7 @@ def mesh_asset(key,spec):
         import_textures=False,import_animations=False,override_full_name=True))
     opts=ui.static_mesh_import_data
     nanite=nanite_for(spec)
-    opts.set_editor_properties(dict(combine_meshes=True,build_nanite=nanite,
+    opts.set_editor_properties(dict(combine_meshes=True,build_nanite=nanite and not exact_garden_frames(spec),
         auto_generate_collision=False,generate_lightmap_u_vs=False,convert_scene=False,
         convert_scene_unit=False,transform_vertex_to_absolute=True,remove_degenerates=True,
         normal_import_method=(u.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS_AND_TANGENTS

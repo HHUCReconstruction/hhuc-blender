@@ -35,7 +35,11 @@ for key in sys.argv[sys.argv.index('--')+1:]:
     camera.data.lens=18/tan(radians(fov/2))
     # The north entrance is entirely in shade under the tree canopy (pano 94).
     # Meter this shot separately, without changing the sun or the pale facing.
-    exposure={'address':.33,'address-edge':.33,'zhuoyue-plate-edge':1.11,'zhuoyue-schools':1.02,'zhuoyue-business':1.21,'zhuoyue-iot':1.18,
+    exposure={'guide-west':1.16, 'guide-north':.95, 'guide-east':1.10,
+              'road-01':.88, 'road-02':1.13, 'road-03':2.77, 'road-04':1.39,
+              'road-05':.39, 'road-06':1.58, 'road-07':1.46, 'road-08':1.42,
+              'road-09':1.20, 'road-10':.97, 'road-11':.34, 'road-12':.79,
+              'address':.33,'address-edge':.33,'zhuoyue-plate-edge':1.11,'zhuoyue-schools':1.02,'zhuoyue-business':1.21,'zhuoyue-iot':1.18,
                                   'zhuoyue-close':1.375,'zhuoyue-ding':1.25,'zhuoyue-name':1.2,'zhuoyue-up':2.1,'zhuoyue-down':1.22,'zhuoyue-seats':1.29,'zhuoyue-lobby':1.24,'zhuoyue-court':1.46,'zhuoyue-ring':1.5,'zhuoyue-wing':1.47,'zhuoyue-entry':0.84,'zhuoyue-roof':-0.13,'zhuoyue-stair':1.66,'zhuoyue-return':1.46,'zhuoyue':0.43,
                                   'weixue-glassmark':1.15,'weixue-glassmark-angle':1.15,'weixue-extinguisher':.93,'weixue-desk':.79,'weixue-cloud':1.36,'weixue-iot':1.52,'weixue-league':1.24,'weixue-classroom':.79,'weixue-blue':.82,'weixue-terrazzo':.92,'weixue-landing':.85,
                                   'engineering-west':1.52,
@@ -89,7 +93,10 @@ for key in sys.argv[sys.argv.index('--')+1:]:
                                   'houde-hallway':1.23,'houde-stair':1.01,'houde-arc':1.2,'houde-middle':2.4,
                                   'houde-westlink':1.61,'houde-m112':1.12,'houde-stage':1.04,'houde-meeting':1.02,'houde-window-m112':.94,
                                   'houde':0.65,'houde-north-steps':.71,'houde-forecourt':.32,'houde-glass':0.56,'houde-roof':0.31,'houde-south':0.75,
-                                  'houde-pit':0.75,'dorm-room':2,'corridor':2,'hall':1.4,
+                                  'houde-pit':0.75,'dorm-room':2,'corridor':2,'hall':1.38,
+                                  'student-center':0,'student-lane':.52,'student-entrance':-.32,'student-foyer':1.,
+                                  'hall-aisle':1.3,'water-gallery':1.14,'gallery-east':1.14,
+                                  'gallery-poems':1.14,'gallery-lattice':1.14,'gallery-roof':.25,
                                   'weixue-lobby':1.4,'weixue-rear':.57,'weixue-hhu':1.15,'weixue-walk':1.18,'ruoshui-road':1.92,'shize-pavilion':.85}.get(key,.31)
     # Dining rooms
     dn_exposure={
@@ -99,9 +106,9 @@ for key in sys.argv[sys.argv.index('--')+1:]:
         'he-yellow': 0.08,
         'he-market': 0.29,
         'he-window': 0.2,
-        'he-minzu': 0.76,
+        'he-minzu': 0.36,
         'he-south-arches': 0.79,
-        'he-minzu-room': 0.25,
+        'he-minzu-room': 1.10,
         'he-two': 0.29,
         'he-bench': 0.08,
         'he-fish': 0.31,

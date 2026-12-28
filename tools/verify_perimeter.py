@@ -28,7 +28,7 @@ def verify():
     assert len([o for o in boundary if o.name.startswith("北二门 · 铁艺拱顶")]) == 2
     frontage = [o for o in scene.objects if o.name.startswith((
         "北门西侧 · 屋面格架", "北门 · 两侧临街店铺", "北排 · 树后折线栏板楼",
-        "至正楼 · 北门东侧主楼", "9 号楼 · 封闭玻璃窗带", "西看台临街 · "))]
+        "至正楼 · 北门东侧主楼", "北门东侧 · 四列机架", "9 号楼 · 封闭玻璃窗带", "西看台临街 · "))]
     older = [scene.objects[n] for n in ("南区 · 后巷、小路、屋后围墙和分段压顶",
                                       "工训 · 保留北侧校道、南通道、边墙和路灯")]
     walls = [o for o in boundary if o.get("校界分段") or o.name.startswith("北二门 · 深灰方柱")] + older

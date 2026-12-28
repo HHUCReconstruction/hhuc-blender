@@ -6,6 +6,12 @@
       "modules": [
         "north"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "ng_wings"
+      ]
     }
   },
   "inputs": {

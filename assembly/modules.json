@@ -119,8 +119,15 @@
     "sprig",
     "street_parts",
     "survey",
+    "residence_detail",
+    "survey_detail",
+    "garden_flora",
     "verify_neighbors",
-    "walkways"
+    "walkways",
+    "garden_pond",
+    "garden_surfaces",
+    "garden_shrubs",
+    "garden_metres"
   ],
   "shared/facilities": [
     "common17"

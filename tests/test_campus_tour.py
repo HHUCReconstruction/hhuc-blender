@@ -93,6 +93,9 @@ class CampusTourTests(unittest.TestCase):
         # Check the actual room for each side of the 2F corner. Overlap with
         # the long general corridor must not be enough to pass this check.
         for label,keys in (
+            ("水文化长廊膜下",("water-gallery","gallery-east","gallery-poems","gallery-lattice","gallery-roof")),
+            ("学生活动中心礼堂",("hall",)),
+            ("学生活动中心门厅",("student-foyer","hall-aisle")),
             ("英才二层南向窗廊",("yingcai-loop-turn",)),
             ("英才二层南楼横廊",("yingcai-loop-south",)),
             ("英才二层天井连桥",("yingcai-loop-bridge",)),
@@ -123,9 +126,62 @@ class CampusTourTests(unittest.TestCase):
         for key in ("houde-north-steps","houde-forecourt","ruoshui-road","ruoshui-square","west-avenue","east-gate","library","library-gallery","houde-glass","weixue-rear","weixue-bridge","weixue-walk"):
             self.assertFalse(inside(key,zones,True),key)
 
+    def test_gym_walkway_metering(self):
+        # Positions are survey metres. The lower passage runs under the
+        # landing. Neither the upper door nor the square should inherit it.
+        rooms = {name: (bounds, blend, ev) for name, bounds, blend, ev, _ in DAYLIGHT["rooms"](True)
+                 if name.startswith("文体馆") and name != "文体馆门厅"}
+
+        def covers(x, y, z, with_blend=False):
+            hits = set()
+            for name, (bounds, blend, _) in rooms.items():
+                margin = blend if with_blend else 0.
+                axes = zip(bounds[::2], (x, y, z), bounds[1::2])
+                if all(a - margin <= v <= b + margin for a, v, b in axes):
+                    hits.add(name)
+            return hits
+
+        self.assertEqual(covers(-199., 12.37, 1.66), {"文体馆西廊口"})
+        self.assertEqual(covers(-167.1, 12.37, 1.66), {"文体馆东廊口"})
+        self.assertEqual(covers(-188.186, 13.16, 1.71), {"文体馆架空横廊"})
+        self.assertEqual(covers(-183.05, 6.35, 2.14), {"文体馆一层门厅"})
+        self.assertEqual(covers(-198.85, 3.74, 2.07), {"文体馆一楼西侧廊"})
+        self.assertEqual(covers(-167.25, 3.74, 2.07), {"文体馆一楼东侧廊"})
+        self.assertEqual(covers(-198.98, 1.61, 1.76, True),
+                         {"文体馆一楼西侧廊", "文体馆一楼多功能厅"})
+        self.assertFalse(covers(-198.85, 3.74, 7.88, True))
+        self.assertEqual(covers(-192.19, -6.59, 2.1), {"文体馆一楼多功能厅"})
+        # Keep the transition volumes separate through the floor slab.
+        hall, hall_blend, _ = rooms["文体馆一楼多功能厅"]
+        court, court_blend, _ = rooms["文体馆二层球场"]
+        self.assertLess(hall[5] + hall_blend, court[4] - court_blend)
+        self.assertEqual(covers(-192.19, -6.59, 5.92, True), {"文体馆二层球场"})
+        for y in (-33.91, -19.2, -3.49):
+            self.assertEqual(covers(-183.05, y, 8.16), {"文体馆二层球场"})
+        self.assertFalse(covers(-183.05, -19.2, 3.8, True))
+        self.assertFalse(covers(-183.05, 5.7, 8.03, True))
+        self.assertFalse(covers(-184., 14.27, 7.99, True))
+        self.assertFalse(covers(-183.05, 33., 1.66, True))
+        for end in ("文体馆西廊口", "文体馆东廊口"):
+            self.assertLess(rooms["文体馆架空横廊"][2], rooms[end][2])
+
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 245)
+        self.assertEqual(len(VIEWS), 289)
+        self.assertEqual(dict(GALLERY["SECTIONS"])["校门导览台"].split(),
+                         ["guide-west", "guide-north", "guide-east"])
+        self.assertEqual(dict(GALLERY["SECTIONS"])["校道路牌"].split(),
+                         [f"road-{n:02d}" for n in range(1, 13)])
         groups=dict(GALLERY["SECTIONS"])
+        self.assertNotEqual(VIEWS["weixue-iot"]["pose"], VIEWS["weixue-heart"]["pose"])
+        self.assertTrue({"west-arch","west-buyun","west-birds","west-azalea","rose-pot","west-cranes","west-huts","rose-walk","rose-gate","rose-yard",
+                         "leshui-flowers","leshui-bridge","west-reader","west-portraits","shize-script","west-lilies","rose-petals"} <= set(groups["园林与水岸"].split()))
+        self.assertTrue({"leshui-entry","leshui-tablet","haiyuan-orchid"} <= set(groups["园林与水岸"].split()))
+        entrance,tablet = (VIEWS[k]["pose"] for k in ("leshui-entry","leshui-tablet"))
+        self.assertGreater(entrance[1],tablet[1])  # farther back on Ruoshui Road
+        self.assertGreater(entrance[5],tablet[5])
+        self.assertIn("推定",GALLERY["NOTES"]["leshui-entry"])
+        self.assertIn("houde-inscription",groups["厚德楼"].split())
+        self.assertIn("18_厚德楼-二食堂小路",GALLERY["REFS"]["haiyuan-orchid"])
         meals=set((groups["河苑餐厅"]+" "+groups["海苑餐厅"]).split())
         self.assertEqual(len(meals),28)
         self.assertTrue({"he-minzu","he-south-arches","he-minzu-room","he-yellow","he-bench","hai-mint","hai-round","hai-wood",
@@ -137,7 +193,7 @@ class CampusTourTests(unittest.TestCase):
         self.assertEqual(set(dict(GALLERY["SECTIONS"])["卓越楼"].split()),zhuoyue)
         self.assertTrue(zhuoyue <= GALLERY["NOTES"].keys())
         houde = {key for key in VIEWS if key.startswith('houde')}
-        self.assertEqual(len(houde),30)
+        self.assertEqual(len(houde),31)
         self.assertEqual(set(dict(GALLERY['SECTIONS'])['厚德楼'].split()),houde)
         self.assertTrue(houde <= GALLERY['NOTES'].keys())
         perimeter = set(dict(GALLERY["SECTIONS"])["外围与北二门"].split())
@@ -177,7 +233,13 @@ class CampusTourTests(unittest.TestCase):
             self.assertTrue(all(map(math.isfinite, (x, y, z, pitch, yaw, fov))))
             self.assertLess(abs(pitch), 90)
             self.assertTrue(15 < fov < 125)
-        self.assertGreater(VIEWS["hall"]["pose"][2], 525)
+        activity=set((groups["学生活动中心"]+" "+groups["水文化长廊"]).split())
+        self.assertEqual(len(activity),11)
+        self.assertTrue(activity <= GALLERY["NOTES"].keys())
+        # All three views stand above the same 1.63 m floor, including the side door.
+        for key in ("student-foyer","hall-aisle","hall"):
+            self.assertTrue(145 <= VIEWS[key]["pose"][2] - 163 <= 200, key)
+        self.assertIn("48_水文化长廊",GALLERY["REFS"]["gallery-roof"])
         self.assertLess(VIEWS["dorm-room"]["pose"][2], 0)
 
     def test_gallery(self):

@@ -61,12 +61,49 @@ return 100*float3(.5*r-.8660254*q,-.5*q-.8660254*r,z);
         else:
             coord=node('WorldPosition',-1770,790)
             source='''
+// Same 42 s edit as areas/ruoshui/photo/jet_cycle.py. All detached
+// droplets use their parent nozzle, rather than the nearest world point.
+float id = round(Nozzle.x);
+bool side = id >= 5;
+float lane = side ? fmod(id-5,65)-32 : id-2;
+float groupId = side ? floor(abs(lane)/9) : abs(lane);
+float offset = side ? (id < 70 ? -2.85 : 2.85) : 0;
+float3 pivot = float3(120.14-offset, -63-lane*(side ? .245 : 2.04), .047);
+float t = fmod(Seconds+33,42);
+if (id >= 135) return float3(0,0,0);
+float delay = .23*groupId;
+float fan = smoothstep(13.4,15.5,t)-smoothstep(18.1,20.8,t);
+float haze = smoothstep(18.2,20.4,t)-smoothstep(23.4,25.3,t);
+float height, reach;
+if (side) {
+    float crest = smoothstep(28+delay,31+delay,t)-smoothstep(36-delay,40,t);
+    height = .034+.39*fan+.165*haze+.96*crest;
+    reach = .055+.56*fan+.87*haze+.94*crest;
+} else {
+    float pulse = smoothstep(0,2+delay,t)-smoothstep(3.2,6.5,t)
+                + smoothstep(6.6,8.7+delay,t)-smoothstep(10,13.4,t);
+    float rise = smoothstep(24+delay,27+delay,t)-smoothstep(35-delay,39.8,t);
+    height = .122+(.78-.058*groupId)*pulse+.115*fan-.067*haze
+             +(.825-.052*groupId+.046*cos(3*t+groupId))*rise;
+    reach = .42+.5*pulse+.56*rise+1.12*fan+.83*haze;
+}
 float h = Coord.z*.01;
-float a = 5.7*h + .018*Coord.x - .013*Coord.y - Seconds*9.36;
-return saturate((h-.06)*.33)*float3(2.4*cos(a),2.1*sin(a),3.4*sin(a+.7));
+float phase = (id-5)*2.39996;
+float spread = side ? saturate((.56*fan+.87*haze)*1.66)*saturate((h-.064)/2.46) : 0;
+float3 plume = spread*float3(34*cos(phase),-54*sin(phase),26.5*sin(3*phase));
+float3 rest = Coord.xyz-100*pivot;
+float3 moving = rest*float3(reach,reach,height)+plume;
+float v = abs(Nozzle.y-.5);
+if (v>1.5) {
+    float flight = frac(v-2+Seconds*(side ? 30.0 : 21.0)/42);
+    return moving*float3(flight,flight,4*flight*(1-flight))-rest;
+}
+float a = phase + v*(14+2*sin(phase))-Seconds*5.684786706;
+float r = sin(3.14159265*v);
+return moving-rest + r*r*(side ? .5 : 1.2)*float3(cos(a),sin(a),.39*sin(a+.76));
 '''
         pins=[]
-        for key in ('Coord','Seconds'):
+        for key in (('Coord','Seconds','Nozzle') if kind=='spray' else ('Coord','Seconds')):
             pin=u.CustomInput()
             pin.set_editor_property('input_name',key)
             pins.append(pin)
@@ -74,6 +111,9 @@ return saturate((h-.06)*.33)*float3(2.4*cos(a),2.1*sin(a),3.4*sin(a+.7));
                   output_type=u.CustomMaterialOutputType.CMOT_FLOAT3)
         link(coord,wave,'Coord')
         link(clock,wave,'Seconds')
+        if kind=='spray':
+            nozzle=node('TextureCoordinate',-1770,1150,coordinate_index=1)
+            link(nozzle,wave,'Nozzle')
         output(wave,'WORLD_POSITION_OFFSET')
         if kind=='flagCloth':
             # WPO changes the silhouette but leaves the rest-frame normals
@@ -101,7 +141,63 @@ return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
         if kind=='spray':
             m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_TRANSLUCENT,two_sided=True,
                 translucency_lighting_mode=u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING))
-            output(value('Density',.27,-430,510),'OPACITY')
+            # Integrate mist in world space through a single, transparent box.
+            # No camera-facing cards, per-frame random values or solid particles.
+            mist_code='''
+float t = fmod(Seconds+33,42);
+if (Id.x < 134.5) {
+    // The core atomises around the crest. Let highlights travel downstream
+    // and let the mist carry the light when pressure falls to the floor.
+    float fogMix = smoothstep(18.1,20.5,t)-smoothstep(23.4,25.5,t);
+    float v = abs(Id.y-.5);
+    if (v>1.5) return Density*(1-.32*fogMix);
+    float phase = 6.2831853*(v*3.2-Seconds*38/42)+Id.x*2.39996;
+    float ragged = .66+.20*sin(phase)+.14*sin(phase*2+v*6.2);
+    float tip = smoothstep(.28,.95,v);
+    float decay = lerp(1,ragged,tip);
+    if (Id.x>4.5) {
+        float fanMix = smoothstep(13.4,15.5,t)-smoothstep(18.1,20.8,t);
+        decay *= (.87-.22*tip)*(1-.87*fogMix-.35*fanMix);
+    } else decay *= 1-.58*fogMix;
+    return Density*decay;
+}
+if (Facing < 0) return 0;
+float pressure = .48*(smoothstep(13.4,16,t)-smoothstep(18.5,21,t))
+               + .93*(smoothstep(18.5,21,t)-smoothstep(23.3,25.6,t))
+               + .18*(smoothstep(28,31,t)-smoothstep(36,40,t));
+if (pressure < .001) return 0;
+float3 p = Pos.xyz*.01-float3(120.14,-63,.052);
+float3 ray = -normalize(ToEye.xyz);
+float3 safeRay = sign(ray)*max(abs(ray),.0001)+.000001;
+float3 edge = float3(3.85,8.82,.852);
+float3 farHit = (sign(safeRay)*edge-(p-float3(0,0,.852)))/safeRay;
+float span = clamp(min(farHit.x,min(farHit.y,farHit.z)),0,16);
+float optical = 0;
+float w = 6.2831853*t/42;
+[unroll] for (int i=0;i<14;i++) {
+    float3 q=p+ray*(span*(i+.5)/14);
+    float2 fade=1-smoothstep(float2(1.84,5.17),float2(3.81,8.77),abs(q.xy));
+    float n=.48+.105*sin(2.3*q.y+sin(q.x+2*w)+1.9*sin(2*w))
+            +.068*cos(4.3*q.x-1.4*q.y+q.z+2.1*cos(3*w))
+            +.041*sin(7.7*q.y+3.1*q.z+1.6*q.x-5*w);
+    float f=max(0,n-.76*q.z/(1.704*pressure));
+    optical+=fade.x*fade.y*f*f;
+}
+return 1-exp(-.71*optical*span/14);
+'''
+            mist_inputs={'Id':nozzle,'Pos':coord,'ToEye':node('CameraVectorWS',-1610,1580),
+                         'Facing':node('TwoSidedSign',-1610,1670),'Seconds':clock,
+                         'Density':value('Density',.27,-1610,1780)}
+            args=[]
+            for label in mist_inputs:
+                pin=u.CustomInput()
+                pin.set_editor_property('input_name',label)
+                args.append(pin)
+            opacity=node('Custom',-1120,1530,inputs=args,code=mist_code,description='Ruoshui optical depth',
+                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT1)
+            for label,wire in mist_inputs.items():
+                link(wire,opacity,label)
+            output(opacity,'OPACITY')
     if kind=='led':
         # Lumen skips these tiny camera-visible emitters. Lighting of the
         # adjacent wall is supplied separately from the source centrelines.
@@ -485,12 +581,19 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         tint=(.048,.061,.069)
     if spec['name']=='馆内 | 蓝灰夹胶采光玻璃':
         tint=(.18,.255,.32)
-    if spec['kind']=='foliage' and 'D' in maps:
+    if spec['kind']=='foliage' and 'D' in maps and not spec.get('garden'):
         tint=(.53,.71,.46) if '深绿' in spec['name'] else (.75,.87,.63)
         if spec.get('leaf') and 'A' in maps:
             # Scanned cards already contain the sunlit leaf colour. Keep the
             # canopy mid-tones below the limestone walls in the air view.
             tint=tuple(channel*gain for channel,gain in zip(tint,(.68,.72,.59)))
+        if spec['name']=='色叶 | 枫叶' and 'A' in maps:
+            # Blender mixes 61% russet over the tree_small_02 leaf scan.
+            # Match that mix at its alpha-weighted mean in linear light,
+            # retaining the scan's veins and a neutral canopy exposure.
+            mean=(.1424,.1920,.0410)
+            pigment=surface_filter.linear('98412a')
+            tint=tuple(.56*(.39+.61*c/a) for c,a in zip(pigment,mean))
     if '冷季草' in spec['name']:
         tint=(.72,.84,.56)
     if spec['kind']=='bark':
@@ -505,8 +608,14 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         vector('LightTint',surface_filter.linear(high))
         scalar('CyclesPerCm',rate*.01)
     if DATA.get('campus'):
-        if spec['kind']=='glass' and not spec.get('pane') and not spec['name'].startswith(('馆内','馆外')):
+        if spec['kind']=='glass' and not spec.get('pane') and not spec.get('shade') and not spec['name'].startswith(('馆内','馆外')):
             tint=[.09*v for v in spec['base']]
+        if spec.get('garden')=='pad':
+            tint=(.52,.58,.52)
+        if spec['name'].startswith('池岸 · 风掠暗水'):
+            tint=tuple(c*.54 for c in spec['base'])
+        if spec['name'].startswith('池鹤 · '):
+            tint=(.83,.83,.83)
         if spec['name']=='泳池 · 低风速绿水':
             tint=(.019,.064,.062)
         if spec['name']=='师生 · 老白石与原照凿痕':
@@ -515,7 +624,8 @@ def instance(name,master,spec,textures,time,petal_tint=None):
             tint=(.63,.61,.59)
         if spec['kind']=='foliage':
             leaf=spec.get('leaf')
-            scalar('Transmission',.27 if not leaf else min(.84,.22+1.46*leaf['weight']))
+            strength=.27 if not leaf else min(.84,.22+1.46*leaf['weight'])
+            scalar('Transmission',{'leaf':.38,'petal':.46,'pad':.16,'canvas':.326}.get(spec.get('garden'),strength))
             if leaf and leaf['back']:
                 vector('LeafBack',leaf['back'])
                 scalar('LeafBackWeight',.47)
@@ -566,8 +676,11 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         if spec.get('pane'):
             specular=.32 if 'frost_cone' in spec else .72 if spec['pane']=='bronze' else .53
             scalar('GlassSpecular',.78 if spec['name']=='卓越外墙 · 蓝灰镀膜玻璃' else specular)
+        elif spec.get('shade')=='roller':
+            scalar('GlassSpecular',.14)
         elif DATA.get('campus') and not spec['name'].startswith(('馆内','馆外')):
-            opacity=min(opacity,.18 if '蓝绿' in spec['name'] else .105)
+            if spec['name'] not in ('花廊 · 雾面玻璃','西园小屋 · 窗玻璃'):
+                opacity=min(opacity,.18 if '蓝绿' in spec['name'] else .105)
         scalar('BodyOpacity',opacity)
     glow=spec.get('emission')
     if glow:
@@ -575,7 +688,7 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         if spec['kind']=='spray':
             # Thin, moving translucent ribbons only cover a fraction of a
             # pixel in a wide shot. Calibrate against the lit dusk reference.
-            gain=137 if spec['name'].endswith('水帘') else 181
+            gain={'水帘':112,'水雾':295}.get(spec['name'].split(' · ')[-1],181)
         if time=='day' and spec['name']=='馆内 | 阅览灯管':
             gain=144
         if spec['name']=='馆外 | 檐口蓝白灯带':
@@ -584,6 +697,8 @@ def instance(name,master,spec,textures,time,petal_tint=None):
             gain=35
         if spec['name']=='为学正门 · 蓝白线灯':
             gain=20
+        if spec['name'].startswith('为学物联 · '):
+            gain={'湖蓝灯面':25.,'红心灯面':28.,'透白灯面':21.,'校徽蓝':34.}[spec['name'].split(' · ')[1]]
         vector('Glow',[min(600,v*glow[time]*gain) for v in glow['rgb']])
     ME.update_material_instance(mi)
     LIB.set_metadata_tag(mi,'HHUC_Source',spec['name'])

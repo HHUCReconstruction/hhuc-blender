@@ -59,8 +59,8 @@ flush("河苑 · 斜入口、转角柱、双侧通窗和门前台阶", 0.004)
 
 
 def river_vault(x, y):
-    """One closed double vault, shared by the south and west entrances."""
-    # Estimated from the west portal and panorama 90. Keep the old crowns,
+    """One closed double vault, shared by the south and northeast entrances."""
+    # Estimated from the north-gate portal and panorama 90. Keep the old crowns,
     # centre spacing and spring line. The yellow edge wraps onto both skins.
     offset, outer, inner = 1.156, 1.214, 1.024
     spring, depth, fold = 3.12, 1.693, 0.089
@@ -134,7 +134,7 @@ for side0 in range(4):
         a = start + (i + 0.5) * length / count
         w = length / count - 0.75
         for z in [1.51, 5.735]:
-            if (side0 == 0 and i == 1 or side0 == 3 and i == 3) and z < 2:
+            if (side0 == 0 and i == 1 or side0 == 1 and i == 3) and z < 2:
                 continue
             if side0 == 2 and z < 2 and i % 2 == 0:
                 box(a, -0.062, 0.17, 1.039, 0.137, 2.591, wood)
@@ -155,11 +155,15 @@ for side0 in range(4):
                 if side0 >= 2 and z < 2:
                     for u in np.arange(a - w * 0.34, a + w * 0.34, 0.135):
                         cyl(u, -0.113, z, 0.011, 1.935, metal, 6)
-    if side0 in [0, 3]:
-        double(10.8 if side0 == 0 else 22.821, 0)
+    if side0 == 0:
+        double(10.8, 0)
+    elif side0 == 1:
+        # Looking south from the north gate the canteen is on the right.
+        # Its last bay faces EAST across Qiushi Road, not towards the pool.
+        river_vault(10.297 + 3.5 * 7.25, 0)
     for x in np.arange(start + 0.234, start + length, 14.44):
         roofpipe(x, -0.148, 9.27)
-    flush("河苑 · " + ["南面双拱雨篷", "东面成组侧窗", "北侧厨房窗", "西侧双拱入口"][side0], 0.004)
+    flush("河苑 · " + ["南面双拱雨篷", "东面双拱与侧窗", "北侧厨房窗", "西侧成组侧窗"][side0], 0.004)
 T = RIV
 for x, y, w, d, h in [
     (-22.31, 21.94, 5.31, 4.92, 3.04),

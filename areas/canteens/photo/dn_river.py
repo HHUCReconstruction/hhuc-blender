@@ -18,13 +18,12 @@ def dn_river_cut(m,x,y,z,w,d,h):
 
 
 dn_cut("河苑 · 斜入口、转角柱、双侧通窗和门前台阶",DN_R,dn_river_cut,True)
-for suffix in ["南面双拱雨篷","东面成组侧窗","西侧双拱入口"]:
+for suffix in ["南面双拱雨篷","东面双拱与侧窗","西侧成组侧窗"]:
     dn_cut("河苑 · "+suffix,DN_R,lambda m,x,y,z,w,d,h:
            m.startswith(("窗内","外窗")) or
-           (x<-45.75 and 7.41<y<12.16 and .61<z<3.02 and h<3 and m!=stone) or
            (m==alu and 1.4<z<7.65 and (min(w,d)<.13 and max(w,d)> .035) and h<2.01) or
            (m==metal and min(w,d)<.22 and max(w,d)>3.8 and h<.1) or (m in (shadow,"厚德 · 中空玻璃",steel) and z<3.4 and
-           (abs(x+35.2)<2.5 and y>-.38 or abs(y-9.779)<2.5 and x<-45.9)),True)
+           abs(x+35.2)<2.5 and y>-.38),True)
 T=DN_R
 # A notched plan. The second-floor corner projects above the ground-floor porch.
 dn_outline=[(-45.92,.08),(-9,.08),(-.08,9),(-.08,39.52),(-43.42,39.52),(-43.42,32.52),(-45.92,32.52)]
@@ -148,8 +147,8 @@ box(-2.59,1.914,.674,1.969,.022,1.21,dn_top)
 box(-2.59,1.926,1.874,1.969,.018,.02,metal)
 box(-1.966,1.919,2.133,.453,.018,.677,dn_red)
 for idx,(xf,start,length,count,door) in enumerate([
-    (DN_R@pose(-46,0),0,36,5,1),(DN_R@pose(0,0,0,pi/2),10.297,29,4,-1),
-    (DN_R@pose(-46,32.6,0,-pi/2),0,32.6,5,3)]):
+    (DN_R@pose(-46,0),0,36,5,1),(DN_R@pose(0,0,0,pi/2),10.297,29,4,3),
+    (DN_R@pose(-46,32.6,0,-pi/2),0,32.6,5,-1)]):
     T=xf
     pitch=length/count
     for j in range(count):
@@ -163,7 +162,7 @@ for idx,(xf,start,length,count,door) in enumerate([
                 box(a+side*(pitch+clear)/4,.129,z,(pitch-clear)/2,.210,top-z,dn_paint)
             for s9 in (-1,1):
                 box(a+s9*(pitch+clear)/4,.24,DN_RZ[k],(pitch-clear)/2,.013,3.572,dn_paint)
-            if exit9 and idx==2:continue
+            if exit9 and idx==1:continue  # northeast door and fixed light in dn_minzu
             if exit9:
                 dn_open(a,-.127,.54,4.71,2.592,1.83)
                 box(a,.012,3.132,clear,.024,top-3.132,yellow)

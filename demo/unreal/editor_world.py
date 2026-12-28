@@ -224,6 +224,12 @@ def lamps(time):
                 # is 8-11 m from the stage bars. Avoid cutting the beam short.
                 efficacy=86 if '台口' in label else 97
                 radius=1560
+            if label.startswith('为学物联 · '):
+                # The panel is only a few centimetres from the plinth.
+                # Confine the spill to the adjacent floor and rear return.
+                rear='背光' in label
+                radius,efficacy=(98,8.) if rear else (176,12.)
+                comp.set_editor_property('specular_scale',.035)
             if label.startswith('若水旱喷 · '):
                 radius,efficacy=405,39
             comp.set_intensity(watts*efficacy)

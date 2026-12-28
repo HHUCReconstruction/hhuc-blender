@@ -11,7 +11,12 @@
     "photo_review": {
       "folder": "photo",
       "modules": [
-        "hall_clearance"
+        "hall_clearance",
+        "ac_entry",
+        "ac_passage",
+        "ac_theatre",
+        "ac_seats",
+        "ac_grove"
       ]
     }
   },

@@ -7,7 +7,7 @@ control = scene.objects["HHUC · 环境控制"]
 flag = scene.objects["若水旗台 · 五星红旗"]
 sprays = [o for o in scene.objects if o.get("HHUC_spray")]
 lights = [o for o in scene.objects if o.type=="LIGHT" and o.name.startswith("若水旱喷 · ")]
-assert len(lights)==28 and len(sprays)==2
+assert len(lights)==28 and len(sprays)==3
 assert scene.objects["若水旱喷 · 三道箅板与铜喷嘴"]["中列主喷"]==5
 assert list(scene.objects["若水旱喷 · 火烧石分块与深色嵌带"]["格栅净长 m"])==[16.36,9.78,16.36]
 assert "椭圆铺地 · 三排铸铁排水箅" not in scene.objects
@@ -83,7 +83,10 @@ try:
         assert all((o.data.energy>0)==lit for o in lights)
         if on:
             for ob in sprays:
-                assert np.max(abs(vertices(ob,1)-vertices(ob,7)))>.01
+                if "低雾" in ob.name:
+                    assert np.max(abs(vertices(ob,1)-vertices(ob,745)))>1
+                else:
+                    assert np.max(abs(vertices(ob,1)-vertices(ob,7)))>.01
     pos = np.stack([vertices(flag,t) for t in (1,8,16,24,32,40,48,60,80)])
     uv = flag.data.uv_layers.active.data
     u = np.zeros(pos.shape[1])

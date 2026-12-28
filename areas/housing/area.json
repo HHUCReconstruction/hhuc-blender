@@ -12,6 +12,15 @@
         "residence",
         "roof"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "dorm_balconies",
+        "dorm_blocks",
+        "dorm_north",
+        "dorm_courts"
+      ]
     }
   },
   "inputs": {

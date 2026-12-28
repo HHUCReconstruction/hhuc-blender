@@ -12,6 +12,15 @@
       "modules": [
         "canopy"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "wg_wall",
+        "wg_roof",
+        "wg_yard",
+        "wg_finishes"
+      ]
     }
   },
   "components": [

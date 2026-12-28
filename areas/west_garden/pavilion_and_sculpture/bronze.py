@@ -147,21 +147,6 @@ def unite15(name, fig, sz, sm):
     md.iterations = sm
     bpy.ops.object.modifier_apply(modifier=md.name)
     me = o.data
-    co = np.empty(len(me.vertices) * 3, "f")
-    ns = np.empty_like(co)
-    me.vertices.foreach_get("co", co)
-    me.vertices.foreach_get("normal", ns)
-    co = co.reshape(-1, 3)
-    ns = ns.reshape(-1, 3)
-    x, y, z = co.T
-    fr = (
-        0.42 * np.sin(96 * x + 68 * z + np.sin(154 * y))
-        + 0.54 * np.sin(132 * x - 117 * z + 75 * y + np.sin(66 * z))
-        + 0.32 * np.sin(340 * x - 176 * z + 250 * y)
-    ) * 0.00185
-    co += ns * (fr * np.where(z > 2.24, 0.49, 1))[:, None]
-    me.vertices.foreach_set("co", co.ravel())
-    me.update()
     proj15(o)
     print(name, len(me.vertices), flush=True)
     return o

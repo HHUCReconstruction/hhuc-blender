@@ -10,7 +10,17 @@
         "plants",
         "pond"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "ls_arbour",
+        "ls_shore",
+        "ls_markers"
+      ]
     }
   },
-  "inputs": {}
+  "inputs": {
+    "photo/inputs/inscribed.npz": "c678f21f8dda649745a1a0120a7b2e544d772fd6fe7e7df71941b1db59ff871f"
+  }
 }
