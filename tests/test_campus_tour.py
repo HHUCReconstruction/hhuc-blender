@@ -166,7 +166,17 @@ class CampusTourTests(unittest.TestCase):
             self.assertLess(rooms["文体馆架空横廊"][2], rooms[end][2])
 
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 289)
+        self.assertEqual(len(VIEWS), 295)
+        # Straight gallery along world -Y, with the west-facing stair before both doors.
+        stair, first, second = (VIEWS[k]["pose"] for k in
+                                ("weixue-b-stair", "weixue-b218", "weixue-b219"))
+        self.assertLess(stair[1], first[1])
+        self.assertLess(first[1], second[1])
+        self.assertLess(abs(first[0]-second[0]), 30)
+        inside = VIEWS["weixue-b219-in"]["pose"]
+        self.assertLess(inside[0], -5623)
+        self.assertTrue(1960 < inside[1] < 2534)
+        self.assertIn("菜鸟驿站", VIEWS["west-cainiao"]["label"])
         self.assertEqual(dict(GALLERY["SECTIONS"])["校门导览台"].split(),
                          ["guide-west", "guide-north", "guide-east"])
         self.assertEqual(dict(GALLERY["SECTIONS"])["校道路牌"].split(),

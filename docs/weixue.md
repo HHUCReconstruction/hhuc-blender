@@ -2,7 +2,7 @@
 
 [返回分区效果图](../README.md#分区效果图) · [建模与实拍依据](../areas/weixue/README.md) · [UE 全校漫游](../demo/unreal/README.md#生成全校地图)
 
-[楼群与外墙](#楼群与外墙) · [正门与门厅](#正门与门厅) · [中庭](#中庭) · [连廊与天井](#连廊与天井) · [楼梯与导视](#楼梯与导视) · [阶梯教室](#阶梯教室) · [夜间照明](#夜间照明)
+[楼群与外墙](#楼群与外墙) · [正门与门厅](#正门与门厅) · [中庭](#中庭) · [连廊与天井](#连廊与天井) · [B 区二楼直廊](#b-区二楼直廊) · [楼梯与导视](#楼梯与导视) · [阶梯教室](#阶梯教室) · [夜间照明](#夜间照明)
 
 [![为学楼 · 从空中看两排五层教学楼、南院和连廊](renders/weixue.jpg)](renders/weixue.jpg)
 
@@ -65,6 +65,68 @@
 | [![为学楼 · 二层蓝廊](renders/weixue-bridge.jpg)](renders/weixue-bridge.jpg) | [![为学楼 · 二层连廊转角](renders/weixue-turn.jpg)](renders/weixue-turn.jpg) | [![为学楼 · 三层外廊与绿色通行带](renders/weixue-walk.jpg)](renders/weixue-walk.jpg) |
 
 [分层通道示意图](renders/weixue-passages.png)依据模型的通行检查绘制。尚未找到原始分层平面图，楼梯位置和部分转角按现有影像推定。[通行检查范围](../areas/weixue/README.md#室内通道与复核范围)
+
+## B 区二楼直廊
+
+从蓝色外廊直行进入内廊，右手依次是 B216、B217、楼梯口、B218 和 B219。楼梯与走廊垂直。以下为 UE 5.9 日景渲染。
+
+| B216 前的蓝色外廊 | 楼梯口与物联院牌 | 直通 B218、B219 的内廊 |
+| --- | --- | --- |
+| [![B216 前的蓝色外廊](renders/tour-weixue-b-run.jpg)](renders/tour-weixue-b-run.jpg) | [![楼梯口与物联院牌](renders/tour-weixue-b-stair.jpg)](renders/tour-weixue-b-stair.jpg) | [![直通 B218、B219 的内廊](renders/tour-weixue-b-hall.jpg)](renders/tour-weixue-b-hall.jpg) |
+
+站在二楼直廊面向楼梯，左侧短梯直达绿门。右侧是封闭的小房间，物联网工程学院的蓝色院牌贴在窗下的墙面上。下楼时从小房间下方穿过，前面是带采光窗的休息平台。上行暂按 8 级、下行按两段各 10 级建模，平台高度、小房间进深和一楼折返路线仍待实拍确认。
+
+| 绿门和小房间的前后位置 | 从院牌下方走向休息平台 |
+| --- | --- |
+| [![从 B218 一侧看绿门与院牌](renders/tour-stair-oblique.jpg)](renders/tour-stair-oblique.jpg) | [![下行梯和休息平台的采光窗](renders/tour-stair-down.jpg)](renders/tour-stair-down.jpg) |
+
+| B216 辅导员办公室 | B217 门口 |
+| --- | --- |
+| [![B216 辅导员办公室](renders/tour-weixue-b216.jpg)](renders/tour-weixue-b216.jpg) | [![B217 门口](renders/tour-weixue-b217.jpg)](renders/tour-weixue-b217.jpg) |
+
+| B218 团委办公室 | B219 传媒中心 |
+| --- | --- |
+| [![B218 团委办公室](renders/tour-weixue-b218.jpg)](renders/tour-weixue-b218.jpg) | [![B219 传媒中心](renders/tour-weixue-b219.jpg)](renders/tour-weixue-b219.jpg) |
+
+B218 和 B219 等大，开间暂按 5.74 米、进深暂按 4.18 米建模。B218 暂时留空。B219 朝内廊开两扇门，一扇靠近 B218，另一扇靠近走廊尽头。
+
+| B218 室内看向外窗 | B219 室内看向外窗 |
+| --- | --- |
+| [![B218 室内看向外窗](renders/tour-weixue-b218-in.jpg)](renders/tour-weixue-b218-in.jpg) | [![B219 室内看向外窗](renders/tour-weixue-b219-in.jpg)](renders/tour-weixue-b219-in.jpg) |
+
+### B219 传媒中心室内
+
+在 UE 中按 F8 选择「为学楼 · B219 传媒中心室内」。沿两组桌子之间的过道走到窗前，回身能看到通往内廊的两扇门。灰格桌旁的绿板分为签到表、公告栏和记事栏，挂钟居中。门扇开启方向、绿板所在侧和部分椅位按手绘图与三张室内照推定。
+
+| 内廊的两处入口 | 从走廊尽头的门看向室内 |
+| --- | --- |
+| [![内廊的两处入口](renders/tour-media-hall.jpg)](renders/tour-media-hall.jpg) | [![从走廊尽头的门看向室内](renders/tour-media-far.jpg)](renders/tour-media-far.jpg) |
+
+| 灰格桌与公告栏 | 传媒中心标志近景 |
+| --- | --- |
+| [![灰格桌与公告栏](renders/tour-media-board.jpg)](renders/tour-media-board.jpg) | [![传媒中心标志近景](renders/tour-media-logo.jpg)](renders/tour-media-logo.jpg) |
+
+柜机靠近右窗，谱架摆在打印台和网椅之间。实拍能辨认上部百叶、控制面板和能效贴的位置，下部进风格栅与底座按同类柜机推定。
+
+| 窗边的立式空调 | 沿长台看网椅与谱架 |
+| --- | --- |
+| [![窗边的立式空调](renders/tour-media-ac.jpg)](renders/tour-media-ac.jpg) | [![沿长台看网椅与谱架](renders/tour-media-profile.jpg)](renders/tour-media-profile.jpg) |
+
+| 灰格桌布和折边 | 谱架与打印台 |
+| --- | --- |
+| [![灰格桌布和折边](renders/tour-media-cloth.jpg)](renders/tour-media-cloth.jpg) | [![谱架与打印台](renders/tour-media-stand.jpg)](renders/tour-media-stand.jpg) |
+
+| B219 双窗与工作区 | 从门口看向双窗 |
+| --- | --- |
+| [![B219 双窗与工作区](renders/tour-media-main.jpg)](renders/tour-media-main.jpg) | [![从门口看向双窗](renders/tour-media-front.jpg)](renders/tour-media-front.jpg) |
+
+| 窗间文件柜与打印台 | 拼桌与折椅 |
+| --- | --- |
+| [![窗间文件柜与打印台](renders/tour-media-print.jpg)](renders/tour-media-print.jpg) | [![拼桌与折椅](renders/tour-media-side.jpg)](renders/tour-media-side.jpg) |
+
+| 工作桌与摄影器材 | 窗前回望两扇门 |
+| --- | --- |
+| [![工作桌与摄影器材](renders/tour-media-tables.jpg)](renders/tour-media-tables.jpg) | [![窗前回望两扇门](renders/tour-media-return.jpg)](renders/tour-media-return.jpg) |
 
 ## 楼梯与导视
 

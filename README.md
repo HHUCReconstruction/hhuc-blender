@@ -451,6 +451,20 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | --- | --- | --- |
 | [![北院双管高窗](docs/thumbs/weixue-vent.jpg)](docs/renders/weixue-vent.jpg) | [![西天井首层水磨石](docs/thumbs/weixue-terrazzo.jpg)](docs/renders/weixue-terrazzo.jpg) | [![西天井二层蓝色铺面](docs/thumbs/weixue-blue.jpg)](docs/renders/weixue-blue.jpg) |
 
+#### [B 区二楼直廊 · UE](docs/weixue.md#b-区二楼直廊)
+
+| B216 前的蓝色外廊 | 楼梯口与物联院牌 | 直通 B218、B219 的内廊 |
+| --- | --- | --- |
+| [![B216 前的蓝色外廊](docs/thumbs/tour-weixue-b-run.jpg)](docs/renders/tour-weixue-b-run.jpg) | [![楼梯口与物联院牌](docs/thumbs/tour-weixue-b-stair.jpg)](docs/renders/tour-weixue-b-stair.jpg) | [![直通 B218、B219 的内廊](docs/thumbs/tour-weixue-b-hall.jpg)](docs/renders/tour-weixue-b-hall.jpg) |
+
+| 内廊的两处入口 | 窗前回望两扇门 | 灰格桌与公告栏 |
+| --- | --- | --- |
+| [![内廊的两处入口](docs/thumbs/tour-media-hall.jpg)](docs/renders/tour-media-hall.jpg) | [![窗前回望两扇门](docs/thumbs/tour-media-return.jpg)](docs/renders/tour-media-return.jpg) | [![灰格桌与公告栏](docs/thumbs/tour-media-board.jpg)](docs/renders/tour-media-board.jpg) |
+
+| B219 双窗与工作区 | 窗间文件柜与打印台 | 拼桌与折椅 |
+| --- | --- | --- |
+| [![B219 双窗与工作区](docs/thumbs/tour-media-main.jpg)](docs/renders/tour-media-main.jpg) | [![窗间文件柜与打印台](docs/thumbs/tour-media-print.jpg)](docs/renders/tour-media-print.jpg) | [![拼桌与折椅](docs/thumbs/tour-media-side.jpg)](docs/renders/tour-media-side.jpg) |
+
 #### 连廊与楼梯
 
 | 首层交叉口 | 北楼走廊 | 南院内廊 |
@@ -498,6 +512,12 @@ EC 两排双面工位各 12 位，靠窗单排 6 位，共 30 位。沿左侧到
 | 西门入口 | 斜置校名石 | 西门林荫道 |
 | --- | --- | --- |
 | [![西门入口](docs/thumbs/tour-west-gate.jpg)](docs/renders/tour-west-gate.jpg) | [![斜置校名石](docs/thumbs/tour-west-inscription.jpg)](docs/renders/tour-west-inscription.jpg) | [![西门林荫道](docs/thumbs/tour-west-avenue.jpg)](docs/renders/tour-west-avenue.jpg) |
+
+西门菜鸟驿站 · UE
+
+| 从西门右转看文体馆西侧 | 围墙边的菜鸟驿站 | 取件口与货架 |
+| --- | --- | --- |
+| [![从西门右转看文体馆西侧](docs/thumbs/tour-west-approach.jpg)](docs/renders/tour-west-approach.jpg) | [![围墙边的菜鸟驿站](docs/thumbs/tour-west-cainiao.jpg)](docs/renders/tour-west-cainiao.jpg) | [![取件口与货架](docs/thumbs/tour-west-counter.jpg)](docs/renders/tour-west-counter.jpg) |
 
 | 师泽亭 | 匾额与描金字 | 步雲橋题名 |
 | --- | --- | --- |
@@ -689,7 +709,7 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 | 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
 | Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
 
-**全校漫游**中按 `F8` 从 [289 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
+**全校漫游**中按 `F8` 从 [295 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
 
 **Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 
@@ -713,7 +733,7 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 & $py -X utf8 .\tools\verify.py
 ```
 
-完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,648 个对象，其中 17,470 个为网格。
+完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,653 个对象，其中 17,474 个为网格。
 
 <details>
 <summary>指定输出目录、中断续建与检查范围</summary>

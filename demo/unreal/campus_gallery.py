@@ -8,7 +8,7 @@ import os
 HERE=Path(__file__).resolve().parent
 VIEWS=json.loads((HERE/'roam/CampusViews.json').read_text('utf8'))
 SECTIONS=[
-('为学楼 · 院名与室内','weixue-iot weixue-cloud weixue-league weixue-classroom weixue-desk weixue-glassmark weixue-glassmark-angle weixue-extinguisher weixue-landing weixue-terrazzo weixue-blue'),
+('为学楼 · 院名与室内','weixue-iot weixue-cloud weixue-league weixue-classroom weixue-desk weixue-glassmark weixue-glassmark-angle weixue-extinguisher weixue-landing weixue-terrazzo weixue-blue weixue-b-stair weixue-b-hall weixue-b218 weixue-b219 weixue-b219-in'),
 ('为学楼 · 室内通道','weixue-cross weixue-gallery weixue-stairs weixue-southhall weixue-turn weixue-business'),
 ('为学楼 · 楼群与走廊','weixue-roofs weixue-bridge weixue-walk weixue-lobby weixue-rear weixue-hhu'),
 ('为学楼 · 中庭','weixue-rocks weixue-bed weixue-flowers'),
@@ -22,7 +22,7 @@ SECTIONS=[
 ('若水广场','ruoshui-plaza ruoshui-square ruoshui-flag ruoshui-axes ruoshui-ground ruoshui-look ruoshui-bird ruoshui-curtain ruoshui-fountain ruoshui-drain ruoshui-stone ruoshui-brick ruoshui-garden'),
 ('厚德楼','houde-bridge houde-crest houde-well houde-skylight houde-whiteboard houde-lectern houde-lecture houde-window houde-seating houde-classroom houde-lobby houde-lobby-stair houde-entry houde-gallery houde-hallway houde-stair houde-arc houde-middle houde-westlink houde-m112 houde-stage houde-window-m112 houde-meeting houde houde-north-steps houde-forecourt houde-inscription houde-glass houde-roof houde-south houde-pit'),
 ('重点复核','weixue-vent address address-edge west-bridge ruoshui-road'),
-('校门与道路','campus east-gate west-gate north-gate west-inscription west-avenue'),
+('校门与道路','campus east-gate west-gate north-gate west-inscription west-avenue west-cainiao'),
 ('校门导览台','guide-west guide-north guide-east'),
 ('校道路牌','road-01 road-02 road-03 road-04 road-05 road-06 road-07 road-08 road-09 road-10 road-11 road-12'),
 ('外围与北二门','north-two north-two-road perimeter-graduate perimeter-haiyuan perimeter-northeast perimeter-east perimeter-yard perimeter-south perimeter-stand perimeter-walk'),
@@ -38,6 +38,10 @@ SECTIONS=[
 ('海苑餐厅','haiyuan hai-front hai-west hai-east dining hai-mint hai-two hai-round hai-three hai-wood hai-arc hai-stair-west hai-mural hai-stair-east hai-glass'),
 ('宿舍区','housing dorm-three dorm-room corridor')]
 REFS={
+    'weixue-b-stair':'field/物联直廊','weixue-b-hall':'field/物联直廊',
+    'weixue-b218':'field/团委B218','weixue-b219':'field/传媒中心B219',
+    'weixue-b219-in':'field/传媒中心室内20220921.png',
+    'west-cainiao':'field/西门菜鸟驿站',
     'guide-west':'local/1-全景',
     'guide-north':'local/24全景',
     'guide-east':'e/03_北门门内/北门门内_10000x5000',
@@ -225,6 +229,12 @@ REFS={
     'housing':'11/all',
     'dorm-three':'11/third2','dorm-room':'11/room','corridor':'11/corridor'}
 NOTES={
+    'weixue-b-stair':'左侧短梯通往绿门，右侧院牌贴在封闭小房间窗下。下行经过房间底部，转弯位置与踏步数按影像推定。',
+    'weixue-b-hall':'沿蓝色外廊直走，右手依次经过 B216、B217、楼梯口、B218 和 B219。',
+    'weixue-b218':'团委办公室。用入学攻略的门口近照核对金色椭圆门牌和左侧锁具。室内暂留空。',
+    'weixue-b219-in':'左边是木质拼桌，右边是灰格桌。公告栏和挂钟按补图布置在灰格桌旁。桌长、椅位和门扇开启方向为推定。',
+    'weixue-b219':'传媒中心。校友确认与 B218 等大，朝向同一条内廊的两扇门分布在墙的两端。',
+    'west-cainiao':'进西门右转，文体馆西侧靠围墙。门头和货架参照 2022 级入学攻略，进深和树位为推定。',
     'guide-west':'文体馆一侧，导览台斜放在树池外的圆弧转角。',
     'guide-north':'河苑民族餐厅北端。简介和地图分成两块，四角螺栓固定。',
     'guide-east':'厚德楼一侧，斜对门卫。侧面云水纹按补图复原，背面排布推定。',

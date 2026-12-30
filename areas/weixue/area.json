@@ -38,7 +38,11 @@
         "wayfinding",
         "entry_beds",
         "evening",
-        "iot_entry"
+        "iot_entry",
+        "b_offices",
+        "b_landing",
+        "b_surfaces",
+        "b_media"
       ]
     }
   },
@@ -47,6 +51,7 @@
     "inputs/refs/layout.json": "bbd9c7b67a7c71752dd08f7a516c10f6b81f210c0787112115a79db8f92fcada",
     "inputs/refs/manual.json": "a222b0cfdb120ef42dfc39f08c9faa8c6dbbb52d04d01fd7826af8c21514fc0d",
     "inputs/refs/registered.json": "a21e03d45d96097b40f2ff587da608489c59704e03ec0c9d81e6733783f39c36",
+    "photo/inputs/b219-media-center.png": "a964d595d79dbe25898ed97f85b2572a7fb1406dda417d98fc7e3bc9d277e967",
     "photo/inputs/cloud.json": "280e8401b2ccbf440e9662587590fb56b37472496d3cd7f1a10b96eb11aa8441"
   }
 }

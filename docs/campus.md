@@ -250,6 +250,12 @@
 | --- | --- | --- |
 | [![西门入口](thumbs/tour-west-gate.jpg)](renders/tour-west-gate.jpg) | [![斜置校名石](thumbs/tour-west-inscription.jpg)](renders/tour-west-inscription.jpg) | [![西门林荫道](thumbs/tour-west-avenue.jpg)](renders/tour-west-avenue.jpg) |
 
+从校外进西门右转，菜鸟驿站在文体馆西侧的围墙边。入口和门头参考[2022 级入学攻略](https://mp.weixin.qq.com/s/T6gho9_ify23awwHyp3QPA)，沿路位置、房屋进深和货架布置为推定。
+
+| 从西门右转看文体馆西侧 | 围墙边的菜鸟驿站 | 取件口与货架 |
+| --- | --- | --- |
+| [![从西门右转看文体馆西侧](thumbs/tour-west-approach.jpg)](renders/tour-west-approach.jpg) | [![围墙边的菜鸟驿站](thumbs/tour-west-cainiao.jpg)](renders/tour-west-cainiao.jpg) | [![取件口与货架](thumbs/tour-west-counter.jpg)](renders/tour-west-counter.jpg) |
+
 | 师泽亭 | 匾额与描金字 | 步雲橋题名 |
 | --- | --- | --- |
 | [![师泽亭](thumbs/tour-shize-pavilion.jpg)](renders/tour-shize-pavilion.jpg) | [![匾额与描金字](thumbs/tour-shize-script.jpg)](renders/tour-shize-script.jpg) | [![步雲橋题名](thumbs/tour-detail-west-buyun.jpg)](renders/tour-detail-west-buyun.jpg) |
