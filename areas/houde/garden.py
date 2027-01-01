@@ -106,8 +106,8 @@ for x in [-48, -31.5, -12.4, 7.3, 24.3]:
 flush("厚德楼 · 两侧道路、园路斜线与花池", 0.006)
 
 
-# Project the original face over a continuous, strongly convex granite boulder.
-def boulder(n, base9, shape, rw, rd9, rh, mt, uv=None, power=0.85):
+# The detailed inscription and grain are generated in ls_markers.
+def boulder(n, base9, shape, rw, rd9, rh, mt, power=0.85):
     global T
     saveT = T
     T = base9
@@ -116,8 +116,6 @@ def boulder(n, base9, shape, rw, rd9, rh, mt, uv=None, power=0.85):
     pp = np.array(shape)
     v = []
     f = []
-    m = []
-    images = []
 
     def point(q, r, b):
         x, z = cen + (q - cen) * r
@@ -157,39 +155,13 @@ def boulder(n, base9, shape, rw, rd9, rh, mt, uv=None, power=0.85):
     ]
     for j, (r, b) in enumerate(rows):
         for i, p in enumerate(pp):
-            q = cen + (p - cen) * r
             v.append(point(p, r, b))
-            images.append(uv(*q) if uv else (0, 0))
             if j:
                 a = (j - 1) * k + i
                 c = (j - 1) * k + (i + 1) % k
                 f.append((a, c, c + k, a + k))
-                m.append(1 if uv else 0)
     f.extend([tuple(range(k)), tuple(range(len(v) - k, len(v)))])
-    m.extend([1 if uv else 0, 0])
-    ob = mesh(n, v, f, [mt if not i else "厚德 · 石面实拍" for i in m], True)
-    if uv:
-        me = ob.data
-        lay = me.uv_layers.new(name="题名照片投影")
-        for l in me.loops:
-            lay.data[l.index].uv = images[l.vertex_index]
-        md = me.attributes.new("front_weight", "FLOAT", "POINT")
-        for j, pt in enumerate(md.data):
-            pt.value = min(1, max(0, (9 - j // k) / 3))
-        nodes(M["厚德 · 石面实拍"])
-        p0 = N.get("Principled BSDF")
-        tc = node("TexCoord", -1670, 552).outputs["Object"]
-        fac = node("Attribute", -963, 718)
-        fac.attribute_name = "front_weight"
-        v = noise(tc, 5.23, -1193, -117)
-        stonecol = ramp(v, "412f28", "826356", -874, -220)
-        cc = node("MixRGB", -240, 501)
-        link(fac.outputs["Fac"], cc.inputs[0])
-        link(stonecol, cc.inputs[1])
-        link(p0.inputs[0].links[0].from_socket, cc.inputs[2])
-        link(cc.outputs[0], p0.inputs[0])
-        p0.inputs["Roughness"].default_value = 0.78
-        bump(p0, noise(tc, 108, -952, -566), 0.0045, 0.64)
+    ob = mesh(n, v, f, [mt] * len(f), True)
     T = saveT
     return ob
 
@@ -235,7 +207,6 @@ boulder(
     1.391,
     1.533,
     "题名石 · 褐红色花岗岩",
-    lambda x, z: ((146 + 610 * x) / 870, 1 - (549 - 348 * z) / 629),
     0.65,
 )
 for x, y, w in [(-1.375, -0.058, 0.75), (0.981, -0.599, 0.795), (1.43, 0.36, 0.757)]:

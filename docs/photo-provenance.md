@@ -6,8 +6,40 @@
 
 | 基线路径 | 旧用途及依据 | 本次处理 | 剩余问题 |
 | --- | --- | --- | --- |
-| `areas/ruoshui/renwen/inputs/refs/front.jpg` | 人文河海路口的临时牌面，`junction.py` 明记全景 26，仅取四角间局部 | 移除整图、取样和临时单面牌，保留最终 10 号求是路牌 | 旧图公开许可待核 |
-| `areas/avenues/inputs/refs/p213.jpg` | 厚德楼西侧临时牌面，`street.py` 以四角取样。相册匹配不足以认定摄影者 | 移除整图和临时牌，保留最终 04 号若水路牌 | 旧图拍摄者与公开范围待核 |
+| `areas/ruoshui/renwen/inputs/refs/front.jpg` | 人文河海路口的临时牌面，`junction.py` 明记全景 26，仅取四角间局部 | 移除整图、取样和临时单面牌，直接建最终 10 号求是路牌 | 旧图公开许可待核 |
+| `areas/avenues/inputs/refs/p213.jpg` | 厚德楼西侧临时牌面，`street.py` 以四角取样。相册匹配不足以认定摄影者 | 移除整图和临时牌，直接建最终 04 号若水路牌 | 旧图拍摄者与公开范围待核 |
 | `areas/avenues/inputs/refs/p170.jpg` | 路灯用整幅林荫道照片中的两小块竖幅 | 移除源图，改用同目录 `lamp_banners.jpg` 和新 UV。程序排版红底校训与水纹，2000 × 1500 | 旧图授权待核，竖幅原文不清，字稿为示意 |
 
-两块临时牌原先在 `photo_review` 阶段移除。现在 `renwen`、`avenues` 各少建 1 件，`photo_review` 少删 2 件，最终对象总数不变。双面路牌继续使用 `areas/avenues/photo/inputs/road_names.png` 的独立中英文丝印，杆脚、朝向、尺寸和编号均保留。
+两个路口在各自装配阶段直接调用 `shared/core/road_signs.py` 建最终路牌。`photo_review` 补齐其余十块。十二块双面牌共用 `areas/avenues/photo/inputs/road_names.png` 的独立中英文丝印，杆脚、朝向、尺寸、编号和各阶段对象数均保留。
+
+## 教学区、文体馆与长廊
+
+下表中原照片和裁片的公开依据均待核。新绘图案仅示意形制、色彩和可辨文字，不复刻签名或宣称为原作。模型中的测量点、洞口、框架和独立题字网格不随照片移除。
+
+| 基线路径 | 用途与线索 | 处理与保留项 |
+| --- | --- | --- |
+| `areas/houde/inputs/refs/art.jpg` | 大厅五联画，与厚德楼大厅全景局部高度相符，不能据此确定原作者 | 同尺寸程序绘制湖面、山影、日光，沿用五块画框的分段 UV |
+| `areas/houde/inputs/refs/clockpanel.jpg` | 时钟屏，同一大厅存在相似画面，确切来源待核 | 自绘蓝色屏幕、表盘、刻度和文字，时间为示意 |
+| `areas/houde/inputs/refs/poster.jpg` | 旧海报，有码，未发现建模读取 | 删除冗余文件 |
+| `areas/houde/inputs/refs/stones.jpg` | 草坪临时题名石投影，后被精细题石替换 | 去掉源图、投影、遮罩材质及事后清理，精细题字、石形和程序岩面不变 |
+| `areas/weixue/inputs/proof/mural.jpg` | `entry.py` 原用整张大厅透视视图选四角做陶板画，与大厅全景相符 | 移除视图和透视补洞，改用 `areas/weixue/inputs/lake_tiles.jpg` 的独立湖景与排字，保留 80 × 32 网格及实尺画幅 |
+| `areas/gym/inputs/refs/relief.jpg` | 门厅横向浮雕，现场局部来源待核 | 以帆船、赛艇、飞鸟和水浪生成明暗浮雕，保持原比例和 1376 × 220 像素 |
+
+水文化长廊以下各项均在 `areas/water_gallery/walkway/inputs/refs/`，在原位置、原分辨率更新。实拍对照只用于核对位置、配色和字句。
+
+| 基线文件 | 用途 | 替代依据 |
+| --- | --- | --- |
+| `ink0.jpg` | 竖牌《观书有感》 | 重排四列金字与暗红细框 |
+| `ink1.jpg` | 横牌“水到渠成” | 重排单行字 |
+| `ink2.jpg` | 横牌“智者乐水，仁者乐山” | 重排双行字 |
+| `ink3.jpg` | 竖牌《山下水》 | 依可辨字句重排，疑字待核 |
+| `painting0.jpg` | 花格第一幅画 | 程序绘制远山、红叶与舟 |
+| `painting1.jpg` | 花格第二幅画 | 程序绘制赭色烟山与亭 |
+| `painting2.jpg` | 花格第三幅画 | 程序绘制淡墨山林与水岸 |
+| `work0.jpg` | 竖幅花木 | 使用项目蔷薇花架模型渲染 `docs/renders/garden-tour-flower.jpg` |
+| `work1.jpg` | 横幅林荫道 | 使用项目林荫道模型渲染 `docs/renders/tour-hill-north.jpg` |
+| `work2.jpg` | 校训 | 重排两行校训，未描摹手迹和题款 |
+
+## 图书馆摄影展板
+
+`areas/library/rooms/inputs/prints/01.jpg` 至 `24.jpg` 全部待本人确认。按原编号保留基线照片、版式及复用它们的画面，未确认公开授权或行人遮挡完整。认领后仍须逐幅核对全身、背影、远景及衍生画面。当前分支和包含它们的模型不能当作已完成脱敏的发布包。

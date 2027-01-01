@@ -52,6 +52,7 @@ scope = {
     "previous_blend": workspace / os.environ["HHUC_PREVIOUS"] / "checkpoint.blend",
     "use_english_names": os.environ["HHUC_ENGLISH_NAMES"] == "1",
     "official_dir": workspace / "gates/official",
+    "road_names_input": workspace / "photo_review/road_names.png",
     "yingcai_inputs": workspace / "yingcai",
 }
 execute_module(entry)

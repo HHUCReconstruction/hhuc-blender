@@ -185,3 +185,6 @@ leafmesh(
 )
 pal = pal0
 T = A
+
+component("road_signs")
+place_road_signs((10,))

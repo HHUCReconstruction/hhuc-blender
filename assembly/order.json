@@ -54,7 +54,7 @@
     "areas": [
       "ruoshui"
     ],
-    "object_delta": 971
+    "object_delta": 972
   },
   {
     "name": "academic",
@@ -155,7 +155,7 @@
     "areas": [
       "avenues"
     ],
-    "object_delta": 371
+    "object_delta": 372
   },
   {
     "name": "library_rooms",
@@ -189,7 +189,7 @@
       "north_gate",
       "housing"
     ],
-    "object_delta": 1557
+    "object_delta": 1555
   },
   {
     "name": "boundary",

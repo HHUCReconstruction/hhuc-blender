@@ -7,7 +7,7 @@ WG_RED = "长廊 · 暗朱细边"
 grain(WG_INK, "303032", "444445", .38, 6, .00013).inputs["Metallic"].default_value=.48
 grain(WG_RED, "753b34", "9e594f", .52, 9, .00016)
 group("96 | 水文化长廊 · 粉墙黛瓦、诗文与透空花格")
-wg_left = "长廊 · 水字深槽、校训和四方原迹诗牌"
+wg_left = "长廊 · 水字深槽、校训和四方金字诗牌"
 wg_right = "长廊 · 四面透空花格、三幅山水与端墙"
 survey_remove(wg_left, WG, lambda m,x,y,z,w,d,h:
               (-4.281 < x < -2.001 and .199 < z < 3.044 and w < 1.15)
