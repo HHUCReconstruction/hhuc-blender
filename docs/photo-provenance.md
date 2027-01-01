@@ -44,6 +44,17 @@
 
 `areas/library/rooms/inputs/prints/01.jpg` 至 `24.jpg` 全部待本人确认。按原编号保留基线照片、版式及复用它们的画面，未确认公开授权或行人遮挡完整。认领后仍须逐幅核对全身、背影、远景及衍生画面。当前分支和包含它们的模型不能当作已完成脱敏的发布包。
 
+以下路径都需要随原编号复核。原图确认由本人拍摄后，仍须遮住画面中所有同学，包括边缘、远处和背影。只找到同图的相册记录，不能据此确认拍摄者。模型打包检查通过仅表示引用关系符合清单。
+
+| 入口 | 用途与状态 | 确认后复查 |
+| --- | --- | --- |
+| `areas/library/rooms/exhibition.py`、`areas/library/photo/history.py` | 橱窗、室内展墙、楼梯和陈列空间，原样待核 | 同一展板的不同裁切和复用位置 |
+| `areas/weixue/photo/wayfinding.py`、`areas/weixue/photo/west_gallery.py` | 梯段与展墙共用摄影材质，原样待核 | 近景、玻璃后和画面边缘 |
+| `build/HHUC.blend` | 整校模型内含展板文件，暂缓分发 | 更新后重新打包，并复核嵌入字节和相对路径 |
+| `demo/explore/prepare.py` | 离线漫游将 24 张 JPG 编入 `build/library-web/images.js`，暂缓分发 | 重新生成离线包。仅替换页面截图不会更新内嵌数据 |
+| `demo/unreal/surfaces.py` | 交换目录的 `Textures/T_01_D.jpg` 至 `T_24_D.jpg` 按需复制展板，暂缓分发 | 同步核对贴图、导入缓存、发布包和预览。旧目录可能留有先前版的贴图 |
+| `demo/unreal/campus_gallery.py` | 实拍对照页可能使用本机原片、预览及文件地址，仅本地核对 | 对照目录及其附件不作为公开图集 |
+
 ## 三座校门与活动场地
 
 以下均相对 `areas/`。旧照片或局部的拍摄者和公开许可待核。新字稿只表达建模场景，不代表实际管理通知、单位标志或商户信息。
@@ -174,7 +185,7 @@
 - `areas/leshui/photo/inputs/inscribed.npz` 含三组石材色样和题字凹槽。根据既有制作说明、字段与材质调用，色样为生成稿。保留。
 - `areas/west_garden/photo/inputs/stone-forms.npz` 的凿痕、切面与石纹和 `areas/annex/photo/inputs/long.npz` 的龙纹高度来自既有生成稿。保留。西园旧雕像照片投影已另行移除。
 - `areas/library/` 下的 `cast00.npz` 至 `cast20.npz`、`areas/ruoshui/` 下的 `leaf*.npy`、`distance*.npy`、`ruoshui.npz` 及 `areas/yingcai/` 下的 `brass*.npz`、`relief.npz` 存储顶点、面、轮廓或距离值。保留建模数据。雕塑、题字和标识的权利仍按原有说明。
-- `assets/vegetation/*.blend` 为通用植被和景石。检查其图像引用和嵌入数据，未发现校园实拍。旧的全校模型和动画工程与仓库中的通用资产分开处理，需在发布前重新构建并核查。
+- `assets/vegetation/*.blend` 为通用植被和景石。检查其图像引用和嵌入数据，未发现校园实拍。其中 `grass_medium_02_1k.blend`、`rock_09_1k.blend` 和 `rock_moss_set_01_1k.blend` 的上游场景或界面数据保有制作目录记录。本次保留通用输入原样，校园成品另查本机路径。旧的全校模型和动画工程需在发布前重新构建并核查。
 
 ## 复查方法
 
@@ -187,4 +198,4 @@ python -m unittest discover -s tests -p test_photo_provenance.py
 blender -b build/HHUC.blend --python-exit-code 1 -P tools/verify_photo_inputs.py
 ```
 
-检查会拦截旧文件改名回流、清单与文件不符、题石重新夹带纹理以及打包图不符。构建末步同时清理图片、嵌入文件、字体和文件浏览器中的本机目录。追加通用植物或景石时，网格、材质、图像与节点组还会记住原库路径。保存前清掉旧路径的尾部残留，仅保留相对文件名，重开时检查这些来源记录。摘要只能比对相同字节，不能判断裁剪、改色、再编码、拍摄者或画面中是否还有行人。更新图稿时仍需复核来源、贴图实际用途和衍生画面。旧版本、缓存与先前导出的成品须单独协调，本次没有修改历史。
+检查会拦截清单中的旧图或预览改名回流、题石重新夹带纹理以及打包图不符。对重绘稿、替换图、更新的场景图和缩略图，另查 JPEG 的 EXIF、XMP、IPTC 与注释段，以及 PNG 的 EXIF 和文本块。构建末步同时清理图片、嵌入文件、字体和文件浏览器中的本机目录。追加通用植物或景石时，网格、材质、图像与节点组还会记住原库路径。保存前清掉旧路径的尾部残留，仅保留相对文件名，重开时检查这些来源记录。摘要只能比对相同字节，不能判断裁剪、改色、再编码、拍摄者或画面中是否还有行人。更新图稿时仍需复核来源、贴图实际用途和衍生画面。旧版本、缓存与先前导出的成品须单独协调，本次没有修改历史。

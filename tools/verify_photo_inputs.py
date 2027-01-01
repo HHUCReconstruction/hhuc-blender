@@ -28,6 +28,18 @@ def inventory():
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
+def views():
+    with (ROOT / "docs/photo-views.tsv").open(encoding="utf8", newline="") as stream:
+        return list(csv.DictReader(stream, delimiter="\t"))
+
+
+def retired_views():
+    return {
+        row[f"retired_{kind}_sha256"]: int(row[f"retired_{kind}_bytes"])
+        for row in views() for kind in ("render", "thumb") if row[kind] != "-"
+    }
+
+
 def active(rows):
     return {
         ROOT / (row["renamed_to"] or row["baseline"]): row["current_sha256"]
@@ -60,13 +72,17 @@ def generated_map(name, content):
 def verify_packed(data):
     rows = inventory()
     retired = {r["retired_sha256"] for r in rows if r["retired_sha256"]}
+    retired.update(retired_views())
     pending = pending_prints()
     sources = {p: sha for p, sha in active(rows).items() if p.suffix in RASTERS} | pending
     masks = {sources.pop(p) for p in GEOMETRY_ONLY}
     expected = {p.name: sha for p, sha in sources.items()}
     assert len(expected) == len(sources), "Ambiguous campus image name"
     manifest = json.loads((ROOT / "assembly/inputs.json").read_text(encoding="utf8"))
-    assets = {sha for path, sha in manifest.items() if path.startswith("assets/")}
+    assets = {
+        sha for path, sha in manifest.items()
+        if path.startswith("assets/") and Path(path).suffix.lower() in RASTERS | {".exr", ".hdr"}
+    }
     found = set()
     generic = generated = 0
     for image in data.images:
@@ -74,6 +90,7 @@ def verify_packed(data):
             continue
         assert image.packed_file, f"External image: {image.name}"
         assert portable(image.filepath_raw), f"Nonportable image: {image.name}"
+        assert image.packed_files, f"Missing embedded file: {image.name}"
         for part in image.packed_files:
             assert portable(part.filepath), f"Nonportable embedded file: {image.name}"
             content = part.packed_file.data

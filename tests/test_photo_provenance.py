@@ -1,14 +1,15 @@
 """Check replacement data rather than trusting filenames or where an image was found."""
 
-import csv
 import hashlib
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from tools.verify_photo_inputs import (
-    GEOMETRY_ONLY, PRINTS, RASTERS, ROOT, active, digest, inventory, pending_prints, portable, verify_packed,
+    GEOMETRY_ONLY, PRINTS, RASTERS, ROOT, active, digest, inventory, pending_prints,
+    portable, retired_views, verify_packed, views,
 )
 
 
@@ -53,9 +54,20 @@ class PhotoProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "Unexpected packed data"):
             verify_packed(data)
         images[-1] = saved
+        with self.assertRaisesRegex(AssertionError, "Nonportable embedded"):
+            saved.packed_files[0].filepath = "//directory/" + saved.name
+            verify_packed(data)
+        saved.packed_files[0].filepath = saved.filepath_raw
         images.append(packed("extra.jpg", b"unreviewed"))
         with self.assertRaisesRegex(AssertionError, "unclassified"):
             verify_packed(data)
+        # A previously published preview must not pass as a generated texture after a rename.
+        preview = b"\x89PNG\r\n\x1a\nfixture"
+        images[-1] = packed("DN_panels_D.png", preview)
+        with patch("tools.verify_photo_inputs.retired_views",
+                   return_value={hashlib.sha256(preview).hexdigest(): len(preview)}):
+            with self.assertRaisesRegex(AssertionError, "Retired image"):
+                verify_packed(data)
         for path in GEOMETRY_ONLY:
             images[-1] = packed("renamed.png", path.read_bytes())
             with self.assertRaisesRegex(AssertionError, "construction mask"):
@@ -64,13 +76,9 @@ class PhotoProvenanceTests(unittest.TestCase):
     def test_retired_bytes_not_reintroduced(self):
         retired = {row["retired_sha256"]: int(row["retired_bytes"])
                    for row in inventory() if row["retired_sha256"]}
-        with (ROOT / "docs/photo-views.tsv").open(encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f, delimiter="\t"):
-                for kind in ("render", "thumb"):
-                    if row[kind] != "-":
-                        sha = row[f"retired_{kind}_sha256"]
-                        self.assertRegex(sha, r"^[0-9a-f]{64}$")
-                        retired[sha] = int(row[f"retired_{kind}_bytes"])
+        retired.update(retired_views())
+        for sha in retired:
+            self.assertRegex(sha, r"^[0-9a-f]{64}$")
         sizes = set(retired.values())
         for folder in ("areas", "shared", "assets", "docs", "demo"):
             for p in (ROOT / folder).rglob("*"):
@@ -80,22 +88,50 @@ class PhotoProvenanceTests(unittest.TestCase):
     def test_documentation_views(self):
         docs = ROOT / "docs"
         seen = set()
-        with (docs / "photo-views.tsv").open(encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f, delimiter="\t"):
-                render = Path(row["render"])
-                self.assertEqual(render.name, row["render"])
-                self.assertNotIn(render, seen)
-                seen.add(render)
-                self.assertTrue(row["method"] and row["surface"])
-                self.assertNotEqual(digest(docs / "renders" / render), row["retired_render_sha256"], render)
-                thumb = docs / "thumbs" / render.with_suffix(".jpg")
-                if row["thumb"] == "-":
-                    self.assertEqual(row["retired_thumb_sha256"], "-")
-                    self.assertFalse(thumb.exists(), thumb)
-                else:
-                    self.assertEqual(row["thumb"], thumb.name)
-                    self.assertNotEqual(digest(thumb), row["retired_thumb_sha256"], thumb)
+        for row in views():
+            render = Path(row["render"])
+            self.assertEqual(render.name, row["render"])
+            self.assertNotIn(render, seen)
+            seen.add(render)
+            self.assertTrue(row["method"] and row["surface"])
+            self.assertNotEqual(digest(docs / "renders" / render), row["retired_render_sha256"], render)
+            thumb = docs / "thumbs" / render.with_suffix(".jpg")
+            if row["thumb"] == "-":
+                self.assertEqual(row["retired_thumb_sha256"], "-")
+                self.assertFalse(thumb.exists(), thumb)
+            else:
+                self.assertEqual(row["thumb"], thumb.name)
+                self.assertNotEqual(digest(thumb), row["retired_thumb_sha256"], thumb)
         self.assertTrue(seen)
+
+    def test_replacement_metadata(self):
+        sources = active(r for r in inventory() if r["status"] in {"重绘", "模型渲染"})
+        targets = list(sources)
+        for row in views():
+            targets.append(ROOT / "docs/renders" / row["render"])
+            if row["thumb"] != "-":
+                targets.append(ROOT / "docs/thumbs" / row["thumb"])
+        for path in targets:
+            with self.subTest(path=path.relative_to(ROOT)):
+                data = path.read_bytes()
+                if path.suffix == ".jpg":
+                    # Reject APP1 (EXIF/XMP), APP13 (IPTC) and comments before the image scan.
+                    scan = data.find(b"\xff\xda")
+                    self.assertGreater(scan, 0)
+                    header = data[:scan]
+                    self.assertTrue(header.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"))
+                    self.assertFalse(any(tag in header for tag in (b"\xff\xe1", b"\xff\xed", b"\xff\xfe")))
+                else:
+                    self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
+                    offset = 8
+                    while offset < len(data):
+                        name = data[offset + 4:offset + 8]
+                        self.assertNotIn(name, (b"eXIf", b"tEXt", b"iTXt", b"zTXt"))
+                        offset += int.from_bytes(data[offset:offset + 4], "big") + 12
+                        if name == b"IEND":
+                            break
+                    self.assertEqual(offset, len(data))
+                    self.assertTrue(data.endswith(b"IEND\xae\x42\x60\x82"))
 
     def test_packed_paths(self):
         self.assertTrue(portable("//clockpanel.jpg"))
