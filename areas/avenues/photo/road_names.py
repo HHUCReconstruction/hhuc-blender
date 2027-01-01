@@ -1,6 +1,6 @@
 """Double-sided wayfinding on the old campus. All dimensions in metres.
 
-The two former single-face samples are superseded in the final survey pass.
+Only the final double-sided signs are built, with no intermediate photo plates.
 The type sheet has eight independent rows with bleed, never mirrored letters.
 The pin is the centre of the post at grade, not the centre of a label on a map.
 """
@@ -458,21 +458,6 @@ def road_names():
     global T,collection
     before = T,globals().get("collection")
     assert not verts
-    for label in ("若水路 · 蓝杆、立体底座与原图牌面","花坛南端 · 蓝杆路牌与实拍牌面"):
-        ob = s.objects[label]
-        mesh = ob.data
-        assert mesh.users==1
-        bpy.data.objects.remove(ob,do_unlink=True)
-        bpy.data.meshes.remove(mesh)
-    for name in ("若水路 · 实拍路名板","路牌 · 26 号全景实拍局部","路牌 · 湖蓝漆"):
-        m = bpy.data.materials.get(name)
-        if not m or m.users:
-            continue
-        images = [n.image for n in m.node_tree.nodes if n.type=="TEX_IMAGE" and n.image]
-        bpy.data.materials.remove(m)
-        for im in images:
-            if not im.users and not im.use_fake_user:
-                bpy.data.images.remove(im)
     group("197 | 校道 · 双面路名牌")
     street_finishes()
     for num,kind,x,y,z,yaw,evidence in road_sites:

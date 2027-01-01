@@ -53,37 +53,7 @@ for objn in [
             ms0.material = M[road]
             if ob.name not in changed:
                 changed.append(ob.name)
-# Fixed four-lamp pole and whitening at the tree base in the panorama.
-blue = "路牌 · 湖蓝漆"
-shade(blue, "173879", "2d69b6", 0.436, 19, 0.00074, 0.287)
-T = A @ pose(7.291, 1.719, 0, -0.565)
-cyl(0, 0, 0.0, 0.034, 1.792, blue, 18)
-cyl(0, 0, 0.026, 0.056, 0.223, blue, 18)
-box(0, -0.014, 1.554, 0.857, 0.052, 0.331, blue)
-box(0, -0.044, 1.569, 0.822, 0.011, 0.298, "白漆")
-box(0, 0.019, 1.569, 0.822, 0.011, 0.298, "白漆")
-sign = "路牌 · 26 号全景实拍局部"
-ps0 = mat(sign, "babbb8", 0.61)
-tx = node("TexImage", -521, 247)
-tx.image = bpy.data.images.load(str(D / "refs/front.jpg"), check_existing=True)
-link(tx.outputs[0], ps0.inputs[0])
-ps0.inputs["Specular IOR Level"].default_value = 0.257
-uv = tuple((x / 1890.0, 1 - y / 778.0) for x, y in [(1252, 283), (1343, 286), (1344, 255), (1253, 251)])
-build(
-    [
-        (-0.405, -0.0503, 1.574),
-        (0.405, -0.0503, 1.574),
-        (0.405, -0.0503, 1.861),
-        (-0.405, -0.0503, 1.861),
-    ],
-    [(0, 1, 2, 3)],
-    sign,
-    uv,
-)
-for x in [-0.327, 0.327]:
-    for z in [1.601, 1.837]:
-        rod((x, -0.053, z), (x, -0.064, z), 0.007, steel, 8)
-flush("花坛南端 · 蓝杆路牌与实拍牌面", 0.004)
+# The final survey places the double-sided Qiushi Road sign at this junction.
 T = A
 # Refine a local family of roadside trunks and low branches without changing shared campus materials.
 for ob in [
