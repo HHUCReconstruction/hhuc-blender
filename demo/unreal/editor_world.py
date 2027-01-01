@@ -268,6 +268,40 @@ def lamps(time):
         comp.set_max_distance_fade_range(1300)
 
 
+def haiyuan_corridor_lights(time):
+    """Match the recessed lenses in pn_haiyuan, 5 cm below the trim."""
+    rot=u.MathLibrary.make_rot_from_xy(V(0,0,-1),V(1,0,0))
+    for i in range(10):
+        here=point((341.4-20.87+2.075*i,206.9+10.05,9.358+2.735))
+        a=spawn(u.RectLight,f'海苑三楼 · 包厢走廊筒灯 {i+1:02d}','照明/海苑',here,rot)
+        lamp=a.get_component_by_class(u.RectLightComponent)
+        lamp.set_mobility(u.ComponentMobility.MOVABLE)
+        lamp.set_intensity_units(u.LightUnits.LUMENS)
+        lamp.set_source_width(15)
+        lamp.set_source_height(15)
+        lamp.set_light_color(u.LinearColor(.954,.978,1,1))
+        lamp.set_intensity(6350 if time=='day' else 2550)
+        lamp.set_attenuation_radius(438)
+        lamp.set_cast_shadows(True)
+        lamp.set_editor_property('specular_scale',.32)
+    # The enclosed corridor receives no light through either exterior wall.
+    # Approximate ceiling bounce separately from the direct downlights.
+    up=u.MathLibrary.make_rot_from_xy(V(0,0,1),V(1,0,0))
+    for i in range(5):
+        here=point((321.5675+4.15*i,216.95,10.49))
+        a=spawn(u.RectLight,f'海苑三楼 · 走廊天花反射 {i+1:02d}','照明/海苑',here,up)
+        lamp=a.get_component_by_class(u.RectLightComponent)
+        lamp.set_mobility(u.ComponentMobility.MOVABLE)
+        lamp.set_intensity_units(u.LightUnits.LUMENS)
+        lamp.set_source_width(380)
+        lamp.set_source_height(114)
+        lamp.set_light_color(u.LinearColor(.914,.96,1,1))
+        lamp.set_intensity(910 if time=='day' else 390)
+        lamp.set_attenuation_radius(322)
+        lamp.set_cast_shadows(True)
+        lamp.set_editor_property('specular_scale',0.)
+
+
 def west_window_light():
     """Daytime sky transmitted through the recessed south windows only."""
     # Lumen misses most of the skylight incident through these small openings.
@@ -380,6 +414,8 @@ def level(name,time,mesh_bank,palette,dry):
     assert world
     environment(time=='night',deep=name.endswith('Night'))
     lamps(time)
+    if src.CAMPUS:
+        haiyuan_corridor_lights(time)
     if time=='night':
         wall_wash()
         entrance_bounce()

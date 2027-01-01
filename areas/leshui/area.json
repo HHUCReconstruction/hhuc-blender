@@ -16,7 +16,8 @@
       "modules": [
         "ls_arbour",
         "ls_shore",
-        "ls_markers"
+        "ls_markers",
+        "garden_joints"
       ]
     }
   },

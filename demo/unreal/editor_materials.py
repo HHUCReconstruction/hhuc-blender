@@ -555,6 +555,26 @@ return 1-exp(-.71*optical*span/14);
     return m
 
 
+# Linear gains for the campus panorama pass, before the night wetness layer.
+# Keep neutral paved paths distinct from the turf even in strong sunlight.
+SURVEY_TONES = {
+    '若水广场 · 夏草': (.71,.68,.75),
+    '醉花樱 · 草地微地形': (.67,.78,.71),
+    '草地 | 冷季草': (.60,.69,.57),
+    '西园 · 草皮与树荫': (.75,.77,.74),
+    '人行道 | 灰色联锁砖': (.69,.72,.74),
+    '路面 | 沥青': (.82,.83,.83),
+    '现场 · 文体馆 路面 | 沥青': (.74,.76,.78),
+    '现场 · 文体馆 东区 · 小砖': (.74,.76,.79),
+    '铺地 | 刷面': (.63,.68,.76),
+    '现场 · 为学 为学 | 天然石地坪': (.76,.79,.84),
+    '为学 | 天然石地坪': (.81,.84,.89),
+    '馆内 | 书架实木封板': (.84,.86,.91),
+    '英才内装 · 门厅灰麻水磨石': (.87,.88,.90),
+    '为学中庭 · 嵌卵石': (.76,.8,.85),
+}
+
+
 def instance(name,master,spec,textures,time,petal_tint=None):
     mi=asset(name,u.MaterialInstanceConstant,u.MaterialInstanceConstantFactoryNew)
     ME.set_material_instance_parent(mi,master)
@@ -622,6 +642,8 @@ def instance(name,master,spec,textures,time,petal_tint=None):
             tint=(.74,.72,.66)
         if spec['name']=='若水路 · 风化混凝土':
             tint=(.63,.61,.59)
+        if spec['name'] in SURVEY_TONES and 'D' in maps:
+            tint=SURVEY_TONES[spec['name']]
         if spec['kind']=='foliage':
             leaf=spec.get('leaf')
             strength=.27 if not leaf else min(.84,.22+1.46*leaf['weight'])

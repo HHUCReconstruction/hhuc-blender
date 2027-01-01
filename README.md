@@ -697,6 +697,14 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 
 [查看全校俯瞰大图 · UE 5.9](docs/renders/tour-campus.jpg)
 
+#### 校外街区与常州现代传媒中心
+
+从西园石桥向西南望，可以看到文体馆背后的传媒中心塔冠。周边街区按 2023 年地图和航拍概建，楼高、窗格和道路两侧树列为近似表现。地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，采用 ODbL 1.0。[建模说明与数据来源](areas/boundary/city.md)
+
+| 西园远望塔冠 | 常州现代传媒中心 | 南侧住宅与街区 |
+| --- | --- | --- |
+| [![西园远望塔冠 · UE 5.9](docs/thumbs/city-west.jpg)](docs/renders/city-west.jpg) | [![常州现代传媒中心 · UE 5.9](docs/thumbs/city-media.jpg)](docs/renders/city-media.jpg) | [![南侧住宅与街区 · UE 5.9](docs/thumbs/city-south.jpg)](docs/renders/city-south.jpg) |
+
 [回到分区目录](#分区效果图) · [校园各区图集](docs/campus.md) · [按地点找建模代码](areas/README.md)
 
 ## 漫游与演示
@@ -733,7 +741,7 @@ $blender = Join-Path $BlenderHome 'blender.exe'
 & $py -X utf8 .\tools\verify.py
 ```
 
-完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,653 个对象，其中 17,474 个为网格。
+完成后用 Blender 打开 `build/HHUC.blend`。纯模型不含演示相机和时间轴，当前[校验基准](assembly/baseline.json)为 18,670 个对象，其中 17,491 个为网格。
 
 <details>
 <summary>指定输出目录、中断续建与检查范围</summary>

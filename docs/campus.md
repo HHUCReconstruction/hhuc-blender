@@ -9,7 +9,11 @@
 
 [![新北校区全景 · UE 5.9](renders/tour-campus.jpg)](renders/tour-campus.jpg)
 
-图书馆与若水广场位于校园中部，操场和文体馆在西侧。图中保留[校园周边道路](../areas/boundary/)，省略校外住宅。点击缩略图可查看大图。
+图书馆与若水广场位于校园中部，操场和文体馆在西侧。[校园周边道路和常州现代传媒中心](../areas/boundary/city.md)参考 2023 年地图和航拍概建。点击缩略图可查看大图。
+
+| 西园远望塔冠 | 常州现代传媒中心 | 南侧住宅与街区 |
+| --- | --- | --- |
+| [![西园远望塔冠 · UE 5.9](thumbs/city-west.jpg)](renders/city-west.jpg) | [![常州现代传媒中心 · UE 5.9](thumbs/city-media.jpg)](renders/city-media.jpg) | [![南侧住宅与街区 · UE 5.9](thumbs/city-south.jpg)](renders/city-south.jpg) |
 
 ## 东门与教学区
 

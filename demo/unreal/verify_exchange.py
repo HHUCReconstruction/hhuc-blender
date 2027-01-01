@@ -17,6 +17,32 @@ assert campus == (os.getenv('HHUC_CAMPUS')=='1')
 lights = [l for l in data['lights'] if l.get('library', True)]
 if campus:
     assert all(min(l['watts'].values())>=0 for l in data['lights'])
+    # Stadium noise in Blender must survive the conversion to UE material instances.
+    sports = {'操场 · '+n for n in ('赭红胶粒','青绿塑胶','禁区草皮','褪色长绒草','干草区')}
+    sports.update(('球场 · 白色划线','网球底场','网球蓝面','篮球蓝面','球场边区'))
+    surfaces = {m['name']:m for m in materials.values() if m['name'] in sports}
+    assert sports == set(surfaces), sports - set(surfaces)
+    for name, surface in surfaces.items():
+        assert set(surface['textures']) == set('DNR'), name
+        assert all(0 < v < 1 for v in surface['repeat']), name
+        assert all((root/'Textures'/path).is_file() for path in surface['textures'].values()), name
+    # The paving units and hedge variants must not fall back to flat swatches.
+    reviewed = {'园路 | 深色卵石','现场 · 厚德 大厅 · 米黄石灰岩','海苑 · 栗色木作'}
+    for prefix, count in (('广场砖',8),('天井花砖',6),('修剪叶丛 · ',5)):
+        reviewed.update(prefix+str(i) for i in range(count))
+    finishes = {m['name']:m for m in materials.values() if m['name'] in reviewed}
+    assert reviewed == set(finishes), reviewed - set(finishes)
+    maps = set()
+    for name, surface in finishes.items():
+        assert set(surface['textures']) == set('DNR'), name
+        assert all(.45 < v < 1.5 for v in surface['repeat']), name
+        for texture in surface['textures'].values():
+            with (root/'Textures'/texture).open('rb') as stream:
+                header = stream.read(24)
+            assert header[:8] == b'\x89PNG\r\n\x1a\n' and header[16:24] == (1024).to_bytes(4,'big')*2, texture
+            maps.add(texture)
+    assert len(maps) == 3*len(reviewed)
+    print('VERIFIED',len(reviewed),'panorama finishes and',len(maps),'texture maps')
     facade=re.compile(r'(窗玻璃 \| \d+|公寓窗影\d+|外窗\d+|英才 \| 玻璃\d+(?: · V6)?|^玻璃\d+|'
                       r'阅览窗\d+|北排楼 · 绿玻璃|北门 · 翠色反射玻璃|为学 · 窗下磨砂玻璃)$')
     panes=[m for m in materials.values() if facade.search(m['name']) or m.get('pane')]
@@ -245,8 +271,18 @@ if campus:
     assert len([l for l in data['lights'] if l['name'].startswith('若水旱喷 · ')
                 and l['watts']['day']==0 and l['watts']['night']>0])==28
     assert materials[actual['若水旗台 · 五星红旗']['slots'][0]]['kind']=='flagCloth'
-    for name in ('若水旱喷 · 火烧石分块与深色嵌带','红砖园路 · 竹林与多处分岔','卵石园路 · 绕树环道'):
+    for name in ('若水旱喷 · 火烧石分块与深色嵌带','红砖园路 · 竹林与多处分岔'):
         assert all(set(materials[k]['textures'])==set('DNR') for k in actual[name]['slots'])
+    # The ring now contains both the pebble bed and its planted margins.
+    ring = {materials[k]['name']: materials[k] for k in actual['卵石园路 · 绕树环道']['slots']}
+    leaves = {'蔷薇 · '+n for n in ('阴叶','中叶','向阳叶')}
+    grass_tips = {f'若水夏草 · 草叶 {i:02}' for i in range(8)}
+    litter = {f'校道 · 散落叶 {i}' for i in range(5)}
+    pebble = '若水园路 · 立嵌深色河卵石'
+    assert set(ring) == leaves | grass_tips | litter | {pebble,'蔷薇 · 老枝'}
+    assert ring[pebble]['kind']=='paving' and set(ring[pebble]['textures'])==set('DNR')
+    assert all(ring[n]['kind']=='foliage' for n in leaves | grass_tips)
+    assert all(set(ring[n]['textures'])==set('DR') for n in leaves)
     grass=next(m for m in materials.values() if m['name']=='若水广场 · 夏草')
     assert grass['kind']=='summerTurf' and set(grass['textures'])==set('DNRG')
     assert grass['repeat']==[96,96] and actual['若水草坪 · 汀步缝与弧形路缘草簇']['triangles']>50000

@@ -18,7 +18,9 @@
         "south_return",
         "washrooms",
         "rose_pool",
-        "lane_houses"
+        "lane_houses",
+        "panorama",
+        "ground_review"
       ]
     }
   },

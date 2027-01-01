@@ -38,6 +38,6 @@
 | [醉花樱](sakura/) | [花簇](sakura/flower.py) · [树形](sakura/trees.py) · [题名石](sakura/stone.py) |
 | [乐水园、海苑水岸](leshui/) | [池岸](leshui/pond.py) · [花田](leshui/fields.py) · [园路](leshui/paths.py) |
 | [西园、师泽亭与师生雕塑](west_garden/) | [亭子](west_garden/pavilion_and_sculpture/pav.py) · [雕塑](west_garden/pavilion_and_sculpture/bronze.py) · [池塘](west_garden/pavilion_and_sculpture/pond.py) |
-| [校园边界](boundary/) | [校界走向](boundary/route.py) · [围墙与栏杆](boundary/perimeter.py) · [北二门](boundary/north_two.py) · [沿街门面](boundary/west_front.py) · [校外体量与道路检查](boundary/campus20.py) |
+| [校园边界](boundary/) | [校界走向](boundary/route.py) · [围墙与栏杆](boundary/perimeter.py) · [北二门](boundary/north_two.py) · [沿街门面](boundary/west_front.py) · [街区与常州现代传媒中心](boundary/city.md) · [道路检查](boundary/campus20.py) |
 
 校门和水塔复用[官方字形](../shared/core/official_letters.py)。跨区域共用的几何、材质、园路和种植方法见 [shared/core](../shared/core/)。全校装配顺序和每步涉及的区域见 [order.json](../assembly/order.json)。

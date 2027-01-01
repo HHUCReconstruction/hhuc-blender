@@ -8,11 +8,13 @@
         "route",
         "perimeter",
         "north_two",
-        "west_front"
+        "west_front",
+        "city"
       ]
     }
   },
   "inputs": {
-    "inputs/bounds.json": "b48ab972ed6c786ddf9a4a05467f8c4ccd2bd57ff4b9cfd3afbd7cea3d202ae2"
+    "inputs/bounds.json": "b48ab972ed6c786ddf9a4a05467f8c4ccd2bd57ff4b9cfd3afbd7cea3d202ae2",
+    "inputs/city_plan.json": "dd47f8c6181d3be91cea2176332cc7d500f62733c49f1aa81a73cc91abc3663d"
   }
 }

@@ -91,7 +91,13 @@ def geometry(o):
 
 
 def expected_size(changes):
-    return changes["original_count"] - len(changes["removed"]) + len(changes["roads"]) + len(changes.get("perimeter", []))
+    return (
+        changes["original_count"]
+        - len(changes["removed"])
+        + len(changes["roads"])
+        + len(changes.get("perimeter", []))
+        + len(changes.get("city", []))
+    )
 
 
 run_part("route")
@@ -209,13 +215,15 @@ if mode == "make":
     manifest["buildings"] = sum(r["building_count"] for r in manifest["removed"])
     manifest["perimeter"] = build_perimeter()
     put("perimeter", check_perimeter(manifest["perimeter"]))
+    run_part("city")
+    manifest["city"] = build_city(D / "city_plan.json", W)
     put("changes", manifest)
     s.name = "河海大学常州校区（新北）"
     for block in list(bpy.data.texts):
         bpy.data.texts.remove(block)
     note = bpy.data.texts.new("00 阅读 | 校园模型")
     note.write("""河海大学常州校区（新北）
-移除北门对街两排住宅、西看台外住宅、文体馆与卓越楼南侧住宅、工程训练中心以南的住宅。南侧两段原本与楼群合并的沥青路面已拆分保留。
+校外街区依据 2023 年地图及航拍概建，高度为估计值。\n© OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0
 """)
     note.cursor_set(0, character=0)
     # Open directly on the campus in an editable, free 3D view.
@@ -251,7 +259,7 @@ if mode == "check":
         file=dest.name,
         bytes=dest.stat().st_size,
         objects=len(s.objects),
-        untouched=finger(roads | set(m["perimeter"]) | set(root_offsets)),
+        untouched=finger(roads | set(m["perimeter"]) | set(m["city"]) | set(root_offsets)),
         removed_remaining=[o.name for o in targets()],
         **packed(),
     )

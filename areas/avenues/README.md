@@ -57,8 +57,13 @@
 
 [通道与接缝检查](../../tools/verify_road_network.py) 沿 20 段路线采样，另查球场东口、黄网格两个转角、南侧院门和西园灰砖路。树根与地面的接触按装配后的地形判断，附属树冠随对应的树干移动。
 
+[园路交接](../leshui/photo/garden_joints.py) 按装配后的铺装边界裁切支路，在路口断开侧石和卵石带。西园坡面上的砂浆垫层随青砖贴合。乐水园东南岔口的角度沿用现有测绘估计，实拍未能确定准确的转弯点。
+
+[园路重叠检查](../../tools/verify_garden_joints.py) 将乐水园、海苑花田和西园的面砖投影到水平面，按 1 毫米容差检查相交。另在乐水园东南岔口取 630 个点，检查路沿、面砖、砖缝和下方是否有另一层砖。
+
 ```powershell
 & $blender --factory-startup -b build/HHUC.blend --python-exit-code 80 -P tools/verify_road_network.py
+& $blender --factory-startup -b build/HHUC.blend --python-exit-code 80 -P tools/verify_garden_joints.py
 ```
 
 ## 结构与贴图

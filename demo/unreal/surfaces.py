@@ -82,6 +82,104 @@ AUDITORIUM_FINISH={
 }
 
 
+# The stadium panorama shows larger patches of faded pile and buffed court
+# edges as well as the fine particles. Source UVs are already in metres.
+SPORT_SURFACES={
+    '操场 · 青绿塑胶':'apron', '操场 · 赭红胶粒':'track',
+    '操场 · 褪色长绒草':'turf', '操场 · 禁区草皮':'turf', '操场 · 干草区':'turf',
+    '网球底场':'court', '网球蓝面':'blue', '篮球蓝面':'court', '球场边区':'court',
+    '球场 · 白色划线':'chalk',
+}
+
+
+def sports_finish(spec,rng,grit,broad,fine):
+    """Periodic pigment, roughness and height fields. No lighting in albedo."""
+    family=SPORT_SURFACES[spec['name']]
+    n=grit.shape[0]
+    tint=np.asarray(spec['base'],dtype='f')
+    def layer(x,y):
+        return noise(rng,n,x,y)
+    ground=.81*broad+.46*layer(16,13)+.29*layer(53,65)
+    particles=layer(471,463)+.24*grit
+    if family=='turf':
+        # Long streaks of brushed pile, with shorter fibres breaking up the nap.
+        span=(10.47,8.32)
+        nap=layer(119,32)+.57*layer(391,164)+.52*particles
+        dry=np.clip((ground+.055)*.68,0,.36)[:,:,None]
+        color=tint*(.88+.46*ground+.32*nap+.15*particles)[:,:,None]
+        color+=(np.array([.254,.192,.083],dtype='f')-color)*dry
+        rough=np.clip(.91+.11*nap+.08*ground,.71,.99)
+        height=.00178*nap+.00082*particles
+    elif family=='chalk':
+        span=(1.34,1.73)
+        pits=np.clip((particles-.34)*.79,0,.64)
+        color=tint*(.95+.13*ground-pits)[:,:,None]
+        rough=np.clip(.84+.09*ground+.07*particles,.62,.98)
+        height=.00011*(particles-pits)
+    else:
+        # Abrasion on coloured rubber reveals a dull, lighter aggregate.
+        # Keep the red running lanes less worn than the green run-off.
+        span=(7.81,6.43)
+        wear={'apron':.49,'track':.145,'court':.31,'blue':.23}[family]
+        if family=='blue':
+            tint=tint*np.array([1.02,.90,1.27],dtype='f')
+        scuff=layer(69,28)+.58*fine+.24*particles
+        worn=np.clip((ground+.13*scuff-.054)*2.6,0,1)*wear
+        color=tint*(.97+.22*ground+.125*scuff+.29*particles)[:,:,None]
+        color+=(np.array([.246,.234,.202],dtype='f')-color)*worn[:,:,None]
+        rough=np.clip(spec['roughness']+.08*particles+.07*ground-.14*worn,.62,.98)
+        height=(.00114 if family in ('track','apron') else .00056)*(particles+.22*fine)*(1.-worn)
+    return *span,color,rough,height
+
+
+SURVEY_SURFACES = (
+    {f'广场砖{i}' for i in range(8)}
+    | {f'天井花砖{i}' for i in range(6)}
+    | {f'修剪叶丛 · {i}' for i in range(5)}
+    | {'园路 | 深色卵石', '现场 · 厚德 大厅 · 米黄石灰岩', '海苑 · 栗色木作'}
+)
+
+
+def survey_finish(spec,rng,grit,broad,fine):
+    """Keep joints in the existing meshes. Only shade the faces between them."""
+    name=spec['name']
+    n=len(grit)
+    tint=np.asarray(spec['base'])
+    if name.startswith('修剪叶丛'):
+        sx=sy=.73
+        # Dark recesses between overlapping leaf tips and a paler new flush.
+        tips=noise(rng,n,31,19)+.51*noise(rng,n,58,47)
+        flush=np.clip(.46+1.52*tips+.33*broad,0,1)
+        color=tint*(.48+1.11*flush+.35*fine+.044*grit)[:,:,None]
+        color*=1+np.array([.19,.06,-.07])*(flush-.44)[:,:,None]
+        relief=.0028*tips+.00045*fine+.000036*grit
+        rough=.76-.133*flush+.06*fine+.016*grit
+    elif name=='海苑 · 栗色木作':
+        sx,sy=1.84,.79
+        grain=noise(rng,n,8,122)+.45*noise(rng,n,24,362)
+        color=tint*(.97+.42*grain+.17*broad+.019*grit)[:,:,None]
+        relief=.000095*grain+.000006*grit
+        rough=.46+.094*grain+.091*broad+.009*grit
+    elif name.endswith('米黄石灰岩'):
+        sx=sy=1.69
+        vein=noise(rng,n,19,7)+.46*noise(rng,n,53,21)
+        calcite=np.clip(1-abs(vein+.32*fine)*19,0,1)
+        color=tint*(.87+.132*vein+.061*calcite+.017*grit)[:,:,None]
+        relief=.000045*vein+.000012*calcite+.000005*grit
+        rough=.31+.085*broad+.039*fine+.012*grit
+    else:
+        sx=sy=1.13
+        chips=noise(rng,n,392,401)+.21*grit
+        pores=np.clip((-chips-.39)*3,0,1)
+        oxide=name.startswith('广场砖')
+        base=.82 if oxide else .75
+        color=tint*(base+.18*broad+.14*fine+.12*chips-.19*pores)[:,:,None]
+        color+=(.029 if oxide else .04)*np.maximum(chips,0)[:,:,None]
+        relief=.00039*fine+.00029*chips-.00038*pores
+        rough=.754+.095*broad+.081*chips+.16*pores
+    return sx,sy,color,np.clip(rough,.17,.97),relief
+
+
 def generated(spec,out):
     """Generate seamless metre-scale relief without baking sun or ambient light."""
     uid=spec['key']
@@ -125,7 +223,7 @@ def generated(spec,out):
         shade=np.clip(.77+.46*broad+.52*veins+.27*fine+.053*grit-.38*fissure,.17,1.46)
         color=tint*shade[:,:,None]
         relief=.0061*veins-.0018*fissure+.0012*fine+.00017*grit
-    elif spec['name']=='为学中庭 · 嵌卵石':
+    elif spec['name'] in ('为学中庭 · 嵌卵石','园路 | 深色卵石'):
         # A staggered bed of smooth river pebbles with recessed mortar.
         sx=sy=1.42
         nx,ny=46,68
@@ -146,6 +244,10 @@ def generated(spec,out):
         color=np.array([.186,.166,.148])*(.56+(value-.56)*stone)[:,:,None]
         color*=np.clip(.92+.24*broad+.19*fine+.064*grit,.44,1.38)[:,:,None]
         relief=.0051*np.sqrt(np.clip(1-dist*3.84,0,1))+.00016*grit
+        if spec['name']=='园路 | 深色卵石':
+            color*=np.array([.57,.64,.68])
+            relief*=.74
+            rough=.62+.064*broad+.027*grit
         rough+=.16*(1-stone)
     elif spec.get('finish',{}).get('kind')=='walkway':
         # 76–78. Worn resin with exposed mineral flecks, in diffuse space.
@@ -278,6 +380,10 @@ def generated(spec,out):
             color=tint*(1+.115*broad+.038*fine+.061*texture+.016*grit)[:,:,None]
             rough=spec['roughness']+.124*broad+.063*fine+.068*texture+.018*grit
             relief=(.00017 if wall else .00009 if fabric else .000022)*(.5*fine+texture+.08*grit)
+    elif spec['name'] in SURVEY_SURFACES:
+        sx,sy,color,rough,relief=survey_finish(spec,rng,grit,broad,fine)
+    elif spec['name'] in SPORT_SURFACES:
+        sx,sy,color,rough,relief=sports_finish(spec,rng,grit,broad,fine)
     elif spec['name'] in WEIXUE_TIMBER:
         sx,sy=2.21,.81
         streak=noise(rng,n,7,81)+.42*noise(rng,n,21,294)
@@ -668,6 +774,8 @@ class SurfaceLibrary:
         for item in self.specs.values():
             if (item.get('finish',{}).get('kind') in ('walkway','bitumen') or
                     (self.campus and (item['name'] in MINERAL or item['name'] in AUDITORIUM_FINISH
+                                      or item['name'] in SPORT_SURFACES
+                                      or item['name'] in SURVEY_SURFACES
                                       or item['name'].startswith('为学景石 · ')
                                       or item['name']=='为学中庭 · 嵌卵石')) or item.get('tile')
                     or item['name'] in WEIXUE_TIMBER or '蜂蜜色木皮' in item['name'] or '实木封板' in item['name']):
