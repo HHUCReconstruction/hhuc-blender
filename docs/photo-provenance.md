@@ -50,8 +50,8 @@
 
 | 基线路径 | 用途 | 处理与依据 |
 | --- | --- | --- |
-| `east_gate/entrance/inputs/refs/badge.jpg` | 第一版警务室墙牌 | 删除。后续 `wall_and_booth` 整体重建该处，不再建立临时贴面 |
-| `east_gate/entrance/inputs/refs/street.jpg` | 第一版警务室宣传板 | 同上，移除临时板及取样 |
+| `east_gate/entrance/inputs/refs/badge.jpg` | 人行通道左柱上牌 | 保留独立金属衬板和贴面。按原尺寸自排蓝白导向牌，文字为示意 |
+| `east_gate/entrance/inputs/refs/street.jpg` | 人行通道左柱下牌 | 保留金属衬板和原 UV，按原尺寸绘制行人图标和入校提示 |
 | `east_gate/entrance/inputs/refs/police.jpg` | 蓝檐文字 | 删除，终版已有双向立体字 |
 | `east_gate/entrance/inputs/refs/booth.jpg` | 联动标牌 | 移至 `east_gate/wall_and_booth/inputs/refs/booth.jpg`，在终版警务室加载自制蓝底和盾形装饰。保留“警校联动”等立体字 |
 | `east_gate/wall_and_booth/inputs/refs/street18.jpg` | 旧门牌 | 删去闲置加载。现用 `photo/porcelain.py` 搪瓷门牌及实体字 |
@@ -136,7 +136,7 @@
 | `areas/yingcai/photo/inputs/refs/` | `yingcai-departments.jpg` 桌牌，`yingcai-dream.png`、`yingcai-tree.png` 墙贴，`yingcai-ec-fu.png` 福字，`yingcai-esta.png`、`yingcai-mechanical.png` 标志，`yingcai-globe.png` 地图，`yingcai-welcome.png` 画芯 | 依[英才楼记录](../areas/yingcai/README.md)和图稿复核，保留项目生成与排版版本 |
 | `areas/zhuoyue/photo/inputs/` | `zy_bronze.png` 鼎纹、`zy_foyer.png` 木雕与青花瓶、`zy_title.png` 题座 | 对照[卓越楼记录](../areas/zhuoyue/README.md)确认生成图案，保留 |
 
-其中 `yingcai-esta.png`、`yingcai-mechanical.png`、`zy_bronze.png` 和 `zy_title.png` 为建模用的轮廓或起伏输入。[英才楼标志](../areas/yingcai/photo/association_emblems.py)与[卓越楼鼎纹和题字](../areas/zhuoyue/photo/zy_bronze.py)读完像素即移除图像。构建前检查这四份图稿，成品应只保留生成的几何。其余 102 张校园图片应逐张打包，其中包括原样待核的 24 幅摄影展板。
+其中 `yingcai-esta.png`、`yingcai-mechanical.png`、`zy_bronze.png` 和 `zy_title.png` 为建模用的轮廓或起伏输入。[英才楼标志](../areas/yingcai/photo/association_emblems.py)与[卓越楼鼎纹和题字](../areas/zhuoyue/photo/zy_bronze.py)读完像素即移除图像。构建前检查这四份图稿，成品应只保留生成的几何。其余 104 张校园图片应逐张打包，其中包括原样待核的 24 幅摄影展板。
 
 成品另外两类图片按嵌入文件逐份核对。通用环境、材质和植被图像以 [资产清单](../assembly/inputs.json) 中 `assets/` 的内容摘要为准，允许不同数据块复用相同文件。程序贴图按生成代码、文件名和 PNG 格式复核。名称和格式检查无法独立证明像素来源。
 
@@ -178,7 +178,7 @@
 
 ## 复查方法
 
-基线 `areas/` 和 `shared/` 共 125 张栅格图。除图书馆 24 幅待核实拍外，[核对表](photo-inputs.tsv)列出 101 张图的基线路径、状态、改名和 SHA-256，其中 48 张重绘、4 张采用模型渲染、19 张移除、30 张沿用独立图稿。另列 1 份题石数组。计数不能用来推断全景数量。通用材质和植被见[第三方素材记录](../THIRD_PARTY.md)。
+基线 `areas/` 和 `shared/` 共 125 张栅格图。除图书馆 24 幅待核实拍外，[核对表](photo-inputs.tsv)列出 101 张图的基线路径、状态、改名和 SHA-256，其中 50 张重绘、4 张采用模型渲染、17 张移除、30 张沿用独立图稿。另列 1 份题石数组。计数不能用来推断全景数量。通用材质和植被见[第三方素材记录](../THIRD_PARTY.md)。
 
 在仓库根目录检查源文件，完整构建后再检查嵌入的字节与路径。
 

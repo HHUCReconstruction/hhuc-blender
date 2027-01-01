@@ -100,6 +100,10 @@ for j in [-1, 1]:
         box(cx + j * 1.119, 1.677, z, 0.304, 1.956, 0.048, gm)
 for y in [1.177, 2.566]:
     cyl(cx, y, 3.706, 0.252, 0.076, lampglass, 24)
+# These two panels belong to the pedestrian passage, separate from the rebuilt guardroom.
+for h, n, z, w in [(0.397, "badge", 2.099, 0.583), (0.709, "street", 1.373, 0.491)]:
+    box(cx - 1.648, -0.027, z, w + 0.024, 0.029, h + 0.025, metal)
+    plane(cx - 1.648, -0.043, z + 0.01, w, h, "校门 · " + n)
 rod((cx - 0.914, 0.453, 3.848), (cx - 0.914, 0.453, 2.979), 0.026, metal)
 rod((cx - 0.914, 0.45, 2.988), (cx - 0.914, 0.135, 2.988), 0.029, metal)
 box(cx - 0.914, 0.032, 2.942, 0.139, 0.341, 0.103, metal)

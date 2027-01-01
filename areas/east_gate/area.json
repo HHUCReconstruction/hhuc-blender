@@ -30,6 +30,8 @@
     "gate_guardrail"
   ],
   "inputs": {
+    "entrance/inputs/refs/badge.jpg": "de5376c4084be0c67fa2f96f4cfdff523ead19743600906d8587a962dd2be07c",
+    "entrance/inputs/refs/street.jpg": "e508e2934ab735b3b62ac87a56e5a537f1da39bbc4fabdb9b1f0036f32091750",
     "wall_and_booth/inputs/refs/booth.jpg": "e0ac86945b92a3b57b354470c6cda972ac4bf167c5651df6a91746f90fb8ecb8",
     "wall_and_booth/inputs/refs/notice18.jpg": "2c9cee8c3b1184e6eae9e6b7a1726df56997090fb0b1338f3c70af0f3a9b6dd5",
     "wall_and_booth/inputs/refs/police18.jpg": "88931376e067a53bf8b9b4dba6cff61d114dd8825b769eced7ea7b78de347a99"

@@ -114,5 +114,5 @@ changed.append(lampob.name)
 print("shift lamp", num16, flush=True)
 bpy.data.batch_remove(ids=gone)
 print("clear sites", len(gone), flush=True)
-for n in ["adN", "redN", "westN"]:
+for n in ["street", "adN", "redN", "westN", "badge"]:
     photo("校门 · " + n, n, 0.12)
