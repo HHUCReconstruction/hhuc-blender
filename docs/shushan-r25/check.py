@@ -18,6 +18,34 @@ def read(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
+def check_transfer(trees, counts):
+    """Compare two archived versions, never assign transforms to a scene."""
+    transfer = rows("transfer.csv")
+    assert [q["tree"] for q in transfer] == [q["tree"] for q in trees]
+    registered, shifted = {}, set()
+    for t, q in zip(trees, transfer, strict=True):
+        name = t["tree"]
+        x, y = float(q["campus_x"]), float(q["campus_y"])
+        gap = math.hypot(x - float(t["x"]), y - float(t["y"]))
+        # Coordinates and the independently computed gap rounded to 5 decimals.
+        assert abs(gap - float(q["delta_xy"])) < .00002, name
+        if gap > .10:
+            shifted.add(name)
+        if q["register_id"]:
+            registered[name] = int(q["register_id"])
+            sx, sy = 159 - float(q["register_w"]), 63 + float(q["register_n"])
+            assert math.hypot(x - sx, y - sy) < .001, name
+        else:
+            assert q["register_n"] == q["register_w"] == ""
+    assert registered == {"tree_small_02.117": 73, "tree_small_02.118": 74,
+                          "宿舍 · 乔木.297": 146, "宿舍 · 乔木.464": 147}
+    assert set(registered) <= shifted
+    assert sum(counts[n] for n in registered) == 52
+    assert set(counts) - shifted == {"tree_small_02.158", "tree_small_02.159"}
+    assert sum(counts[n] for n in shifted) == 157
+    print("dc3869a vs trial: 15 origins > 0.10 m (157 axes), 4 register matches (52 axes)")
+
+
 def check():
     if not __debug__:
         raise RuntimeError("Run without -O to enable consistency checks")
@@ -54,6 +82,7 @@ def check():
             conflicts[name] = round(delta, 2)
     assert conflicts == {"tree_small_02.117": 8.93, "tree_small_02.118": 13.60}
     assert sum(counts[n] for n in conflicts) == 38
+    check_transfer(trees, counts)
     for q in axes:
         def point(p):
             return [float(q[f"{p}_{c}"]) for c in "xyz"]
@@ -110,7 +139,7 @@ def check():
     for box, metric in (("upper", "bright"), ("west", "bright"), ("slit", "green"),
                         ("ahead", "green"), ("road", "luma")):
         print(f"{box}.{metric} (10 - photo) {test[box][metric] - photo[box][metric]:+.3f}")
-    print("Position conflicts vs 4195533 (m):", conflicts)
+    print("Two edge_place offsets in 4195533 (m):", conflicts)
     print("Archive OK: 17 trees, 175 axes, 8750 sprays, 7 frames x 8 regions")
     return trees
 
@@ -121,8 +150,8 @@ def compare(trees):
     from cameras import WORLD
 
     inv = WORLD.inverted()
-    print("Tree | current X Y | horizontal delta (m)")
-    for t in trees:
+    print("Tree | current X Y | delta to trial (m) | delta to dc3869a (m)")
+    for t, q in zip(trees, rows("transfer.csv"), strict=True):
         name = t["tree"]
         obj = bpy.context.scene.objects.get(name)
         if obj is None:
@@ -130,7 +159,8 @@ def compare(trees):
             continue
         x, y, _ = inv @ obj.matrix_world.translation
         delta = math.hypot(x - float(t["x"]), y - float(t["y"]))
-        print(f"{name} | {x:.3f} {y:.3f} | {delta:.3f}")
+        prior = math.hypot(x - float(q["campus_x"]), y - float(q["campus_y"]))
+        print(f"{name} | {x:.5f} {y:.5f} | {delta:.5f} | {prior:.5f}")
 
 
 if __name__ == "__main__":

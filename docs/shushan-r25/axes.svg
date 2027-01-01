@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" width="1200" height="1060" font-family="sans-serif" fill="#193a34">
 <title>书山路独立试验的 17 株母树与 175 条枝轴</title>
-<desc>北段宿舍区、南段工训与旗台按同一比例绘制。红色为与主线冲突的 117 和 118 两株。灰带是试验检查范围。</desc>
+<desc>北段宿舍区、南段工训与旗台按同一比例绘制。红色为与广场清单同名的 117、118、297 和 464。灰带是试验检查范围。</desc>
 <rect width="1200" height="1060" fill="#f9f8f1"/>
 <text x="44" y="57" font-size="34" fill="#193a34" text-anchor="start">书山路  /  17 株母树与 175 条伸展枝</text>
 <text x="45" y="96" font-size="21" fill="#193a34" text-anchor="start">R25 · 10     俯视投影     北 ↑       线段连接起点与梢端，圆点为母树原点。</text>
@@ -134,10 +134,10 @@
 <text x="460.5" y="563.9" font-size="18" fill="#183f39" text-anchor="end">427</text>
 <circle cx="223.0" cy="836.8" r="6" fill="#183f39" stroke="white" stroke-width="2"/>
 <text x="109" y="842.8" font-size="18" fill="#183f39" text-anchor="start">415</text>
-<circle cx="216.1" cy="758.4" r="6" fill="#183f39" stroke="white" stroke-width="2"/>
-<text x="109" y="764.4" font-size="18" fill="#183f39" text-anchor="start">297</text>
-<circle cx="227.4" cy="679.1" r="6" fill="#183f39" stroke="white" stroke-width="2"/>
-<text x="109" y="685.1" font-size="18" fill="#183f39" text-anchor="start">464</text>
+<circle cx="216.1" cy="758.4" r="6" fill="#ae4827" stroke="white" stroke-width="2"/>
+<text x="109" y="764.4" font-size="18" fill="#ae4827" text-anchor="start">297</text>
+<circle cx="227.4" cy="679.1" r="6" fill="#ae4827" stroke="white" stroke-width="2"/>
+<text x="109" y="685.1" font-size="18" fill="#ae4827" text-anchor="start">464</text>
 <circle cx="226.8" cy="591.7" r="6" fill="#183f39" stroke="white" stroke-width="2"/>
 <text x="109" y="597.7" font-size="18" fill="#183f39" text-anchor="start">452</text>
 <circle cx="222.6" cy="467.1" r="6" fill="#183f39" stroke="white" stroke-width="2"/>
@@ -251,7 +251,7 @@
 <path d="M689 753.2 L784 753.2" stroke="#25453e" stroke-width="4" fill="none"/>
 <text x="803" y="758.2" font-size="16" fill="#193a34" text-anchor="start">5 m</text>
 <text x="660" y="835" font-size="21" fill="#193a34" text-anchor="start">灰带为实验中检查枝叶高度的范围。</text>
-<text x="660" y="875" font-size="21" fill="#ae4827" text-anchor="start">117、118 的树位与主线存在偏差，</text>
-<text x="660" y="910" font-size="21" fill="#ae4827" text-anchor="start">需重定位后再接枝。</text>
+<text x="660" y="875" font-size="21" fill="#ae4827" text-anchor="start">红色 4 株与新广场清单同名，</text>
+<text x="660" y="910" font-size="21" fill="#ae4827" text-anchor="start">共 52 条枝轴，旧面号不可复用。</text>
 <text x="45" y="1030" font-size="19" fill="#526b66" text-anchor="start">刻度为校园坐标 Y（米）。两段等比例，中间路口省略。</text>
 </svg>
