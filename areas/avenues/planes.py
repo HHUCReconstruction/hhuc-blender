@@ -3,9 +3,15 @@
 import numpy as np
 
 
-def plane_mesh19(data, key, name, materials):
+def plane_mesh19(data, key, name, materials, offset=0):
     # Integer deltas in 1/50 mm. Loop indices are relative to the previous loop.
     xyz = np.cumsum(data[key + "_xyz"], axis=0, dtype=np.int32) / 50000.0
+    if offset:
+        # Match the surveyed lateral position at the low fork, fading back to
+        # the original mesh below the first spray. Only four trees need this.
+        z = xyz[:, 2]
+        t = np.clip((z - 0.25) / 1.35, 0, 1) * np.clip((4.0 - z) / 1.6, 0, 1)
+        xyz[:, 1] += offset * t * t * (3 - 2 * t)
     loops = np.cumsum(data[key + "_loops"], dtype=np.int32)
     sizes = data[key + "_sizes"]
     slots = data[key + "_slots"]
@@ -47,6 +53,8 @@ def plane_assets19(preview, trees):
             me = plane_mesh19(data, str(index), name, [tw19, *leaves19])
             assign13(name, me, Matrix.Identity(4), full)
     graph = instance13(title + " · 五月枝梢", full, preview)
+    # R25 centreline-relative fork offsets in campus metres, rounded to 1 cm.
+    fork_offsets = {9: -0.23, 11: -0.27, 12: -0.39, 38: 0.47}
     models = {}
     for part, numbers in (
         ("south", range(1, 17)),
@@ -57,8 +65,11 @@ def plane_assets19(preview, trees):
             for number in numbers:
                 key = "%03d" % number
                 name = title + " " + key
-                wood = plane_mesh19(data, key, name + " · 枝干", [barks[0], saw, tw19])
+                offset = fork_offsets.get(number, 0)
+                wood = plane_mesh19(data, key, name + " · 枝干", [barks[0], saw, tw19], offset)
                 pts = data[key + "_tips"]
+                if offset:
+                    assert pts[:, 2].min() >= 4.0, "Fork adjustment would detach a leaf spray"
                 assert pts.shape[1] == 10 and np.isfinite(pts).all()
                 assert pts[:, 6:9].min() > 0 and np.isin(pts[:, 9], np.arange(8)).all()
                 tips = pointset(name + " · 叶冠", [(p[:3], p[3:6], p[6:9], int(p[9])) for p in pts])
