@@ -15,8 +15,8 @@
     }
   },
   "inputs": {
-    "inputs/refs/adN.jpg": "7bb366ee88811d229b5b15b33c1e5ce1e392e4d2d52b58825099b284f2f2bb75",
-    "inputs/refs/redN.jpg": "70c155c2c1dde2af174a867bc74772e91ae33f25f42f0fefc29bdeb49633c0be",
-    "inputs/refs/westN.jpg": "fc58f75aa7bb96d251359bbe4c4eca405cb69587ce62e2df054cec52a965f9a1"
+    "inputs/refs/adN.jpg": "c315d263bc34be3951f4a9cda15676e34f5c117d7d599cea1b86fe1bdbe2bbcf",
+    "inputs/refs/redN.jpg": "e0f3afc7b16fe53f62951e9c0078437f60bdcecd97219d8c87dd74cf477b95a9",
+    "inputs/refs/westN.jpg": "c4a8f4965fd7b8078751e14744637db66269e492c651c7a5c670ca85be978433"
   }
 }

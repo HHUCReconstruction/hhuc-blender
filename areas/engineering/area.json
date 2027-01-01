@@ -17,7 +17,10 @@
     },
     "photo_review": {
       "folder": "photo",
-      "modules": ["engineering_finish", "engineering_street"]
+      "modules": [
+        "engineering_finish",
+        "engineering_street"
+      ]
     }
   },
   "inputs": {
@@ -25,18 +28,15 @@
     "inputs/proof/glyphs.json": "cc4f1877dbca9e9c11249eac311c24541a5fc4450e4e2c948a487ea2fb2362cb",
     "inputs/refs/badge12.jpg": "b2c4adf24177c9b224ac64723a1f86f8b8b39dfd41c75a885c8a8f147015804a",
     "inputs/refs/bin12.jpg": "d129935ea342cf4699646def2049573810dcacceffd651811fa95db34b6f1652",
-    "inputs/refs/blinds12.jpg": "d7b0e3a22b886b9cb6d8890dfae49cf7d40ffed57d777266a64878170e258f9f",
-    "inputs/refs/blue12.jpg": "ac2397bc83c1a018baaba410e0dba1dd9fcdb128732dad3f0ef20ac4469ead8e",
-    "inputs/refs/drip12.jpg": "b72e9e85a6d8872f7a6d86d43b39b79fda64befcae1e1564600db2999f9acfc2",
-    "inputs/refs/drip13.jpg": "a693eedd053898ac54ba263a65c001113f2e9098b9f60d10f5ca274d2a5bb9bc",
+    "inputs/refs/drip12.jpg": "23ff80ea61cf1213d403f3466a0e62fda70e46d170e5f90f914d6cd55725a299",
+    "inputs/refs/drip13.jpg": "4e540f9c07aec0d8147f4573292b156a22390a23dd7e325fe11cc29560a4fb39",
     "inputs/refs/intro12.jpg": "08f6f23b982c7dfef3d7fb9472788eb7e122c5a3e575880c2ce6ae88bc37ea5e",
     "inputs/refs/left12.jpg": "f6c34516bd7c09cbd90e8d1f6fb7fc10a5d6afd83b6413da005824f22f22126d",
-    "inputs/refs/medals12.jpg": "93ca66f6f38378e75c5c31d95faa851d43a332852e35e120fb51d03551c02c70",
+    "inputs/refs/medals12.jpg": "08d2afba32c97947a2411ab2d007f1fd919922c3822726e34ea686bb55b06720",
     "inputs/refs/plan12.jpg": "600a71af80b8da20f85c57e9c00f75e99be4b624c2193195ccc89f22dcfea3ba",
-    "inputs/refs/post12.jpg": "992698856063ab263e181b41f224201c98e67542d1ceab3eb10d423387279c05",
+    "inputs/refs/post12.jpg": "d1b1a50e586df90f2412cbb09afa34c6370b9bf26c96f4457878b9867a5ed795",
     "inputs/refs/right12.jpg": "30c43d19c85ebf20a41d06804bf181b6844ba52f6f4c235a79b95334591b85e8",
     "inputs/refs/show12.jpg": "6ac17e848645046d81997eb6b0315c06a0b59cd711f91973b457b2f9b66bb856",
-    "inputs/refs/sticker.jpg": "83ea6d7ec49870c9c26eec5ce4270e1f7db115155c3c313dc31e2500911cd53c",
     "inputs/refs/work12.jpg": "c88c7ca9dc117b9fbad82ba1ca51244847feb5e52441c1ea66bc3618fd840a49"
   }
 }

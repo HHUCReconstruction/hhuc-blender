@@ -38,7 +38,6 @@ for nm in [
     "drip12",
     "drip13",
     "post12",
-    "blinds12",
     "intro12",
     "plan12",
     "work12",
@@ -51,7 +50,7 @@ for nm in [
         "工训实拍 · " + nm,
         nm,
         0.013
-        if nm in ["blinds12", "drip12", "drip13"]
+        if nm in ["drip12", "drip13"]
         else (0.38 if nm in ["medals12", "left12", "right12"] else 0.113),
     )
     pm = N.get("Principled BSDF")

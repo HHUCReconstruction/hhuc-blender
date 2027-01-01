@@ -41,11 +41,10 @@ for v in me.vertices:
     w2 = mn.noise_vector(v.co * 87)[1]
     v.co += Vector(ns[v.index]) * (w * 0.017 + w2 * 0.006) * min(1, max(0.06, (0.394 - z) * 14))
 me.update()
-proj15(ob)
 T = statbase
 box(0.033, 0.387, 0.125, 0.405, 0.031, 0.148, gran2)
 flush("师生 · 石座背面嵌牌", 0.003)
-nm = "西园 · 背面原捐赠牌"
+nm = "西园 · 背面捐赠牌示意"
 p = mat(nm, "a09889", 0.58, 0.24)
 im = node("TexImage", -463, 200)
 im.image = bpy.data.images.load(str(D / "refs/gift.jpg"), check_existing=True)
@@ -56,5 +55,5 @@ build(
     nm,
     [(0, 0), (1, 0), (1, 1), (0, 1)],
 )
-flush("师生 · 赠牌原纹未补字")
+flush("师生 · 背面赠牌字面")
 T = W

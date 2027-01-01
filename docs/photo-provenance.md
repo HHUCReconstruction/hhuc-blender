@@ -43,3 +43,53 @@
 ## 图书馆摄影展板
 
 `areas/library/rooms/inputs/prints/01.jpg` 至 `24.jpg` 全部待本人确认。按原编号保留基线照片、版式及复用它们的画面，未确认公开授权或行人遮挡完整。认领后仍须逐幅核对全身、背影、远景及衍生画面。当前分支和包含它们的模型不能当作已完成脱敏的发布包。
+
+## 三座校门与活动场地
+
+以下均相对 `areas/`。旧照片或局部的拍摄者和公开许可待核。新字稿只表达建模场景，不代表实际管理通知、单位标志或商户信息。
+
+| 基线路径 | 用途 | 处理与依据 |
+| --- | --- | --- |
+| `east_gate/entrance/inputs/refs/badge.jpg` | 第一版警务室墙牌 | 删除。后续 `wall_and_booth` 整体重建该处，不再建立临时贴面 |
+| `east_gate/entrance/inputs/refs/street.jpg` | 第一版警务室宣传板 | 同上，移除临时板及取样 |
+| `east_gate/entrance/inputs/refs/police.jpg` | 蓝檐文字 | 删除，终版已有双向立体字 |
+| `east_gate/entrance/inputs/refs/booth.jpg` | 联动标牌 | 自制蓝底与盾形装饰，“警校联动”等继续使用现有立体字 |
+| `east_gate/wall_and_booth/inputs/refs/street18.jpg` | 旧门牌 | 删去闲置加载。现用 `photo/porcelain.py` 搪瓷门牌及实体字 |
+| `east_gate/wall_and_booth/inputs/refs/trace18.jpg` | 旧牌墙面残迹 | 删去闲置加载，墙体仍用程序砂浆与水痕 |
+| `east_gate/wall_and_booth/inputs/refs/notice18.jpg` | 墙边印刷通知 | 重排无二维码、无联系方式的入校提示 |
+| `east_gate/wall_and_booth/inputs/refs/police18.jpg` | 双面灯箱 | 自绘蓝白衬面、示意盾形，保留中英文实体字 |
+| `north_gate/inputs/refs/adN.jpg` | 临街彩色广告，有人物 | 改为书本、文具图形和书屋字样，不指认店家 |
+| `north_gate/inputs/refs/redN.jpg` | 红底店招 | 重排校园超市字样与购物篮线稿 |
+| `north_gate/inputs/refs/westN.jpg` | 西段红色店招 | 重排生活超市字样，保留外框与长宽 |
+| `west_gate/inscribed_stone/inputs/refs/wstreet.jpg` | 监控告示 | 重绘蓝底摄像机图标和提示字 |
+| `student_center/inputs/refs/door.jpg` | 两侧蓝底门牌 | 重排活动中心入口字样 |
+| `student_center/inputs/refs/plaque.jpg` | 金属牌 | 自绘水纹和活动中心中英文字 |
+| `sports/track/inputs/refs/red.jpg`、`red2.jpg` | 看台两条红幅 | 原字句待核，分别自排操场、体育锻炼主题示意文案 |
+
+## 工程训练中心
+
+本表路径相对 `areas/engineering/inputs/refs/`。以基线图逐张对照材料调用与既有重制记录。旧片来源未确认的仍记待核。
+
+| 基线文件 | 用途 | 状态与依据 |
+| --- | --- | --- |
+| `blue12.jpg`、`sticker.jpg` | 旧蓝色牌、旧横条 | 删除两张无现用贴面的冗余图，原许可待核 |
+| `blinds12.jpg` | 窗帘条带 | 删除旧片和加载。现用 `teaching.py` 的实体垂褶与浅色布料 |
+| `drip12.jpg`、`drip13.jpg` | 上下两道外墙雨痕 | 按各自尺寸程序绘制渗水、露底和剥落，两图独立生成 |
+| `medals12.jpg` | 玻璃柜奖牌 | 自绘金属证书、暗色框和反光，省略姓名与具体奖项 |
+| `post12.jpg` | 红色海报 | 自排实训安全字稿，原文待核 |
+| `left12.jpg`、`right12.jpg` | 两侧竖牌 | 沿用项目此前已重排的独立字稿 |
+| `intro12.jpg`、`show12.jpg` | 介绍与展示板 | 沿用项目自排版面与模型渲染配图 |
+| `plan12.jpg` | 平面引导 | 沿用按分区重绘的平面示意 |
+| `bin12.jpg`、`work12.jpg`、`badge12.jpg` | 分类箱、工区门牌、标志 | 沿用既有生成稿，学校标志来源与权利说明见 [素材记录](../THIRD_PARTY.md) |
+
+后四行共八项有既有变更记录和 `tools/verify_engineering.py` 的打包图检查。材质名前缀“工训实拍”是导出器沿用的识别符，不能用来认定图片来源或许可。
+
+## 西园与醉花樱
+
+| 基线路径 | 用途 | 处理与剩余问题 |
+| --- | --- | --- |
+| `areas/west_garden/pavilion_and_sculpture/inputs/refs/marble.jpg` | 雕像、石座的旧正面投影与凹凸 | 去掉旧片、投影 UV 和权重，保留实体曲面、刻痕及最终程序石材。旧片授权待核 |
+| `areas/west_garden/pavilion_and_sculpture/inputs/refs/gift.jpg` | 石座背面捐赠牌 | 重排不含班号、姓名的示意字稿。原牌文字及旧照授权待核 |
+| `areas/sakura/inputs/refs/no050.jpg`、`no063.jpg` | 树牌 | 保留树号，独立绘制底板和数字。原图授权待核 |
+| `areas/sakura/inputs/refs/bin13.jpg` | 双口箱标记 | 自绘两色分类图标，旧局部来源待核 |
+| `areas/sakura/inputs/proof/inscription.npz` | 题石凹槽与表面灰度 | 疑似影像衍生的 `veins` 来源待核，已移除并在 `stone.py` 合成斜向矿纹。仅留几何距离场 `depth`，与基线逐值一致 |

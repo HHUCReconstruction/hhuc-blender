@@ -8,7 +8,7 @@ for nm in [
     "东门 · 警务室门口、防护栏和水池侧牌",
 ]:
     remove18(nm)
-for st in ["street18", "police18", "notice18", "trace18"]:
+for st in ["police18", "notice18"]:
     photo("东门 · " + st, st, 0.122)
 # Keep the drive, drains and street fixtures. The two erroneous repeated blue plates and the flush box are removed.
 component("east_gate/gate_drainage")

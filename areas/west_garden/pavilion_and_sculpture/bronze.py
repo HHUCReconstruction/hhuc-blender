@@ -6,62 +6,24 @@ def P15(x, z, y=0):
     return vv((x - 247) * mm15, y * mm15, 0.119 + (584 - z) * mm15)
 
 
-def stoneMat(n, low, hi, amp, wear):
+def stoneMat(n, low, hi, wear):
     p = shade(n, low, hi, 0.722, 8, 0.00146)
     p.inputs["Subsurface Weight"].default_value = 0.035
     p.inputs["Subsurface Radius"].default_value = (0.024, 0.026, 0.021)
     coord = node("TexCoord", -1530, 0)
     og = coord.outputs["Object"]
-    im = node("TexImage", -874, 630)
-    im.image = bpy.data.images.load(str(D / "refs/marble.jpg"), check_existing=True)
-    im.extension = "EXTEND"
-    link(coord.outputs["UV"], im.inputs[0])
-    aa = node("Attribute", -763, 876)
-    aa.attribute_name = "可见石面"
-    fac = node("Math", -444, 774)
-    fac.operation = "MULTIPLY"
-    link(aa.outputs["Fac"], fac.inputs[0])
-    fac.inputs[1].default_value = amp
-    col = p.inputs[0].links[0].from_socket
-    mix = node("MixRGB", -8, 418)
-    link(fac.outputs[0], mix.inputs[0])
-    link(col, mix.inputs[1])
-    link(im.outputs[0], mix.inputs[2])
-    link(mix.outputs[0], p.inputs[0])
     nm = p.inputs["Normal"].links[0].from_socket
     scale = node("VectorMath", -1345, -336)
     scale.operation = "MULTIPLY"
     scale.inputs[1].default_value = (1.46, 1.25, 2.2)
     link(og, scale.inputs[0])
     car = noise(scale.outputs[0], 21, -900, -665, 3)
-    nm = bump(p, car, wear, 0.64, nm)
-    h = node("MixRGB", -400, -900)
-    link(fac.outputs[0], h.inputs[0])
-    h.inputs[1].default_value = (0.5, 0.5, 0.5, 1)
-    link(im.outputs[0], h.inputs[2])
-    bump(p, h.outputs[0], 0.005, 0.66, nm)
+    bump(p, car, wear, 0.64, nm)
     return n
 
 
-statmt = stoneMat("师生 · 老白石与原照凿痕", "bfc2bc", "eaeae3", 0.83, 0.0038)
-basemt = stoneMat("师生 · 石座錾凿痕", "969a91", "ddded5", 0.86, 0.016)
-
-
-def proj15(o, back=False):
-    me = o.data
-    me.update()
-    n = len(me.vertices)
-    co = np.empty((n, 3), "f")
-    ns = np.empty_like(co)
-    me.vertices.foreach_get("co", co.ravel())
-    me.vertices.foreach_get("normal", ns.ravel())
-    uv = np.column_stack(((co[:, 0] / mm15 + 247) / 440, 1 - (584 - (co[:, 2] - 0.119) / mm15) / 620))
-    ids = np.empty(len(me.loops), "i")
-    me.loops.foreach_get("vertex_index", ids)
-    me.uv_layers.new(name="实拍 · 正面").data.foreach_set("uv", uv[ids].astype("f").ravel())
-    f = np.clip(-ns[:, 1] * 1.55 + 0.07, 0, 1) * np.clip((0.099 - co[:, 1]) / 0.104, 0, 1)
-    me.attributes.new("可见石面", "FLOAT", "POINT").data.foreach_set("value", f.astype("f"))
-    me.update()
+statmt = stoneMat("师生 · 老白石与细粒凿痕", "bfc2bc", "eaeae3", 0.0038)
+basemt = stoneMat("师生 · 石座錾凿痕", "969a91", "ddded5", 0.016)
 
 
 def rows15(arr, n, mt=None):
@@ -147,7 +109,6 @@ def unite15(name, fig, sz, sm):
     md.iterations = sm
     bpy.ops.object.modifier_apply(modifier=md.name)
     me = o.data
-    proj15(o)
     print(name, len(me.vertices), flush=True)
     return o
 

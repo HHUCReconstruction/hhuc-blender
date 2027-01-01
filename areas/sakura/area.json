@@ -16,9 +16,9 @@
     }
   },
   "inputs": {
-    "inputs/proof/inscription.npz": "3083461d1c08e36b5d3b719cc06d5c0715ee015edff50470acaafbbae7219495",
-    "inputs/refs/bin13.jpg": "f88f212e9005e779f2ff22cb0fc2f7779a1d6dde4add82d8bd74f1203220ca83",
-    "inputs/refs/no050.jpg": "9a2dcf39411922f21d1fb14d9ca1e56f86f03596cd74b1a2ef7dbc10cb5c0b8c",
-    "inputs/refs/no063.jpg": "24455475fb9e49fc9b3c8b084201c04ad374e52ad51fcc5142eaa09b29ff02ab"
+    "inputs/proof/inscription.npz": "fe4552d3d05a845568c944704ab1d85eaf76339d9da0d36b9b1cea482bbeefc0",
+    "inputs/refs/bin13.jpg": "b6be634b8a8c13388730bb4d19d0e3468ea0b6aeb311ec6b6b7c2ea8dd171553",
+    "inputs/refs/no050.jpg": "74e71b3b8817456a69b852a9ef267eec3be3f3e04b15ef4fffc9d4026b99ebd0",
+    "inputs/refs/no063.jpg": "2fa1b14afa4e36c85dc36cdc32935abf2627ef4527491dd13526b41e7ab0f265"
   }
 }
