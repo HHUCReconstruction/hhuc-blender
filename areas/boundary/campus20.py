@@ -223,6 +223,10 @@ if mode == "make":
         bpy.data.texts.remove(block)
     note = bpy.data.texts.new("00 阅读 | 校园模型")
     note.write("""河海大学常州校区（新北）
+
+本文件内含图书馆 24 幅摄影展板，拍摄者与公开范围待本人确认。
+确认来源并遮挡所有入镜同学（包括远景和背影）前，请暂缓分发本模型、展板及含展板的画面。
+
 校外街区依据 2023 年地图及航拍概建，高度为估计值。\n© OpenStreetMap contributors · https://www.openstreetmap.org/copyright · ODbL 1.0
 """)
     note.cursor_set(0, character=0)

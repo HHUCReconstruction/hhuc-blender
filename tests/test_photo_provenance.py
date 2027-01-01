@@ -45,7 +45,11 @@ class PhotoProvenanceTests(unittest.TestCase):
         inputs = active(inventory()).keys() | pending_prints().keys()
         images = [packed(p.name, p.read_bytes()) for p in sorted(inputs)
                   if p.suffix in RASTERS and p not in GEOMETRY_ONLY]
-        data = SimpleNamespace(images=images, fonts=[], user_map=lambda: {})
+        data = SimpleNamespace(images=images, fonts=[], texts={}, user_map=lambda: {})
+        with self.assertRaisesRegex(AssertionError, "Missing pending print notice"):
+            verify_packed(data)
+        note = SimpleNamespace(as_string=lambda: "24 幅摄影展板待本人确认，暂缓分发。")
+        data.texts["00 阅读 | 校园模型"] = note
         verify_packed(data)
         saved = images.pop()
         with self.assertRaisesRegex(AssertionError, "missing packed"):
@@ -73,17 +77,22 @@ class PhotoProvenanceTests(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, "construction mask"):
                 verify_packed(data)
 
-    def test_retired_bytes_not_reintroduced(self):
+    def test_no_retired_images_or_extra_copies_of_pending_prints(self):
         retired = {row["retired_sha256"]: int(row["retired_bytes"])
                    for row in inventory() if row["retired_sha256"]}
         retired.update(retired_views())
         for sha in retired:
             self.assertRegex(sha, r"^[0-9a-f]{64}$")
-        sizes = set(retired.values())
+        pending = pending_prints()
+        originals = {sha: p for p, sha in pending.items()}
+        sizes = set(retired.values()) | {p.stat().st_size for p in pending}
         for folder in ("areas", "shared", "assets", "docs", "demo"):
             for p in (ROOT / folder).rglob("*"):
                 if p.is_file() and p.stat().st_size in sizes:
-                    self.assertNotIn(digest(p), retired, p.relative_to(ROOT))
+                    sha = digest(p)
+                    self.assertNotIn(sha, retired, p.relative_to(ROOT))
+                    if sha in originals:
+                        self.assertEqual(p, originals[sha], "Extra copy of a pending library print")
 
     def test_documentation_views(self):
         docs = ROOT / "docs"

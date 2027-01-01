@@ -74,6 +74,11 @@ def verify_packed(data):
     retired = {r["retired_sha256"] for r in rows if r["retired_sha256"]}
     retired.update(retired_views())
     pending = pending_prints()
+    if pending:
+        note = data.texts.get("00 阅读 | 校园模型")
+        message = note.as_string() if note else ""
+        for phrase in (f"{len(pending)} 幅摄影展板", "待本人确认", "暂缓分发"):
+            assert phrase in message, "Missing pending print notice in the model"
     sources = {p: sha for p, sha in active(rows).items() if p.suffix in RASTERS} | pending
     masks = {sources.pop(p) for p in GEOMETRY_ONLY}
     expected = {p.name: sha for p, sha in sources.items()}
