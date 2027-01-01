@@ -1,5 +1,5 @@
 def pic10(x, y, z, w, h, n):
-    plane(x, y, z, w, h, "实拍 · " + n)
+    plane(x, y, z, w, h, "展板印刷 · " + n)
 
 
 def wall10(x1, x2, y, z, d, h, m):

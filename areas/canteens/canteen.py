@@ -21,16 +21,8 @@ for j in range(3):
             box(a, 4.021, z + 2.407, 0.946, 0.184, 0.406, shadow)
         box(x, 3.764, z + 2.377, 4.84, 0.545, 0.21, metal)
         box(x, 3.826, z + 2.59, 4.879, 0.674, 1.5, cream0)
-        if j < 2:
-            pic10(
-                x,
-                3.482,
-                z + 2.61,
-                4.716,
-                0.568,
-                "menu" + str(([4, 5, 3, 4, 3, 5, 4] if j == 0 else [2, 0, 1, 0, 2, 1, 0])[u]),
-            )
-        else:
+        # The measured lightboxes for the first two floors are placed by dn_counters.
+        if j == 2:
             box(x, 3.423, z + 2.601, 1.46, 0.117, 0.808, dark)
             box(x, 3.346, z + 2.651, 1.347, 0.035, 0.698, "河苑 · 蓝檐")
         for u1 in [-2.419, 2.419]:

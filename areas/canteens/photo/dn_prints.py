@@ -1,4 +1,4 @@
-"""Face artwork from the campus canteen panoramas. See the accompanying source notes."""
+"""Redrawn faces and lettering for the campus canteens. See the accompanying source notes."""
 from pathlib import Path
 dn_atlases={}
 for atlas9 in ("heyuan","haiyuan","feature","murals","identity","minzu"):

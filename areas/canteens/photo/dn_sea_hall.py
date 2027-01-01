@@ -2,9 +2,8 @@ group(next(c.name for c in bpy.data.collections if c.name.startswith("93 |")))
 
 
 def dn_legacy(m,x,y,z,w,d,h):
-    # Retain the original photographed menu bands, steel counters, ceiling and fan assemblies.
+    # Retain steel counters, ceiling and fan assemblies.
     local=z-z9
-    if m.startswith('实拍 · menu'):return True
     # Panorama 09 shows round supports in the window row. Do not retain a second
     # set of square piers immediately in front of the new cylindrical columns.
     if level==1 and abs(y+11.083)<.04 and .57<w<.65 and .57<d<.65:return True
@@ -37,7 +36,7 @@ for level,z9 in enumerate(DN_SZ):
         dn_ac(a,-4.824,z9+4.092)
     for a,b in dn_pillars:
         if b<0 and level==0:
-            plane(a,b-.313,z9+1.189,.406,.711,"实拍 · notice")
+            plane(a,b-.313,z9+1.189,.406,.711,"展板印刷 · notice")
         for ht in (.77,1.51,2.25,2.99,3.73):
             box(a,b,z9+ht,.599,.609,.003,dn_strip)
     if level==1:

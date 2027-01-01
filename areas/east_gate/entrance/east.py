@@ -100,6 +100,7 @@ for j in [-1, 1]:
         box(cx + j * 1.119, 1.677, z, 0.304, 1.956, 0.048, gm)
 for y in [1.177, 2.566]:
     cyl(cx, y, 3.706, 0.252, 0.076, lampglass, 24)
+# These two panels belong to the pedestrian passage, separate from the rebuilt guardroom.
 for h, n, z, w in [(0.397, "badge", 2.099, 0.583), (0.709, "street", 1.373, 0.491)]:
     box(cx - 1.648, -0.027, z, w + 0.024, 0.029, h + 0.025, metal)
     plane(cx - 1.648, -0.043, z + 0.01, w, h, "校门 · " + n)
@@ -136,8 +137,6 @@ band(0.94, -0.032, 1.172, 3.955, 1.654, 4, metal, "外窗4", 0.491)
 for j in range(23):
     box(-1.01 + j * 0.176, -0.136, 1.169, 0.021, 0.021, 1.669, gm)
 box(-2.296, -0.051, 0.14, 1.844, 0.13, 3.46, cream)
-plane(-2.19, -0.133, 0.97, 0.957, 1.726, "校门 · booth")
-plane(0.11, -0.16, 3.717, 6.819, 0.45, "校门 · police")
 T = EE
 flush("东门 · 校内侧联勤警务室与铁窗", 0.006)
 # Retired cascade basin, as in the later photographs

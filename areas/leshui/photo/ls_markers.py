@@ -303,13 +303,6 @@ def marker_sites():
     for loop in water.data.loops:
         p = inv @ (water.matrix_world @ water.data.vertices[loop.vertex_index].co)
         uv.data[loop.index].uv = (p.x-330,p.y-111)
-    # The old photograph was only used on the replaced low-poly stone.
-    old = bpy.data.materials.get("厚德 · 石面实拍")
-    if old and old.users==0:
-        images = [n.image for n in old.node_tree.nodes if n.type=="TEX_IMAGE" and n.image]
-        bpy.data.materials.remove(old)
-        for im in images:
-            if not im.users:bpy.data.images.remove(im)
     marker_landing()
     entry_opening()
     entry_planting()

@@ -11,9 +11,9 @@ wg_left = "长廊 · 水字深槽、校训和四方原迹诗牌"
 wg_right = "长廊 · 四面透空花格、三幅山水与端墙"
 survey_remove(wg_left, WG, lambda m,x,y,z,w,d,h:
               (-4.281 < x < -2.001 and .199 < z < 3.044 and w < 1.15)
-              or (m == wood or m.startswith("实拍 · ink")) and -2.1 < x < 2.13 and y < .01)
+              or (m == wood or m.startswith("展板印刷 · ink")) and -2.1 < x < 2.13 and y < .01)
 survey_remove(wg_right, WG, lambda m,x,y,z,w,d,h:
-              y < -.64 or (2.74 < x < 10.59 and (m == black or m.startswith("实拍 · painting"))))
+              y < -.64 or (2.74 < x < 10.59 and (m == black or m.startswith("展板印刷 · painting"))))
 T = WG
 # A narrow reveal follows both sides of each stroke. Build continuous strips,
 # without the previous dark backplate and its coincident internal faces.
@@ -57,7 +57,7 @@ box(wg_centre,.179,3.033,.201,.357,.014,WG_INK)
 for i,(x,z,w,h) in enumerate(((-1.407,.617,.985,1.432),(.022,1.735,1.306,.684),
                               (.022,.343,1.331,.736),(1.496,.615,.976,1.438))):
     box(x,-.007,z,w,.022,h,WG_RED)
-    plane(x,-.019,z+.009,w-.018,h-.018,"实拍 · ink"+str(i))
+    plane(x,-.019,z+.009,w-.018,h-.018,"展板印刷 · ink"+str(i))
     frame(x,-.019,z,w,h,.012,.009,WG_RED)
     for a in (-1,1):
         for b in (-1,1):
@@ -95,7 +95,7 @@ for j in range(4):
     if j:
         box(x,.121,.808,.852,.031,1.842,black)
         frame(x,.104,.798,.874,1.862,.017,.029,black)
-        plane(x,.103,.822,.824,1.814,"实拍 · painting"+str(j-1))
+        plane(x,.103,.822,.824,1.814,"展板印刷 · painting"+str(j-1))
 survey_batch("长廊 · 冰裂纹扁铁花格和三面夹画框", WG_NOTE, .0013)
 # Stand-off visible in the end-wall profile is only a few millimetres.
 for ch_wg in "水文化长廊":

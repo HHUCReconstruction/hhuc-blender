@@ -78,6 +78,6 @@ for k in [
     "red",
     "red2",
     "entryband",
-] + ["menu" + str(i) for i in range(6)]:
-    photo("实拍 · " + k, k, 0.31 if "menu" in k else 0.09 if k[:3] in ["ink", "pai", "wor"] else 0.015)
+]:
+    photo("展板印刷 · " + k, k, 0.09 if k.startswith(("ink", "painting", "work")) else 0.015)
 component("street_parts")

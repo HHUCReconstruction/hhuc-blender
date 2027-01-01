@@ -17,9 +17,8 @@ link(
     p.inputs[0],
 )
 bump(p, fine, 0.0028, 0.624)
-sf = np.load(D / "proof/inscription.npz")
-height13 = sf["depth"].astype("f")
-shade13 = sf["veins"].astype("f")
+with np.load(D / "proof/inscription.npz") as sf:
+    height13 = sf["depth"].astype("f")
 
 
 def read13(arr, x, y):
@@ -90,8 +89,7 @@ def rockmesh13():
 
     rel = read13(height13, x, yc)
     paint = np.clip((rel + 1.051) / 3.47, 0, 1)
-    shadeA = read13(shade13, x, yc)
-    # Raise the contrast of directional quartz seams visible in the second, brighter photograph.
+    # Vary the ground colour along the surveyed direction of the quartz seams.
     streak = np.zeros_like(x)
     track = (
         x + 0.438 * (yc - 385) + 5 * np.sin(yc * 0.018 + x * 0.0081) + 3 * np.sin(0.053 * yc + 0.074 * x)
@@ -109,7 +107,10 @@ def rockmesh13():
         (1288.0, 6, 25),
     ]:
         streak += np.exp(-(((track - off + 0.0168 * (yc - 564) * sin(off * 0.081)) / wd) ** 2)) * value
-    shadeA = shadeA * 1.17 + streak * np.clip((yc - 291) / 78, 0, 1)
+    grain = 2.5 + 4.5 * np.sin(track * .081 + 1.8 * np.cos(yc * .023))
+    grain += 3.8 * np.cos(.182 * track + .027 * yc) + 2.9 * np.sin(.052 * x - .032 * yc)
+    grain += 2.4 * np.cos(1.61 * x + .73 * yc) * np.sin(.473 * track)
+    shadeA = grain + streak * np.clip((yc - 291) / 78, 0, 1)
     cw = np.clip((yc - 289) / 104, 0, 1)
     cw = cw * cw * (3 - 2 * cw)
     xvec = (x - 882) * 0.001385 + 0.00185 * np.sin(0.067 * yc + portion * 5)

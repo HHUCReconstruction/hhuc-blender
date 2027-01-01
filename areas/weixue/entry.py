@@ -131,38 +131,17 @@ box(0, 7.176, 0.655, 10.534, 0.49, 3.79, sc)
 box(0, 6.914, 0.674, 10.55, 0.055, 0.14, gr)
 for z in [1.22, 1.46, 2.41, 2.69, 3.82]:
     box(0, 6.923, z, 10.544, 0.023, 0.022, steel)
-# UVs are surveyed from the original panoramic wall. The lower left behind temporary stands uses matched colours.
+# The new landscape is orthographic. Keep the surveyed wall and all tile divisions.
 p = mat("陶板画 | 河润万物 海纳百川", "89a7a2", 0.32)
 tex = node("TexImage", -780, 572)
-tex.image = imagefile(D / "proof/mural.jpg")
+tex.image = imagefile(D / "lake_tiles.jpg")
 tex.extension = "EXTEND"
 p.inputs["Coat Weight"].default_value = 0.18
 link(tex.outputs[0], p.inputs[0])
 p.inputs["Emission Strength"].default_value = 0.155
 link(tex.outputs[0], p.inputs["Emission Color"])
-# Perspective-correct texture coordinates on the mural only.
-import numpy.linalg as la
-
-U = [(487, 236), (1107, 280), (1116, 455), (492, 505)]
-A1 = []
-B1 = []
-for (u, v), (x, y) in zip([(0, 1), (1, 1), (1, 0), (0, 0)], U):
-    A1.extend([[u, v, 1, 0, 0, 0, -x * u, -x * v], [0, 0, 0, u, v, 1, -y * u, -y * v]])
-    B1.extend([x, y])
-hom = np.append(la.solve(A1, B1), 1).reshape(3, 3)
-
-
-def muralpt(u, v):
-    a, b, c = hom @ [u, v, 1]
-    x = a / c
-    y = b / c
-    if x < 760 and y > 402:
-        yy = (y - 402) / (500 - 0.077 * (x - 492) - 402)
-        x = 785 + (x - 492) * 0.51
-        y = 402 + yy * max(20, 478 - (x - 785) * 0.083 - 402)
-    return (x / 1600, 1 - y / 795)
-
-
+# Centre a strip with the same aspect ratio as the 8.456 m by 2.218 m wall.
+tile_uv_height = 1600 * 2.218 / (795 * 8.456)
 for i in range(80):
     for j in range(32):
         pts = [
@@ -175,7 +154,7 @@ for i in range(80):
             [((u - 0.5) * 8.456, 6.857, 1.483 + 2.218 * v) for u, v in pts],
             [(0, 1, 2, 3)],
             "陶板画 | 河润万物 海纳百川",
-            [muralpt(u, v) for u, v in pts],
+            [(u, 0.5 + (v - 0.5) * tile_uv_height) for u, v in pts],
         )
 frame(0, 6.875, 1.394, 8.638, 2.406, 0.094, 0.111, "亮白钢")
 for j in range(1, 8):

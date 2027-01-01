@@ -27,7 +27,7 @@ for n0, c1, c2, r, fa, bum, mt in [
         gn = noise(v0.outputs[0], 3.1, -1187, -631, 4)
         纹 = ramp(gn, "503c25", "ffefcf", -944, -729, 0.213, 0.638)
         link(mult(p.inputs[0].links[0].from_socket, 纹, 0.44, -525, -619), p.inputs[0])
-photo("寝室 · 窗外树影", "yard", 2.53)
+photo("寝室 · 窗外树影", "courtyard_render", 2.53)
 roomtile = "公寓 · 洁白墙砖"
 # Windows and sill, inward-opening aluminium door, exterior security grille and short balcony.
 box(0, 0, -0.181, 3.67, 5.664, 0.181, vinyl)

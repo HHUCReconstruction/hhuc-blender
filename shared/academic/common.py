@@ -63,7 +63,6 @@ for nm, f, st in [
     ("厚德 · 五联画", "art", 0.07),
     ("厚德 · 时钟屏", "clockpanel", 0.287),
     ("文体馆 · 浮雕图案", "relief", 0.015),
-    ("厚德 · 石面实拍", "stones", 0),
 ]:
     photo(nm, f, st)
 component("facade")

@@ -87,11 +87,11 @@ for nm in [
     "info4",
     "word",
 ]:
-    photo("楼群实拍 · " + nm, nm, 0.064)
+    photo("公寓印刷 · " + nm, nm, 0.064)
 
 
 def placard(x, y, z, w, h, n):
-    plane(x, y, z, w, h, "楼群实拍 · " + n)
+    plane(x, y, z, w, h, "公寓印刷 · " + n)
 
 
 def glass11(darkened=False):
@@ -145,32 +145,12 @@ def grille(x, y, z, w, h, dx=0.132):
         box(x, y, z + t, w, 0.035, 0.035, metal)
 
 
-# The top faces are UV-mapped to the corresponding roof, inset past the parapet in the orthophoto.
-roofsurvey = "公寓 · 航拍屋面风化"
-photo(roofsurvey, "plan", 0.0)
+# Mottled membrane, shared across the roof sections at a constant metric scale.
+membrane11 = "公寓 · 防水层与风化"
+photo(membrane11, "roof_membrane")
 p = N.get("Principled BSDF")
 p.inputs["Roughness"].default_value = 0.89
 p.inputs["Specular IOR Level"].default_value = 0.19
-qq = node("BrightContrast", -274, 424)
-link(p.inputs[0].links[0].from_socket, qq.inputs[0])
-qq.inputs[1].default_value = 0.005
-qq.inputs[2].default_value = 0.101
-link(qq.outputs[0], p.inputs[0])
-roofdata = {
-    2: (459, 319, 701, 389),
-    3: (455, 517, 695, 582),
-    4: (481, 698, 689, 769),
-    6: (753, 333, 1045, 386),
-    7: (746, 535, 1035, 583),
-    8: (750, 715, 1029, 757),
-    9: (1159, 122, 1411, 158),
-    10: (1156, 350, 1379, 388),
-    11: (1142, 515, 1379, 591),
-    12: (1140, 709, 1370, 776),
-    14: (1476, 326, 1775, 399),
-    15: (1474, 521, 1774, 594),
-    16: (1466, 707, 1768, 775),
-}
 patch11 = None
 
 
@@ -184,20 +164,12 @@ def tilecap(x, y, w, d, h, mt=beige, edge=strip, idx=0):
     for v in np.arange(-d / 2 + 3.23, d / 2, 3.23):
         box(x, y + v, h + 0.029, w - 0.21, 0.06, 0.017, strip)
     if patch11 and h > 14:
-        lx, ly, lw, ld, seq0, ww0, rr0, rf0 = plans[patch11]
-        a, b, c, d0 = roofdata[patch11]
-        ext0 = 5.624 if patch11 == 4 else 6.514 if patch11 == 14 else 7.23 if ww0[0] else 0
         walltop = [
             (x + uu * (w * 0.5 - 0.136), y + vv1 * (d * 0.5 - 0.133), h + 0.029)
             for uu, vv1 in [(-1, -1), (1, -1), (1, 1), (-1, 1)]
         ]
-        uv = []
-        for u, v, t0 in walltop:
-            wx, wy, wz = (inv @ T) @ Vector((u, v, t0))
-            tx = max(0, min(1, 0.5 + (wx - lx) / lw))
-            ty = max(0, min(1, (wy - ly) / (ld + ext0)))
-            uv.append(((a + (c - a) * tx) / 1950, 1 - (d0 - (d0 - b) * ty) / 917))
-        build(walltop, [(0, 1, 2, 3)], roofsurvey, uv)
+        uv = [(u / 29.6, v / 12.92) for u, v, _ in walltop]
+        build(walltop, [(0, 1, 2, 3)], membrane11, uv)
     if idx:
         for j in range(idx):
             u = x + R(-w * 0.43, w * 0.43)

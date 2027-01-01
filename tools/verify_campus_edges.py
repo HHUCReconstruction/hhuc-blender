@@ -17,6 +17,14 @@ shop = objects["工场 · 北侧窄跨低拱屋盖、高侧窗、卷帘门及落
 stone = objects["乐水园 · 校友题名石"]
 sign = objects["校道路牌 09 · 学海路"]
 inv = WORLD.inverted()
+
+# The pedestrian pier survives the later guardroom replacement. Keep both sign faces.
+pier = objects["东门 · 十字顶梁、四根石柱和行人通道"].data
+for panel, width, height in (("badge", .583, .397), ("street", .491, .709)):
+    index = pier.materials.find("校门 · " + panel)
+    faces = [face for face in pier.polygons if face.material_index == index]
+    assert len(faces) == 1 and abs(faces[0].area - width * height) < .0001, panel
+
 assert len(objects["工训西路尽端 · 疏浚工程中心卷帘门"].data.polygons)>300
 assert (inv@stone.matrix_world.translation).x < 300.4 < 308 < sign["杆脚坐标"][0] < 308.8
 assert 70.25 < sign["杆脚坐标"][1] < 72.25

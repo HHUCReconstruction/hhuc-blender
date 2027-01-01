@@ -48,9 +48,8 @@
     "pavilion_script"
   ],
   "inputs": {
-    "pavilion_and_sculpture/inputs/refs/gift.jpg": "6e665fab5cf2329d0413a3b0dec0f7a17df116ffc411e8d3322465070fe313ac",
-    "pavilion_and_sculpture/inputs/refs/marble.jpg": "9676592e1c42468d3ce8856746e9a0ee5c1bf5a5524f8b1a475ec0443de2ed75",
-    "photo/inputs/stone-forms.npz": "eb30ef0507a74289d614a8b8d079a923bb315ab82e4f2000c3770a467dce929a",
-    "photo/inputs/buyun.json": "1086e40c7b1d5748fd93d08a252fd72e4da5c6a2940a619a312142a0f93587a2"
+    "pavilion_and_sculpture/inputs/refs/gift.jpg": "a11f6d203aa0dac89484e457ff38563bae8281e1e1685c1b8d36d39ec3315b88",
+    "photo/inputs/buyun.json": "1086e40c7b1d5748fd93d08a252fd72e4da5c6a2940a619a312142a0f93587a2",
+    "photo/inputs/stone-forms.npz": "eb30ef0507a74289d614a8b8d079a923bb315ab82e4f2000c3770a467dce929a"
   }
 }
