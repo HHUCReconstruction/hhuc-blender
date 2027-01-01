@@ -6,6 +6,11 @@ component("facade")
 component("metric_image")
 C = {c.name:c for c in bpy.data.collections}
 M = {m.name:m for m in bpy.data.materials}
+# Hall and service modules still request these two material keys. Resolve
+# them to the redrawn signs without loading a second copy of either image.
+M["实拍 · notice"] = M["展板印刷 · notice"]
+M["实拍 · board"] = M["展板印刷 · board"]
+
 DN_R = W @ pose(54.63,183.17)
 DN_S = W @ pose(341.4,206.9)
 DN_RZ = (.674,5.129)
