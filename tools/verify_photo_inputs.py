@@ -4,9 +4,17 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PRINTS = ROOT / "areas/library/rooms/inputs/prints"
+# association_emblems and zy_mask read these four masks into geometry, then discard the images.
+GEOMETRY_ONLY = {
+    ROOT / "areas/yingcai/photo/inputs/refs/yingcai-esta.png",
+    ROOT / "areas/yingcai/photo/inputs/refs/yingcai-mechanical.png",
+    ROOT / "areas/zhuoyue/photo/inputs/zy_bronze.png",
+    ROOT / "areas/zhuoyue/photo/inputs/zy_title.png",
+}
 RASTERS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".avif"}
 
 
@@ -40,14 +48,27 @@ def portable(path):
     return path.startswith("//") and path[2:] not in ("", ".", "..") and not any(c in path[2:] for c in "/\\:")
 
 
+def generated_map(name, content):
+    # Names assigned by metric_image, stone_finish and land. This only checks the
+    # expected file family and encoding. The generators still need human review.
+    return content.startswith(b"\x89PNG\r\n\x1a\n") and (
+        name in {"西园 · 砖面压纹高度.png", "RS_turf_G.png"}
+        or re.fullmatch(r"(?:(?:B219|DN|ENG|GW|HD|RS|ZY)_[A-Za-z0-9_]+|WestCarving)_[DNR]\.png", name) is not None
+    )
+
+
 def verify_packed(data):
     rows = inventory()
     retired = {r["retired_sha256"] for r in rows if r["retired_sha256"]}
     pending = pending_prints()
     sources = {p: sha for p, sha in active(rows).items() if p.suffix in RASTERS} | pending
+    masks = {sources.pop(p) for p in GEOMETRY_ONLY}
     expected = {p.name: sha for p, sha in sources.items()}
     assert len(expected) == len(sources), "Ambiguous campus image name"
+    manifest = json.loads((ROOT / "assembly/inputs.json").read_text(encoding="utf8"))
+    assets = {sha for path, sha in manifest.items() if path.startswith("assets/")}
     found = set()
+    generic = generated = 0
     for image in data.images:
         if image.source != "FILE" and not image.packed_file:
             continue
@@ -55,12 +76,19 @@ def verify_packed(data):
         assert portable(image.filepath_raw), f"Nonportable image: {image.name}"
         for part in image.packed_files:
             assert portable(part.filepath), f"Nonportable embedded file: {image.name}"
-            sha = hashlib.sha256(part.packed_file.data).hexdigest()
+            content = part.packed_file.data
+            sha = hashlib.sha256(content).hexdigest()
             assert sha not in retired, f"Retired image: {image.name}"
+            assert sha not in masks, f"Unexpected construction mask: {image.name}"
             name = part.filepath[2:]
             if name in expected:
                 assert sha == expected[name], f"Unexpected packed data for {name}"
                 found.add(name)
+            elif sha in assets:
+                generic += 1
+            else:
+                assert generated_map(name, content), f"Review unclassified packed image: {name}"
+                generated += 1
     for font in data.fonts:
         if font.filepath not in ("", "<builtin>"):
             assert font.packed_file and portable(font.filepath), f"Nonportable font: {font.name}"
@@ -70,7 +98,8 @@ def verify_packed(data):
             assert portable(ref.filepath), f"Nonportable source library: {block.name}"
     missing = expected.keys() - found
     assert not missing, f"Review missing packed inputs: {sorted(missing)}"
-    print(f"Checked {len(found)} packed campus images. Library prints pending review: {len(pending)}.")
+    print(f"Checked {len(found)} campus images ({len(pending)} pending), "
+          f"{generic} generic asset references and {generated} generated maps.")
 
 
 if __name__ == "__main__":

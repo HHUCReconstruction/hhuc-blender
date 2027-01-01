@@ -136,6 +136,16 @@
 | `areas/yingcai/photo/inputs/refs/` | `yingcai-departments.jpg` 桌牌，`yingcai-dream.png`、`yingcai-tree.png` 墙贴，`yingcai-ec-fu.png` 福字，`yingcai-esta.png`、`yingcai-mechanical.png` 标志，`yingcai-globe.png` 地图，`yingcai-welcome.png` 画芯 | 依[英才楼记录](../areas/yingcai/README.md)和图稿复核，保留项目生成与排版版本 |
 | `areas/zhuoyue/photo/inputs/` | `zy_bronze.png` 鼎纹、`zy_foyer.png` 木雕与青花瓶、`zy_title.png` 题座 | 对照[卓越楼记录](../areas/zhuoyue/README.md)确认生成图案，保留 |
 
+其中 `yingcai-esta.png`、`yingcai-mechanical.png`、`zy_bronze.png` 和 `zy_title.png` 为建模用的轮廓或起伏输入。[英才楼标志](../areas/yingcai/photo/association_emblems.py)与[卓越楼鼎纹和题字](../areas/zhuoyue/photo/zy_bronze.py)读完像素即移除图像。构建前检查这四份图稿，成品应只保留生成的几何。其余 102 张校园图片应逐张打包，其中包括原样待核的 24 幅摄影展板。
+
+成品另外两类图片按嵌入文件逐份核对。通用环境、材质和植被图像以 [资产清单](../assembly/inputs.json) 中 `assets/` 的内容摘要为准，允许不同数据块复用相同文件。程序贴图按生成代码、文件名和 PNG 格式复核。名称和格式检查无法独立证明像素来源。
+
+| 生成图组 | 生成位置 |
+| --- | --- |
+| `B219`、`DN`、`ENG`、`HD`、`ZY` | 为学楼 `b_surfaces.py`、食堂 `dn_finishes.py`、工训 `engineering_finish.py`、厚德楼 `hd_finishes.py`、卓越楼 `zy_surfaces.py` |
+| `GW`、`RS` | `shared/core/garden_metres.py`、乐水园 `ls_markers.py` 和若水广场 `materials_square.py` 等。与上行均通过 [metric_image](../shared/core/metric_image.py) 编码色彩、法线、粗糙度等通道 |
+| `WestCarving`、`西园 · 砖面压纹高度` | [石面处理](../areas/west_garden/photo/stone_finish.py)、[地面压纹](../areas/avenues/land.py) |
+
 ## 走廊和展架的模型图集
 
 `shared/photo_review/inputs/campus_renders.jpg` 由项目自己的校园模型画面排成四列六行，供厚德楼桥廊与卓越楼画册、展架使用。它和图书馆摄影展板是两套独立输入。基线的第 7、13、21、22 格可能包含旧工训贴面、时钟屏、告示或宿舍屋面，分别改用同区门廊、连廊、餐厅入口和花带视角。保留尺寸 2048 × 1920 和各画框的取景比例。

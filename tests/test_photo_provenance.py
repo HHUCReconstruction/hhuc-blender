@@ -3,10 +3,13 @@
 import csv
 import hashlib
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 import zipfile
 
-from tools.verify_photo_inputs import ROOT, PRINTS, RASTERS, active, digest, inventory, pending_prints, portable
+from tools.verify_photo_inputs import (
+    GEOMETRY_ONLY, PRINTS, RASTERS, ROOT, active, digest, inventory, pending_prints, portable, verify_packed,
+)
 
 
 class PhotoProvenanceTests(unittest.TestCase):
@@ -31,6 +34,32 @@ class PhotoProvenanceTests(unittest.TestCase):
             self.assertEqual(digest(p), sha, p.relative_to(ROOT))
         with zipfile.ZipFile(ROOT / "areas/sakura/inputs/proof/inscription.npz") as stone:
             self.assertEqual(stone.namelist(), ["depth.npy"])
+
+    def test_packed_inventory(self):
+        def packed(name, content):
+            part = SimpleNamespace(filepath="//" + name, packed_file=SimpleNamespace(data=content))
+            return SimpleNamespace(name=name, filepath_raw=part.filepath, source="FILE",
+                                   packed_file=part.packed_file, packed_files=[part])
+
+        inputs = active(inventory()).keys() | pending_prints().keys()
+        images = [packed(p.name, p.read_bytes()) for p in sorted(inputs)
+                  if p.suffix in RASTERS and p not in GEOMETRY_ONLY]
+        data = SimpleNamespace(images=images, fonts=[], user_map=lambda: {})
+        verify_packed(data)
+        saved = images.pop()
+        with self.assertRaisesRegex(AssertionError, "missing packed"):
+            verify_packed(data)
+        images.append(packed(saved.name, b"replaced"))
+        with self.assertRaisesRegex(AssertionError, "Unexpected packed data"):
+            verify_packed(data)
+        images[-1] = saved
+        images.append(packed("extra.jpg", b"unreviewed"))
+        with self.assertRaisesRegex(AssertionError, "unclassified"):
+            verify_packed(data)
+        for path in GEOMETRY_ONLY:
+            images[-1] = packed("renamed.png", path.read_bytes())
+            with self.assertRaisesRegex(AssertionError, "construction mask"):
+                verify_packed(data)
 
     def test_retired_bytes_not_reintroduced(self):
         retired = {row["retired_sha256"]: int(row["retired_bytes"])
