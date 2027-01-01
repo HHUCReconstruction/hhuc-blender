@@ -183,7 +183,7 @@ for args0 in [
     seat13(*args0)
 flush("醉花樱 · 六张靠背磨石长凳", 0.012)
 for name in ["no050", "no063", "bin13"]:
-    photo("醉花樱实拍 · " + name, name, 0.241)
+    photo("醉花樱标识 · " + name, name, 0.241)
 
 
 def treeplate13(index, name, angle, zz):
@@ -199,7 +199,7 @@ def treeplate13(index, name, angle, zz):
     center = a.lerp(b, (zz + 0.076 - a.z) / (b.z - a.z))
     T = G13 @ pose(center.x, center.y, zz, angle)
     box(0, -0.12, 0, 0.251, 0.016, 0.148, ben13)
-    plane(0, -0.129, 0.003, 0.247, 0.143, "醉花樱实拍 · " + name)
+    plane(0, -0.129, 0.003, 0.247, 0.143, "醉花樱标识 · " + name)
     for xx in (-0.08, 0.08):
         rod((xx, -0.105, 0.079), (0, 0, 0.025), 0.003, zinc, 6)
         rod((xx, -0.104, 0.079), (xx, -0.132, 0.079), 0.004, metal, 6)
@@ -220,6 +220,6 @@ for u in [-0.247, 0.247]:
     box(u, 0, 0.863, 0.483, 0.495, 0.072, bronze13)
     cyl(u, 0, 0.935, 0.071, 0.004, rub, 24)
 box(0, 0, 0, 0.057, 0.484, 0.934, slate)
-plane(0, -0.251, 0.856, 0.124, 0.069, "醉花樱实拍 · bin13")
+plane(0, -0.251, 0.856, 0.124, 0.069, "醉花樱标识 · bin13")
 T = G13
 flush("醉花樱 · 050 和 063 树牌、双口分类箱", 0.002)

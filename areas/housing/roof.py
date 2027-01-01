@@ -5,10 +5,10 @@ T = W
 random.seed(512)
 red11 = "附房 · 旧砖红盖板"
 rib11 = "附房 · 褪色板肋"
-paper11 = "附房 · 实拍压型板"
+paper11 = "附房 · 褪色压型板"
 shade(red11, "7d3028", "af5948", 0.56, 3.21, 0.001, 0.2)
 shade(rib11, "965e55", "ce9583", 0.61, 2.7, 0.001, 0.15)
-photo(paper11, "d672_6", 0.006)
+photo(paper11, "folded_roof", 0.006)
 p = N.get("Principled BSDF")
 link(mult(p.inputs[0].links[0].from_socket, "c5a8a0", 0.90, -230, 380), p.inputs[0])
 p.inputs["Roughness"].default_value = 0.79
@@ -28,22 +28,16 @@ def pitch11(y):
 
 
 poly(pp, 0.018, 8.03, bal)
-# Project the two slopes separately, retaining the streaks of paint on the north-facing one.
-for pts, px in [
-    (
-        [(-30.433, 110.48), (-12.681, 110.48), pp[3], pp[4], pp[5]],
-        [(1415, 427), (1381, 340), (1306, 340), (1323, 386), (1375, 427)],
-    ),
-    (
-        [pp[0], pp[1], pp[2], (-12.681, 110.48), (-30.433, 110.48)],
-        [(1452, 427), (1490, 386), (1463, 340), (1390, 340), (1428, 427)],
-    ),
+# The 27 folds follow the modelled ribs. The sheet changes colour at the ridge.
+for pts in [
+    [(-30.433, 110.48), (-12.681, 110.48), pp[3], pp[4], pp[5]],
+    [pp[0], pp[1], pp[2], (-12.681, 110.48), (-30.433, 110.48)],
 ]:
     build(
         [(x, y, pitch11(y)) for x, y in pts],
         [tuple(range(len(pts)))],
         paper11,
-        [(u / 1920, 1 - v / 1080) for u, v in px],
+        [((x + 30.433) / 17.752, (y - 101.743) / 16.707) for x, y in pts],
     )
 for i in range(1, 27):
     x = -30.433 + 17.752 * i / 27
@@ -107,7 +101,7 @@ for x in [-30.2, -29.911, -29.623]:
         red11,
     )
 attic = flush("附房 · 西北削角、双坡板肋和砖红脊盖")
-attic["依据"] = "d672_6 航拍屋面投影。层高与背面开窗估计，房屋用途不详。"
+attic["依据"] = "按航拍估计两坡形状与色差，压型板为程序绘制。层高与背面开窗估计，房屋用途不详。"
 for x, y, h, w in [
     (-36.834, 105.492, 9.714, 8.36),
     (-34.685, 100.122, 11.249, 7.847),

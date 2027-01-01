@@ -92,7 +92,7 @@ for side_ac in (-1, 1):
     for z in np.arange(1.67, 5.94, .55):
         box(side_ac*3.81, -.454, z, .979, .01, .011, seam)
     box(side_ac*3.81, -.466, 2.73, .62, .024, .338, navy)
-    plane(side_ac*3.81, -.480, 2.744, .597, .31, "实拍 · door")
+    plane(side_ac*3.81, -.480, 2.744, .597, .31, "展板印刷 · door")
 box(0, .147, 5.33, 6.64, .29, 6.79, AC_SKIN)
 box(0, -.011, 6.39, 7.41, .037, 4.772, slate)
 for x in np.linspace(-3.81, 3.81, 27):
@@ -113,16 +113,16 @@ for j in range(6):
     ac_pull(-k*.983, -.019, .45, 1.739)
     if j in (0, 1, 4, 5):
         frame(x, -.028, 1.343, .349, .493, .017, .012, signblue)
-        plane(x, -.036, 1.358, .317, .461, "实拍 · notice")
+        plane(x, -.036, 1.358, .317, .461, "展板印刷 · notice")
     if j in (0, 5):
         box(x, -.031, .646, .214, .009, .272, white)
         survey_caption("出" if j == 0 else "进", T @ pose(x, -.039, .79), .131, .142, dark)
 T = AC
 box(-3.81, -.464, 3.195, .737, .027, .576, brass)
 frame(-3.81, -.478, 3.195, .737, .576, .014, .012, brass)
-plane(-3.81, -.481, 3.211, .704, .543, "实拍 · plaque")
+plane(-3.81, -.481, 3.211, .704, .543, "展板印刷 · plaque")
 box(3.81, -.459, 3.189, .837, .013, .824, "刀齿 · 朱红漆")
-plane(3.81, -.468, 3.203, .814, .797, "实拍 · notice")
+plane(3.81, -.468, 3.203, .814, .797, "展板印刷 · notice")
 survey_batch("活动中心 · 十级踏步、玻璃雨篷、竖向百叶及东门", AC_NOTE, .003, True)
 
 # Dark risers, flame-finished nosings and stagger-free joints. No floating metal strips.

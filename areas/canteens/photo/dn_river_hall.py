@@ -32,10 +32,10 @@ for level,z9 in enumerate(DN_RZ):
                 if i9 in (2,3):
                     box(0,-.283,1.519,.49,.021,.982,dn_green)
                     dn_print(T,0,-.296,1.543,.454,.931,"heyuan",4)
-                else:plane(0,-.29,1.514,.432,.712,"实拍 · notice")
+                else:plane(0,-.29,1.514,.432,.712,"展板印刷 · notice")
             T=DN_R
         else:
-            plane(x9,y9-.283,z9+1.141,.38,.735,"实拍 · notice")
+            plane(x9,y9-.283,z9+1.141,.38,.735,"展板印刷 · notice")
         if x9 in (-31.8,-17.4):dn_screen(x9,7.241,z9+2.211,1.02)
     for y9 in (15.7,22.97,30.24):
         if level and y9>22.7:continue

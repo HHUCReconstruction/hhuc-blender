@@ -93,3 +93,45 @@
 | `areas/sakura/inputs/refs/no050.jpg`、`no063.jpg` | 树牌 | 保留树号，独立绘制底板和数字。原图授权待核 |
 | `areas/sakura/inputs/refs/bin13.jpg` | 双口箱标记 | 自绘两色分类图标，旧局部来源待核 |
 | `areas/sakura/inputs/proof/inscription.npz` | 题石凹槽与表面灰度 | 疑似影像衍生的 `veins` 来源待核，已移除并在 `stone.py` 合成斜向矿纹。仅留几何距离场 `depth`，与基线逐值一致 |
+
+## 河苑、海苑与公共告示
+
+旧菜单和告示的实拍来源及公开范围待核。原有生成灯箱仍按现有布局与字稿装配。
+
+| 基线路径 | 旧用途 | 处理与依据 |
+| --- | --- | --- |
+| `areas/canteens/inputs/refs/menu0.jpg` 至 `menu5.jpg` | 海苑一、二楼售餐窗上方六种临时图样 | 移除六图、临时面和加载逻辑。原先 `dn_sea_hall.py` 就会切掉这些面，保留最终 `dn_counters` 的灯箱、菜品和菜单屏 |
+| `areas/canteens/inputs/refs/entryband.jpg` | 海苑入口红幅 | 重排节约用餐主题示意，不更改上方实体店名 |
+| `areas/canteens/inputs/refs/board.jpg` | 食堂公告板 | 蓝框与分行用餐提示重新排版 |
+| `areas/canteens/inputs/refs/exit.jpg` | 河苑出口 | 重绘红白竖牌、出口与通行提示 |
+| `shared/amenities/inputs/refs/notice.jpg` | 食堂、活动中心等公共张贴物 | 自制通用提示板，不沿用纸面影像或个人联系方式 |
+
+## 宿舍与附房
+
+以下均相对 `areas/housing/inputs/refs/`。原航拍、街景、牌面和局部的拍摄者或授权待核。新字稿仅作场景示意。
+
+| 基线文件 | 旧用途 | 处理与依据 |
+| --- | --- | --- |
+| `plan.jpg` | 整片宿舍俯视图，按楼号取样屋顶 | 删除原片、像素坐标表和投影代码。以同尺寸 `roof_membrane.jpg` 的程序防水纹理按米铺贴，女儿墙、接缝和设备保留 |
+| `d672_6.jpg` | 只取附房两块坡顶的整幅航拍 | 换为同尺寸 `folded_roof.jpg`，自绘旧红盖板和褪色面，按实尺对齐原屋脊和 27 等分板肋 |
+| `yard.jpg` | 寝室窗外整幅街景 | 改用同尺寸 `courtyard_render.jpg`，取自宿舍区院内模型渲染 `docs/renders/tour-dorm-corner.jpg`。视线为示意 |
+| `blueplate.jpg` | 宿舍蓝牌 | 重排入内提示 |
+| `metalplate.jpg`、`westplate.jpg` | 管理站金属牌 | 重排两种管理站字样与波纹装饰，非官方印章 |
+| `fire.jpg`、`sign11.jpg` | 消防、宿舍区横幅 | 重排可辨消防标语，另一条使用安全用电示意文字 |
+| `info2.jpg`、`info3.jpg`、`info4.jpg` | 沿路三种信息板 | 自绘三版公约、用电与环保提示，省略旧照片和名单 |
+| `word.jpg` | 栏柱题字 | 依可辨文字重排校训片段 |
+| `notice11.jpg` | 走廊宣传页，有二维码 | 自排防骗提示和分栏，不含二维码、账号或联系人 |
+
+个别旧对象名含“实拍”“原迹”或“赠牌原纹”，为保持布局与既有工程标识兼容而保留。新贴面以本表、区域输入摘要和打包字节为准。
+
+## 已有的独立图稿
+
+这些文件经查属于已排版、生成或绘制的图稿。这里记录其工程来源，不授予学校标志、文字或底层艺术作品额外许可。
+
+| 基线目录 | 文件与用途 | 依据与处理 |
+| --- | --- | --- |
+| `areas/avenues/photo/inputs/` | `road_names.png` 路名丝印，`guide_front.png` 校介，`guide_plan.png` 导览图，`guide_side.png` 云水纹 | [校道说明](../areas/avenues/README.md)与对应图稿核对，独立字面和图形，保留 |
+| `areas/canteens/photo/inputs/` | `dn_haiyuan.png` 档口、`dn_heyuan.png` 宣传与货架、`dn_feature.png` 菜品与屏幕、`dn_identity.png` 店招、`dn_minzu.png` 门额、`dn_murals.png` 墙绘 | [六张生成稿的制作说明](../areas/canteens/photo/inputs/README.md)含各区域提示词。食品与屏中湖景均有生成记录，保留 |
+| `areas/weixue/photo/inputs/` | `b219-media-center.png` 传媒中心彩带字标 | 纯色几何图形与排字，`b_media.py` 单独装配。标志权利另计，保留 |
+| `areas/yingcai/photo/inputs/refs/` | `yingcai-departments.jpg` 桌牌，`yingcai-dream.png`、`yingcai-tree.png` 墙贴，`yingcai-ec-fu.png` 福字，`yingcai-esta.png`、`yingcai-mechanical.png` 标志，`yingcai-globe.png` 地图，`yingcai-welcome.png` 画芯 | 依[英才楼记录](../areas/yingcai/README.md)和图稿复核，保留项目生成与排版版本 |
+| `areas/zhuoyue/photo/inputs/` | `zy_bronze.png` 鼎纹、`zy_foyer.png` 木雕与青花瓶、`zy_title.png` 题座 | 对照[卓越楼记录](../areas/zhuoyue/README.md)确认生成图案，保留 |
