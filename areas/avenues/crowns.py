@@ -111,6 +111,11 @@ for west0 in [False, True]:
         if not low:
             nleaves.append(count19)
     graphs.append(instance13(title + " · 枝梢分布", lib, lite))
+    if not west0:
+        plane_preview19 = lite
+
+run_part("planes")
+plane_graph19, plane_models19 = plane_assets19(plane_preview19, trees)
 n19 = 0
 sites19 = 0
 for j, (loc, side, x, y, z, idx, sx, sy, sz, ang) in enumerate(trees):
@@ -122,11 +127,24 @@ for j, (loc, side, x, y, z, idx, sx, sy, sz, ang) in enumerate(trees):
         + (" · 北排 " if side > 0 else " · 南排 ")
         + "%03d" % (j + 1)
     )
-    g, pts, num = frames19[idx]
+    graph19 = graphs[int(west0)]
+    if not west0 and j + 1 in plane_models19:
+        g, pts, num, aligned19 = plane_models19[j + 1]
+        graph19 = plane_graph19
+        # The fitted forks are already in campus axes. The eastern templates
+        # retain their original local rotation and non-uniform scale.
+        if aligned19:
+            xf = W @ pose(x, y, z)
+    else:
+        g, pts, num = frames19[idx]
     trunk = assign13(label + " · 枝干", g, xf)
-    crown = scatter(label + " · 叶冠", pts, graphs[int(west0)], xf)
+    crown = scatter(label + " · 叶冠", pts, graph19, xf)
     trunk["树位（校区米制）"] = [x, y, z]
-    trunk["照片依据"] = "全景 1、6、7、68" if west0 else "全景 48、49、56 及若水路夏季和落叶期照片"
+    if graph19 == plane_graph19:
+        trunk["照片依据"] = "若水路 · P1804503、P1045855，分叉和冠幅按搬迁前影像估算"
+        trunk["行道树编号"] = j + 1
+    else:
+        trunk["照片依据"] = "全景 1、6、7、68" if west0 else "全景 48、49、56 及若水路夏季和落叶期照片"
     crown.modifiers[0].name = "当年枝与叶 · 视口减面"
     crown["叶片数"] = num * nleaves[int(west0)]
     n19 += crown["叶片数"]
