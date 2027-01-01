@@ -148,7 +148,7 @@
 
 ## 走廊和展架的模型图集
 
-`shared/photo_review/inputs/campus_renders.jpg` 由项目自己的校园模型画面排成四列六行，供厚德楼桥廊与卓越楼画册、展架使用。它和图书馆摄影展板是两套独立输入。基线的第 7、13、21、22 格可能包含旧工训贴面、时钟屏、告示或宿舍屋面，分别改用同区门廊、连廊、餐厅入口和花带视角。又按机位复核了第 1、9、12、22 格的远景和遮挡，先重绘宿舍屋面、工训雨痕和海苑横幅，再使用下列画面排版。保留尺寸 2048 × 1920 和各画框的取景比例。
+`shared/photo_review/inputs/campus_renders.jpg` 由项目自己的校园模型画面排成四列六行，供厚德楼桥廊与卓越楼画册、展架使用。它和图书馆摄影展板是两套独立输入。基线的第 7、13、21、22 格可能包含旧工训贴面、时钟屏、告示或宿舍屋面，分别改用同区门廊、连廊、餐厅入口和花带视角。又按机位复核了第 1、9、12、22 格的远景和遮挡，先重绘宿舍屋面、工训雨痕和海苑横幅，再使用下列画面排版。第 17、18 格旧来源为卓越楼外景，门后可能带入旧摄影展板。改取同楼方鼎和门厅向外看的机位。保留尺寸 2048 × 1920 和各画框的取景比例。
 
 图集按从左到右、从上到下的次序取自 `docs/renders/` 下列 JPG。各行依次对应一排。
 
@@ -158,7 +158,7 @@
 | `ruoshui-garden` | `ruoshui-flag` | `engineering-doors` | `engineering-court` |
 | `engineering-road` | `engineering-yard` | `engineering-workshop` | `engineering-roofs` |
 | `houde-westlink` | `houde-glass` | `houde-north-steps` | `houde-forecourt` |
-| `zhuoyue` | `zhuoyue-entry` | `zhuoyue-roof` | `yingcai-north` |
+| `zhuoyue-ding` | `zhuoyue-return` | `zhuoyue-roof` | `yingcai-north` |
 | `he-minzu` | `haiyuan-flowers` | `north-two-road` | `perimeter-stand` |
 
 ## 效果图与缩略图
@@ -167,7 +167,7 @@
 
 “局部重绘”以项目已有的三维场景画面为底，按画面中牌框、分缝和立面的透视位置，用新图稿不透明覆盖原贴面，再按需要绘制遮挡、边框与光影。引擎标注说明原场景出处，这些图未在 UE 中重新截取。文字、颜色和光照为示意。大图尺寸保留，有配套缩略图的从处理后的大图按原尺寸重新生成。
 
-图书馆摄影展板以及复用这些照片的为学楼展廊、楼梯和教室画面暂缓处理。既有图集、缩略图、旧导出包仍须一起复核。认领前不重新分发展板或据此推定行人已完整遮挡。
+图书馆摄影展板以及复用这些照片的为学楼展廊、楼梯和教室画面暂缓处理。卓越楼部分旧效果图的展架仍是摄影展板的图文版式。核对画框位置后，`zhuoyue-entry`、`zhuoyue-schools` 的多个位置与展板相符，`zhuoyue`、`zhuoyue-business` 和 `zhuoyue-plate-edge` 等视角可能也受影响，上述大图和缩略图原样待核。现行展架使用独立的校园模型渲染图集，不能据此推断这些旧展示图也已处理。既有图集、缩略图、旧导出包仍须一起复核。认领前不重新分发展板或据此推定行人已完整遮挡。
 
 ## 其他数组和模型文件
 
