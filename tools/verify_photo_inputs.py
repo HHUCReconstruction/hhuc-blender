@@ -69,7 +69,19 @@ def generated_map(name, content):
     )
 
 
+def verify_media_paths(data):
+    # Clip editor footage and file browser locations are stored independently
+    # of the scene's image datablocks.
+    assert not data.movieclips, "Check embedded or referenced video footage"
+    for screen in data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "FILE_BROWSER" and space.params:
+                    assert space.params.directory in (b"", b"//", "", "//"), "Local file browser directory"
+
+
 def verify_packed(data):
+    verify_media_paths(data)
     rows = inventory()
     retired = {r["retired_sha256"] for r in rows if r["retired_sha256"]}
     retired.update(retired_views())
@@ -91,7 +103,7 @@ def verify_packed(data):
     found = set()
     generic = generated = 0
     for image in data.images:
-        if image.source != "FILE" and not image.packed_file:
+        if image.source in {"GENERATED", "VIEWER"} and not image.packed_file:
             continue
         assert image.packed_file, f"External image: {image.name}"
         assert portable(image.filepath_raw), f"Nonportable image: {image.name}"
@@ -105,6 +117,7 @@ def verify_packed(data):
             name = part.filepath[2:]
             if name in expected:
                 assert sha == expected[name], f"Unexpected packed data for {name}"
+                assert name not in found, f"Duplicate campus image: {name}"
                 found.add(name)
             elif sha in assets:
                 generic += 1

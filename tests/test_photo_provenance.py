@@ -9,7 +9,7 @@ import zipfile
 
 from tools.verify_photo_inputs import (
     GEOMETRY_ONLY, PRINTS, RASTERS, ROOT, active, digest, inventory, pending_prints,
-    portable, retired_views, verify_packed, views,
+    portable, retired_views, verify_media_paths, verify_packed, views,
 )
 
 
@@ -45,12 +45,21 @@ class PhotoProvenanceTests(unittest.TestCase):
         inputs = active(inventory()).keys() | pending_prints().keys()
         images = [packed(p.name, p.read_bytes()) for p in sorted(inputs)
                   if p.suffix in RASTERS and p not in GEOMETRY_ONLY]
-        data = SimpleNamespace(images=images, fonts=[], texts={}, user_map=lambda: {})
+        data = SimpleNamespace(images=images, fonts=[], texts={}, movieclips=[], screens=[], user_map=lambda: {})
         with self.assertRaisesRegex(AssertionError, "Missing pending print notice"):
             verify_packed(data)
         note = SimpleNamespace(as_string=lambda: "24 幅摄影展板待本人确认，暂缓分发。")
         data.texts["00 阅读 | 校园模型"] = note
         verify_packed(data)
+        images.append(next(image for image in images if image.name == "01.jpg"))
+        with self.assertRaisesRegex(AssertionError, "Duplicate campus image"):
+            verify_packed(data)
+        images.pop()
+        for source in ("MOVIE", "TILED", "SEQUENCE"):
+            images.append(SimpleNamespace(name="external", source=source, packed_file=None))
+            with self.assertRaisesRegex(AssertionError, "External image"):
+                verify_packed(data)
+            images.pop()
         saved = images.pop()
         with self.assertRaisesRegex(AssertionError, "missing packed"):
             verify_packed(data)
@@ -76,6 +85,19 @@ class PhotoProvenanceTests(unittest.TestCase):
             images[-1] = packed("renamed.png", path.read_bytes())
             with self.assertRaisesRegex(AssertionError, "construction mask"):
                 verify_packed(data)
+
+    def test_media_outside_image_blocks(self):
+        params = SimpleNamespace(directory=b"/example/project/")
+        browser = SimpleNamespace(type="FILE_BROWSER", params=params)
+        screen = SimpleNamespace(areas=[SimpleNamespace(spaces=[browser])])
+        data = SimpleNamespace(movieclips=["clip"], screens=[screen])
+        with self.assertRaisesRegex(AssertionError, "video footage"):
+            verify_media_paths(data)
+        data.movieclips.clear()
+        with self.assertRaisesRegex(AssertionError, "file browser directory"):
+            verify_media_paths(data)
+        params.directory = b"//"
+        verify_media_paths(data)
 
     def test_no_retired_images_or_extra_copies_of_pending_prints(self):
         retired = {row["retired_sha256"]: int(row["retired_bytes"])
@@ -124,12 +146,11 @@ class PhotoProvenanceTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 data = path.read_bytes()
                 if path.suffix == ".jpg":
-                    # Reject APP1 (EXIF/XMP), APP13 (IPTC) and comments before the image scan.
-                    scan = data.find(b"\xff\xda")
-                    self.assertGreater(scan, 0)
-                    header = data[:scan]
-                    self.assertTrue(header.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"))
-                    self.assertFalse(any(tag in header for tag in (b"\xff\xe1", b"\xff\xed", b"\xff\xfe")))
+                    # APP1 (EXIF/XMP), APP13 (IPTC) and COM may also occur between scans.
+                    self.assertTrue(data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"))
+                    self.assertGreater(data.find(b"\xff\xda"), 0)
+                    self.assertEqual(data.count(b"\xff\xd9"), 1)
+                    self.assertFalse(any(tag in data for tag in (b"\xff\xe1", b"\xff\xed", b"\xff\xfe")))
                 else:
                     self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
                     offset = 8
