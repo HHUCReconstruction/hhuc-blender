@@ -1,6 +1,8 @@
 """Check replacement data rather than trusting filenames or where an image was found."""
 
+import csv
 import hashlib
+from pathlib import Path
 import unittest
 import zipfile
 
@@ -38,6 +40,26 @@ class PhotoProvenanceTests(unittest.TestCase):
             for p in (ROOT / folder).rglob("*"):
                 if p.is_file() and p.stat().st_size in sizes:
                     self.assertNotIn(digest(p), retired, p.relative_to(ROOT))
+
+    def test_documentation_views(self):
+        docs = ROOT / "docs"
+        seen = set()
+        with (docs / "photo-views.tsv").open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                render = Path(row["render"])
+                self.assertEqual(render.name, row["render"])
+                self.assertNotIn(render, seen)
+                seen.add(render)
+                self.assertTrue(row["method"] and row["surface"])
+                self.assertNotEqual(digest(docs / "renders" / render), row["retired_render_sha256"], render)
+                thumb = docs / "thumbs" / render.with_suffix(".jpg")
+                if row["thumb"] == "-":
+                    self.assertEqual(row["retired_thumb_sha256"], "-")
+                    self.assertFalse(thumb.exists(), thumb)
+                else:
+                    self.assertEqual(row["thumb"], thumb.name)
+                    self.assertNotEqual(digest(thumb), row["retired_thumb_sha256"], thumb)
+        self.assertTrue(seen)
 
     def test_packed_paths(self):
         self.assertTrue(portable("//clockpanel.jpg"))
