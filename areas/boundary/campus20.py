@@ -250,7 +250,35 @@ if mode == "make":
     s.cycles.diffuse_bounces = 4
     s.cycles.max_bounces = 7
     s.cycles.transparent_max_bounces = 16
-    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True)
+    # Both the image and each embedded file retain a path in a saved blend.
+    # A shorter RNA string leaves the previous bytes after the new terminator.
+    def replace_path(owner, field, value):
+        capacity = owner.bl_rna.properties[field].length_max
+        padding = b" " if isinstance(value, bytes) else " "
+        setattr(owner, field, padding * (capacity - 1))
+        setattr(owner, field, value)
+
+    def local_name(path):
+        return "//" + bpy.path.basename(path.replace("\\", "/"))
+
+    for image in bpy.data.images:
+        if image.packed_file:
+            # Packing a procedurally generated bitmap can leave both paths empty.
+            name = image.filepath_raw or image.name
+            if not image.filepath_raw and not name.lower().endswith(".png"):
+                name += ".png"
+            replace_path(image, "filepath_raw", local_name(name))
+            for part in image.packed_files:
+                replace_path(part, "filepath", local_name(part.filepath or name))
+    for font in bpy.data.fonts:
+        if font.packed_file:
+            replace_path(font, "filepath", local_name(font.filepath))
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "FILE_BROWSER" and space.params:
+                    replace_path(space.params, "directory", b"//")
+    bpy.ops.wm.save_as_mainfile(filepath=str(dest), compress=True, relative_remap=False)
     print("Saved", dest, dest.stat().st_size, len(s.objects), manifest["buildings"], flush=True)
 if mode == "check":
     m = json.loads((proof / "changes.json").read_text("utf8"))

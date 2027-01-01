@@ -53,7 +53,7 @@
 | `east_gate/entrance/inputs/refs/badge.jpg` | 第一版警务室墙牌 | 删除。后续 `wall_and_booth` 整体重建该处，不再建立临时贴面 |
 | `east_gate/entrance/inputs/refs/street.jpg` | 第一版警务室宣传板 | 同上，移除临时板及取样 |
 | `east_gate/entrance/inputs/refs/police.jpg` | 蓝檐文字 | 删除，终版已有双向立体字 |
-| `east_gate/entrance/inputs/refs/booth.jpg` | 联动标牌 | 自制蓝底与盾形装饰，“警校联动”等继续使用现有立体字 |
+| `east_gate/entrance/inputs/refs/booth.jpg` | 联动标牌 | 移至 `east_gate/wall_and_booth/inputs/refs/booth.jpg`，在终版警务室加载自制蓝底和盾形装饰。保留“警校联动”等立体字 |
 | `east_gate/wall_and_booth/inputs/refs/street18.jpg` | 旧门牌 | 删去闲置加载。现用 `photo/porcelain.py` 搪瓷门牌及实体字 |
 | `east_gate/wall_and_booth/inputs/refs/trace18.jpg` | 旧牌墙面残迹 | 删去闲置加载，墙体仍用程序砂浆与水痕 |
 | `east_gate/wall_and_booth/inputs/refs/notice18.jpg` | 墙边印刷通知 | 重排无二维码、无联系方式的入校提示 |
@@ -132,6 +132,41 @@
 | --- | --- | --- |
 | `areas/avenues/photo/inputs/` | `road_names.png` 路名丝印，`guide_front.png` 校介，`guide_plan.png` 导览图，`guide_side.png` 云水纹 | [校道说明](../areas/avenues/README.md)与对应图稿核对，独立字面和图形，保留 |
 | `areas/canteens/photo/inputs/` | `dn_haiyuan.png` 档口、`dn_heyuan.png` 宣传与货架、`dn_feature.png` 菜品与屏幕、`dn_identity.png` 店招、`dn_minzu.png` 门额、`dn_murals.png` 墙绘 | [六张生成稿的制作说明](../areas/canteens/photo/inputs/README.md)含各区域提示词。食品与屏中湖景均有生成记录，保留 |
-| `areas/weixue/photo/inputs/` | `b219-media-center.png` 传媒中心彩带字标 | 纯色几何图形与排字，`b_media.py` 单独装配。标志权利另计，保留 |
+| `areas/weixue/photo/inputs/` | `b219-media-center.png` 传媒中心彩带字标 | 依[为学楼记录](../areas/weixue/README.md)由位图引导生成，`b_media.py` 单独装配。标志权利另计，保留 |
 | `areas/yingcai/photo/inputs/refs/` | `yingcai-departments.jpg` 桌牌，`yingcai-dream.png`、`yingcai-tree.png` 墙贴，`yingcai-ec-fu.png` 福字，`yingcai-esta.png`、`yingcai-mechanical.png` 标志，`yingcai-globe.png` 地图，`yingcai-welcome.png` 画芯 | 依[英才楼记录](../areas/yingcai/README.md)和图稿复核，保留项目生成与排版版本 |
 | `areas/zhuoyue/photo/inputs/` | `zy_bronze.png` 鼎纹、`zy_foyer.png` 木雕与青花瓶、`zy_title.png` 题座 | 对照[卓越楼记录](../areas/zhuoyue/README.md)确认生成图案，保留 |
+
+## 走廊和展架的模型图集
+
+`shared/photo_review/inputs/campus_renders.jpg` 由项目自己的校园模型画面排成四列六行，供厚德楼桥廊与卓越楼画册、展架使用。它和图书馆摄影展板是两套独立输入。基线的第 7、13、21、22 格可能包含旧工训贴面、时钟屏、告示或宿舍屋面，分别改用同区门廊、连廊、餐厅入口和花带视角。保留尺寸 2048 × 1920 和各画框的取景比例。
+
+图集按从左到右、从上到下的次序取自 `docs/renders/` 下列 JPG。各行依次对应一排。
+
+| 第一列 | 第二列 | 第三列 | 第四列 |
+| --- | --- | --- | --- |
+| `ruoshui-square` | `ruoshui-plaza` | `ruoshui-stone` | `ruoshui-fountain` |
+| `ruoshui-garden` | `ruoshui-flag` | `engineering-doors` | `engineering-court` |
+| `engineering-road` | `engineering-yard` | `engineering-workshop` | `engineering-roofs` |
+| `houde-westlink` | `houde-glass` | `houde-north-steps` | `houde-forecourt` |
+| `zhuoyue` | `zhuoyue-entry` | `zhuoyue-roof` | `yingcai-north` |
+| `he-minzu` | `haiyuan-flowers` | `north-two-road` | `perimeter-stand` |
+
+## 其他数组和模型文件
+
+- `areas/leshui/photo/inputs/inscribed.npz` 含三组石材色样和题字凹槽。根据既有制作说明、字段与材质调用，色样为生成稿。保留。
+- `areas/west_garden/photo/inputs/stone-forms.npz` 的凿痕、切面与石纹和 `areas/annex/photo/inputs/long.npz` 的龙纹高度来自既有生成稿。保留。西园旧雕像照片投影已另行移除。
+- `areas/library/` 下的 `cast00.npz` 至 `cast20.npz`、`areas/ruoshui/` 下的 `leaf*.npy`、`distance*.npy`、`ruoshui.npz` 及 `areas/yingcai/` 下的 `brass*.npz`、`relief.npz` 存储顶点、面、轮廓或距离值。保留建模数据。雕塑、题字和标识的权利仍按原有说明。
+- `assets/vegetation/*.blend` 为通用植被和景石。检查其图像引用和嵌入数据，未发现校园实拍。旧的全校模型和动画工程与仓库中的通用资产分开处理，需在发布前重新构建并核查。
+
+## 复查方法
+
+基线 `areas/` 和 `shared/` 共 125 张栅格图。除图书馆 24 幅待核实拍外，[核对表](photo-inputs.tsv)列出 101 张图的基线路径、状态、改名和 SHA-256，其中 48 张重绘、4 张采用模型渲染、19 张移除、30 张沿用独立图稿。另列 1 份题石数组。计数不能用来推断全景数量。通用材质和植被见[第三方素材记录](../THIRD_PARTY.md)。
+
+在仓库根目录检查源文件，完整构建后再检查嵌入的字节与路径。
+
+```sh
+python -m unittest discover -s tests -p test_photo_provenance.py
+blender -b build/HHUC.blend --python-exit-code 1 -P tools/verify_photo_inputs.py
+```
+
+检查会拦截旧文件改名回流、清单与文件不符、题石重新夹带纹理以及打包图不符。构建末步同时清理图片、嵌入文件、字体和文件浏览器中的本机目录。摘要只能比对相同字节，不能判断裁剪、改色、再编码、拍摄者或画面中是否还有行人。更新图稿时仍需复核来源、贴图实际用途和衍生画面。旧版本、缓存与先前导出的成品须单独协调，本次没有修改历史。
