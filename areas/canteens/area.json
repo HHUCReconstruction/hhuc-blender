@@ -21,6 +21,9 @@
         "dn_prints",
         "dn_fixtures",
         "dn_market",
+        "dn_service",
+        "dn_upper",
+        "dn_stairwell",
         "dn_river",
         "dn_river_hall",
         "dn_minzu",
@@ -46,6 +49,10 @@
     "photo/inputs/dn_heyuan.png": "9b645253743acfbe23d17ad7da56a82e0348c12bf72e32ff1142b6689dfb2fa6",
     "photo/inputs/dn_identity.png": "8fa1ea3e3201a452d6af8b2f800c1d8bca396d16b49aa72ce66ea6b1d0aaa990",
     "photo/inputs/dn_minzu.png": "6ab6ce33dec1a311eb38dcc2d4ef438647df28e76a610d77afc4fb3d774e90f4",
-    "photo/inputs/dn_murals.png": "7263e13752e93087a7aaa2985c5b1d54c8cc2f30877a301a4135848233741f85"
+    "photo/inputs/dn_murals.png": "7263e13752e93087a7aaa2985c5b1d54c8cc2f30877a301a4135848233741f85",
+    "photo/inputs/dn_fascias.png": "c275c8a7a7e95b72258fefeb2a37f4d5a34b213fe3bc96e7843144579b1adf03",
+    "photo/inputs/dn_riverline.png": "57f4c4d5eb5e0ddc36e7b381c9f1d9ca91933c764619b351f1ffeeec570f2a9e",
+    "photo/inputs/dn_upper.png": "fb0417697acd04435d3478b90a4250a103d968aa7fd5779137f3b5cf0248be03",
+    "photo/inputs/dn_lightboxes.png": "c894cde77dbbc6b9615df8ab4ce66b832e00d40f3f97666ceb96e51d1a3c006a"
   }
 }

@@ -645,7 +645,7 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 
 [河苑与民族餐厅](#河苑餐厅) · [海苑三个楼层](#海苑餐厅) · [水岸与乐水园](#海苑水岸与乐水园)
 
-[两座食堂的照片依据与推定范围](areas/canteens/README.md) · 招牌以搬迁前本地影像为准，中文店名看不清的两处保留空白。
+[两座食堂的照片依据与推定范围](areas/canteens/README.md) · 档口以搬迁前的本地影像为准。河苑两处店名留空，部分菜名和菜单细节按可辨认的文字推定。
 
 #### 河苑餐厅
 
@@ -657,9 +657,13 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 | --- | --- |
 | [![一楼就餐区](docs/thumbs/he-one.jpg)](docs/renders/he-one.jpg) | [![黄色连桌](docs/thumbs/he-yellow.jpg)](docs/renders/he-yellow.jpg) |
 
-| 超市与侧梯 | 售餐转角 |
+| 超市与侧梯 | 一楼售餐灯箱与千里香馄饨 |
 | --- | --- |
-| [![超市与侧梯](docs/thumbs/he-market.jpg)](docs/renders/he-market.jpg) | [![售餐转角](docs/thumbs/he-window.jpg)](docs/renders/he-window.jpg) |
+| [![超市与侧梯](docs/thumbs/he-market.jpg)](docs/renders/he-market.jpg) | [![一楼售餐灯箱与千里香馄饨](docs/thumbs/he-window.jpg)](docs/renders/he-window.jpg) |
+
+| 一楼早餐与快餐 | 窗口横档上的小国旗 | 二楼木饰面与窗口号牌 |
+| --- | --- | --- |
+| [![一楼早餐与快餐](docs/thumbs/he-breakfast.jpg)](docs/renders/he-breakfast.jpg) | [![窗口横档上的小国旗](docs/thumbs/he-flag.jpg)](docs/renders/he-flag.jpg) | [![二楼木饰面与窗口号牌](docs/thumbs/he-upper-signs.jpg)](docs/renders/he-upper-signs.jpg) |
 
 | 北门旁东侧双拱 · 民族餐厅 | 南面双拱雨篷 | 民族餐厅 · 白桌蓝凳（推定布局） |
 | --- | --- | --- |
@@ -687,13 +691,29 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 | --- | --- | --- |
 | [![一楼弧窗餐区](docs/thumbs/dining.jpg)](docs/renders/dining.jpg) | [![弯管靠背餐桌](docs/thumbs/hai-mint.jpg)](docs/renders/hai-mint.jpg) | [![一楼窗边](docs/thumbs/hai-glass.jpg)](docs/renders/hai-glass.jpg) |
 
+| 一楼售餐窗 | 一鸣真鲜奶吧 |
+| --- | --- |
+| [![一楼售餐窗](docs/thumbs/hai-service.jpg)](docs/renders/hai-service.jpg) | [![一鸣真鲜奶吧](docs/thumbs/hai-milk.jpg)](docs/renders/hai-milk.jpg) |
+
+从二楼 7–9 号窗口向弧窗看，正前方是拼桌，西侧出口旁是「厝内小眷村」。三排方柱和黑色地砖带把排队区与蓝凳餐区隔开。模型布置了 52 组圆凳桌，窗边座位数量和饮品柜进深按影像估算。
+
 | 二楼售餐区 | 二楼圆凳桌 | 弧窗旁的橙椅 |
 | --- | --- | --- |
 | [![二楼售餐区](docs/thumbs/hai-two.jpg)](docs/renders/hai-two.jpg) | [![二楼圆凳桌](docs/thumbs/hai-round.jpg)](docs/renders/hai-round.jpg) | [![弧窗旁的橙椅](docs/thumbs/hai-arc.jpg)](docs/renders/hai-arc.jpg) |
 
+| 从 7–9 号窗口看拼桌 | 饮品柜与西侧出口 | 从东侧看排队区 |
+| --- | --- | --- |
+| [![从 7–9 号窗口看拼桌](docs/thumbs/hai-joined.jpg)](docs/renders/hai-joined.jpg) | [![饮品柜与西侧出口](docs/thumbs/hai-kiosk.jpg)](docs/renders/hai-kiosk.jpg) | [![从东侧看排队区](docs/thumbs/hai-queue.jpg)](docs/renders/hai-queue.jpg) |
+
 | 三楼餐区 | 三楼木桌椅 |
 | --- | --- |
 | [![三楼餐区](docs/thumbs/hai-three.jpg)](docs/renders/hai-three.jpg) | [![三楼木桌椅](docs/thumbs/hai-wood.jpg)](docs/renders/hai-wood.jpg) |
+
+| 三楼售餐台与吊旗 | 三楼临窗座位 |
+| --- | --- |
+| [![三楼售餐台与吊旗](docs/thumbs/hai-third-service.jpg)](docs/renders/hai-third-service.jpg) | [![三楼临窗座位](docs/thumbs/hai-third-window.jpg)](docs/renders/hai-third-window.jpg) |
+
+东西两侧楼梯均通往二、三楼。墙绘可确认在一至二楼之间，暂放在西梯。踏步数量和平台尺寸按层高推定。
 
 | 西侧梯厅 | 一至二楼楼梯墙绘 | 东侧楼梯 |
 | --- | --- | --- |

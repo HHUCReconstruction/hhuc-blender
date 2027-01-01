@@ -6,14 +6,16 @@ for level,z9 in enumerate(DN_RZ):
     # L-shaped public hall surrounds the enclosed preparation wing.
     dn_rect(-45.61,-13.25,13.48,13.72,z9,3.6,dn_paint)
     dn_rect(-45.67,-40.47,12.196 if not level else 11.66,13.49,z9,3.6,dn_paint)
-    dn_vendor(DN_R@pose(-27,11.49,z9),20,level)
+    dn_vendor(DN_R@pose(-27,11.49,z9),level)
+    if not level:
+        dn_wonton(DN_R@pose(-40.67,9.959,z9,pi/2))
     T=DN_R
     dn_rect(-13.47,-13.25,11.48,39.36 if level else 34.4,z9,3.59,dn_paint)
     if not level:
         dn_rect(-13.36,-7.80,34.27,34.48,z9,3.59,dn_paint)
     if not level:
-        box(-13.206,12.522,z9+2.355,.096,2.101,.702,dn_red)
-        dn_print(DN_R@pose(-13.151,12.522,z9,pi/2),0,0,2.366,2.083,.678,"heyuan",1)
+        box(-13.206,12.522,z9+2.36,.096,2.101,.976,dn_red)
+        dn_print(DN_R@pose(-13.151,12.522,z9,pi/2),0,0,2.371,2.083,.948,"heyuan",1)
         dn_print(DN_R@pose(-13.131,12.522,z9,pi/2),0,0,1.38,2.046,.883,"heyuan",2)
         for v9 in np.arange(11.78,13.55,.524):
             box(-13.207,v9,z9+.96,.055,.483,1.389,dn_glass)
@@ -108,7 +110,7 @@ for level,z9 in enumerate(DN_RZ):
             box(0,0,.001,.717,.128,.002,"食堂 · 排队贴")
             for j9 in (-1,1):box(.082*j9,0,.003,.067,.074,.001,dn_top)
         T=DN_R
-    dn_batch(label9+"档口、柱网与方格吊顶",.0018,"全景及 P1045028、P1045042。灯箱版式取自项目餐厅素材，档口文字和数量未逐一确认。")
+    dn_batch(label9+"档口、柱网与方格吊顶",.0018,"全景及 P1045028、P1045042。一楼西端千里香馄饨见 2022-10-14，宽度估算。未辨识的店名留空。")
     seats9=[(x,y,z9,0) for x in [-44,-41.76,-39.52,-37.28,-33.15,-30.91,-28.67,-26.43,-22.77,-20.53,-18.29,-16.05,-14.19]
             for y in [1.32,3.55,5.77] if not (y>5 and level and abs(x+39)<1.3)]
     seats9.extend((x,y,z9,pi/2) for x in (-2.03,-4.36,-6.66,-10.32)

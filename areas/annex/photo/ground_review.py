@@ -607,25 +607,15 @@ def pg_services():
     T=W
     pg_batch("商院北门 · 玻璃入口、棋盘地面、灯盘和梯段","商学院大厅。补大屏与两侧三列四层钢柜，屏幕内容不复刻。")
 
-    # P127 and P133. Keep actual menu strips and add the metal returns,
-    # cashier screens and the widely spaced floor position markers.
+    # P127 and P133. Follow the actual windows. The hanging readers and their
+    # metal supports are now built with the service line in dn_service.
     for i in range(2):
-        z=.596+4.381*i
-        T=W @ pose(341.4,206.9,z)
-        for j in range(-3,4):
-            x=j*4.976
-            box(x,3.332,2.469,4.677,.25,.043,PG_STEEL)
-            box(x,3.184,2.477,4.672,.052,.061,"公寓 · 银灰铝框")
-            for side in (-1,1):
-                xp=x+side*1.166
-                box(xp,2.54,.0006,.69,.143,.002,"看台 · 暗红压顶" if i else "公寓 · 搪瓷蓝")
-                for a in (-.26,.26):
-                    box(xp+a,2.535,.0027,.057,.081,.0008,"校道 · 旧白漆")
-                box(xp,3.307,1.854,.511,.072,.314,"深灰包边")
-                box(xp,3.267,1.871,.47,.011,.278,"校史馆 | 深蓝底漆")
-                rod((xp,3.33,2.141),(xp,3.33,2.478),.021,PG_STEEL)
-        T=W
-        pg_batch("海苑 · "+str(i+1)+"楼抛光砖、嵌机和柱缝","海苑窗口上下沿、排队标贴和收款屏，保留原有档口招牌。")
+        T = W @ pose(341.4,206.9,.596+4.381*i)
+        for j in range(6):
+            for k in (-1,0,1):
+                for y in ((2.44,1.415,.39) if i else (2.44,1.415)):
+                    dn_queue((j-2.5)*DN_BAY+k*DN_WINDOW,y,0,not i)
+        pg_batch("海苑 · "+str(i+1)+"楼抛光砖、嵌机和柱缝","海苑一、二楼，排队地贴按三窗一跨布置。")
 
 def pg_review():
     global T, pg_hit, pg_roots

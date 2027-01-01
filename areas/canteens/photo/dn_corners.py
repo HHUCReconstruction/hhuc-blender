@@ -156,18 +156,19 @@ dn_batch("河苑 · 彩绘墙后木壳卡座和圆桌",.003,
 
 group(next(c.name for c in bpy.data.collections if c.name.startswith("93 |")))
 z9=DN_SZ[1]
-for angle9 in (-55,-46,-36,-29,-15,-6,6,15,29,36,46,55):
+for angle9 in DN_CAFE_ANGLES:
     a9=radians(angle9)
-    dn_cafe(DN_S@pose(17.65*sin(a9),5.63-17.65*cos(a9),z9,a9),True)
+    dn_cafe(DN_S@pose(18.06*sin(a9),5.63-18.06*cos(a9),z9,a9),True)
 T=DN_S@pose(0,0,z9)
-for a9 in np.linspace(-radians(54),radians(54),8):
+for a9 in map(radians,DN_ARC_ANGLES):
     x9,y9=18.727*sin(a9),5.63-18.727*cos(a9)
     cyl(x9,y9,0,.357,4.094,dn_top,32)
     cyl(x9,y9,0,.371,.115,steel,32)
     for ht9 in (1.084,2.168,3.252):cyl(x9,y9,ht9,.359,.009,seal,32)
-for k9 in (-1,1):
-    # Two tilted black umbrella shades visible in the newer panorama.
-    T=DN_S@pose(k9*6.64,-10.917,0)
+for angle9 in DN_SHADE_ANGLES:
+    # Two pairs of dark shades between the round piers, pulled off the table footprints.
+    a9=radians(angle9)
+    T=DN_S@pose(18.096*sin(a9),5.63-18.096*cos(a9),0,a9)
     cyl(0,0,z9,.024,1.503,steel0)
     rod((0,0,z9+1.478),(0,.256,z9+1.637),.011,steel0)
     cyl(0,0,z9,.243,.038,dark)
@@ -175,7 +176,7 @@ for k9 in (-1,1):
     cyl(0,0,-.11,.017,.451,steel0)
     for j in range(8):
         a9,b9=j*pi/4,(j+1)*pi/4
-        p9=[(.623*cos(t),.623*sin(t),0) for t in (a9,b9)]
+        p9=[(.497*cos(t),.497*sin(t),0) for t in (a9,b9)]
         build([(0,0,.301),*p9],[(0,1,2),(2,1,0)],seal)
         rod((0,0,.292),p9[0],.006,steel,6)
 dn_batch("海苑 · 二楼弧窗橙椅和单柱方桌",.0035,
@@ -189,7 +190,11 @@ for a9,b9 in zip(angles9,angles9[1:]):
     for ht9 in (.291,.544,.804,1.077):
         rod(dn_arc_point(a9,ht9),dn_arc_point(b9,ht9),.025 if ht9>1 else .013,steel,9)
 cyl(*dn_arc_point(angles9[-1],0),.019,1.077,steel,9)
+# The transom interrupts the glass above the line of handrails in the two panoramas.
+for a9,b9 in zip(angles9,angles9[1:]):
+    rod(dn_arc_point(a9,2.824),dn_arc_point(b9,2.824),.039,alu,8)
 for a9 in np.linspace(-radians(58),radians(58),18):
+    if -.692<a9<-.478:continue
     dn_wire_lamp(DN_S@pose(18.238*sin(a9),5.63-18.238*cos(a9),z9,a9))
 dn_batch("海苑 · 弧窗横栏与黑笼吊灯",0,"全景 09 和 2018 年图 15、16。")
 # White wall parallel to the lower flight. Preserve the threshold and tall south window.

@@ -34,8 +34,67 @@ def verify_canteens():
     for m in ('灰底细粒水磨石','象牙米抛光砖','奶油色耐火板'):
         mat=bpy.data.materials['食堂实材 · '+m]
         assert {node.label for node in mat.node_tree.nodes if node.type=='TEX_IMAGE' and node.image.packed_file}=={'HHUC_D','HHUC_N','HHUC_R'}
-    for key in ("heyuan","haiyuan","feature","murals","identity","minzu"):
+    for key in ("heyuan","haiyuan","feature","murals","identity","minzu","fascias","lightboxes","upper","riverline"):
         assert bpy.data.images["dn_"+key+".png"].packed_file
+    # The sloping flags are viewed from the reverse. Count the triangles on the
+    # dining side of the cloth and verify their winding, not just the presence of yellow.
+    for story,count in (("一楼",10),("二楼",12)):
+        ob=scene.objects["河苑 · "+story+"档口、柱网与方格吊顶"]
+        local=river.inverted()@ob.matrix_world
+        mesh=ob.data
+        visible=[p for p in mesh.polygons if mesh.materials[p.material_index].name=="河苑 · 轮架黄漆"
+                 and len(p.vertices)==3 and abs((local@p.center).y-11.5348)<.00025]
+        assert len(visible)==50*count and all((local.to_3x3()@p.normal).y<-.99 for p in visible),(
+            story,len(visible))
+    # Count physical service-window badges, not just the number in the scene metadata.
+    for level in range(3):
+        ob=scene.objects[f"海苑 · {level+1}楼抛光砖、嵌机和柱缝"]
+        assert ob["售餐窗组数"]==(1 if level==2 else 6)
+        local=sea.inverted()@ob.matrix_world
+        mesh=ob.data
+        printed=[]
+        badges=[]
+        upper=[]
+        plinths=[]
+        for poly in mesh.polygons:
+            material=mesh.materials[poly.material_index].name
+            pt=local@poly.center
+            if material=="餐厅印刷 · 食堂彩色门楣":
+                printed.append((pt.x,mesh.uv_layers.active.data[poly.loop_start].uv.y))
+            if level==1 and material=="餐厅印刷 · 二楼饮品和橙色门楣":
+                upper.append((pt.x,mesh.uv_layers.active.data[poly.loop_start].uv.y))
+            if level==1 and abs(pt.z-5.128)<.0003 and .35<poly.area<.36 and poly.normal.z>.99:
+                plinths.append((round(pt.x,2),round(pt.y,2)))
+            if material=="食堂 · 排队贴" and abs(pt.z-(2.61+level*4.381))<.002:
+                if abs(pt.y-(3.407 if level else 3.406))<.0002:
+                    badges.append(pt.x)
+        assert len(printed)==(1,3,0)[level],printed
+        if level==1:
+            assert [int((1-v-.01)*6) for x,v in sorted(printed)]==[0,0,1]
+            assert [int((1-v-.01)*4) for x,v in sorted(upper)]==[0,1,2],upper
+            assert -10.4<upper[0][0]<-10.19 and len(plinths)==15,(upper,plinths)
+            assert sorted(plinths)==sorted((round(i*4.976,2),y)
+                for y,n in ((-.61,3),(-6.56,2),(-10.72,1)) for i in range(-n,n+1)),plinths
+        if level<2:
+            expected=[(j-2.5)*4.976+k*1.472+.133 for j in range(6) for k in (-1,0,1)]
+            assert len(badges)==len(expected) and all(abs(a-b)<.001 for a,b in zip(sorted(badges),expected)),badges
+    # Sample each tread and the return landing in both towers, including the first
+    # and last riser. An unobstructed centreline by itself cannot detect missing steps.
+    for side,base in (("西",sea@pose(-28.08,-9.82)),("东",sea@pose(24.65,4.87,pi))):
+        ob=scene.objects["海苑 · "+side+"梯一至三楼"]
+        local=ob.matrix_world.inverted()@base
+        for lo in (.596,4.977):
+            for i in range(29):
+                if i==28:
+                    x,y,z=0,.87,lo+4.381/2
+                else:
+                    x=-.9 if i<14 else .9
+                    y=1.89+.3*(13-i if i<14 else i-14)
+                    z=lo+(i+1)*4.381/28
+                start=local@Vector((x,y,z+.07))
+                hit,pt,_,_=ob.ray_cast(start,Vector((0,0,-1)),distance=.14)
+                assert hit and abs((local.inverted()@pt).z-z)<.002,(side,i,z)
+    print("DINING VERIFIED 36 numbered windows, 112 treads, 4 landings",flush=True)
     # Check the actual cross sections at the lip and near the wall, plus the
     # shared valley and winding. A front-only ribbon must not pass this check.
     for suffix,base in (("南面双拱雨篷",river@pose(-35.2,0)),
@@ -142,14 +201,31 @@ def verify_canteens():
     for z in (4.977,9.358):
         for h in (.37,1.31,1.86):
             for a,b in ((-27.8,-15.85),(15.8,24.18)):
-                test('海苑楼上连廊',sea,(a,-1.725,z+h),(b,-1.725,z+h))
+                if z==4.977 and a<0:
+                    # The sliding door has fixed sidelights. Step off the landing towards its clear half.
+                    for dx in (-.32,0,.32):
+                        path=[(a,-1.725+dx),(-20.33+dx,-1.725+dx),(-20.33+dx,dx),(b,dx)]
+                        for p,q in zip(path,path[1:]):test("海苑二楼西梯玻璃门",sea,(*p,z+h),(*q,z+h))
+                else:
+                    test('海苑楼上连廊',sea,(a,-1.725,z+h),(b,-1.725,z+h))
     for h in (.37,1.19,1.82):
         path=[(-3.514,15.78),(-3.514,22.19),(-1.15,22.19),(-1.15,23.232),
               (-3.16,23.232),(-3.16,24.303)]
         for a,b in zip(path,path[1:]):
             test('河苑彩绘墙东侧过道',river,(*a,5.129+h),(*b,5.129+h))
         test('河苑超市入口',river,(-7.37,14.229,.674+h),(-2.58,14.229,.674+h))
-        test('海苑弧窗过道',sea,(0,-4.11,4.977+h),(0,-13.21,4.977+h))
+        # The central column occupies x=0. Check both entrances and both aisles
+        # seen from the queue, at the edges as well as the centre of each path.
+        for offset in (-.278,0,.278):
+            y=.669+offset
+            for x in (-15.85,15.8):
+                test("海苑二楼梯厅转角",sea,(x+offset,offset if x<0 else -1.725,4.977+h),(x+offset,y,4.977+h))
+            test("海苑二楼排队区",sea,(-15.85,y,4.977+h),(15.8,y,4.977+h))
+            for x,end in ((-6.86,-10.39),(-.736,-11.25)):
+                test("海苑二楼弧窗与饮品柜通道",sea,(x+offset,y,4.977+h),(x+offset,end,4.977+h))
+            # The tea counter is on the window side of the second row.
+            test("海苑二楼饮品柜转角",sea,(-6.86,-7.15+offset,4.977+h),(-9.25,-7.15+offset,4.977+h))
+            test("海苑二楼饮品柜",sea,(-9.25+offset,-7.15,4.977+h),(-9.25+offset,-8.418,4.977+h))
     for y in (33.995,35.065):
         for h in (.96,1.82):
             test("民族餐厅双扇门净宽",river,(2.5,y,.674+h),(-6.8,y,.674+h))
@@ -173,7 +249,7 @@ def verify_canteens():
             p,q=inv@a,inv@b
             hit=acc.ray_cast(p,(q-p).normalized(),(q-p).length)
             if hit[0] is not None:
-                blocked.append((name,ob,round(a.z,2)))
+                blocked.append((name,ob,round(a.z,2),tuple(round(v,3) for v in (sea.inverted()@inv.inverted()@hit[0]))))
     print('DINING TABLES',tables,'RAYS',len(checks),'BLOCKED',sorted(set(blocked)),flush=True)
     assert not blocked,blocked[:10]
 
