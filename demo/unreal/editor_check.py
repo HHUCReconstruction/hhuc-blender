@@ -156,6 +156,11 @@ def verify(name,scatter):
                 plants.remove((key,proto,idx))
                 group=scatter[key]
                 entry=group['instances'][idx]
+                avenue=entry['name'].startswith('若水路梧桐 · ')
+                assert a.actor_has_tag('HHUC_AvenueCrown') == avenue,label
+                if avenue:
+                    phases = [src.DATA['materials'][key].get('plane') for key in plant['slots']]
+                    assert any(phases) and not all(phases),label
                 if entry.get('grove'):
                     assert tags[5:]==['HHUC_Grove_'+entry['grove']] and a.get_editor_property('hidden'),label
                 check_frame(a.get_actor_transform(),group['instances'][idx]['matrix'],label)

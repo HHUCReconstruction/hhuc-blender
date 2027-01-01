@@ -22,7 +22,8 @@ def asset(name,cls,factory):
 
 def shader(kind,channels,textures,spec):
     name='M_Library_'+kind+'_'+(channels or 'Plain')
-    seasonal=kind=='squareCrown'
+    plane=kind=='planeCrown'
+    seasonal=kind=='squareCrown' or plane
     meadow=kind=='squareMeadow'
     if seasonal or meadow:
         kind='foliage'
@@ -173,7 +174,7 @@ return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
     if kind in ('foliage','sprig'):
         m.set_editor_property('two_sided',True)
         m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
-        if 'A' in channels or meadow:
+        if 'A' in channels or meadow or plane:
             m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.255))
     if kind=='wallTransfer':
         # The RGBA print uses the wall lighting. Keep the lettering crisp
@@ -285,6 +286,12 @@ return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
                     link(mix,tex,'')
             samples[ch]=tex
     color=rgb('Tint',-770,-1050,(1,1,1))
+    if plane:
+        buds=node('LinearInterpolate',-710,-1690)
+        link(color,buds,'A')
+        link(rgb('SpringTint',-1110,-1740,(.28,.43,.05)),buds,'B')
+        link(value('LeafBud',0,-1110,-1900),buds,'Alpha')
+        color=buds
     if seasonal:
         canopy=node('LinearInterpolate',-600,-1220)
         link(color,canopy,'A')
@@ -293,7 +300,7 @@ return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
         color=canopy
     if 'D' in samples:
         color=mul(color,samples['D'],-400,-690)
-    if seasonal:
+    if seasonal and not plane:
         floret=node('LinearInterpolate',-170,-720)
         link(color,floret,'A')
         link(rgb('FruitColor',-510,-940,(1,.54,.025)),floret,'B')
@@ -442,7 +449,10 @@ return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
         output(mul(back,value('Transmission',.43,-610,1120),-110,1110),'SUBSURFACE_COLOR')
     if 'N' in samples:
         output(samples['N'],'NORMAL')
-    if meadow:
+    if plane:
+        # These are individual leaf polygons, with no opacity texture.
+        output(value('LeafCoverage',1.,-720,2010),'OPACITY_MASK')
+    elif meadow:
         output(value('FlowerCoverage',1.,-720,2010),'OPACITY_MASK')
     elif kind=='wallTransfer':
         output(samples['D'],'OPACITY_MASK','A')
@@ -637,6 +647,10 @@ def instance(name,master,spec,textures,time,petal_tint=None):
     if spec.get('meadow'):
         scalar('FlowerCoverage',int(spec['meadow'][0] in 'BGTF'))
         scalar('Transmission',.25)
+    if spec.get('plane'):
+        vector('SpringTint',spec['plane']['spring'])
+        vector('AutumnTint',spec['plane']['autumn'])
+        scalar('LeafCoverage',1.)
     if spec.get('phenology'):
         habit,phase=spec['phenology']
         scalar('LeafCoverage',int(phase in '01'))
@@ -724,7 +738,9 @@ def build_materials(textures):
             kind=surface_filter.exterior_kind(spec) or kind
             if 'runoff' in spec:
                 kind='weixueWall'
-        if spec.get('phenology'):
+        if spec.get('plane'):
+            kind='planeCrown'
+        elif spec.get('phenology'):
             kind='squareCrown'
         if spec.get('meadow'):
             kind='squareMeadow'

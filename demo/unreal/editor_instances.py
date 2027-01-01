@@ -53,6 +53,8 @@ def local(row):
 def tag_plant(actor, tags, item):
     # Campus opens in summer. The tour can bring the actual flower geometry
     # back when the matching bloom wave is selected.
+    if item['name'].startswith('若水路梧桐 · ') and item['name'].endswith(' · 叶冠'):
+        tags.append('HHUC_AvenueCrown')
     if item.get('grove'):
         tags.append('HHUC_Grove_'+item['grove'])
         actor.set_actor_hidden_in_game(True)

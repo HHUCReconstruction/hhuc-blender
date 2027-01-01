@@ -18,6 +18,7 @@ run_part("porcelain")
 run_part("pond_light")
 run_part("hall_clearance")
 run_part("finishes")
+run_part("plane_seasons")
 run_part("air")
 
 # Daylight bounce cards stay off after dusk. The original controller also

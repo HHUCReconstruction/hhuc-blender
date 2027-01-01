@@ -48,3 +48,81 @@ def check_trees():
 
 
 check_trees()
+
+
+def check_seasons():
+    """Check actual evaluated leaf faces in both resolution paths, including bare twigs."""
+    scene = bpy.context.scene
+    ctrl = scene.objects["HHUC · 环境控制"]
+    original = ctrl["季节"]
+    pools = set()
+    for ob in scene.objects:
+        if not ob.name.startswith(("若水路梧桐 · ", "西门阔叶 · ")) or not ob.name.endswith(" · 叶冠"):
+            continue
+        for node in ob.modifiers[0].node_group.nodes:
+            if node.type != 'COLLECTION_INFO':
+                continue
+            pool = node.inputs["Collection"].default_value
+            if ob.name.startswith("西门阔叶"):
+                assert all('plane_phase' not in m for obj in pool.objects for m in obj.data.materials)
+            else:
+                pools.add(pool)
+    assert len(pools) == 3 and all(len(p.objects) == 8 for p in pools)
+    # Use a temporary scene so the unlinked instance sources can be inspected
+    # independently of the viewport's low-resolution selection.
+    probe = bpy.data.scenes.new("Plane seasonal check")
+    objects = [obj for pool in pools for obj in pool.objects]
+    for ob in objects + [ctrl]:
+        probe.collection.objects.link(ob)
+    window = bpy.context.window
+    try:
+        window.scene = probe
+        for value in (0., .12, .42, 1., 2.08, 2.38, 2.68, 3., 3.82, 4., 1.):
+            ctrl["季节"] = value
+            ctrl.update_tag()
+            bpy.context.view_layer.update()
+            graph = bpy.context.evaluated_depsgraph_get()
+            leaves = wood = 0
+            for ob in objects:
+                evaluated = ob.evaluated_get(graph).data
+                counts = {}
+                for data in (ob.data, evaluated):
+                    ids = np.empty(len(data.polygons), dtype=np.int32)
+                    data.polygons.foreach_get("material_index", ids)
+                    counts[data] = np.bincount(ids, minlength=len(data.materials))
+                for index, mat in enumerate(ob.data.materials):
+                    n = counts[evaluated][index]
+                    raw = counts[ob.data][index]
+                    if "plane_phase" not in mat:
+                        assert raw == n, (ob.name, value, mat.name)
+                        wood += n
+                        continue
+                    if value in (0., 3., 3.82, 4.):
+                        assert n == 0, (ob.name, value, n)
+                    if .42 <= value <= 2.38:
+                        assert n == raw, (ob.name, value, n)
+                    leaves += n
+                    tree = mat.node_tree.evaluated_get(graph)
+                    factors = [node.inputs[0].default_value for node in tree.nodes if node.label == 'plane_autumn']
+                    assert len(factors) == 2
+                    if value == 2.38:
+                        assert min(factors) > .6
+                    if value <= 1.:
+                        assert max(factors) == 0.
+            if value == .42:
+                full = leaves
+            if value == .12:
+                spring = leaves
+            if value == 2.68:
+                assert 0 < leaves < full and 0 < spring < full
+            assert wood > 0
+            print("AVENUE SEASON", value, "leaf faces", leaves, "twig faces", wood, flush=True)
+    finally:
+        window.scene = scene
+        ctrl["季节"] = original
+        ctrl.update_tag()
+        bpy.data.scenes.remove(probe)
+        bpy.context.view_layer.update()
+
+
+check_seasons()

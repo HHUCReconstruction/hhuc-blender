@@ -25,15 +25,33 @@
 | --- | --- | --- |
 | [![西门导览台](docs/thumbs/tour-guide-west.jpg)](docs/renders/tour-guide-west.jpg) | [![北门导览台](docs/thumbs/tour-guide-north.jpg)](docs/renders/tour-guide-north.jpg) | [![东门导览台](docs/thumbs/tour-guide-east.jpg)](docs/renders/tour-guide-east.jpg) |
 
-| 若水路林荫道 | 书山路旁的园路 | 学海路行道树 |
+| 若水路深秋 | 书山路旁的园路 | 学海路行道树 |
 | --- | --- | --- |
-| [![若水路林荫道](docs/thumbs/tour-ruoshui-road.jpg)](docs/renders/tour-ruoshui-road.jpg) | [![书山路旁的园路](docs/thumbs/tour-hill-fork.jpg)](docs/renders/tour-hill-fork.jpg) | [![学海路行道树](docs/thumbs/tour-east-garden.jpg)](docs/renders/tour-east-garden.jpg) |
+| [![若水路深秋](docs/thumbs/avenue-lane-gold.jpg)](docs/renders/avenue-lane-gold.jpg) | [![书山路旁的园路](docs/thumbs/tour-hill-fork.jpg)](docs/renders/tour-hill-fork.jpg) | [![学海路行道树](docs/thumbs/tour-east-garden.jpg)](docs/renders/tour-east-garden.jpg) |
 
 | 求是路与民族餐厅 | 礼堂东门黄网格 | 若水路与学海路交叉口 |
 | --- | --- | --- |
 | [![求是路与民族餐厅](docs/thumbs/tour-road-11.jpg)](docs/renders/tour-road-11.jpg) | [![礼堂东门黄网格](docs/thumbs/tour-path-grids.jpg)](docs/renders/tour-path-grids.jpg) | [![若水路与学海路交叉口](docs/thumbs/tour-east-intersection.jpg)](docs/renders/tour-east-intersection.jpg) |
 
 [沿四条校道看路口与 12 块路牌](docs/campus-roads.md) · [位置依据与推定范围](areas/avenues/README.md)
+
+#### 若水路梧桐四季
+
+在 UE 5.9 中按 `F8` 选择「若水路」，按 `Tab` 后点击「植被季相」。同一机位可以看到两排 65 株梧桐从展叶到落叶的变化。深秋的金黄、橙黄和黄绿参考了搬迁前的影像，各株变色和落叶的时间为估计值。
+
+| 春季展叶 | 盛夏浓荫 | 初秋微黄 |
+| --- | --- | --- |
+| [![若水路 · 春季展叶](docs/thumbs/avenue-eye-spring.jpg)](docs/renders/avenue-eye-spring.jpg) | [![若水路 · 盛夏浓荫](docs/thumbs/tour-ruoshui-road.jpg)](docs/renders/tour-ruoshui-road.jpg) | [![若水路 · 初秋微黄](docs/thumbs/avenue-eye-early.jpg)](docs/renders/avenue-eye-early.jpg) |
+
+| 深秋金黄 | 晚秋疏叶 | 冬季枝干 |
+| --- | --- | --- |
+| [![若水路 · 深秋金黄](docs/thumbs/avenue-eye-gold.jpg)](docs/renders/avenue-eye-gold.jpg) | [![若水路 · 晚秋疏叶](docs/thumbs/avenue-eye-late.jpg)](docs/renders/avenue-eye-late.jpg) | [![若水路 · 冬季枝干](docs/thumbs/avenue-eye-winter.jpg)](docs/renders/avenue-eye-winter.jpg) |
+
+| 俯瞰夏季树冠 | 俯瞰深秋树冠 | 俯瞰冬季枝干 |
+| --- | --- | --- |
+| [![若水路 · 俯瞰夏季树冠](docs/thumbs/avenue-high-summer.jpg)](docs/renders/avenue-high-summer.jpg) | [![若水路 · 俯瞰深秋树冠](docs/thumbs/avenue-high-gold.jpg)](docs/renders/avenue-high-gold.jpg) | [![若水路 · 俯瞰冬季枝干](docs/thumbs/avenue-high-winter.jpg)](docs/renders/avenue-high-winter.jpg) |
+
+[梧桐季相与影像依据](areas/avenues/README.md#梧桐的季节变化)
 
 ### [东门与教学区](docs/campus.md#东门与教学区)
 
@@ -757,7 +775,7 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 | 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
 | Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
 
-**全校漫游**中按 `F8` 从 [306 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图。「植被季相」控制若水广场、求是路、为学楼、醉花樱和乐水园已登记的树木与花草，天气保持不变。
+**全校漫游**中按 `F8` 从 [306 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图。「植被季相」控制若水路、若水广场、求是路、为学楼、醉花樱和乐水园已登记的树木与花草，天气保持不变。
 
 **Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 

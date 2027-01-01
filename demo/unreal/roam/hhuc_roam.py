@@ -80,7 +80,7 @@ class SquareSeasons:
         'Litter': (.093,.268), 'Violets': (.017,.43),
     }
     choices = ((1., '夏叶'), (1.7, '夏末黄花'), (2.08, '初秋蒴果'),
-               (2.38, '深秋变色'), (3., '冬枝'), (3.82, '冬末梅花'),
+               (2.38, '深秋变色'), (2.68, '若水路 · 晚秋疏叶'), (3., '冬枝'), (3.82, '冬末梅花'),
                (0., '春芽与草花'), (.06, '醉花樱 · 白花盛开'),
                (.12, '醉花樱 · 樱花与海棠'), (.17, '紫藤花期'), (.42, '暮春 · 石楠花推定'))
 
@@ -89,10 +89,34 @@ class SquareSeasons:
         self.current = 0
         self.overrides = {}
         self.herbs = {}
+        self.planes = {}
         self.grove = {}
+
+    # Same leaf cohorts as the Blender prototypes in avenues/photo/plane_seasons.
+    plane_phases = ((.206,2.195,2.455), (.041,1.970,2.734),
+                    (.098,2.051,2.638), (.159,2.135,2.570),
+                    (.127,1.944,2.797), (.084,2.113,2.510),
+                    (.025,1.927,2.703), (.184,2.026,2.661))
+
+    def bind_planes(self):
+        from hashlib import sha1
+        pigments = {'MI_'+sha1(('若水路 · 梧桐叶色 %02d' % i).encode('utf8')).hexdigest()[:14]: i
+                    for i in range(len(self.plane_phases))}
+        for actor in u.GameplayStatics.get_all_actors_with_tag(self.pc, 'HHUC_AvenueCrown'):
+            comp = actor.get_component_by_class(u.InstancedStaticMeshComponent)
+            for slot, parent in enumerate(comp.get_materials()):
+                phase = pigments.get(parent.get_name()) if parent else None
+                if phase is None:
+                    continue
+                if phase not in self.planes:
+                    self.planes[phase] = comp.create_dynamic_material_instance(slot, parent)
+                else:
+                    comp.set_material(slot, self.planes[phase])
+        u.log('HHUC avenue seasons bound '+str(len(self.planes)))
 
     def bind(self):
         from hashlib import sha1
+        self.bind_planes()
         roles = {}
         for wave in self.grove_windows:
             self.grove[wave] = u.GameplayStatics.get_all_actors_with_tag(self.pc, 'HHUC_Grove_'+wave)
@@ -126,6 +150,14 @@ class SquareSeasons:
     def apply(self, value):
         if not self.overrides:
             self.bind()
+        for index, mi in self.planes.items():
+            bud, onset, drop = self.plane_phases[index]
+            green = max(0.,min(1.,(.60-value)*2.65))
+            yellow = max(0.,min(1.,(value-onset)*3.52))
+            mi.set_scalar_parameter_value('LeafCoverage',float(bud <= value <= drop))
+            mi.set_scalar_parameter_value('LeafTurn',yellow)
+            mi.set_scalar_parameter_value('LeafBud',green)
+            mi.set_scalar_parameter_value('LeafBackWeight',.47*(1-max(green,yellow)))
         for wave, actors in self.grove.items():
             start, end = self.grove_windows[wave]
             for actor in actors:

@@ -541,6 +541,11 @@ def campus_detail(out,spec,m,p):
         spec['kind']='foliage'
     if p and p.inputs['Base Color'].is_linked and not spec['textures'] and not spec.get('tile'):
         root=p.inputs['Base Color'].links[0].from_node
+        if spec.get('plane'):
+            # Read the original summer ramp through the bud and autumn mixes.
+            for label in ('plane_autumn','plane_spring'):
+                assert root.label == label
+                root=root.inputs[1].links[0].from_node
         if spec.get('finish',{}).get('kind') in ('walkway','bitumen'):
             # The export writes its own pigment wear into the diffuse map.
             root=next(n for n in nodes if n.label=='日晒与局部积灰')
@@ -603,6 +608,9 @@ class SurfaceLibrary:
         if m.get('rs_meadow'):
             spec['meadow']=m['rs_meadow']
             return key
+        if 'plane_phase' in m:
+            spec['plane']=dict(phase=m['plane_phase'],spring=list(m['plane_spring']),
+                               autumn=list(m['plane_autumn']))
         if m.get('rs_phenology'):
             spec['phenology']=m['rs_phenology']
             if spec['phenology'][1] in '01':

@@ -22,9 +22,9 @@
 | --- | --- | --- |
 | [![01 · 西门文体馆侧](thumbs/tour-sign-road-01.jpg)](renders/tour-sign-road-01.jpg) | [![02 · 图书馆前](thumbs/tour-sign-road-02.jpg)](renders/tour-sign-road-02.jpg) | [![03 · 旗台东侧](thumbs/tour-sign-road-03.jpg)](renders/tour-sign-road-03.jpg) |
 
-| 04 · 厚德楼西侧 | 05 · 东门警务室旁 | 若水路林荫道 |
+| 04 · 厚德楼西侧 | 05 · 东门警务室旁 | 若水路深秋 |
 | --- | --- | --- |
-| [![04 · 厚德楼西侧](thumbs/tour-sign-road-04.jpg)](renders/tour-sign-road-04.jpg) | [![05 · 东门警务室旁](thumbs/tour-sign-road-05.jpg)](renders/tour-sign-road-05.jpg) | [![若水路林荫道](thumbs/tour-ruoshui-road.jpg)](renders/tour-ruoshui-road.jpg) |
+| [![04 · 厚德楼西侧](thumbs/tour-sign-road-04.jpg)](renders/tour-sign-road-04.jpg) | [![05 · 东门警务室旁](thumbs/tour-sign-road-05.jpg)](renders/tour-sign-road-05.jpg) | [![若水路深秋](thumbs/avenue-lane-gold.jpg)](renders/avenue-lane-gold.jpg) |
 
 | 南侧人行道 | 树池和石缘 | 东端工训支路接坡 |
 | --- | --- | --- |
@@ -33,6 +33,24 @@
 | 工训北侧 | 工场卷帘门 | 疏浚工程中心 |
 | --- | --- | --- |
 | [![工训北侧](thumbs/tour-road-avenue.jpg)](renders/tour-road-avenue.jpg) | [![工场卷帘门](thumbs/tour-engineering-workshop.jpg)](renders/tour-engineering-workshop.jpg) | [![疏浚工程中心](thumbs/tour-road-door.jpg)](renders/tour-road-door.jpg) |
+
+### 若水路梧桐四季
+
+在 UE 5.9 中按 `F8` 选择「若水路」，按 `Tab` 后点击「植被季相」。同一机位可以看到两排 65 株梧桐从展叶到落叶的变化。深秋的金黄、橙黄和黄绿参考了搬迁前的影像，各株变色和落叶的时间为估计值。
+
+| 春季展叶 | 盛夏浓荫 | 初秋微黄 |
+| --- | --- | --- |
+| [![若水路 · 春季展叶](thumbs/avenue-eye-spring.jpg)](renders/avenue-eye-spring.jpg) | [![若水路 · 盛夏浓荫](thumbs/tour-ruoshui-road.jpg)](renders/tour-ruoshui-road.jpg) | [![若水路 · 初秋微黄](thumbs/avenue-eye-early.jpg)](renders/avenue-eye-early.jpg) |
+
+| 深秋金黄 | 晚秋疏叶 | 冬季枝干 |
+| --- | --- | --- |
+| [![若水路 · 深秋金黄](thumbs/avenue-eye-gold.jpg)](renders/avenue-eye-gold.jpg) | [![若水路 · 晚秋疏叶](thumbs/avenue-eye-late.jpg)](renders/avenue-eye-late.jpg) | [![若水路 · 冬季枝干](thumbs/avenue-eye-winter.jpg)](renders/avenue-eye-winter.jpg) |
+
+| 俯瞰夏季树冠 | 俯瞰深秋树冠 | 俯瞰冬季枝干 |
+| --- | --- | --- |
+| [![若水路 · 俯瞰夏季树冠](thumbs/avenue-high-summer.jpg)](renders/avenue-high-summer.jpg) | [![若水路 · 俯瞰深秋树冠](thumbs/avenue-high-gold.jpg)](renders/avenue-high-gold.jpg) | [![若水路 · 俯瞰冬季枝干](thumbs/avenue-high-winter.jpg)](renders/avenue-high-winter.jpg) |
+
+[梧桐季相与影像依据](../areas/avenues/README.md#梧桐的季节变化)
 
 ## 书山路
 

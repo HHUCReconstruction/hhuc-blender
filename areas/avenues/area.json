@@ -18,6 +18,7 @@
       "folder": "photo",
       "modules": [
         "joints",
+        "plane_seasons",
         "road_names",
         "gate_guides",
         "shushan",

@@ -32,8 +32,14 @@ def scatter_groups(groups, out, xyz, uid):
             assert not pool.children
             choices = []
             for ob in pool.objects:
-                assert ob.type == 'MESH' and not ob.modifiers
-                code = 'SM_P_' + uid(pool.name + '|' + ob.name)
+                assert ob.type == 'MESH'
+                # Transfer every leaf. The tour masks the same cohorts on the GPU.
+                if ob.modifiers:
+                    mod, = ob.modifiers
+                    assert mod.type == 'NODES' and mod.node_group.get('plane_visibility')
+                # Keep the former fixed-colour FBX slots out of this reimport.
+                suffix = '|plane_visibility' if ob.modifiers else ''
+                code = 'SM_P_' + uid(pool.name + '|' + ob.name + suffix)
                 groups[code] = [(ob, 'prototype', Matrix.Identity(4))]
                 choices.append(code)
             libraries[pool.name] = choices

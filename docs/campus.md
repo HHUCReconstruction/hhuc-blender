@@ -37,6 +37,14 @@
 
 [东门](../areas/east_gate/) · [若水路](../areas/avenues/)
 
+### 若水路梧桐四季
+
+| 俯瞰夏季树冠 | 俯瞰深秋树冠 | 俯瞰冬季枝干 |
+| --- | --- | --- |
+| [![若水路 · 俯瞰夏季树冠](thumbs/avenue-high-summer.jpg)](renders/avenue-high-summer.jpg) | [![若水路 · 俯瞰深秋树冠](thumbs/avenue-high-gold.jpg)](renders/avenue-high-gold.jpg) | [![若水路 · 俯瞰冬季枝干](thumbs/avenue-high-winter.jpg)](renders/avenue-high-winter.jpg) |
+
+[同机位看梧桐展叶、转黄与落叶](campus-roads.md#若水路梧桐四季) · [季相设置与影像依据](../areas/avenues/README.md#梧桐的季节变化)
+
 ### 厚德楼
 
 [![厚德楼正门](renders/houde.jpg)](renders/houde.jpg)
