@@ -45,7 +45,8 @@ class PhotoProvenanceTests(unittest.TestCase):
         inputs = active(inventory()).keys() | pending_prints().keys()
         images = [packed(p.name, p.read_bytes()) for p in sorted(inputs)
                   if p.suffix in RASTERS and p not in GEOMETRY_ONLY]
-        data = SimpleNamespace(images=images, fonts=[], texts={}, movieclips=[], screens=[], user_map=lambda: {})
+        data = SimpleNamespace(images=images, fonts=[], texts={}, libraries=[], scenes=[],
+                               movieclips=[], screens=[], user_map=lambda: {})
         with self.assertRaisesRegex(AssertionError, "Missing pending print notice"):
             verify_packed(data)
         note = SimpleNamespace(as_string=lambda: "24 幅摄影展板待本人确认，暂缓分发。")
@@ -53,6 +54,11 @@ class PhotoProvenanceTests(unittest.TestCase):
         verify_packed(data)
         images.append(next(image for image in images if image.name == "01.jpg"))
         with self.assertRaisesRegex(AssertionError, "Duplicate campus image"):
+            verify_packed(data)
+        images.pop()
+        output = SimpleNamespace(source="GENERATED", filepath_raw="/example/output.png", packed_file=None)
+        images.append(output)
+        with self.assertRaisesRegex(AssertionError, "Local image output"):
             verify_packed(data)
         images.pop()
         for source in ("MOVIE", "TILED", "SEQUENCE"):
@@ -90,7 +96,7 @@ class PhotoProvenanceTests(unittest.TestCase):
         params = SimpleNamespace(directory=b"/example/project/")
         browser = SimpleNamespace(type="FILE_BROWSER", params=params)
         screen = SimpleNamespace(areas=[SimpleNamespace(spaces=[browser])])
-        data = SimpleNamespace(movieclips=["clip"], screens=[screen])
+        data = SimpleNamespace(libraries=[], scenes=[], movieclips=["clip"], screens=[screen])
         with self.assertRaisesRegex(AssertionError, "video footage"):
             verify_media_paths(data)
         data.movieclips.clear()
@@ -98,6 +104,20 @@ class PhotoProvenanceTests(unittest.TestCase):
             verify_media_paths(data)
         params.directory = b"//"
         verify_media_paths(data)
+        data.libraries.append("external.blend")
+        with self.assertRaisesRegex(AssertionError, "External Blender library"):
+            verify_media_paths(data)
+
+    def test_sequencer_footage(self):
+        editor = SimpleNamespace(strips_all=[SimpleNamespace(type="META")])
+        data = SimpleNamespace(libraries=[], movieclips=[], screens=[],
+                               scenes=[SimpleNamespace(sequence_editor=None), SimpleNamespace(sequence_editor=editor)])
+        verify_media_paths(data)
+        for kind in ("IMAGE", "MOVIE", "MOVIECLIP"):
+            editor.strips_all.append(SimpleNamespace(type=kind))
+            with self.assertRaisesRegex(AssertionError, "sequencer footage"):
+                verify_media_paths(data)
+            editor.strips_all.pop()
 
     def test_no_retired_images_or_extra_copies_of_pending_prints(self):
         retired = {row["retired_sha256"]: int(row["retired_bytes"])

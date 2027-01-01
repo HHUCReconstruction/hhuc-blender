@@ -70,9 +70,14 @@ def generated_map(name, content):
 
 
 def verify_media_paths(data):
-    # Clip editor footage and file browser locations are stored independently
-    # of the scene's image datablocks.
+    # The video sequencer can read an image sequence directly from disk without
+    # creating an Image or MovieClip. Nested strips are included in strips_all.
+    assert not data.libraries, "External Blender library"
     assert not data.movieclips, "Check embedded or referenced video footage"
+    for scene in data.scenes:
+        if scene.sequence_editor:
+            for strip in scene.sequence_editor.strips_all:
+                assert strip.type not in {"IMAGE", "MOVIE", "MOVIECLIP"}, "Review sequencer footage"
     for screen in data.screens:
         for area in screen.areas:
             for space in area.spaces:
@@ -104,6 +109,7 @@ def verify_packed(data):
     generic = generated = 0
     for image in data.images:
         if image.source in {"GENERATED", "VIEWER"} and not image.packed_file:
+            assert not image.filepath_raw or portable(image.filepath_raw), "Local image output path"
             continue
         assert image.packed_file, f"External image: {image.name}"
         assert portable(image.filepath_raw), f"Nonportable image: {image.name}"
