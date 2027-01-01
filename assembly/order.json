@@ -187,9 +187,10 @@
       "leshui",
       "gym",
       "north_gate",
-      "housing"
+      "housing",
+      "sakura"
     ],
-    "object_delta": 1555
+    "object_delta": 1563
   },
   {
     "name": "boundary",

@@ -445,7 +445,8 @@ def level(name,time,mesh_bank,palette,dry):
             pos,rot,scale=transform(item['matrix'])
             actor=spawn(u.StaticMeshActor,item['name'],'建筑与场地/'+item['group'],pos,rot)
             if src.CAMPUS:
-                actor.set_editor_property('tags',['HHUC_Generated','HHUC_Single',key])
+                from editor_instances import tag_plant
+                tag_plant(actor,['HHUC_Generated','HHUC_Single',key],item)
             c=actor.static_mesh_component
             c.set_editor_property('static_mesh',mesh)
             c.set_editor_property('override_materials',overrides)

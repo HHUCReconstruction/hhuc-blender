@@ -42,7 +42,11 @@
         "b_offices",
         "b_landing",
         "b_surfaces",
-        "b_media"
+        "b_media",
+        "tree_register",
+        "entrance_trees",
+        "qiushi",
+        "spring_flora"
       ]
     }
   },

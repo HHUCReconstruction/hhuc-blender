@@ -3,6 +3,7 @@ import unreal as u
 from editor_assets import BASE, TOOLS, LIB, DATA, save
 import blossom_lod
 import surface_filter
+import ruoshui_spray
 
 ME=u.MaterialEditingLibrary
 MP=u.MaterialProperty
@@ -21,6 +22,10 @@ def asset(name,cls,factory):
 
 def shader(kind,channels,textures,spec):
     name='M_Library_'+kind+'_'+(channels or 'Plain')
+    seasonal=kind=='squareCrown'
+    meadow=kind=='squareMeadow'
+    if seasonal or meadow:
+        kind='foliage'
     m=asset(name,u.Material,u.MaterialFactoryNew)
     ME.delete_all_material_expressions(m)
     def node(what,x,y,**kw):
@@ -60,50 +65,9 @@ return 100*float3(.5*r-.8660254*q,-.5*q-.8660254*r,z);
 '''
         else:
             coord=node('WorldPosition',-1770,790)
-            source='''
-// Same 42 s edit as areas/ruoshui/photo/jet_cycle.py. All detached
-// droplets use their parent nozzle, rather than the nearest world point.
-float id = round(Nozzle.x);
-bool side = id >= 5;
-float lane = side ? fmod(id-5,65)-32 : id-2;
-float groupId = side ? floor(abs(lane)/9) : abs(lane);
-float offset = side ? (id < 70 ? -2.85 : 2.85) : 0;
-float3 pivot = float3(120.14-offset, -63-lane*(side ? .245 : 2.04), .047);
-float t = fmod(Seconds+33,42);
-if (id >= 135) return float3(0,0,0);
-float delay = .23*groupId;
-float fan = smoothstep(13.4,15.5,t)-smoothstep(18.1,20.8,t);
-float haze = smoothstep(18.2,20.4,t)-smoothstep(23.4,25.3,t);
-float height, reach;
-if (side) {
-    float crest = smoothstep(28+delay,31+delay,t)-smoothstep(36-delay,40,t);
-    height = .034+.39*fan+.165*haze+.96*crest;
-    reach = .055+.56*fan+.87*haze+.94*crest;
-} else {
-    float pulse = smoothstep(0,2+delay,t)-smoothstep(3.2,6.5,t)
-                + smoothstep(6.6,8.7+delay,t)-smoothstep(10,13.4,t);
-    float rise = smoothstep(24+delay,27+delay,t)-smoothstep(35-delay,39.8,t);
-    height = .122+(.78-.058*groupId)*pulse+.115*fan-.067*haze
-             +(.825-.052*groupId+.046*cos(3*t+groupId))*rise;
-    reach = .42+.5*pulse+.56*rise+1.12*fan+.83*haze;
-}
-float h = Coord.z*.01;
-float phase = (id-5)*2.39996;
-float spread = side ? saturate((.56*fan+.87*haze)*1.66)*saturate((h-.064)/2.46) : 0;
-float3 plume = spread*float3(34*cos(phase),-54*sin(phase),26.5*sin(3*phase));
-float3 rest = Coord.xyz-100*pivot;
-float3 moving = rest*float3(reach,reach,height)+plume;
-float v = abs(Nozzle.y-.5);
-if (v>1.5) {
-    float flight = frac(v-2+Seconds*(side ? 30.0 : 21.0)/42);
-    return moving*float3(flight,flight,4*flight*(1-flight))-rest;
-}
-float a = phase + v*(14+2*sin(phase))-Seconds*5.684786706;
-float r = sin(3.14159265*v);
-return moving-rest + r*r*(side ? .5 : 1.2)*float3(cos(a),sin(a),.39*sin(a+.76));
-'''
+            source=ruoshui_spray.MOTION
         pins=[]
-        for key in (('Coord','Seconds','Nozzle') if kind=='spray' else ('Coord','Seconds')):
+        for key in (('Coord','Seconds','Nozzle','Hull') if kind=='spray' else ('Coord','Seconds')):
             pin=u.CustomInput()
             pin.set_editor_property('input_name',key)
             pins.append(pin)
@@ -114,6 +78,7 @@ return moving-rest + r*r*(side ? .5 : 1.2)*float3(cos(a),sin(a),.39*sin(a+.76));
         if kind=='spray':
             nozzle=node('TextureCoordinate',-1770,1150,coordinate_index=1)
             link(nozzle,wave,'Nozzle')
+            link(node('VertexNormalWS',-1770,1280),wave,'Hull')
         output(wave,'WORLD_POSITION_OFFSET')
         if kind=='flagCloth':
             # WPO changes the silhouette but leaves the rest-frame normals
@@ -141,51 +106,8 @@ return normalize(float3(du/(1.925-.035*v),dv/1.41,1.));
         if kind=='spray':
             m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_TRANSLUCENT,two_sided=True,
                 translucency_lighting_mode=u.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING))
-            # Integrate mist in world space through a single, transparent box.
-            # No camera-facing cards, per-frame random values or solid particles.
-            mist_code='''
-float t = fmod(Seconds+33,42);
-if (Id.x < 134.5) {
-    // The core atomises around the crest. Let highlights travel downstream
-    // and let the mist carry the light when pressure falls to the floor.
-    float fogMix = smoothstep(18.1,20.5,t)-smoothstep(23.4,25.5,t);
-    float v = abs(Id.y-.5);
-    if (v>1.5) return Density*(1-.32*fogMix);
-    float phase = 6.2831853*(v*3.2-Seconds*38/42)+Id.x*2.39996;
-    float ragged = .66+.20*sin(phase)+.14*sin(phase*2+v*6.2);
-    float tip = smoothstep(.28,.95,v);
-    float decay = lerp(1,ragged,tip);
-    if (Id.x>4.5) {
-        float fanMix = smoothstep(13.4,15.5,t)-smoothstep(18.1,20.8,t);
-        decay *= (.87-.22*tip)*(1-.87*fogMix-.35*fanMix);
-    } else decay *= 1-.58*fogMix;
-    return Density*decay;
-}
-if (Facing < 0) return 0;
-float pressure = .48*(smoothstep(13.4,16,t)-smoothstep(18.5,21,t))
-               + .93*(smoothstep(18.5,21,t)-smoothstep(23.3,25.6,t))
-               + .18*(smoothstep(28,31,t)-smoothstep(36,40,t));
-if (pressure < .001) return 0;
-float3 p = Pos.xyz*.01-float3(120.14,-63,.052);
-float3 ray = -normalize(ToEye.xyz);
-float3 safeRay = sign(ray)*max(abs(ray),.0001)+.000001;
-float3 edge = float3(3.85,8.82,.852);
-float3 farHit = (sign(safeRay)*edge-(p-float3(0,0,.852)))/safeRay;
-float span = clamp(min(farHit.x,min(farHit.y,farHit.z)),0,16);
-float optical = 0;
-float w = 6.2831853*t/42;
-[unroll] for (int i=0;i<14;i++) {
-    float3 q=p+ray*(span*(i+.5)/14);
-    float2 fade=1-smoothstep(float2(1.84,5.17),float2(3.81,8.77),abs(q.xy));
-    float n=.48+.105*sin(2.3*q.y+sin(q.x+2*w)+1.9*sin(2*w))
-            +.068*cos(4.3*q.x-1.4*q.y+q.z+2.1*cos(3*w))
-            +.041*sin(7.7*q.y+3.1*q.z+1.6*q.x-5*w);
-    float f=max(0,n-.76*q.z/(1.704*pressure));
-    optical+=fade.x*fade.y*f*f;
-}
-return 1-exp(-.71*optical*span/14);
-'''
-            mist_inputs={'Id':nozzle,'Pos':coord,'ToEye':node('CameraVectorWS',-1610,1580),
+            mist_inputs={'Nozzle':nozzle,'Pos':coord,'ToEye':node('CameraVectorWS',-1610,1580),
+                         'Eye':node('CameraPositionWS',-1610,1450),
                          'Facing':node('TwoSidedSign',-1610,1670),'Seconds':clock,
                          'Density':value('Density',.27,-1610,1780)}
             args=[]
@@ -193,11 +115,15 @@ return 1-exp(-.71*optical*span/14);
                 pin=u.CustomInput()
                 pin.set_editor_property('input_name',label)
                 args.append(pin)
-            opacity=node('Custom',-1120,1530,inputs=args,code=mist_code,description='Ruoshui optical depth',
-                         output_type=u.CustomMaterialOutputType.CMOT_FLOAT1)
+            water=node('Custom',-1120,1530,inputs=args,code=ruoshui_spray.OPTICS,
+                       description='Ruoshui optical depth and lamp gain',
+                       output_type=u.CustomMaterialOutputType.CMOT_FLOAT2)
             for label,wire in mist_inputs.items():
-                link(wire,opacity,label)
+                link(wire,water,label)
+            opacity=node('ComponentMask',-820,1530,r=True,g=False,b=False,a=False)
+            link(water,opacity,'')
             output(opacity,'OPACITY')
+            output(value('WaterSpecular',.12,-420,560),'SPECULAR')
     if kind=='led':
         # Lumen skips these tiny camera-visible emitters. Lighting of the
         # adjacent wall is supplied separately from the source centrelines.
@@ -244,10 +170,10 @@ return 1-exp(-.71*optical*span/14);
         link(density,op,'A')
         link(fresnel,op,'Alpha')
         output(op,'OPACITY')
-    if kind=='foliage':
+    if kind in ('foliage','sprig'):
         m.set_editor_property('two_sided',True)
         m.set_editor_property('shading_model',u.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
-        if 'A' in channels:
+        if 'A' in channels or meadow:
             m.set_editor_properties(dict(blend_mode=u.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.255))
     if kind=='wallTransfer':
         # The RGBA print uses the wall lighting. Keep the lettering crisp
@@ -359,8 +285,20 @@ return 1-exp(-.71*optical*span/14);
                     link(mix,tex,'')
             samples[ch]=tex
     color=rgb('Tint',-770,-1050,(1,1,1))
+    if seasonal:
+        canopy=node('LinearInterpolate',-600,-1220)
+        link(color,canopy,'A')
+        link(rgb('AutumnTint',-1100,-1330,(1,.9,.34)),canopy,'B')
+        link(value('LeafTurn',0,-940,-1520),canopy,'Alpha')
+        color=canopy
     if 'D' in samples:
         color=mul(color,samples['D'],-400,-690)
+    if seasonal:
+        floret=node('LinearInterpolate',-170,-720)
+        link(color,floret,'A')
+        link(rgb('FruitColor',-510,-940,(1,.54,.025)),floret,'B')
+        link(value('IsPanicle',0,-480,-1100),floret,'Alpha')
+        color=floret
     if kind=='summerTurf':
         color=mul(color,samples['G'],-220,-810)
         output(value('GrassSpecular',.19,-370,1030),'SPECULAR')
@@ -395,8 +333,10 @@ return 1-exp(-.71*optical*span/14);
     if kind=='sprig':
         # Nanite preserves area, but the remaining triangles mostly carry
         # calyx and twig IDs. Zooming in restores the original material.
-        # Smoothly replace unresolved detail over 2 to 7 cm per pixel.
-        fade=node('SmoothStep',-575,-510,const_min=2.,const_max=7.)
+        # Calyces and the outermost shoots measure just a few mm across.
+        # Blend toward the measured petal colour once these fall below a
+        # pixel. Keep structural wood on its separate bark material.
+        fade=node('SmoothStep',-575,-510,const_min=.095,const_max=.56)
         link(pixel,fade,'Value')
         mix=node('LinearInterpolate',-355,-650)
         link(color,mix,'A')
@@ -477,19 +417,24 @@ return 1-exp(-.71*optical*span/14);
         if not weather:
             output(value('MineralSpecular',.25,-170,420),'SPECULAR')
     if kind=='sprayDeck':
-        wet=field_node(surface_filter.SPRAY_FOOTPRINT,{'SitePos':site,'Mottle':fraction},'Splash zone',1,-1130,2450)
+        film=field_node(ruoshui_spray.PAVING,{'SitePos':site,'Mottle':fraction,
+                        'Seconds':node('Time',-1530,2680)},'Wet stone and impact rings',4,-1250,2450)
+        wet=components(film,'r',-980,2320)
+        wave=node('AppendVector',-765,2710)
+        link(components(film,'gb',-1000,2660),wave,'A')
+        link(node('Constant',-985,2800,r=1.),wave,'B')
         dye=node('LinearInterpolate',-450,2420,const_a=1.)
-        link(rgb('WetStone',-880,2450,(.34,.36,.4)),dye,'B')
+        link(rgb('WetStone',-880,2450,(.18,.21,.23)),dye,'B')
         link(wet,dye,'Alpha')
         color=mul(color,dye,915,-810)
         smooth=node('LinearInterpolate',-250,2620)
         link(samples['N'],smooth,'A')
-        link(rgb('SmoothNormal',-785,2660,(0,0,1)),smooth,'B')
+        link(wave,smooth,'B')
         link(wet,smooth,'Alpha')
         samples['N']=node('Normalize',-70,2620)
         link(smooth,samples['N'],'')
     output(color,'BASE_COLOR')
-    if kind=='foliage':
+    if kind in ('foliage','sprig'):
         back=node('LinearInterpolate',-404,1240)
         link(color,back,'A')
         link(rgb('LeafBack',-850,1360,(.18,.245,.064)),back,'B')
@@ -497,10 +442,16 @@ return 1-exp(-.71*optical*span/14);
         output(mul(back,value('Transmission',.43,-610,1120),-110,1110),'SUBSURFACE_COLOR')
     if 'N' in samples:
         output(samples['N'],'NORMAL')
-    if kind=='wallTransfer':
+    if meadow:
+        output(value('FlowerCoverage',1.,-720,2010),'OPACITY_MASK')
+    elif kind=='wallTransfer':
         output(samples['D'],'OPACITY_MASK','A')
     elif 'A' in samples:
-        output(samples['A'],'OPACITY_MASK','R')
+        if seasonal:
+            mask=components(samples['A'],'r',-800,1990)
+            output(mul(mask,value('LeafCoverage',1,-820,2130),-460,2010),'OPACITY_MASK')
+        else:
+            output(samples['A'],'OPACITY_MASK','R')
     if 'R' in samples:
         rough_map=components(samples['R'],'r',-430,345)
         if outside:
@@ -535,18 +486,13 @@ return 1-exp(-.71*optical*span/14);
     output(value('Metallic',0,-340,-35),'METALLIC')
     emission=rgb('Glow',-340,255,(0,0,0))
     if kind=='spray':
-        # The recessed fittings light the foot of each stream most strongly.
-        height=node('ComponentMask',-1110,2030,r=False,g=False,b=True,a=False)
-        link(coord,height,'')
-        falloff=node('SmoothStep',-860,2030,const_min=10.,const_max=530.)
-        link(height,falloff,'Value')
-        light=node('LinearInterpolate',-615,2010,const_a=1.5,const_b=.74)
-        link(falloff,light,'Alpha')
-        emission=mul(emission,light,-160,540)
+        emission=mul(emission,components(water,'g',-820,1660),-160,540)
+    elif kind=='sprayDeck':
+        emission=mul(emission,components(film,'a',-825,2880),-160,540)
     output(emission,'EMISSIVE_COLOR')
     # NullRHI assembles the graph. The DX12 client compiles for its actual
     # shader model when the level is opened.
-    m.set_editor_property('two_sided',kind in ('glass','foliage','print','flagCloth','spray'))
+    m.set_editor_property('two_sided',kind in ('glass','foliage','sprig','print','flagCloth','spray'))
     if kind not in ('glass','flagCloth','spray'):
         m.set_editor_property('used_with_nanite',True)
     m.set_editor_property('used_with_instanced_static_meshes',True)
@@ -647,6 +593,8 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         if spec['kind']=='foliage':
             leaf=spec.get('leaf')
             strength=.27 if not leaf else min(.84,.22+1.46*leaf['weight'])
+            if spec['name'].startswith(('醉花樱 · 早樱花瓣 ', '醉花樱 · 海棠花瓣 ')):
+                strength=.76
             scalar('Transmission',{'leaf':.38,'petal':.46,'pad':.16,'canvas':.326}.get(spec.get('garden'),strength))
             if leaf and leaf['back']:
                 vector('LeafBack',leaf['back'])
@@ -671,6 +619,8 @@ def instance(name,master,spec,textures,time,petal_tint=None):
         if spec['name'].startswith(('水园 · 斧凿','西园 · 踏步','西园 · 花岗岩')):
             tint=(.64,.62,.59)
     if spec['name'] in EXPOSED:
+        if surface_filter.exterior_kind(spec)=='sprayDeck':
+            vector('Glow',(.92,.355,.092) if time=='night' else (0,0,0))
         # The Blender night view has wetness 0.47 on exposed pavement.
         wet=.47 if time=='night' else 0.
         tint=[c*(1-wet+wet*f) for c,f in zip(tint,(.44,.48,.51))]
@@ -684,9 +634,22 @@ def instance(name,master,spec,textures,time,petal_tint=None):
             scalar('FrostCone',spec['frost_cone'])
             vector('TransmissionTint',spec['base'])
         tint=[v*wash for v in spec['base']]
+    if spec.get('meadow'):
+        scalar('FlowerCoverage',int(spec['meadow'][0] in 'BGTF'))
+        scalar('Transmission',.25)
+    if spec.get('phenology'):
+        habit,phase=spec['phenology']
+        scalar('LeafCoverage',int(phase in '01'))
+        scalar('IsPanicle',int(phase in '23'))
+        if phase=='3':
+            vector('FruitColor',(.76,.053,.072) if habit=='K' else (.89,.375,.201))
+        if phase in '01':
+            tint=spec['summer']
+            vector('AutumnTint',spec['autumn'])
     vector('Tint',tint)
     if petal_tint is not None:
         vector('PetalTint',petal_tint)
+        scalar('Transmission',.68)
     if maps:
         vector('UVScale',(*spec['repeat'],1))
     scalar('Metallic',spec['metal'])
@@ -707,10 +670,12 @@ def instance(name,master,spec,textures,time,petal_tint=None):
     glow=spec.get('emission')
     if glow:
         gain=26 if '夜间发光边缘' in spec['name'] else 16
+        spectrum=glow['rgb']
         if spec['kind']=='spray':
-            # Thin, moving translucent ribbons only cover a fraction of a
-            # pixel in a wide shot. Calibrate against the lit dusk reference.
-            gain={'水帘':112,'水雾':295}.get(spec['name'].split(' · ')[-1],181)
+            # Soft backscatter carries most of the lamp colour. The little
+            # rebounding drops already have bright time-varying highlights.
+            gain={'水帘':128,'水雾':825,'散沫':32}.get(spec['name'].split(' · ')[-1],190)
+            spectrum=[.94*v+.06 for v in spectrum]
         if time=='day' and spec['name']=='馆内 | 阅览灯管':
             gain=144
         if spec['name']=='馆外 | 檐口蓝白灯带':
@@ -721,7 +686,7 @@ def instance(name,master,spec,textures,time,petal_tint=None):
             gain=20
         if spec['name'].startswith('为学物联 · '):
             gain={'湖蓝灯面':25.,'红心灯面':28.,'透白灯面':21.,'校徽蓝':34.}[spec['name'].split(' · ')[1]]
-        vector('Glow',[min(600,v*glow[time]*gain) for v in glow['rgb']])
+        vector('Glow',[min(600,v*glow[time]*gain) for v in spectrum])
     ME.update_material_instance(mi)
     LIB.set_metadata_tag(mi,'HHUC_Source',spec['name'])
     save(mi)
@@ -759,6 +724,10 @@ def build_materials(textures):
             kind=surface_filter.exterior_kind(spec) or kind
             if 'runoff' in spec:
                 kind='weixueWall'
+        if spec.get('phenology'):
+            kind='squareCrown'
+        if spec.get('meadow'):
+            kind='squareMeadow'
         group=(kind,''.join(sorted(spec['textures'])))
         if group not in masters:
             masters[group]=shader(*group,textures,spec)

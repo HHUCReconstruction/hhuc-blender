@@ -167,15 +167,6 @@ return float4(a.x,-a.y,b.x,-b.y);
 """
 
 
-# Same physical footprint as rs_fountain. At the grate centre UE coordinates
-# are (12014,-6300) cm. This mask also excludes the steps sharing this stone.
-SPRAY_FOOTPRINT = """
-float2 d = abs(SitePos.xy * .01 - float2(120.14,-63.0));
-float2 w = 1.-smoothstep(float2(2.58,8.),float2(3.79,9.21),d+.39*(Mottle-.5));
-return .92*w.x*w.y;
-"""
-
-
 def exterior_kind(spec):
     """Only matched exterior finishes receive a second projection."""
     name=spec['name']

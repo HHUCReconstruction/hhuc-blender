@@ -72,6 +72,105 @@ def folder():
         tour.open_directory()
 
 
+class SquareSeasons:
+    """Override only the registered foliage slots, never the shared campus foliage."""
+    grove_windows = {
+        'White': (.015,.146), 'WhiteLate': (.055,.186),
+        'Pink': (.067,.211), 'PinkLate': (.103,.246),
+        'Litter': (.093,.268), 'Violets': (.017,.43),
+    }
+    choices = ((1., '夏叶'), (1.7, '夏末黄花'), (2.08, '初秋蒴果'),
+               (2.38, '深秋变色'), (3., '冬枝'), (3.82, '冬末梅花'),
+               (0., '春芽与草花'), (.06, '醉花樱 · 白花盛开'),
+               (.12, '醉花樱 · 樱花与海棠'), (.17, '紫藤花期'), (.42, '暮春 · 石楠花推定'))
+
+    def __init__(self, pc):
+        self.pc = pc
+        self.current = 0
+        self.overrides = {}
+        self.herbs = {}
+        self.grove = {}
+
+    def bind(self):
+        from hashlib import sha1
+        roles = {}
+        for wave in self.grove_windows:
+            self.grove[wave] = u.GameplayStatics.get_all_actors_with_tag(self.pc, 'HHUC_Grove_'+wave)
+        for habit in 'PDMCEKLQYJB':
+            for phase in ('0123' if habit in 'KL' else '01'):
+                label = '若水树物候 · ' + habit + phase
+                roles['MI_' + sha1(label.encode('utf8')).hexdigest()[:14]] = habit + phase
+        for habit, count in zip('AVHTPGRWFSI', (8, 5, 3, 3, 4, 6, 8, 7, 6, 4, 4)):
+            for i in range(count):
+                slot = habit + str(i)
+                name = '若水草花 · ' + slot
+                roles['MI_' + sha1(name.encode('utf8')).hexdigest()[:14]] = 'herb' + slot
+        for actor in u.GameplayStatics.get_all_actors_with_tag(self.pc, 'HHUC_Single'):
+            if not isinstance(actor, u.StaticMeshActor):
+                continue
+            comp = actor.static_mesh_component
+            for slot, parent in enumerate(comp.get_materials()):
+                role = roles.get(parent.get_name()) if parent else None
+                if not role:
+                    continue
+                group = self.overrides
+                if role.startswith('herb'):
+                    group, role = self.herbs, role[4:]
+                if role not in group:
+                    group[role] = comp.create_dynamic_material_instance(slot, parent)
+                else:
+                    comp.set_material(slot, group[role])
+        u.log('HHUC square seasons bound ' + str(len(self.overrides)))
+        u.log('HHUC meadow seasons bound ' + str(len(self.herbs)))
+
+    def apply(self, value):
+        if not self.overrides:
+            self.bind()
+        for wave, actors in self.grove.items():
+            start, end = self.grove_windows[wave]
+            for actor in actors:
+                actor.set_actor_hidden_in_game(not (start <= value < end))
+        for (habit, phase), mi in self.overrides.items():
+            full = 1.
+            change = 0.
+            if phase in '01':
+                onset = (2.15 if habit in 'KL' else 1.97 if habit == 'M' else 1.86) + int(phase)*.13
+                change = min(1., (value-onset)*2.65, (3.45-value)*3.)
+                if habit not in 'CE':
+                    end = {'M':2.68, 'Q':2.36, 'Y':2.46}.get(habit,2.52) + int(phase)*.19
+                    spring = value if value < 3 else value-4.
+                    bud = {'J':-.48, 'B':-.37}.get(habit,.20) + int(phase)*(.22 if habit in 'JB' else .42)
+                    full = min(1., (end-value)*4. if value < 3 else 1., spring*3+bud)
+            elif phase == '2':
+                full = min(1., (value-1.33)*4., (2.02-value)*5.)
+            else:
+                full = min(1., (value-1.73)*5., (2.6-value)*4.)
+            mi.set_scalar_parameter_value('LeafTurn', max(0., change))
+            mi.set_scalar_parameter_value('LeafCoverage', max(0., full))
+        spring = value if value < 3. else value - 4.
+        coverage = {
+            'R': min((spring+.46)*9., (.055-spring)*11.),
+            'W': min((spring-.025)*12., (.37-spring)*11.),
+            'F': min((spring-.015)*5., (2.69-value)*4.),
+            'S': min((spring+.035)*8., (.63-spring)*6.),
+            'I': min((spring-.24)*13., (.61-spring)*11.),
+            'A': min((value-1.91)*8., (2.58-value)*6.),
+            'V': min((spring+.12)*9., (.47-spring)*6.),
+            'H': min((spring+.08)*10., (.82-spring)*5.),
+            'T': min((value-.46)*5., (1.41-value)*5.),
+            'P': min((value-1.34)*4., (2.33-value)*6.),
+            'G': min((spring+.18)*6., (2.79-spring)*5.),
+        }
+        for role, mi in self.herbs.items():
+            mi.set_scalar_parameter_value('FlowerCoverage', max(0., min(1., coverage[role[0]])))
+        return len(self.overrides)
+
+    def next(self):
+        self.current = (self.current+1) % len(self.choices)
+        value, label = self.choices[self.current]
+        return label if self.apply(value) else '请更新校园地图'
+
+
 class Tour:
     def __init__(self, pc, level):
         self.pc = pc
@@ -86,6 +185,7 @@ class Tour:
         self.campus = level.startswith('Campus')
         self.shortcuts = views() if self.campus else {}
         self.callbacks = []
+        self.seasons = SquareSeasons(pc) if self.campus else None
         self.toolbar = self.make_toolbar()
         self.menu = self.make_places() if self.campus else None
         self.message = self.label("", 13)
@@ -126,10 +226,13 @@ class Tour:
         if not self.viewport.add_widget(widget, slot):
             raise RuntimeError("Cannot attach tour controls")
 
+    def change_season(self):
+        self.notify("植被季相    "+self.seasons.next(), 2.5)
+
     def make_toolbar(self):
         row = self.make(u.HorizontalBox)
         self.buttons = []
-        buttons = [("校园地点   F8", 145, places)] if self.campus else []
+        buttons = [("校园地点   F8", 145, places), ("植被季相", 116, self.change_season)] if self.campus else []
         for title, width, action in buttons + [
             ("截图   F9", 112, shot),
             ("截图并复制", 136, self.copy_shot),
@@ -150,7 +253,7 @@ class Tour:
             cell.set_content(button)
             row.add_child_to_horizontal_box(cell).set_padding(u.Margin(3, 0, 3, 0))
         bar = self.panel(row)
-        self.attach(bar, 763 if self.campus else 612, 60, 31)
+        self.attach(bar, 885 if self.campus else 612, 60, 31)
         return bar
 
     def make_places(self):

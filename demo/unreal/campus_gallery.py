@@ -20,6 +20,8 @@ SECTIONS=[
 ('英才楼 · 科协与大创基地','yingcai-kexie yingcai-kexie-out yingcai-center yingcai-passage yingcai-meeting yingcai-studio yingcai-departments yingcai-workbench yingcai-microscope yingcai-215-door yingcai-215 yingcai-215-n5'),
 ('英才楼 · EC 与咖啡屋','yingcai-ec yingcai-ec-sign yingcai-ec-lab yingcai-ec-desk yingcai-ec-exit yingcai-window-walk yingcai-coffee yingcai-cane'),
 ('若水广场','ruoshui-plaza ruoshui-square ruoshui-flag ruoshui-axes ruoshui-ground ruoshui-look ruoshui-bird ruoshui-curtain ruoshui-fountain ruoshui-drain ruoshui-stone ruoshui-brick ruoshui-garden'),
+('若水广场 · 植被季相','ruoshui-bloom ruoshui-october ruoshui-march ruoshui-seed ruoshui-island ruoshui-white'),
+('求是路与春花','qiushi-row weixue-wisteria weixue-bridge-vine leshui-plums ruoshui-shrubs'),
 ('厚德楼','houde-bridge houde-crest houde-well houde-skylight houde-whiteboard houde-lectern houde-lecture houde-window houde-seating houde-classroom houde-lobby houde-lobby-stair houde-entry houde-gallery houde-hallway houde-stair houde-arc houde-middle houde-westlink houde-m112 houde-stage houde-window-m112 houde-meeting houde houde-north-steps houde-forecourt houde-inscription houde-glass houde-roof houde-south houde-pit'),
 ('重点复核','weixue-vent address address-edge west-bridge ruoshui-road'),
 ('校门与道路','campus east-gate west-gate north-gate west-inscription west-avenue west-cainiao'),
@@ -208,6 +210,11 @@ REFS={
     'weixue-vent':'a/P1032240',
     'yingcai-sign':'4/p342','yingcai-frame':'a/P1045268','address':'a/P1032047','address-edge':'a/P1032047','west-bridge':'p/师泽亭风景',
     'ruoshui-ground':'d/P1046976','ruoshui-look':'p/旗杆2',
+    'ruoshui-bloom':'sq/99','ruoshui-october':'sq/21','ruoshui-march':'sq/30',
+    'ruoshui-seed':'sq/43','ruoshui-island':'sq/14','ruoshui-white':'sq/51',
+    'qiushi-row':'p/英才楼-为学楼路口','weixue-wisteria':'p/为学楼1C风景',
+    'weixue-bridge-vine':'spring/2023-04-09_a924a0377a71bee068',
+    'leshui-plums':'p/旗杆东边大路','ruoshui-shrubs':'sq/Q02',
     'ruoshui-flag':'p/旗杆1','ruoshui-axes':'p/旗杆2','ruoshui-bird':'d/P1046976',
     'ruoshui-brick':'2/branchview','ruoshui-garden':'2/walkview','ruoshui-drain':'2/stoneview',
     'ruoshui-fountain':'2/walkview','ruoshui-curtain':'2/stoneview',
@@ -229,6 +236,17 @@ REFS={
     'housing':'11/all',
     'dorm-three':'11/third2','dorm-room':'11/room','corridor':'11/corridor'}
 NOTES={
+    'ruoshui-bloom':'从旗台北侧向东，对比夏末黄花与秋季果序。树种暂按栾树型推定。',
+    'ruoshui-october':'10 月实拍可见旗台和草花。切换到初秋或深秋查看，花丛边界为推定。',
+    'qiushi-row':'深秋看路牌和英才楼路口之间六个树池。树种未定，中间两处按可见白干与相邻间距估位。',
+    'weixue-bridge-vine':'切到紫藤花期，从蓝面连廊看越过白栏的花枝。4 月 9 日原片从楼上俯拍，根部被挡，位置按挑台推定。',
+    'weixue-wisteria':'切到紫藤花期。方柱、横梁和垂花以天井全景及 2023 年 4 月 4 日的照片为依据。',
+    'leshui-plums':'冬末沿砖路朝书山路看红梅，身后有白梅。位置按 2022 年 2 月 22 日的视频推定。',
+    'ruoshui-shrubs':'春季长出红梢。影像可见修剪球灌，石楠的品种判断和暮春白花均为推定。',
+    'ruoshui-march':'3 月实拍里的五瓣紫花，位置推定。切换到春芽与草花查看。',
+    'ruoshui-seed':'4 月步石北侧的草穗，切换到春芽与草花查看。',
+    'ruoshui-island':'9 月树池长叶间的紫色穗状花序，切换到夏末或初秋查看。',
+    'ruoshui-white':'6 月题名石下可见零星白色花头，按夏季草坪推定。',
     'weixue-b-stair':'左侧短梯通往绿门，右侧院牌贴在封闭小房间窗下。下行经过房间底部，转弯位置与踏步数按影像推定。',
     'weixue-b-hall':'沿蓝色外廊直走，右手依次经过 B216、B217、楼梯口、B218 和 B219。',
     'weixue-b218':'团委办公室。用入学攻略的门口近照核对金色椭圆门牌和左侧锁具。室内暂留空。',
@@ -441,7 +459,7 @@ NOTES={
     'shize-script':'師澤亭从右向左读，金字出木面约 5 毫米，遮挡处笔形推定。',
     'west-lilies':'水面留出倒影，浮叶层仅保留一套。叶群分布和花量推定。',
     'rose-petals':'粉白复瓣与花药，开花密度随藤蔓高度变化。',
-    'sakura':'参考树阵、绿篱和题名石。花量按盛花期表现。'}
+    'sakura':'环坛白花和弧道低叉粉花分批开放，保留草坪绿冠与疏枝。外围树位和品种为推定。'}
 
 
 NOTES.update({
@@ -734,12 +752,14 @@ def build(output,library):
     roots={'a':media/'2023 校园实拍（第一批）','d':media/'校园实拍（第二批）/照片',
            'p':media/'2023 全景图 101 张','l':output.parent/'refs',
            'y':media/'倾斜摄影/2306 英才楼倾斜摄影'}
+    roots['spring']=library/'增量-20261227'/'照片'
     roots['gardens']=Path(os.environ.get('HHUC_GARDEN_FRAMES',output.parent/'Gardens'/'field'))
     roots['dn']=output.parent/'Canteens'/'field'
     roots['zy']=output.parent/'Zhuoyue'/'field'
     roots['hd']=output.parent/'Houde'/'field'
     roots['local']=library/'全景图'
     roots['association']=output.parent/'Yingcai'
+    roots['sq']=output.parent/'SquareTrees'/'index'
     roots['field']=output.parent/'WeixueInside'/'field'
     roots['e']=Path(os.environ.get('HHUC_PANORAMA_ROOT', library/'全景图')).resolve()
     roots['flight2']=media/'倾斜摄影/2507 全校倾斜摄影 2'

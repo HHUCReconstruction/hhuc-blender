@@ -42,7 +42,10 @@
         "grove_edge",
         "jet_cycle",
         "jet_mist",
-        "jet_flow"
+        "jet_flow",
+        "square_register",
+        "square_trees",
+        "square_meadow"
       ]
     }
   },

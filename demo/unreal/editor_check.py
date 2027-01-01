@@ -6,7 +6,7 @@ import editor_assets as src
 import daylight
 from editor_materials import EXPOSED
 from editor_instances import local
-from blossom_lod import sprig_species, slot_key
+from blossom_lod import sprig_species, slot_key, cast_sprig_shadow
 
 V=u.Vector
 AXES=[V(0,0,0),V(100,0,0),V(0,100,0),V(0,0,100)]
@@ -134,7 +134,10 @@ def verify(name,scatter):
             c=a.static_mesh_component
             if label.startswith('若水水花 · '):
                 assert c.is_visible() and not a.get_editor_property('hidden'),label
-            check_frame(a.get_actor_transform(),ordinary.pop((key,label))['matrix'],label)
+            entry=ordinary.pop((key,label))
+            if entry.get('grove'):
+                assert tags[3:]==['HHUC_Grove_'+entry['grove']] and a.get_editor_property('hidden'),label
+            check_frame(a.get_actor_transform(),entry['matrix'],label)
             stats['single']+=1
         else:
             c=a.get_component_by_class(u.InstancedStaticMeshComponent)
@@ -147,8 +150,14 @@ def verify(name,scatter):
                 stats['linked']+=n
             elif kind=='HHUC_Plants':
                 proto,idx=tags[3],int(tags[4][2:])
+                plant=src.DATA['meshes'][proto]
+                if sprig_species(plant):
+                    assert c.get_editor_property('cast_shadow')==cast_sprig_shadow(plant),label
                 plants.remove((key,proto,idx))
                 group=scatter[key]
+                entry=group['instances'][idx]
+                if entry.get('grove'):
+                    assert tags[5:]==['HHUC_Grove_'+entry['grove']] and a.get_editor_property('hidden'),label
                 check_frame(a.get_actor_transform(),group['instances'][idx]['matrix'],label)
                 rows=group['chunks'][proto]
                 assert n==len(rows),label

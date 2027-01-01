@@ -166,7 +166,13 @@ class CampusTourTests(unittest.TestCase):
             self.assertLess(rooms["文体馆架空横廊"][2], rooms[end][2])
 
     def test_bookmarks(self):
-        self.assertEqual(len(VIEWS), 295)
+        self.assertEqual(len(VIEWS), 306)
+        self.assertIn("蓝色连廊紫藤", VIEWS["weixue-bridge-vine"]["label"])
+        self.assertIn("2023-04-09", GALLERY["REFS"]["weixue-bridge-vine"])
+        self.assertIn("紫藤架", VIEWS["weixue-wisteria"]["label"])
+        self.assertIn("推定", GALLERY["NOTES"]["ruoshui-shrubs"])
+        self.assertLess(VIEWS["ruoshui-october"]["pose"][2], 30)
+        self.assertLess(VIEWS["ruoshui-march"]["pose"][2], 30)
         # Straight gallery along world -Y, with the west-facing stair before both doors.
         stair, first, second = (VIEWS[k]["pose"] for k in
                                 ("weixue-b-stair", "weixue-b218", "weixue-b219"))

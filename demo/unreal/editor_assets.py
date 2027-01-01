@@ -4,6 +4,7 @@ import hashlib
 import os
 import json
 import unreal as u
+from blossom_lod import sprig_species, keep_petal_area
 
 BASE = "/Game/HHUC"
 TOOLS = u.AssetToolsHelpers.get_asset_tools()
@@ -122,6 +123,8 @@ def exact_garden_frames(spec):
     # bamboo leaves, tooled stone and the lattice. Keep the FBX frames
     # through the initial import before enabling Nanite with a full fallback.
     return spec.get('tangents',False) and spec['instances'][0]['name'].startswith((
+        '醉花樱 · ', '早樱 · 花枝', '海棠 · 花枝',
+        '若水园路 · 门径球灌','若水广场 · 南北沿街树池与步道接头',
         '乐水园 · 校友题名石','海苑 · 岸芷汀兰','厚德楼 · 草坪题名石与原照金字',
         '南花廊 · 缸栽红花山茶','南花廊 · 叠放陶盆与盘龙花缸','西园 · 竹后与桥堍杜鹃',
         '西园 · 展翼和俯首双鹤','西园 · 步雲橋阴刻题名栏板','为学正门 · 物联之心与悬挂校徽',
@@ -180,6 +183,11 @@ def geometry_detail(mesh,spec,nanite,foliage):
     keep=mode.PRESERVE_AREA if use and foliage else mode.NONE
     opts=mesh.get_editor_property('nanite_settings').copy()
     settings=dict(enabled=use,shape_preservation=keep)
+    # Keep the sprays casting shadows narrow. Bound edge collapse so
+    # isolated stems do not grow into ribbons in the middle distance.
+    if use and sprig_species(spec):
+        keep=mode.PRESERVE_AREA if keep_petal_area(spec) else mode.NONE
+        settings.update(shape_preservation=keep,max_edge_length_factor=3.)
     if use and (label.startswith('英才EC · ') or exact_garden_frames(spec)):
         # The reduced fallback for the S-shaped desk returns and exposed
         # conduits also merged tangent frames. Keep those assets exact.

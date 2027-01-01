@@ -60,11 +60,20 @@ def verify():
     tiles = scene.objects['英才西门 · 灰白格砖与错列红十字'].data
     red = sum(tiles.materials[p.material_index].name=='英才 · 赭红十字砖' for p in tiles.polygons)
     assert 550 < red < 1000,red
-    row=[o for o in scene.objects if o.type=='MESH' and o.data.name.startswith('英才西侧涂白 · ')]
-    assert len(row)==9 and len({o.data for o in row})==2  # seven pits, two secondary crowns
-    for mesh in {o.data for o in row}:
+    # Seven paving wells. Two original duplicate actors now carry the
+    # upper branches only. Each root has its own painted, seasonal mesh.
+    row=[o for o in scene.objects if o.get('求是树位') in {'东%02d'%i for i in range(3,10)}]
+    assert len(row)==9 and len({o.data for o in row})==9
+    roots=[o for o in row if o['求是部位']!='上部枝组']
+    assert sorted(o['求是树位'] for o in roots)==['东%02d'%i for i in range(3,10)]
+    for ob in row:
+        mesh=ob.data
+        assert mesh.materials[1].get('rs_phenology')==ob['冠形']+'0'
         paint=mesh.materials.find('英才 · 树干石灰水')
-        assert paint>=0 and any(p.material_index==paint for p in mesh.polygons)
+        if ob in roots:
+            assert paint>=0 and any(p.material_index==paint for p in mesh.polygons)
+        else:
+            assert paint==-1
     for title in ('回归本分','回归常识','回归梦想','回归初心'):
         assert scene.objects['英才大厅 · '+title]['题字']==title
     for label in ('金色地球仪','迎客松落地木屏'):

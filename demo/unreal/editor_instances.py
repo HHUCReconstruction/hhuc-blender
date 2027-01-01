@@ -2,7 +2,7 @@
 import json
 import unreal as u
 import editor_assets as src
-from blossom_lod import sprig_species, slot_key
+from blossom_lod import sprig_species, slot_key, cast_sprig_shadow
 
 SUB=u.get_engine_subsystem(u.SubobjectDataSubsystem)
 
@@ -50,6 +50,15 @@ def local(row):
     return xf
 
 
+def tag_plant(actor, tags, item):
+    # Campus opens in summer. The tour can bring the actual flower geometry
+    # back when the matching bloom wave is selected.
+    if item.get('grove'):
+        tags.append('HHUC_Grove_'+item['grove'])
+        actor.set_actor_hidden_in_game(True)
+    actor.set_editor_property('tags',tags)
+
+
 def plants(mesh_bank,palette):
     from editor_world import transform,spawn
     data=json.loads((src.ROOT/'scatter.json').read_text(encoding='utf8'))
@@ -64,8 +73,10 @@ def plants(mesh_bank,palette):
                 pos,rot,scale=transform(item['matrix'])
                 actor=spawn(u.Actor,item['name']+' · '+src.DATA['meshes'][proto]['instances'][0]['name'],
                             '植被与岸石/'+item['group'],pos,rot)
-                actor.set_editor_property('tags',['HHUC_Generated','HHUC_Plants',key,proto,'I_'+str(i)])
-                component(actor,mesh,overrides,transforms)
+                tag_plant(actor,['HHUC_Generated','HHUC_Plants',key,proto,'I_'+str(i)],item)
+                c=component(actor,mesh,overrides,transforms)
+                if species:
+                    c.set_cast_shadow(cast_sprig_shadow(src.DATA['meshes'][proto]))
                 actor.set_actor_scale3d(scale)
                 count+=len(rows)
     assert count==sum(s['count']*len(s['instances']) for s in src.DATA['scatter'].values())

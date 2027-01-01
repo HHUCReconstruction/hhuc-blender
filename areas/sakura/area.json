@@ -13,6 +13,13 @@
         "trees",
         "undergrowth"
       ]
+    },
+    "photo_review": {
+      "folder": "photo",
+      "modules": [
+        "grove_register",
+        "grove_trees"
+      ]
     }
   },
   "inputs": {

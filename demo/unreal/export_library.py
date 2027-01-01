@@ -135,17 +135,17 @@ def profile_segments(scene):
 def placements(scene):
     groups = defaultdict(list)
     for o in sorted(scene.objects, key=lambda x:x.name):
-        # The night level needs the hidden daytime jets. Emit the cloth's
-        # neutral basis once, then let the real-time shader travel along it.
-        active_spray = CAMPUS and o.get('HHUC_spray')
-        if o.type not in ('CURVE','MESH','FONT') or (o.hide_render and not active_spray) or o.get('HHUC_cycles_volume'):
+        # Keep seasonal flowers and jets even when the current Blender
+        # preset hides them. The tour selects the same geometry at runtime.
+        seasonal = CAMPUS and (o.get('HHUC_spray') or o.get('HHUC_grove'))
+        if o.type not in ('CURVE','MESH','FONT') or (o.hide_render and not seasonal) or o.get('HHUC_cycles_volume'):
             continue
         group = o.users_collection[0].name.split(' ')[0]
         # Hidden daytime objects are skipped by Blender's view-layer
         # evaluation. Their world matrix may still be identity after load.
-        if active_spray:
+        if seasonal:
             assert not o.parent and not o.constraints
-        mat = LOCAL @ (o.matrix_basis if active_spray else o.matrix_world)
+        mat = LOCAL @ (o.matrix_basis if seasonal else o.matrix_world)
         if not CAMPUS and not site_scope(o,group,mat):
             continue
         mats = tuple(s.material.name if s.material else "" for s in o.material_slots)
@@ -340,7 +340,7 @@ def main():
         o,g,mat = refs[0]
         # The 1 mm bevel on the thin coffer returns collapses under FBX
         # centimetre rounding. Preserve the unmodified strips and their UVs.
-        if g=='prototype' or o.get('HHUC_spray') or o.get('HHUC_cloth') or o.name=='英才大厅 · 石柱拼花地坪与藻井灯格':
+        if g=='prototype' or o.get('HHUC_grove') or o.get('HHUC_spray') or o.get('HHUC_cloth') or o.name=='英才大厅 · 石柱拼花地坪与藻井灯格':
             mesh=o.data.copy()
         else:
             evaluated = o.evaluated_get(graph)
@@ -387,10 +387,13 @@ def main():
                            o.name in ('广场北门 · 独立挑窗与凹入门洞','西门 · 内退式门厅与东西向板列、钢架及管墩'))
         # The narrow tile returns and chair bevels cannot reliably derive
         # their tangent basis from the metre-scale UVs after the FBX import.
-        architectural_frames=(g in ('81','82','91','92','93','239','240','241','243','244','246','247','248','249','250') or
+        # Supply a stable frame even on submillimetre blossom stems.
+        sprig=g=='prototype' and o.name.startswith(('早樱 · 花枝','海棠 · 花枝'))
+        architectural_frames=(sprig or o.get('醉花樱树位') or g in ('81','82','91','92','93','239','240','241','243','244','246','247','248','249','250') or
                 (g=='86' and o.name.startswith('卓越楼 · 九排标准层')) or
                 (g=='87' and o.name.startswith('广场 · 锥笼投光灯')) or o.name.startswith((
                 '校门导览台 · ', '校门铺地 · ',
+                '若水园路 · 门径球灌', '若水广场 · 南北沿街树池与步道接头',
                 '校道路牌 ', '学海路口 · ', '为学楼东 · 路牌旁', '北门内 · 求是路牌', '书山路 · 宿舍岔口',
                 '书山路 · 旗台岔口', '求是路 · 人文河海',
                 '活动中心 · 北侧小附房、内嵌高窗和对开门',
@@ -453,7 +456,8 @@ def main():
             path_mode='STRIP', use_metadata=False)
         assert 'FINISHED' in status and target.stat().st_size>1000, key
         assets[key]=dict(slots=slots, bounds=bounds,triangles=tri,
-                         instances=[dict(name=ob.name,group=group,matrix=[xyz(row) for row in xf])
+                         instances=[dict(name=ob.name,group=group,matrix=[xyz(row) for row in xf],
+                                         **({'grove':ob['HHUC_grove']} if ob.get('HHUC_grove') else {}))
                                     for ob,group,xf in refs])
         if architectural_frames:
             from houde_frames import supply_frames

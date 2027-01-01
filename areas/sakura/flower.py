@@ -88,6 +88,8 @@ def floret13(mm, o, n, r, kind=0, detail=False):
 
 
 def sprig13(k, kind):
+    # Make each library mesh reproducible independently of the other sprigs.
+    random.seed(1317333 + 100 * kind + k)
     full = Mesh13()
     proxy = Mesh13()
     num = 0
@@ -99,21 +101,22 @@ def sprig13(k, kind):
         nonlocal num
         direction = (jitter(1.0) + up * 0.12).normalized()
         u, v = basis(direction)
-        n = randint(3, 6)
+        n = randint(5 if kind else 4, 7)
         r0 = R(0, tau)
         for j in range(n):
             angle = r0 + j * 2.4
             dn = (direction * R(0.137, 1.05) + u * cos(angle) + v * sin(angle)).normalized()
-            len0 = R(0.021, 0.059) * scale
+            len0 = R(0.030, 0.067) * scale
             tip = o + dn * len0 - up * 0.011 * scale
-            full.tube([o, tip], [0.00083, 0.00068], calyx, 3)
-            if R(0, 1) < 0.089:
+            full.tube([o, tip], [0.00065, 0.00046], calyx, 3)
+            if R(0, 1) < 0.064:
                 flowerbud(tip, dn, R(0.008, 0.013) * scale)
             else:
-                floret13(full, tip, dn, R(0.0125, 0.0201) * scale, kind)
+                # The grove scales each shoot down again at the twig.
+                floret13(full, tip, dn, R(0.017, 0.0235) * scale, kind)
                 num += 1
         u, v = basis(direction)
-        w = R(0.041, 0.073) * scale
+        w = R(0.052, 0.083) * scale
         for e in [u, v]:
             proxy.polygon(
                 [o - e * w, o - direction * w, o + e * w, o + direction * w],
@@ -136,23 +139,25 @@ def sprig13(k, kind):
             t0 = (i + R(0.24, 0.93)) / num0 * (n0 - 0.38) + 0.38
             j0 = int(t0)
             p = points[j0].lerp(points[j0 + 1], t0 - j0)
-            if R(0, 1) < (0.86 if kind else 0.847):
+            if R(0, 1) < (0.95 if kind else 0.9):
                 floretcluster(p, R(0.79, 1.19))
             if R(0, 1) < (0.624 if kind else 0.109):
                 blade13(
-                    full, p, d * 0.56 + jitter(0.822), R(0.034, 0.09), R(0.009, 0.018), choice(greens)
+                    full, p, d * 0.56 + jitter(0.822), R(0.028, 0.063), R(0.008, 0.015), choice(greens)
                 )
+        # A terminal cluster also drapes over the lower edge of the crown.
+        floretcluster(points[-1], R(0.83, 1.13))
         return points
 
-    stem = shoot(vv(0, 0, 0), up, R(0.72, 0.996), 0.0058, 13, True)
+    stem = shoot(vv(0, 0, 0), up, R(0.72, 0.996), 0.0045, 13, True)
     base = R(0, tau)
     for j in range(6):
         ang = base + j * 2.39 + R(-0.35, 0.35)
         p = (j + R(0.37, 0.86)) / 6 * (len(stem) - 1) * 0.884
         i0 = int(p)
         o = stem[i0].lerp(stem[i0 + 1], p - i0)
-        d = (xy(ang, R(0.46, 1.038), R(0.212, 1.041))).normalized()
-        shoot(o, d, R(0.251, 0.537) * (1.125 - j * 0.057), 0.0037, randint(5, 9), False)
+        d = (xy(ang, R(0.46, 1.038), R(-0.21 if j < 3 else 0.18, 0.96))).normalized()
+        shoot(o, d, R(0.251, 0.537) * (1.125 - j * 0.057), 0.0028, randint(5, 9), False)
     return full, proxy, num
 
 

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from time import monotonic
 import unreal as u
-from hhuc_roam import views,teleport,Tour
+from hhuc_roam import views,teleport,Tour,SquareSeasons
 
 _review=None
 
@@ -26,6 +26,8 @@ class Review:
         self.directory=Path(os.environ['HHUC_REVIEW'])
         self.queue=os.environ['HHUC_VIEWS'].split(',')
         self.views=views()
+        self.seasons=SquareSeasons(pc)
+        self.season=1.
         self.frames=10
         self.current=None
         self.handle=u.register_slate_post_tick_callback(self.tick)
@@ -59,6 +61,11 @@ class Review:
             return
         self.current=self.queue.pop(0)
         key=self.current.split('--')[-1]
+        # Gallery shots show the spring walk. Restore summer on leaving it.
+        season=.12 if key=='sakura' else 1.
+        if self.season!=season:
+            self.seasons.apply(season)
+            self.season=season
         teleport(self.pc,self.views[key]['pose'])
         self.frames=108
         self.waiting=False

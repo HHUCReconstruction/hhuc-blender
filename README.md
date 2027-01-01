@@ -125,11 +125,31 @@
 
 [全部视角与复原依据](docs/campus.md#工程训练中心与醉花樱) · [楼层图与推定范围](areas/engineering/README.md)
 
+### [醉花樱、求是路与为学楼的春色](areas/sakura/README.md)
+
+按 `F8` 前往醉花樱，在「植被季相」中选择「樱花与海棠」。32 株白花树和 12 株粉花树分批开花。粉花暂按海棠表现，花量和花期按实拍估算。
+
+| 东弧长凳与 050 号树 | 环坛白花 | 醉花樱俯瞰 |
+| --- | --- | --- |
+| [![东弧长凳与 050 号树](docs/thumbs/grove-path.jpg)](docs/renders/grove-path.jpg) | [![环坛白花](docs/thumbs/grove-ring.jpg)](docs/renders/grove-ring.jpg) | [![醉花樱俯瞰](docs/thumbs/grove-overview.jpg)](docs/renders/grove-overview.jpg) |
+
+| 求是路行道树 | 为学楼东院紫藤架 | 蓝色连廊旁的紫藤 |
+| --- | --- | --- |
+| [![求是路行道树](docs/thumbs/qiushi-avenue.jpg)](docs/renders/qiushi-avenue.jpg) | [![为学楼东院紫藤架](docs/thumbs/weixue-trellis.jpg)](docs/renders/weixue-trellis.jpg) | [![蓝色连廊旁的紫藤](docs/thumbs/weixue-violet.jpg)](docs/renders/weixue-violet.jpg) |
+
 <a id="若水广场与英才楼"></a>
 
 ### [若水广场](docs/campus.md#若水广场)
 
 UE 5.9 的旱喷在白天和夜间都会运行。水型按影像编排为 42 秒循环，地灯从傍晚开始点亮。
+
+从旗台北侧朝东看，可以用「植被季相」对照夏末黄花和初秋果序。转向题名石，可以看落叶后的分杈。广场的 [128 棵树](areas/ruoshui/photo/square_register.py) 各有独立网格。北侧花果按疑似栾树复原，遮挡处的树形和尺寸按相邻林带估计。
+
+按 `F8` 选择「若水广场 · 十月草花」，再按 `Tab` 点「植被季相」切换到初秋。春季可看三月紫花和矮灯旁的浅色草穗，夏季可看题名石下的零星白花，夏末到初秋可看树池紫穗。花丛按照片中的旗台、步石和石景估位，边界和密度为推定。
+
+| 早春草花 | 夏末黄花 | 树池边的紫穗 |
+| --- | --- | --- |
+| [![早春草花](docs/thumbs/ruoshui-meadow.jpg)](docs/renders/ruoshui-meadow.jpg) | [![夏末黄花](docs/thumbs/ruoshui-bloom.jpg)](docs/renders/ruoshui-bloom.jpg) | [![树池边的紫穗](docs/thumbs/ruoshui-purple.jpg)](docs/renders/ruoshui-purple.jpg) |
 
 | 图书馆与广场 | 风中的国旗 | 若水题名石 |
 | --- | --- | --- |
@@ -717,7 +737,7 @@ UE 5.9 日景与夜景。二楼主席台靠室外大台阶一侧，篮架后的�
 | 图书馆网页漫游 | [生成网页](demo/explore/README.md#从本地模型重新生成) | 双击 [启动图书馆漫游.cmd](启动图书馆漫游.cmd)，可在当前视角调用 Blender [精细渲染](demo/explore/README.md#精细渲染) |
 | Blender 漫游动画 | [生成独立镜头工程](demo/README.md#从已建好的校园生成演示) | 打开 `build/demo/HHUC-Tour.blend`，共 36 个镜头，约 1 分 55 秒 |
 
-**全校漫游**中按 `F8` 从 [295 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图，暂不支持实时切换季节和天气。
+**全校漫游**中按 `F8` 从 [306 个地点](demo/unreal/roam/CampusViews.json)中选择起点，`Tab` 切换鼠标与自由飞行，`F9` 截图，`F10` 打开截图目录。日景、暮景和夜景是三张独立地图。「植被季相」控制若水广场、求是路、为学楼、醉花樱和乐水园已登记的树木与花草，天气保持不变。
 
 **Blender** 中选中 `HHUC · 环境控制`，打开「对象属性 → 自定义属性」可调节时间、季节、云量、地表湿度和灯光。[环境参数](areas/library/README.md#切换时间光照和湿度) · [为学楼照明](areas/weixue/README.md#正门夜间照明)
 

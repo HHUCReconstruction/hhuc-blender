@@ -600,6 +600,15 @@ class SurfaceLibrary:
         self.specs[key]=spec
         if not m:
             return key
+        if m.get('rs_meadow'):
+            spec['meadow']=m['rs_meadow']
+            return key
+        if m.get('rs_phenology'):
+            spec['phenology']=m['rs_phenology']
+            if spec['phenology'][1] in '01':
+                mix,=[n for n in m.node_tree.nodes if n.type=='MIX_RGB' and n.blend_type=='MIX']
+                spec['summer']=list(mix.inputs[1].default_value)[:3]
+                spec['autumn']=list(mix.inputs[2].default_value)[:3]
         if m.get('HHUC_carved'):
             # A single non-repeating atlas. Keep the tangent frame in sync with
             # Blender, including the inverted DirectX green channel on export.

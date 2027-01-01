@@ -16,7 +16,9 @@ def scatter_groups(groups, out, xyz, uid):
     for key, refs in list(groups.items()):
         obj = refs[0][0]
         nodes = [m.node_group for m in obj.modifiers if m.type == 'NODES']
-        if not nodes:
+        # The fountain animates existing vertices with Set Position. It
+        # exports its neutral mesh and has no instance collection.
+        if not nodes or obj.get("HHUC_spray"):
             continue
         node_tree, = nodes
         assert all(o.modifiers[-1].node_group == node_tree for o, _, _ in refs)
@@ -45,7 +47,8 @@ def scatter_groups(groups, out, xyz, uid):
             assert min(size.vector) > 0
             chunks[choices[index.value % len(choices)]].append(xyz((*vertex.co, *q, *size.vector)))
         sets[key] = dict(count=len(me.vertices), chunks=chunks, instances=[
-            dict(name=o.name,group=g,matrix=[xyz(row) for row in m]) for o,g,m in refs])
+            dict(name=o.name,group=g,matrix=[xyz(row) for row in m],
+                 **({'grove':o['HHUC_grove']} if o.get('HHUC_grove') else {})) for o,g,m in refs])
         del groups[key]
     path = out/'scatter.json'
     path.write_text(json.dumps(sets,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf8')
