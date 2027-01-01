@@ -35,6 +35,13 @@ class PhotoProvenanceTests(unittest.TestCase):
     def test_retired_bytes_not_reintroduced(self):
         retired = {row["retired_sha256"]: int(row["retired_bytes"])
                    for row in inventory() if row["retired_sha256"]}
+        with (ROOT / "docs/photo-views.tsv").open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                for kind in ("render", "thumb"):
+                    if row[kind] != "-":
+                        sha = row[f"retired_{kind}_sha256"]
+                        self.assertRegex(sha, r"^[0-9a-f]{64}$")
+                        retired[sha] = int(row[f"retired_{kind}_bytes"])
         sizes = set(retired.values())
         for folder in ("areas", "shared", "assets", "docs", "demo"):
             for p in (ROOT / folder).rglob("*"):

@@ -273,6 +273,11 @@ if mode == "make":
     for font in bpy.data.fonts:
         if font.packed_file:
             replace_path(font, "filepath", local_name(font.filepath))
+    # Appending vegetation also records the source .blend on each local data-block.
+    for block in bpy.data.user_map():
+        ref = block.library_weak_reference
+        if ref and ref.filepath:
+            replace_path(ref, "filepath", local_name(ref.filepath))
     for screen in bpy.data.screens:
         for area in screen.areas:
             for space in area.spaces:

@@ -64,6 +64,10 @@ def verify_packed(data):
     for font in data.fonts:
         if font.filepath not in ("", "<builtin>"):
             assert font.packed_file and portable(font.filepath), f"Nonportable font: {font.name}"
+    for block in data.user_map():
+        ref = block.library_weak_reference
+        if ref and ref.filepath:
+            assert portable(ref.filepath), f"Nonportable source library: {block.name}"
     missing = expected.keys() - found
     assert not missing, f"Review missing packed inputs: {sorted(missing)}"
     print(f"Checked {len(found)} packed campus images. Library prints pending review: {len(pending)}.")
